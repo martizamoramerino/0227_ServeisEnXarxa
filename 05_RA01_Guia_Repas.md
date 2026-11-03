@@ -506,4 +506,5 @@ Esquema general de tota la guia, en un sol cop d'ull:
 - [02 · Introducció al servei DHCP](02_Teoria_DHCP_Guide.md)
 - [03 A · Configuració de DHCP amb Kea a Ubuntu Server](03_A_DHCP_Kea_Guia.md)
 - [03 B · Activitat guiada de DHCP amb Kea i Zorin](03_B_DHCP_Kea_Activitat.md)
-- [04 · Activitat d'avaluació de Kea DHCP](04_DHCP_Repas.md)
+- [04 · Enunciat de l'activitat d'avaluació de Kea DHCP](04_DHCP_RepasUnsolved.md)
+- [04 · Guia resolta de l'activitat de Kea DHCP](04_DHCP_Repas_Solved.md)
