@@ -219,6 +219,8 @@ Si la informació ja és a la memòria cau i continua vigent, no cal repetir tot
 
 <a id="s07"></a>
 
+![DNS Hierarchy](source/07_ServeisDeNoms/03-DNSHierarchy.png)
+
 ### 7. Consulta recursiva
 
 
