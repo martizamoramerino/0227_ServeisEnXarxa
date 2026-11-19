@@ -1,4 +1,4 @@
-<!-- IMATGE 00 — PROMPT: Crea una portada horitzontal original per a una guia de diagnosi DNS de 2n SMX. Inclou el títol «09 · Comandes bàsiques de diagnosi DNS» i el subtítol «dig · nslookup · host». Representa una consulta que viatja d'un ordinador amb terminal cap a un resolutor i un servidor DNS, amb fletxes clares i icones de xarxa. Utilitza una paleta blau fosc i cian coherent amb les altres portades del repositori, tipografia gran i llegible i composició neta. Textos en català, sense sortides de terminal falses ni captures de pantalla. Desa-la com a source/09_Comandes_Bàsiques/00-comandes-dns-portada.png. -->
+﻿<!-- IMATGE 00 — PROMPT: Crea una portada horitzontal original per a una guia de diagnosi DNS de 2n SMX. Inclou el títol «09 · Comandes bàsiques de diagnosi DNS» i el subtítol «dig · nslookup · host». Representa una consulta que viatja d'un ordinador amb terminal cap a un resolutor i un servidor DNS, amb fletxes clares i icones de xarxa. Utilitza una paleta blau fosc i cian coherent amb les altres portades del repositori, tipografia gran i llegible i composició neta. Textos en català, sense sortides de terminal falses ni captures de pantalla. Desa-la com a source/09_Comandes_Bàsiques/00-comandes-dns-portada.png. -->
 ![Portada: comandes bàsiques de diagnosi DNS](source/09_Comandes_Bàsiques/00-comandes-dns-portada.png)
 
 # Comandes bàsiques de diagnosi DNS
@@ -668,3 +668,4 @@ Respon les preguntes següents sense consultar la guia. Comprova les teves respo
 ---
 
 > **Nota:** Aquesta guia acompanya els conceptes teòrics de [Serveis de noms: introducció al DNS](07_ServeisDeNoms.md) i prepara per a la pràctica de [Consultoria DNS](08_Practica_Diagnosi_DNS_Unsolved.md).
+

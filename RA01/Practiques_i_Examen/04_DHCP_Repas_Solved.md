@@ -1,4 +1,4 @@
-# Activitat resolta: Desplegament, configuració i anàlisi de Kea DHCP
+﻿# Activitat resolta: Desplegament, configuració i anàlisi de Kea DHCP
 
 > **Model de resolució i guia d'evidències.** Aquesta versió serveix per estudiar i preparar la pràctica. Personalitza les explicacions amb les teves paraules i substitueix els marcadors de captura per evidències reals de la teva màquina. No lliuris captures simulades ni exemples com si fossin execucions pròpies.
 
@@ -330,3 +330,4 @@ Cada criteri es valora en quatre nivells. Es poden assignar valors intermedis qu
 | **8. Markdown i publicació a GitHub (1 p.)** | No lliura el `.md` ni un enllaç funcional al repositori. **0 p.** | Lliura el Markdown o l'enllaç, però el document és incomplet, difícil de consultar o el repositori no permet accedir als recursos. **0,25 p.** | Publica el `.md` i el lliura amb un enllaç consultable, amb petites mancances de format, organització o presentació. **0,5 p.** | Lliura un Markdown complet, ben estructurat i llegible, amb codi i imatges ben enllaçats, i un repositori GitHub accessible amb el PDF i els recursos necessaris. **1 p.** |
 
 **Total: 10 punts.**
+

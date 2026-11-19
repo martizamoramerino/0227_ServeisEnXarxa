@@ -1,4 +1,4 @@
-![Solucionari Examen](./source/06_SolucionariExamen/00-portada-solucionari-dhcp.png)
+﻿![Solucionari Examen](./Imatges/00-portada-solucionari-dhcp.png)
 # RA01 · Solucionari del control de DHCP
 
 Aquest document recull els enunciats del control de la RA1 sobre DHCP i Kea, amb respostes raonades. Les adreces i les ordres s'interpreten d'acord amb les dades de cada pregunta.
@@ -195,3 +195,4 @@ Analitza les dues situacions i argumenta quina és la causa probable de cada fal
 - **Problema i causa probable:** la IP `192.168.10.75` és coherent amb la subxarxa, però la porta d'enllaç anunciada (`192.168.10.250`) no coincideix amb la IP real del router (`192.168.10.1`). Per tant, el trànsit destinat a Internet s'envia a una adreça incorrecta.
 - **Comprovació:** consultar la ruta per defecte amb `ip route` i comprovar la configuració rebuda amb `nmcli device show`. Es pot provar la connectivitat amb `ping 192.168.10.1` i comparar-la amb la porta d'enllaç configurada.
 - **Acció correctiva:** corregir a Kea l'opció `routers` perquè anunciï `192.168.10.1`, validar la configuració, aplicar-la reiniciant el servei i renovar la concessió del client. Després, comprovar que la ruta per defecte apunta al router correcte i tornar a provar la connectivitat.
+

@@ -1,4 +1,4 @@
-![Flux Pràctica](./source/05_RA01_Guia_Repas/00-portada-guia-repas.png)
+﻿![Flux Pràctica](./Imatges/00-portada-guia-repas.png)
 
 # RA01 · Guia de repàs del servei DHCP
 
@@ -51,7 +51,7 @@ No confonguis aquests identificadors:
 En un trajecte, la IP identifica el destí de xarxa, el port identifica el servei i la MAC permet lliurar la trama al següent dispositiu de l'enllaç local. Els ports van de `0` a `65535`.
 
 <!-- IMATGE 01 — PROMPT: Crea una infografia vectorial original, horitzontal i llegible sobre l'encapsulament TCP/IP. Mostra un missatge que baixa per les capes d'aplicació, transport, Internet i accés a la xarxa a l'emissor, i puja per les capes al receptor. Etiqueta HTTP/DNS, TCP/UDP i ports, IP, Ethernet/Wi-Fi i MAC; indica que MAC és d'enllaç local i que IP s'utilitza per encaminar entre xarxes. Textos en català, sense imitar captures reals. Fitxer suggerit: source/05_RA01_Repas/01-pila-tcp-ip.png -->
-![Piles TCP i IP](./source/05_RA01_Guia_Repas/01-pila-tcp-ip.png)
+![Piles TCP i IP](./Imatges/01-pila-tcp-ip.png)
 
 ### 1.2 Adreçament IPv4 i IPv6
 
@@ -98,7 +98,7 @@ En els exercicis IPv4 convencionals:
 Si et donen un nombre de dispositius, compta totes les interfícies que necessiten IP i tria el nombre mínim de bits `h` que compleix `2^h − 2 ≥ dispositius`.
 
 <!-- IMATGE 02 — PROMPT: Genera una infografia didàctica original per calcular una xarxa IPv4 /22. Mostra IP 10.254.96.104, màscara 255.255.252.0, càlcul de bloc 256 − 252 = 4 al tercer octet, xarxa 10.254.96.0 i broadcast 10.254.99.255. Marca també el rang assignable 10.254.96.1–10.254.99.254. Comprova amb cura tots els valors; utilitza una recta de blocs clara, textos en català i estil vectorial. Fitxer suggerit: source/05_RA01_Repas/02-calcul-subxarxa.png -->
-![Càcul Xarxa](./source/05_RA01_Guia_Repas/02-calcul-subxarxa.png)
+![Càcul Xarxa](./Imatges/02-calcul-subxarxa.png)
 
 ### 1.4 IP, màscara, porta d'enllaç i DNS
 
@@ -171,7 +171,7 @@ Una màquina pot tenir funcions diferents en interfícies diferents: Ubuntu Serv
 DHCP anuncia l'adreça d'un servidor DNS o d'un gateway quan està configurat perquè ho faci, però no crea aquests serveis. Instal·lar Kea tampoc configura automàticament encaminament o NAT.
 
 <!-- IMATGE 03 — PROMPT: Crea un diagrama de xarxa original amb un Ubuntu Server que té dues interfícies: NAT com a client DHCP i xarxa interna com a servidor Kea DHCPv4. Connecta-hi un client Zorin a la xarxa interna. Diferencia clarament les dues funcions DHCP, mostra que Kea només escolta a la interfície interna i indica que anunciar un gateway o DNS no crea aquests serveis. Etiquetes en català, sense captures de pantalla. Fitxer suggerit: source/05_RA01_Repas/03-client-i-servidor-dhcp.png -->
-![Client i Servidor DHCP](./source/05_RA01_Guia_Repas/03-client-i-servidor-dhcp.png)
+![Client i Servidor DHCP](./Imatges/03-client-i-servidor-dhcp.png)
 
 ### 2.3 DORA: la seqüència d'assignació inicial
 
@@ -189,7 +189,7 @@ Quan el client encara no té IP, pot iniciar la cerca des de `0.0.0.0` i enviar 
 Una oferta no és encara una concessió confirmada: cal veure el `REQUEST` i l'`ACK`. L'ús de broadcast o unicast depèn de l'estat i del missatge; no assumeixis que tots els `OFFER` o `ACK` han de ser broadcast.
 
 <!-- IMATGE 04 — PROMPT: Dibuixa una seqüència DORA clara entre un client i dos servidors DHCP. Mostra Discover, dues ofertes, Request seleccionant un servidor i ACK d'aquest servidor. Afegeix UDP 68→67 per client a servidor i UDP 67→68 en el sentit contrari. Destaca que l'oferta no confirma per si sola la concessió i no classifiquis tots els missatges com a broadcast obligatori. Textos en català, diagrama original i llegible. Fitxer suggerit: source/05_RA01_Repas/04-sequencia-dora.png -->
-![Seqüència DORA](./source/05_RA01_Guia_Repas/04-sequencia-dora.png)
+![Seqüència DORA](./Imatges/04-sequencia-dora.png)
 
 ### 2.4 Transport: UDP i els ports 67 i 68
 
@@ -260,7 +260,7 @@ El sistema continua intentant contactar amb DHCP periòdicament i abandona l'API
 **Resultat:** un sol servidor centralitzat, amb un àmbit per cada VLAN, serveix tota l'organització.
 
 <!-- IMATGE 05 — PROMPT: Crea una infografia original amb dues subxarxes i un router que fa de DHCP relay cap a un servidor central. Mostra el broadcast del client fins al relay, el reenviament cap al servidor i la resposta associada a l'àmbit correcte. Afegeix un requadre separat amb pool dinàmic, IP reservada i una nota que el snooping confia el port del servidor, no els ports dels clients. Etiquetes breus en català, sense afegir configuracions concretes. Fitxer suggerit: source/05_RA01_Repas/05-relay-pool-i-proteccio.png -->
-![Relay Pool i Protecció](./source/05_RA01_Guia_Repas/05-relay-pool-i-proteccio.png)
+![Relay Pool i Protecció](./Imatges/05-relay-pool-i-proteccio.png)
 
 ### 2.9 Seguretat: atacs a DHCP i DHCP Snooping
 
@@ -435,7 +435,7 @@ Relaciona IP, MAC/identificador de client, temps de concessió i subnet ID. El C
 Si captures tràfic amb Wireshark, filtra amb `dhcp` (o `bootp`, segons la versió) i comprova l'ordre dels missatges, els ports UDP i les opcions de l'ACK. Anota el que mostra la captura: Offer i ACK no són sempre broadcast.
 
 <!-- IMATGE 06 — PROMPT: Crea un diagrama original de flux de treball pràctic per a DHCP Kea: identificar interfícies → editar Netplan/kea-dhcp4.conf → validar la configuració amb kea-dhcp4 -t → reiniciar i comprovar systemd/logs → verificar IP i ruta del client → relacionar concessió CSV i captura DORA. Utilitza icones simples, fletxes en ordre i etiquetes curtes en català. Remarca que cal aturar-se si falla la validació i que les adreces/interfícies s'han de substituir per les reals del laboratori. No imitis una captura de terminal. Fitxer suggerit: source/05_RA01_Repas/06-flux-practica-kea.png -->
-![Flux Pràctica](./source/05_RA01_Guia_Repas/06-flux-practica-kea.png)
+![Flux Pràctica](./Imatges/06-flux-practica-kea.png)
 
 ---
 
@@ -508,3 +508,4 @@ Esquema general de tota la guia, en un sol cop d'ull:
 - [03 B · Activitat guiada de DHCP amb Kea i Zorin](03_B_DHCP_Kea_Activitat.md)
 - [04 · Enunciat de l'activitat d'avaluació de Kea DHCP](04_DHCP_RepasUnsolved.md)
 - [04 · Guia resolta de l'activitat de Kea DHCP](04_DHCP_Repas_Solved.md)
+

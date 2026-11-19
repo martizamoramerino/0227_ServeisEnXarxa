@@ -1,4 +1,4 @@
-![Solucionari Examen](./source/06_SolucionariExamen/00-portada-solucionari-dhcp.png)
+﻿![Solucionari Examen](./Imatges/00-portada-solucionari-dhcp.png)
 
 # RA01 · Solucionari del control de recuperació de DHCP
 
@@ -380,3 +380,4 @@ Aquest rang proporciona:
 ---
 
 **Final del solucionari · RA01 Recuperació DHCP**
+

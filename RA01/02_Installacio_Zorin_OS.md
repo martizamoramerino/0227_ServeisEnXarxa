@@ -1,4 +1,4 @@
-![Portada](./source/00_Zorin_OS/00-instalacio-zorin-os-portada.png)
+﻿![Portada](./Imatges/00-instalacio-zorin-os-portada.png)
 
 # Instal·lació de Zorin OS en una màquina virtual
 
@@ -524,9 +524,9 @@ La MAC pot aparèixer amb formats diferents:
 
 En aquest exemple, la MAC de l'adaptador NAT de VirtualBox coincideix amb la de `enp0s3`. El perfil de NetworkManager mostra `10.0.2.15` i la ruta `10.0.2.2`, dades de la xarxa NAT que poden variar segons l'entorn; no són una concessió de Kea a `SMX-LAB`.
 
-![Adaptador NAT de Zorin a VirtualBox i MAC coincident amb la interfície enp0s3](./source/00_Zorin_OS/10a-zorin-nat-mac.png)
+![Adaptador NAT de Zorin a VirtualBox i MAC coincident amb la interfície enp0s3](./Imatges/10a-zorin-nat-mac.png)
 
-![Detalls de la connexió NAT del client Zorin: IP, ruta predeterminada i DNS](./source/00_Zorin_OS/10b-zorin-nat-connexio.png)
+![Detalls de la connexió NAT del client Zorin: IP, ruta predeterminada i DNS](./Imatges/10b-zorin-nat-connexio.png)
 
 **Pregunta de control:** l'adreça IPv4 rebuda en NAT serà la mateixa que rebrà del servidor Kea a `SMX-LAB`? No necessàriament. Són xarxes i servidors DHCP diferents.
 
@@ -672,3 +672,4 @@ Segueix aquest ordre: **observa el símptoma, recull dades, formula una hipòtes
 - [Zorin Help · Comprovar la integritat de la ISO](https://help.zorin.com/docs/getting-started/check-the-integrity-of-your-copy-of-zorin-os/)
 
 > Consulta sempre les instruccions de la versió instal·lada. Els noms i l'ordre d'algunes pantalles poden variar entre versions de Zorin OS i VirtualBox.
+

@@ -1,4 +1,4 @@
-![Portada: resolucio DNS i jerarquia de servidors](source/07_ServeisDeNoms/00-portada-dns.png)
+﻿![Portada: resolucio DNS i jerarquia de servidors](source/07_ServeisDeNoms/00-portada-dns.png)
 
 # Serveis de noms: introducció al DNS
 
@@ -1234,3 +1234,4 @@ Les referències següents permeten ampliar els conceptes i consultar els estàn
 - **05 · Guia de repàs de RA1:** diagnosi ordenada i justificació de les conclusions.
 
 La mateixa manera de treballar continua en DNS: **entendre la configuració, comprovar el resultat i justificar cada canvi**.
+

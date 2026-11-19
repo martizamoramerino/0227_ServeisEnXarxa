@@ -1,5 +1,5 @@
-<!-- IMATGE 00 — PROMPT: Crea una portada horitzontal original per al solucionari del control de DNS de 2n SMX. Inclou el títol «10 · Solucionari del control de DNS» i el subtítol «MP 0227 · Serveis de xarxa · RA2». Mostra una composició didàctica amb un ordinador, una consulta DNS representada com a flux entre client, resolutor i servidor, i petits símbols de registres A, MX i SOA. Utilitza una paleta blau fosc i cian coherent amb les portades del repositori, tipografia gran i llegible i disseny net. Textos en català, sense inventar resultats de consultes ni imitar captures reals. Desa-la com a source/10_SolucionariExamen_DNS/00-portada-solucionari-dns.png. -->
-![Portada: solucionari del control de DNS](./source/10_SolucionariExamen_DNS/00-portada-solucionari-dns.png)
+﻿<!-- IMATGE 00 — PROMPT: Crea una portada horitzontal original per al solucionari del control de DNS de 2n SMX. Inclou el títol «10 · Solucionari del control de DNS» i el subtítol «MP 0227 · Serveis de xarxa · RA2». Mostra una composició didàctica amb un ordinador, una consulta DNS representada com a flux entre client, resolutor i servidor, i petits símbols de registres A, MX i SOA. Utilitza una paleta blau fosc i cian coherent amb les portades del repositori, tipografia gran i llegible i disseny net. Textos en català, sense inventar resultats de consultes ni imitar captures reals. Desa-la com a source/10_SolucionariExamen_DNS/00-portada-solucionari-dns.png. -->
+![Portada: solucionari del control de DNS](./Imatges/00-portada-solucionari-dns.png)
 
 # RA02 · Solucionari del control de DNS
 
@@ -7,7 +7,7 @@
 
 Aquest document recull els **enunciats i les respostes raonades** del control **RA2 – Servei de noms de domini**, corresponent al mòdul **M0227 – Serveis de xarxa**, de 2n del CFGM d'SMX.
 
-El solucionari segueix l'ordre del document [EX02_RA2_ServeisDeNoms.pdf](./source/10_SolucionariExamen_DNS/EX02_RA2_ServeisDeNoms.pdf) i diferencia les **respostes conceptuals**, les **comandes de diagnosi** i les **evidències que s'han d'obtenir realment** durant la pràctica. Les consultes a dominis públics poden retornar valors diferents segons el moment, el servidor consultat o la configuració de xarxa. Per aquest motiu, no es presenten resultats variables com si fossin valors fixos de l'examen.
+El solucionari segueix l'ordre del document [EX02_RA2_ServeisDeNoms.pdf](./Imatges/EX02_RA2_ServeisDeNoms.pdf) i diferencia les **respostes conceptuals**, les **comandes de diagnosi** i les **evidències que s'han d'obtenir realment** durant la pràctica. Les consultes a dominis públics poden retornar valors diferents segons el moment, el servidor consultat o la configuració de xarxa. Per aquest motiu, no es presenten resultats variables com si fossin valors fixos de l'examen.
 
 > **Nota per al docent:** el qüestionari conté algunes ambigüitats i una errada de maquetació que poden afectar-ne la correcció, especialment a les preguntes **3, 4 i 15**. Es documenten al final per evitar penalitzacions injustes. En el PDF, les ponderacions de les parts **20 % + 10 % + 10 %** només sumen el **40 %**; cal concretar el pes real de la part pràctica abans de calcular la nota global.
 
@@ -314,9 +314,9 @@ La resposta de `gencat.cat` **pot variar**. També pot aparèixer `127.0.0.53` c
 
 **Evidència de les captures:** `dig` i `nslookup` retornen `83.247.151.41` en aquesta prova. La consulta de `dig` indica `127.0.0.53#53` com a servidor consultat; aquests valors són els observats a la captura, no valors permanents.
 
-![Consulta A de gencat.cat amb dig](./source/10_SolucionariExamen_DNS/01-a-dig-gencat.png)
+![Consulta A de gencat.cat amb dig](./Imatges/01-a-dig-gencat.png)
 
-![Consulta A de gencat.cat amb nslookup](./source/10_SolucionariExamen_DNS/02-a-nslookup-gencat.png)
+![Consulta A de gencat.cat amb nslookup](./Imatges/02-a-nslookup-gencat.png)
 
 #### A.2. Identificació de servidors: `escolapia.cat`
 
@@ -340,9 +340,9 @@ A la secció de resposta cal identificar els registres `NS` disponibles. Aquests
 
 En les captures d'aquesta prova apareixen `dns1.nominalia.com.` i `dns2.nominalia.com.`.
 
-![Consulta NS d'escolapia.cat amb dig](./source/10_SolucionariExamen_DNS/03-a-dig-escolapia-ns.png)
+![Consulta NS d'escolapia.cat amb dig](./Imatges/03-a-dig-escolapia-ns.png)
 
-![Consulta NS d'escolapia.cat amb nslookup](./source/10_SolucionariExamen_DNS/04-a-nslookup-escolapia-ns.png)
+![Consulta NS d'escolapia.cat amb nslookup](./Imatges/04-a-nslookup-escolapia-ns.png)
 
 #### A.3. Autoritat de la resposta i flag `aa`
 
@@ -374,7 +374,7 @@ La captura de la consulta ordinària (`dig escolapia.cat SOA`) mostra una respos
 
 Si un servidor identificat com a NS no és accessible des de la xarxa de l'alumne, cal documentar l'error i contrastar-ne l'accessibilitat; no s'ha d'inventar una resposta amb `aa`.
 
-![Resposta SOA d'escolapia.cat obtinguda del resolutor local](./source/10_SolucionariExamen_DNS/05-a-soa-resolutor-local.png)
+![Resposta SOA d'escolapia.cat obtinguda del resolutor local](./Imatges/05-a-soa-resolutor-local.png)
 
 > **Nota sobre les captures de diagnosi:** dues proves inicials no són consultes vàlides al servidor indicat: en una s'ha omès `@` davant de `8.8.8.8` i en una altra s'ha escrit el nom de l'equip com a primer argument. Per això, no s'utilitzen com a evidència d'una resposta autoritativa. La sintaxi correcta és `dig @8.8.8.8 escolapia.cat SOA` o `dig @dns1.nominalia.com escolapia.cat SOA`.
 
@@ -404,11 +404,11 @@ Una alternativa vàlida per a la consulta inversa és:
 host 8.8.8.8
 ```
 
-![Consulta SOA de upc.edu](./source/10_SolucionariExamen_DNS/06-b-soa-upc.png)
+![Consulta SOA de upc.edu](./Imatges/06-b-soa-upc.png)
 
-![Consulta PTR de 8.8.8.8 amb dig](./source/10_SolucionariExamen_DNS/07-b-ptr-dig-8-8-8-8.png)
+![Consulta PTR de 8.8.8.8 amb dig](./Imatges/07-b-ptr-dig-8-8-8-8.png)
 
-![Consulta PTR de 8.8.8.8 amb host](./source/10_SolucionariExamen_DNS/08-b-ptr-host-8-8-8-8.png)
+![Consulta PTR de 8.8.8.8 amb host](./Imatges/08-b-ptr-host-8-8-8-8.png)
 
 #### B.2. Interpretació del SOA i del PTR
 
@@ -476,7 +476,7 @@ Un registre MX assenyala un **nom de servidor de correu** (no directament una IP
 
 En aquesta captura, `google.com` retorna `smtp.google.com.` amb preferència `10`.
 
-![Consulta interactiva dels registres MX de google.com](./source/10_SolucionariExamen_DNS/09-c-nslookup-mx-google.png)
+![Consulta interactiva dels registres MX de google.com](./Imatges/09-c-nslookup-mx-google.png)
 
 #### C.2. Canvi de servidor i consulta AAAA de `wikipedia.org`
 
@@ -497,7 +497,7 @@ S'ha de buscar una resposta de tipus **AAAA**, amb una **adreça IPv6**. La IP p
 
 En la captura, la consulta retorna `2a02:ec80:600:ed1a::1` després de canviar el servidor a `1.1.1.1`.
 
-![Consultes interactives MX i AAAA amb nslookup](./source/10_SolucionariExamen_DNS/10-c-nslookup-mx-aaaa.png)
+![Consultes interactives MX i AAAA amb nslookup](./Imatges/10-c-nslookup-mx-aaaa.png)
 
 #### C.3. Diferència entre MX i AAAA i evidències
 
@@ -543,7 +543,7 @@ hostnamectl
 
 La captura del client Zorin mostra `user1-VirtualBox` com a resultat de `hostname`.
 
-![Hostname del client Zorin](./source/10_SolucionariExamen_DNS/11-d-hostname-zorin.png)
+![Hostname del client Zorin](./Imatges/11-d-hostname-zorin.png)
 
 #### D.2. Prova de resolució `.local`
 
@@ -565,9 +565,9 @@ Si el nom es resol, a la sortida del `ping` habitualment es pot veure l'**adreç
 
 En una prova posterior, `user1-VirtualBox.local` es resol a una adreça IPv6 d'enllaç local i rep respostes. Una comprovació prèvia des de Windows no va resoldre el nom; això documenta una fallada inicial, no una prova que mDNS no funcioni. A més, `-c` és una opció de `ping` de Linux, no de Windows.
 
-![Comprovació de connectivitat entre equips per adreça IP](./source/10_SolucionariExamen_DNS/12-d-connectivitat-ip.png)
+![Comprovació de connectivitat entre equips per adreça IP](./Imatges/12-d-connectivitat-ip.png)
 
-![Resolució i ping correctes del nom user1-VirtualBox.local](./source/10_SolucionariExamen_DNS/13-d-mdns-local-correcte.png)
+![Resolució i ping correctes del nom user1-VirtualBox.local](./Imatges/13-d-mdns-local-correcte.png)
 
 #### D.3. Funcionament de mDNS i diferència amb `hosts`
 
@@ -627,3 +627,4 @@ En els exercicis pràctics no s'ha de valorar únicament que aparegui una respos
 ---
 
 **Final del solucionari · RA02 Servei de noms de domini (DNS)**
+
