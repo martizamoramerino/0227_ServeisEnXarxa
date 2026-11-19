@@ -1,146 +1,146 @@
-ï»¿![Portada](./Imatges/00-instalacio-zorin-os-portada.png)
+![Portada](./Imatges/02_Installacio_Zorin_OS/00-instalacio-zorin-os-portada.png)
 
 ---
 
 
-**NavegaciÃ³:** [â† Ubuntu Server](./01_Ubuntu_Server.md) Â· [â†‘ Ãndex](../README.md#lliÃ§ons-principals) Â· [RepÃ s TCP/IP â†’](./03_Repas_TCP_IP_Guide_Activity.md)
-# InstalÂ·laciÃ³ de Zorin OS en una mÃ quina virtual
+**Navegació:** [? Ubuntu Server](./01_Ubuntu_Server.md) · [? Índex](../README.md#lliçons-principals) · [Repàs TCP/IP ?](./03_Repas_TCP_IP_Guide_Activity.md)
+# Instal·lació de Zorin OS en una màquina virtual
 
-> **MP 0227 Â· Serveis de xarxa Â· 2n SMX**
+> **MP 0227 · Serveis de xarxa · 2n SMX**
 
-En aquesta guia crearÃ s una mÃ quina virtual amb **Zorin OS Core** que utilitzarem com a client grÃ fic a les prÃ ctiques de xarxa. Aquesta mÃ quina servirÃ , entre altres usos, per comprovar el funcionament del servidor DHCP amb Kea instalÂ·lat a Ubuntu Server.
+En aquesta guia crearàs una màquina virtual amb **Zorin OS Core** que utilitzarem com a client gràfic a les pràctiques de xarxa. Aquesta màquina servirà, entre altres usos, per comprovar el funcionament del servidor DHCP amb Kea instal·lat a Ubuntu Server.
 
 > [!IMPORTANT]
-> Zorin OS **no s'instalÂ·la dins d'Ubuntu Server**. Ubuntu Server i Zorin seran dues mÃ quines virtuals independents, executades al mateix ordinador amfitriÃ³ mitjanÃ§ant VirtualBox.
+> Zorin OS **no s'instal·la dins d'Ubuntu Server**. Ubuntu Server i Zorin seran dues màquines virtuals independents, executades al mateix ordinador amfitrió mitjançant VirtualBox.
 
 <a id="itinerari-de-treball"></a>
 
 ## Ruta de treball
 
-| Fase | Apartats | QuÃ¨ aconseguirÃ s? |
+| Fase | Apartats | Què aconseguiràs? |
 |---|---|---|
-| **[Fase 1. PreparaciÃ³](#fase-1)** | 1â€“2 | ISO oficial descarregada i verificada |
-| **[Fase 2. CreaciÃ³ de la VM](#fase-2)** | 3â€“5 | Maquinari virtual i NAT configurats |
-| **[Fase 3. InstalÂ·laciÃ³](#fase-3)** | 6â€“8 | Zorin arrenca des del disc virtual sense la ISO |
-| **[Fase 4. PreparaciÃ³ del client](#fase-4)** | 9â€“11 | Sistema actualitzat i xarxa identificada |
-| **[Fase 5. ConservaciÃ³ de la base](#fase-5)** | 12 | InstantÃ nia o cÃ²pia base creada |
+| **[Fase 1. Preparació](#fase-1)** | 1–2 | ISO oficial descarregada i verificada |
+| **[Fase 2. Creació de la VM](#fase-2)** | 3–5 | Maquinari virtual i NAT configurats |
+| **[Fase 3. Instal·lació](#fase-3)** | 6–8 | Zorin arrenca des del disc virtual sense la ISO |
+| **[Fase 4. Preparació del client](#fase-4)** | 9–11 | Sistema actualitzat i xarxa identificada |
+| **[Fase 5. Conservació de la base](#fase-5)** | 12 | Instantània o còpia base creada |
 
 > [!TIP]
-> La primera vegada, segueix els apartats en ordre. Si reprens la prÃ ctica, consulta l'**objectiu** i el **resultat esperat** de cada apartat per saber des d'on continuar.
+> La primera vegada, segueix els apartats en ordre. Si reprens la pràctica, consulta l'**objectiu** i el **resultat esperat** de cada apartat per saber des d'on continuar.
 
-## Ãndex
+## Índex
 
-- **PreparaciÃ³:** [Objectius i resultats esperats](#objectius-i-resultats-esperats) Â· [Resultat final](#resultat-final-esperat) Â· [Convencions](#convencions-de-la-guia) Â· [Requisits previs](#requisits-previs)
-- **[Fase 1 â€” PreparaciÃ³](#fase-1):** [1. Descarregar Zorin OS Core](#1-descarregar-zorin-os-core) Â· [2. Comprovar la integritat de la ISO](#2-comprovar-la-integritat-de-la-iso)
-- **[Fase 2 â€” CreaciÃ³ de la VM](#fase-2):** [3. Crear la mÃ quina virtual](#3-crear-la-mÃ quina-virtual) Â· [4. Assignar recursos](#4-assignar-recursos) Â· [5. Revisar la xarxa i la ISO](#5-revisar-la-xarxa-i-la-iso)
-- **[Fase 3 â€” InstalÂ·laciÃ³](#fase-3):** [6. Arrencar l'instalÂ·lador](#6-arrencar-linstallador) Â· [7. InstalÂ·lar Zorin OS](#7-installar-zorin-os) Â· [8. Reiniciar i retirar la ISO](#8-reiniciar-i-retirar-la-iso)
-- **[Fase 4 â€” PreparaciÃ³ del client](#fase-4):** [9. Fer les comprovacions inicials](#9-fer-les-comprovacions-inicials) Â· [10. Actualitzar el sistema](#10-actualitzar-el-sistema) Â· [11. Identificar la xarxa del client](#11-identificar-la-xarxa-del-client)
-- **[Fase 5 â€” ConservaciÃ³ de la base](#fase-5):** [12. Crear la base reutilitzable](#12-crear-la-base-reutilitzable) Â· [ComprovaciÃ³ final](#comprovaciÃ³-final) Â· [EvidÃ¨ncies](#evidÃ¨ncies-recomanades) Â· [ReflexiÃ³](#preguntes-de-reflexiÃ³)
-- **Consulta i ajuda:** [PreparaciÃ³ per a la prÃ ctica de DHCP amb Kea](#preparaciÃ³-per-a-la-prÃ ctica-de-dhcp-amb-kea) Â· [ResoluciÃ³ d'incidÃ¨ncies](#resoluciÃ³-dincidÃ¨ncies) Â· [Fonts de consulta](#fonts-de-consulta)
+- **Preparació:** [Objectius i resultats esperats](#objectius-i-resultats-esperats) · [Resultat final](#resultat-final-esperat) · [Convencions](#convencions-de-la-guia) · [Requisits previs](#requisits-previs)
+- **[Fase 1 — Preparació](#fase-1):** [1. Descarregar Zorin OS Core](#1-descarregar-zorin-os-core) · [2. Comprovar la integritat de la ISO](#2-comprovar-la-integritat-de-la-iso)
+- **[Fase 2 — Creació de la VM](#fase-2):** [3. Crear la màquina virtual](#3-crear-la-màquina-virtual) · [4. Assignar recursos](#4-assignar-recursos) · [5. Revisar la xarxa i la ISO](#5-revisar-la-xarxa-i-la-iso)
+- **[Fase 3 — Instal·lació](#fase-3):** [6. Arrencar l'instal·lador](#6-arrencar-linstallador) · [7. Instal·lar Zorin OS](#7-installar-zorin-os) · [8. Reiniciar i retirar la ISO](#8-reiniciar-i-retirar-la-iso)
+- **[Fase 4 — Preparació del client](#fase-4):** [9. Fer les comprovacions inicials](#9-fer-les-comprovacions-inicials) · [10. Actualitzar el sistema](#10-actualitzar-el-sistema) · [11. Identificar la xarxa del client](#11-identificar-la-xarxa-del-client)
+- **[Fase 5 — Conservació de la base](#fase-5):** [12. Crear la base reutilitzable](#12-crear-la-base-reutilitzable) · [Comprovació final](#comprovació-final) · [Evidències](#evidències-recomanades) · [Reflexió](#preguntes-de-reflexió)
+- **Consulta i ajuda:** [Preparació per a la pràctica de DHCP amb Kea](#preparació-per-a-la-pràctica-de-dhcp-amb-kea) · [Resolució d'incidències](#resolució-dincidències) · [Fonts de consulta](#fonts-de-consulta)
 
 ---
 
-## PreparaciÃ³
+## Preparació
 
-<a id="quÃ¨-has-daconseguir"></a>
+<a id="què-has-daconseguir"></a>
 
 ### Objectius i resultats esperats
 
-- [ ] Descarregar la ISO oficial de Zorin OS Core i identificar-ne la versiÃ³.
+- [ ] Descarregar la ISO oficial de Zorin OS Core i identificar-ne la versió.
 - [ ] Comprovar la integritat del fitxer descarregat.
-- [ ] Crear una mÃ quina virtual adequada a VirtualBox.
-- [ ] InstalÂ·lar Zorin OS al disc virtual.
-- [ ] Retirar la ISO desprÃ©s de la instalÂ·laciÃ³.
+- [ ] Crear una màquina virtual adequada a VirtualBox.
+- [ ] Instal·lar Zorin OS al disc virtual.
+- [ ] Retirar la ISO després de la instal·lació.
 - [ ] Actualitzar el sistema i comprovar-ne el funcionament.
-- [ ] Identificar la interfÃ­cie de xarxa, la MAC, l'adreÃ§a IP i la ruta per defecte.
-- [ ] Crear una instantÃ nia o una cÃ²pia base abans de comenÃ§ar les prÃ ctiques de xarxa.
+- [ ] Identificar la interfície de xarxa, la MAC, l'adreça IP i la ruta per defecte.
+- [ ] Crear una instantània o una còpia base abans de començar les pràctiques de xarxa.
 
 #### Resultat final esperat
 
-En acabar tindrÃ s aquesta estructura:
+En acabar tindràs aquesta estructura:
 
-| MÃ quina virtual | Sistema | FunciÃ³ posterior | Xarxa en acabar aquesta guia |
+| Màquina virtual | Sistema | Funció posterior | Xarxa en acabar aquesta guia |
 |---|---|---|---|
 | `UbuntuServer_BASE` | Ubuntu Server 24.04 LTS | Servidor de xarxa | La configurada a la guia d'Ubuntu Server |
-| `ZorinClient_BASE` | Zorin OS Core | Client grÃ fic de proves | NAT |
+| `ZorinClient_BASE` | Zorin OS Core | Client gràfic de proves | NAT |
 
-La connexiÃ³ a la xarxa interna `SMX-LAB` es farÃ  mÃ©s endavant, quan ho indiqui l'activitat de DHCP.
+La connexió a la xarxa interna `SMX-LAB` es farà més endavant, quan ho indiqui l'activitat de DHCP.
 
 ### Convencions de la guia
 
-Segueix els apartats en ordre i compara cada resultat amb el **resultat esperat** abans de continuar. Adapta les rutes, els noms i les interfÃ­cies dels exemples a la teva mÃ quina.
+Segueix els apartats en ordre i compara cada resultat amb el **resultat esperat** abans de continuar. Adapta les rutes, els noms i les interfícies dels exemples a la teva màquina.
 
-Els comentaris HTML que comencen per `CAPTURA` indiquen les evidÃ¨ncies que cal preparar. Es veuen quan edites el Markdown, perÃ² no en la vista de lectura.
+Els comentaris HTML que comencen per `CAPTURA` indiquen les evidències que cal preparar. Es veuen quan edites el Markdown, però no en la vista de lectura.
 
-<a id="abans-de-comenÃ§ar"></a>
+<a id="abans-de-començar"></a>
 
 ### Requisits previs
 
 #### Material necessari
 
-- VirtualBox instalÂ·lat a l'ordinador amfitriÃ³.
-- ConnexiÃ³ a Internet.
-- Espai lliure suficient per a la ISO, el disc virtual i les instantÃ nies.
+- VirtualBox instal·lat a l'ordinador amfitrió.
+- Connexió a Internet.
+- Espai lliure suficient per a la ISO, el disc virtual i les instantànies.
 - La ISO oficial de Zorin OS Core.
-- La mÃ quina Ubuntu Server de la prÃ ctica anterior, si ja estÃ  disponible.
+- La màquina Ubuntu Server de la pràctica anterior, si ja està disponible.
 
-#### Recursos de la mÃ quina virtual
+#### Recursos de la màquina virtual
 
-Els requisits mÃ­nims oficials de Zorin OS Core sÃ³n un processador de 64 bits amb dos nuclis a 1 GHz, 2 GB de RAM i 15 GB d'emmagatzematge. Per treballar amb mÃ©s comoditat al laboratori utilitzarem una configuraciÃ³ superior:
+Els requisits mínims oficials de Zorin OS Core són un processador de 64 bits amb dos nuclis a 1 GHz, 2 GB de RAM i 15 GB d'emmagatzematge. Per treballar amb més comoditat al laboratori utilitzarem una configuració superior:
 
-| Recurs | ConfiguraciÃ³ de laboratori | ObservaciÃ³ |
+| Recurs | Configuració de laboratori | Observació |
 |---|---:|---|
-| CPU | 2 processadors virtuals | No assignis tots els nuclis de l'equip fÃ­sic |
-| RAM | 4 GB | Si l'equip va just, es pot reduir, perÃ² no per sota del mÃ­nim |
-| Disc | 30 GB dinÃ mics | El fitxer creixerÃ  a mesura que s'utilitzi |
-| VÃ­deo | 128 MB | Activa l'acceleraciÃ³ 3D nomÃ©s si funciona de manera estable |
-| Xarxa inicial | 1 adaptador NAT | Permet descarregar actualitzacions durant la preparaciÃ³ |
+| CPU | 2 processadors virtuals | No assignis tots els nuclis de l'equip físic |
+| RAM | 4 GB | Si l'equip va just, es pot reduir, però no per sota del mínim |
+| Disc | 30 GB dinàmics | El fitxer creixerà a mesura que s'utilitzi |
+| Vídeo | 128 MB | Activa l'acceleració 3D només si funciona de manera estable |
+| Xarxa inicial | 1 adaptador NAT | Permet descarregar actualitzacions durant la preparació |
 
 > [!CAUTION]
-> Les mÃ quines virtuals comparteixen CPU, memÃ²ria i disc amb l'ordinador fÃ­sic. Assignar massa recursos pot fer que tant l'amfitriÃ³ com les VM funcionin pitjor.
+> Les màquines virtuals comparteixen CPU, memòria i disc amb l'ordinador físic. Assignar massa recursos pot fer que tant l'amfitrió com les VM funcionin pitjor.
 
 ---
 
 <a id="fase-1"></a>
 
-## Fase 1. PreparaciÃ³
+## Fase 1. Preparació
 
-ObtÃ©n la ISO oficial i comprova'n la integritat abans d'utilitzar-la.
+Obtén la ISO oficial i comprova'n la integritat abans d'utilitzar-la.
 
 ### 1. Descarregar Zorin OS Core
 
-> **Objectiu:** obtenir la imatge d'instalÂ·laciÃ³ des del lloc oficial.
+> **Objectiu:** obtenir la imatge d'instal·lació des del lloc oficial.
 >
-> **Resultat esperat:** disposes d'un fitxer `.iso` de Zorin OS Core i en coneixes la versiÃ³.
+> **Resultat esperat:** disposes d'un fitxer `.iso` de Zorin OS Core i en coneixes la versió.
 
-1. Accedeix a la pÃ gina oficial de descÃ rrega:
+1. Accedeix a la pàgina oficial de descàrrega:
    - <https://zorin.com/os/download/>
-2. Localitza l'ediciÃ³ **Zorin OS Core**.
-3. Selecciona l'opciÃ³ gratuÃ¯ta de descÃ rrega.
-4. Si apareix la subscripciÃ³ al butlletÃ­, pots subscriure-t'hi o utilitzar l'opciÃ³ per continuar directament amb la descÃ rrega.
-5. Desa la ISO en una ubicaciÃ³ que puguis trobar fÃ cilment.
-6. No canviÃ¯s l'extensiÃ³ ni descomprimeixis el fitxer.
+2. Localitza l'edició **Zorin OS Core**.
+3. Selecciona l'opció gratuïta de descàrrega.
+4. Si apareix la subscripció al butlletí, pots subscriure-t'hi o utilitzar l'opció per continuar directament amb la descàrrega.
+5. Desa la ISO en una ubicació que puguis trobar fàcilment.
+6. No canviïs l'extensió ni descomprimeixis el fitxer.
 
 Anota aquestes dades:
 
 | Dada | Valor |
 |---|---|
-| EdiciÃ³ | Zorin OS Core |
-| VersiÃ³ descarregada |  |
+| Edició | Zorin OS Core |
+| Versió descarregada |  |
 | Nom complet de la ISO |  |
-| Data de descÃ rrega |  |
+| Data de descàrrega |  |
 
-**Concepte clau Â· ISO:** una ISO Ã©s una imatge que contÃ© l'estructura d'un mitjÃ  d'instalÂ·laciÃ³. A VirtualBox la connectarem a una unitat Ã²ptica virtual; no cal gravar-la en un USB.
+**Concepte clau · ISO:** una ISO és una imatge que conté l'estructura d'un mitjà d'instal·lació. A VirtualBox la connectarem a una unitat òptica virtual; no cal gravar-la en un USB.
 
-<!-- CAPTURA 01: pÃ gina oficial o carpeta de descÃ rregues on es vegi el nom complet de la ISO. No mostris dades personals. Fitxer suggerit: imatges/01-iso-zorin.png -->
+<!-- CAPTURA 01: pàgina oficial o carpeta de descàrregues on es vegi el nom complet de la ISO. No mostris dades personals. Fitxer suggerit: imatges/01-iso-zorin.png -->
 
 ### 2. Comprovar la integritat de la ISO
 
-> **Objectiu:** verificar que la descÃ rrega no estÃ  incompleta ni alterada.
+> **Objectiu:** verificar que la descàrrega no està incompleta ni alterada.
 >
 > **Resultat esperat:** el resum SHA-256 calculat coincideix amb el publicat per Zorin.
 
-Una suma de comprovaciÃ³ Ã©s una empremta calculada a partir del contingut del fitxer. Si canvia un sol fragment de la ISO, el resultat tambÃ© canvia.
+Una suma de comprovació és una empremta calculada a partir del contingut del fitxer. Si canvia un sol fragment de la ISO, el resultat també canvia.
 
 1. Consulta els SHA-256 oficials:
    - <https://help.zorin.com/docs/getting-started/check-the-integrity-of-your-copy-of-zorin-os/>
@@ -158,11 +158,11 @@ Get-FileHash "C:\RUTA\Zorin-OS.iso" -Algorithm SHA256
 sha256sum /ruta/Zorin-OS.iso
 ```
 
-3. Compara tots els carÃ cters del resultat amb el valor oficial de la mateixa ediciÃ³ i versiÃ³.
+3. Compara tots els caràcters del resultat amb el valor oficial de la mateixa edició i versió.
 
-**No continuÃ¯s si no coincideixen.** Elimina la cÃ²pia defectuosa i descarrega-la de nou des del lloc oficial.
+**No continuïs si no coincideixen.** Elimina la còpia defectuosa i descarrega-la de nou des del lloc oficial.
 
-**Pregunta de control:** que el nom del fitxer sigui correcte demostra que el contingut tambÃ© ho Ã©s? No. El nom es pot conservar encara que la descÃ rrega estigui incompleta o el contingut hagi canviat.
+**Pregunta de control:** que el nom del fitxer sigui correcte demostra que el contingut també ho és? No. El nom es pot conservar encara que la descàrrega estigui incompleta o el contingut hagi canviat.
 
 <!-- CAPTURA 02: ordre i SHA-256 calculat. Ha de poder-se comparar amb el valor oficial. Fitxer suggerit: imatges/02-sha256-zorin.png -->
 
@@ -170,92 +170,92 @@ sha256sum /ruta/Zorin-OS.iso
 
 <a id="fase-2"></a>
 
-## Fase 2. CreaciÃ³ de la VM
+## Fase 2. Creació de la VM
 
-Crea una mÃ quina independent i revisa els recursos, el disc, la ISO i la xarxa NAT.
+Crea una màquina independent i revisa els recursos, el disc, la ISO i la xarxa NAT.
 
-### 3. Crear la mÃ quina virtual
+### 3. Crear la màquina virtual
 
 > **Objectiu:** crear una VM independent per al client Zorin.
 >
-> **Resultat esperat:** VirtualBox mostra una mÃ quina nova anomenada `ZorinClient_BASE`.
+> **Resultat esperat:** VirtualBox mostra una màquina nova anomenada `ZorinClient_BASE`.
 
 1. Obre VirtualBox.
 2. Prem **Nova**.
-3. Utilitza aquests valors com a referÃ¨ncia:
+3. Utilitza aquests valors com a referència:
 
 | Camp | Valor proposat |
 |---|---|
 | Nom | `ZorinClient_BASE` |
-| Carpeta | La carpeta de mÃ quines virtuals del curs |
+| Carpeta | La carpeta de màquines virtuals del curs |
 | Imatge ISO | La ISO verificada de Zorin |
 | Tipus | Linux |
-| VersiÃ³ | Ubuntu (64-bit) |
+| Versió | Ubuntu (64-bit) |
 
-4. Si VirtualBox proposa una instalÂ·laciÃ³ desatesa, marca **Ometre instalÂ·laciÃ³ desatesa**. AixÃ­ podrÃ s observar i documentar totes les decisions de l'instalÂ·lador.
-5. Comprova que la mÃ quina es crea en una carpeta amb prou espai lliure.
+4. Si VirtualBox proposa una instal·lació desatesa, marca **Ometre instal·lació desatesa**. Així podràs observar i documentar totes les decisions de l'instal·lador.
+5. Comprova que la màquina es crea en una carpeta amb prou espai lliure.
 
 > [!NOTE]
-> Segons la versiÃ³ de VirtualBox, l'assistent pot mostrar les opcions en un altre ordre. No memoritzis els clics: identifica el nom, el tipus de sistema, la ISO i els recursos que estÃ s assignant.
+> Segons la versió de VirtualBox, l'assistent pot mostrar les opcions en un altre ordre. No memoritzis els clics: identifica el nom, el tipus de sistema, la ISO i els recursos que estàs assignant.
 
-<!-- CAPTURA 03: resum de creaciÃ³ de la VM amb nom, tipus i ISO. Fitxer suggerit: imatges/03-creacio-vm-zorin.png -->
+<!-- CAPTURA 03: resum de creació de la VM amb nom, tipus i ISO. Fitxer suggerit: imatges/03-creacio-vm-zorin.png -->
 
 ### 4. Assignar recursos
 
-> **Objectiu:** proporcionar recursos suficients sense esgotar l'equip fÃ­sic.
+> **Objectiu:** proporcionar recursos suficients sense esgotar l'equip físic.
 >
-> **Resultat esperat:** la VM disposa de 2 CPU, 4 GB de RAM i un disc dinÃ mic de 30 GB.
+> **Resultat esperat:** la VM disposa de 2 CPU, 4 GB de RAM i un disc dinàmic de 30 GB.
 
 Configura:
 
-1. **MemÃ²ria base:** `4096 MB`.
+1. **Memòria base:** `4096 MB`.
 2. **Processadors:** `2`.
 3. **Disc virtual:** crea'n un de nou.
 4. **Format:** `VDI` si l'assistent ho pregunta.
-5. **Reserva:** assignaciÃ³ dinÃ mica.
-6. **Capacitat mÃ xima:** `30 GB`.
+5. **Reserva:** assignació dinàmica.
+6. **Capacitat màxima:** `30 GB`.
 
-#### QuÃ¨ significa disc dinÃ mic?
+#### Què significa disc dinàmic?
 
-El disc virtual pot arribar als 30 GB, perÃ² el fitxer no ocupa necessÃ riament aquesta mida des del primer moment. Creix a mesura que la VM emmagatzema dades.
+El disc virtual pot arribar als 30 GB, però el fitxer no ocupa necessàriament aquesta mida des del primer moment. Creix a mesura que la VM emmagatzema dades.
 
 > [!WARNING]
-> DinÃ mic no significa ilÂ·limitat. Si el disc fÃ­sic de l'amfitriÃ³ s'omple, la mÃ quina virtual pot fallar encara que el disc virtual tingui capacitat teÃ²rica disponible.
+> Dinàmic no significa il·limitat. Si el disc físic de l'amfitrió s'omple, la màquina virtual pot fallar encara que el disc virtual tingui capacitat teòrica disponible.
 
 ### 5. Revisar la xarxa i la ISO
 
-> **Objectiu:** garantir que la mÃ quina pot instalÂ·lar-se i connectar-se a Internet.
+> **Objectiu:** garantir que la màquina pot instal·lar-se i connectar-se a Internet.
 >
-> **Resultat esperat:** la ISO estÃ  muntada i l'adaptador 1 utilitza NAT.
+> **Resultat esperat:** la ISO està muntada i l'adaptador 1 utilitza NAT.
 
-Amb la VM apagada, entra a **ConfiguraciÃ³** i revisa:
+Amb la VM apagada, entra a **Configuració** i revisa:
 
 #### Sistema
 
-- Ordre d'arrencada: Ã²ptic abans que disc dur durant la instalÂ·laciÃ³.
+- Ordre d'arrencada: òptic abans que disc dur durant la instal·lació.
 - 2 processadors virtuals.
-- 4096 MB de RAM, si l'equip fÃ­sic ho permet.
+- 4096 MB de RAM, si l'equip físic ho permet.
 
 #### Pantalla
 
-- MemÃ²ria de vÃ­deo: `128 MB`.
-- Si apareixen defectes grÃ fics, prova de desactivar l'acceleraciÃ³ 3D.
+- Memòria de vídeo: `128 MB`.
+- Si apareixen defectes gràfics, prova de desactivar l'acceleració 3D.
 
 #### Emmagatzematge
 
-- La ISO de Zorin estÃ  connectada a la unitat Ã²ptica virtual.
+- La ISO de Zorin està connectada a la unitat òptica virtual.
 - El disc VDI de 30 GB apareix connectat.
 
 #### Xarxa
 
-| Adaptador | Estat | Mode | FunciÃ³ actual |
+| Adaptador | Estat | Mode | Funció actual |
 |---|---|---|---|
-| 1 | Activat | NAT | Internet per a instalÂ·laciÃ³ i actualitzacions |
-| 2 | Desactivat | â€” | Encara no s'utilitza |
+| 1 | Activat | NAT | Internet per a instal·lació i actualitzacions |
+| 2 | Desactivat | — | Encara no s'utilitza |
 
-**Concepte clau Â· NAT de VirtualBox:** la VM surt a Internet a travÃ©s de l'amfitriÃ³ i pot rebre una configuraciÃ³ IP del DHCP virtual de VirtualBox. Aquest no Ã©s el servidor Kea de la prÃ ctica.
+**Concepte clau · NAT de VirtualBox:** la VM surt a Internet a través de l'amfitrió i pot rebre una configuració IP del DHCP virtual de VirtualBox. Aquest no és el servidor Kea de la pràctica.
 
-**Pregunta de control:** si Zorin rep una IP mentre estÃ  en NAT, ja hem demostrat que el nostre Kea funciona? No. En aquesta fase respon la infraestructura virtual de VirtualBox.
+**Pregunta de control:** si Zorin rep una IP mentre està en NAT, ja hem demostrat que el nostre Kea funciona? No. En aquesta fase respon la infraestructura virtual de VirtualBox.
 
 <!-- CAPTURA 04: emmagatzematge amb ISO i disc virtual, i xarxa NAT. Fitxer suggerit: imatges/04-iso-disc-nat.png -->
 
@@ -263,58 +263,58 @@ Amb la VM apagada, entra a **ConfiguraciÃ³** i revisa:
 
 <a id="fase-3"></a>
 
-## Fase 3. InstalÂ·laciÃ³
+## Fase 3. Instal·lació
 
-Completa la instalÂ·laciÃ³ i comprova que Zorin arrenca des del disc virtual.
+Completa la instal·lació i comprova que Zorin arrenca des del disc virtual.
 
-### 6. Arrencar l'instalÂ·lador
+### 6. Arrencar l'instal·lador
 
 > **Objectiu:** iniciar la VM des de la ISO.
 >
-> **Resultat esperat:** apareix el menÃº inicial de Zorin OS.
+> **Resultat esperat:** apareix el menú inicial de Zorin OS.
 
 1. Inicia `ZorinClient_BASE`.
 2. Si VirtualBox demana un disc d'inici, selecciona la ISO descarregada.
-3. Al menÃº d'arrencada, selecciona **Try or Install Zorin OS**.
-4. Espera que es carregui l'entorn grÃ fic.
+3. Al menú d'arrencada, selecciona **Try or Install Zorin OS**.
+4. Espera que es carregui l'entorn gràfic.
 5. Selecciona l'idioma de treball.
-6. Tria l'opciÃ³ per instalÂ·lar Zorin OS.
+6. Tria l'opció per instal·lar Zorin OS.
 
 Si la finestra no mostra els botons inferiors:
 
-- augmenta la resoluciÃ³ de la pantalla virtual, o
-- mantÃ©n premuda la tecla `Super` i arrossega la finestra cap amunt.
+- augmenta la resolució de la pantalla virtual, o
+- mantén premuda la tecla `Super` i arrossega la finestra cap amunt.
 
-**DiferÃ¨ncia important:** provar Zorin executa un entorn temporal des de la ISO. InstalÂ·lar-lo copia el sistema al disc virtual perquÃ¨ els canvis es conservin.
+**Diferència important:** provar Zorin executa un entorn temporal des de la ISO. Instal·lar-lo copia el sistema al disc virtual perquè els canvis es conservin.
 
-<!-- CAPTURA 05: menÃº Try or Install Zorin OS o primera pantalla de l'instalÂ·lador. Fitxer suggerit: imatges/05-inici-installador.png -->
+<!-- CAPTURA 05: menú Try or Install Zorin OS o primera pantalla de l'instal·lador. Fitxer suggerit: imatges/05-inici-installador.png -->
 
-### 7. InstalÂ·lar Zorin OS
+### 7. Instal·lar Zorin OS
 
-> **Objectiu:** completar la instalÂ·laciÃ³ al disc virtual.
+> **Objectiu:** completar la instal·lació al disc virtual.
 >
-> **Resultat esperat:** l'instalÂ·lador finalitza sense errors i demana reiniciar.
+> **Resultat esperat:** l'instal·lador finalitza sense errors i demana reiniciar.
 
-Els textos exactes poden variar lleugerament segons la versiÃ³. Llegeix cada pantalla abans de continuar.
+Els textos exactes poden variar lleugerament segons la versió. Llegeix cada pantalla abans de continuar.
 
 #### 7.1 Idioma i teclat
 
 1. Selecciona l'idioma acordat a classe.
-2. Selecciona la distribuciÃ³ del teclat corresponent.
-3. Utilitza el camp de prova per comprovar carÃ cters com `Ã§`, accents, `/`, `-` i `:`.
+2. Selecciona la distribució del teclat corresponent.
+3. Utilitza el camp de prova per comprovar caràcters com `ç`, accents, `/`, `-` i `:`.
 
-#### 7.2 ConnexiÃ³ i actualitzacions
+#### 7.2 Connexió i actualitzacions
 
-1. Confirma que la VM tÃ© connexiÃ³ mitjanÃ§ant NAT.
-2. Si l'instalÂ·lador ofereix descarregar actualitzacions durant la instalÂ·laciÃ³, pots activar-ho.
+1. Confirma que la VM té connexió mitjançant NAT.
+2. Si l'instal·lador ofereix descarregar actualitzacions durant la instal·lació, pots activar-ho.
 3. Evita afegir programari o controladors que no siguin necessaris per a aquesta VM de laboratori.
 
-#### 7.3 Tipus d'instalÂ·laciÃ³
+#### 7.3 Tipus d'instal·lació
 
-Selecciona **Esborra el disc i instalÂ·la Zorin OS**.
+Selecciona **Esborra el disc i instal·la Zorin OS**.
 
 > [!IMPORTANT]
-> En aquesta prÃ ctica, Â«el discÂ» Ã©s el **disc virtual nou de 30 GB**, no el disc fÃ­sic de Windows. Abans de confirmar, comprova que estÃ s treballant dins de la finestra de la VM correcta.
+> En aquesta pràctica, «el disc» és el **disc virtual nou de 30 GB**, no el disc físic de Windows. Abans de confirmar, comprova que estàs treballant dins de la finestra de la VM correcta.
 
 No necessitem:
 
@@ -323,24 +323,24 @@ No necessitem:
 - modificar el disc d'Ubuntu Server;
 - compartir el mateix disc virtual entre les dues VM.
 
-#### 7.4 Zona horÃ ria
+#### 7.4 Zona horària
 
-Selecciona **Madrid** o la zona indicada pel docent. Una hora incorrecta pot dificultar la lectura de registres i la comparaciÃ³ d'esdeveniments entre client i servidor.
+Selecciona **Madrid** o la zona indicada pel docent. Una hora incorrecta pot dificultar la lectura de registres i la comparació d'esdeveniments entre client i servidor.
 
 #### 7.5 Usuari i nom de l'equip
 
-Utilitza una identificaciÃ³ coherent amb el laboratori:
+Utilitza una identificació coherent amb el laboratori:
 
 | Camp | Exemple |
 |---|---|
 | Nom visible | `Alumne Cognom` |
 | Nom de l'equip | `zorin-nomcognom` |
 | Usuari | `alumne` o el criteri indicat |
-| Contrasenya | Una contrasenya prÃ²pia que puguis recordar |
+| Contrasenya | Una contrasenya pròpia que puguis recordar |
 
 Recomanacions per al nom de l'equip:
 
-- minÃºscules;
+- minúscules;
 - sense espais ni accents;
 - guions si cal separar paraules;
 - identificable quan aparegui a la xarxa.
@@ -350,51 +350,51 @@ Recomanacions per al nom de l'equip:
 
 #### 7.6 Finalitzar
 
-1. Confirma les decisions de l'instalÂ·lador.
-2. Espera que copiÃ¯ els fitxers i configuri el sistema.
-3. No tanquis VirtualBox ni apaguis l'ordinador durant el procÃ©s.
+1. Confirma les decisions de l'instal·lador.
+2. Espera que copiï els fitxers i configuri el sistema.
+3. No tanquis VirtualBox ni apaguis l'ordinador durant el procés.
 4. Quan aparegui el missatge final, selecciona **Reinicia ara**.
 
-<!-- CAPTURA 06: resum o procÃ©s d'instalÂ·laciÃ³ sense contrasenyes visibles. Fitxer suggerit: imatges/06-installacio-zorin.png -->
+<!-- CAPTURA 06: resum o procés d'instal·lació sense contrasenyes visibles. Fitxer suggerit: imatges/06-installacio-zorin.png -->
 
 ### 8. Reiniciar i retirar la ISO
 
-> **Objectiu:** arrencar el sistema instalÂ·lat des del disc virtual.
+> **Objectiu:** arrencar el sistema instal·lat des del disc virtual.
 >
-> **Resultat esperat:** Zorin inicia sessiÃ³ sense tornar a mostrar l'instalÂ·lador.
+> **Resultat esperat:** Zorin inicia sessió sense tornar a mostrar l'instal·lador.
 
-Durant el reinici, l'instalÂ·lador pot demanar que retiris el mitjÃ  d'instalÂ·laciÃ³.
+Durant el reinici, l'instal·lador pot demanar que retiris el mitjà d'instal·lació.
 
-1. Si VirtualBox l'expulsa automÃ ticament, prem `Enter` quan ho indiqui Zorin.
-2. Si torna a aparÃ¨ixer l'instalÂ·lador:
+1. Si VirtualBox l'expulsa automàticament, prem `Enter` quan ho indiqui Zorin.
+2. Si torna a aparèixer l'instal·lador:
    1. apaga la VM;
-   2. obre **ConfiguraciÃ³ â†’ Emmagatzematge**;
-   3. selecciona la unitat Ã²ptica;
+   2. obre **Configuració ? Emmagatzematge**;
+   3. selecciona la unitat òptica;
    4. retira la ISO del lector virtual;
    5. torna a iniciar la VM.
 3. Comprova que Zorin arrenca des del disc dur virtual.
-4. Inicia sessiÃ³ amb l'usuari creat.
+4. Inicia sessió amb l'usuari creat.
 
 #### Com saber des d'on ha arrencat?
 
-- Si apareix el teu usuari i es conserven els canvis, probablement has iniciat el sistema instalÂ·lat.
-- Si torna a aparÃ¨ixer **Try or Install**, has arrencat de nou des de la ISO.
+- Si apareix el teu usuari i es conserven els canvis, probablement has iniciat el sistema instal·lat.
+- Si torna a aparèixer **Try or Install**, has arrencat de nou des de la ISO.
 
-<!-- CAPTURA 07: escriptori de Zorin desprÃ©s d'arrencar des del disc instalÂ·lat. Fitxer suggerit: imatges/07-primer-inici.png -->
+<!-- CAPTURA 07: escriptori de Zorin després d'arrencar des del disc instal·lat. Fitxer suggerit: imatges/07-primer-inici.png -->
 
 ---
 
 <a id="fase-4"></a>
 
-## Fase 4. PreparaciÃ³ del client
+## Fase 4. Preparació del client
 
-Comprova el sistema, instalÂ·la les actualitzacions i identifica la configuraciÃ³ de xarxa.
+Comprova el sistema, instal·la les actualitzacions i identifica la configuració de xarxa.
 
 ### 9. Fer les comprovacions inicials
 
-> **Objectiu:** confirmar que el sistema instalÂ·lat Ã©s funcional abans de modificar-lo.
+> **Objectiu:** confirmar que el sistema instal·lat és funcional abans de modificar-lo.
 >
-> **Resultat esperat:** pots iniciar sessiÃ³, obrir el terminal i consultar la versiÃ³.
+> **Resultat esperat:** pots iniciar sessió, obrir el terminal i consultar la versió.
 
 Obre un terminal amb `Ctrl` + `Alt` + `T` i executa:
 
@@ -407,25 +407,25 @@ date
 
 Interpreta els resultats:
 
-| Ordre | QuÃ¨ has de comprovar |
+| Ordre | Què has de comprovar |
 |---|---|
 | `hostnamectl` | Nom de l'equip i arquitectura |
-| `cat /etc/os-release` | DistribuciÃ³ i versiÃ³ instalÂ·lades |
-| `whoami` | Usuari amb quÃ¨ has iniciat sessiÃ³ |
-| `date` | Data, hora i zona horÃ ria coherents |
+| `cat /etc/os-release` | Distribució i versió instal·lades |
+| `whoami` | Usuari amb què has iniciat sessió |
+| `date` | Data, hora i zona horària coherents |
 
-Comprova tambÃ©:
+Comprova també:
 
 - que el teclat escriu correctament;
-- que la resoluciÃ³ permet treballar;
-- que el ratolÃ­ entra i surt de la VM;
-- que el sistema detecta la connexiÃ³ de xarxa.
+- que la resolució permet treballar;
+- que el ratolí entra i surt de la VM;
+- que el sistema detecta la connexió de xarxa.
 
 <!-- CAPTURA 08: terminal amb hostnamectl, os-release i data. Fitxer suggerit: imatges/08-comprovacions-sistema.png -->
 
 ### 10. Actualitzar el sistema
 
-> **Objectiu:** deixar la base amb les actualitzacions disponibles instalÂ·lades.
+> **Objectiu:** deixar la base amb les actualitzacions disponibles instal·lades.
 >
 > **Resultat esperat:** APT acaba sense errors pendents.
 
@@ -435,7 +435,7 @@ Primer comprova la connectivitat per nom:
 getent hosts zorin.com
 ```
 
-DesprÃ©s actualitza la informaciÃ³ dels repositoris i els paquets:
+Després actualitza la informació dels repositoris i els paquets:
 
 ```bash
 sudo apt update
@@ -459,22 +459,22 @@ resolvectl status
 getent hosts zorin.com
 ```
 
-Relaciona el sÃ­mptoma amb una hipÃ²tesi:
+Relaciona el símptoma amb una hipòtesi:
 
-| SÃ­mptoma | HipÃ²tesi inicial |
+| Símptoma | Hipòtesi inicial |
 |---|---|
 | No hi ha cap IPv4 | Adaptador desactivat o DHCP no rebut |
-| Hi ha IP perÃ² no hi ha ruta `default` | ConfiguraciÃ³ incompleta de xarxa |
-| Hi ha ruta perÃ² no es resolen noms | Problema de DNS |
-| Un repositori concret falla | IncidÃ¨ncia del repositori o configuraciÃ³ d'APT |
+| Hi ha IP però no hi ha ruta `default` | Configuració incompleta de xarxa |
+| Hi ha ruta però no es resolen noms | Problema de DNS |
+| Un repositori concret falla | Incidència del repositori o configuració d'APT |
 
 <!-- CAPTURA 09: final d'apt update/upgrade sense errors. Fitxer suggerit: imatges/09-actualitzacio.png -->
 
 ### 11. Identificar la xarxa del client
 
-> **Objectiu:** relacionar VirtualBox, la interfÃ­cie Linux i la configuraciÃ³ rebuda.
+> **Objectiu:** relacionar VirtualBox, la interfície Linux i la configuració rebuda.
 >
-> **Resultat esperat:** identifiques interfÃ­cie, MAC, IPv4, ruta i DNS del client en NAT.
+> **Resultat esperat:** identifiques interfície, MAC, IPv4, ruta i DNS del client en NAT.
 
 Executa:
 
@@ -491,197 +491,198 @@ Completa la taula amb dades reals:
 
 | Element | Valor observat |
 |---|---|
-| Nom de la interfÃ­cie |  |
-| AdreÃ§a MAC |  |
+| Nom de la interfície |  |
+| Adreça MAC |  |
 | IPv4 i prefix |  |
-| PassarelÂ·la per defecte |  |
+| Passarel·la per defecte |  |
 | DNS |  |
 | Nom del perfil de NetworkManager |  |
 
-#### RelaciÃ³ entre les dades
+#### Relació entre les dades
 
 ```text
 VirtualBox: Adaptador 1 en NAT
-        â†“
-Linux: interfÃ­cie, per exemple enp0s3
-        â†“
-NetworkManager: perfil de connexiÃ³
-        â†“
-ConfiguraciÃ³ rebuda: IP, prefix, ruta i DNS
+        ?
+Linux: interfície, per exemple enp0s3
+        ?
+NetworkManager: perfil de connexió
+        ?
+Configuració rebuda: IP, prefix, ruta i DNS
 ```
 
-El nom `enp0s3` Ã©s nomÃ©s un exemple. Utilitza sempre el que aparegui a la teva mÃ quina.
+El nom `enp0s3` és només un exemple. Utilitza sempre el que aparegui a la teva màquina.
 
 #### Comprovar la MAC a VirtualBox
 
 1. Apaga la VM.
-2. Obre **ConfiguraciÃ³ â†’ Xarxa â†’ Adaptador 1 â†’ AvanÃ§at**.
+2. Obre **Configuració ? Xarxa ? Adaptador 1 ? Avançat**.
 3. Anota la MAC.
 4. Torna a iniciar Zorin i compara-la amb `ip -br link`.
 
-La MAC pot aparÃ¨ixer amb formats diferents:
+La MAC pot aparèixer amb formats diferents:
 
 - VirtualBox: `080027A1B2C3`
 - Linux: `08:00:27:a1:b2:c3`
 
-Ã‰s el mateix valor; Linux hi afegeix separadors i acostuma a mostrar lletres en minÃºscula.
+És el mateix valor; Linux hi afegeix separadors i acostuma a mostrar lletres en minúscula.
 
-En aquest exemple, la MAC de l'adaptador NAT de VirtualBox coincideix amb la de `enp0s3`. El perfil de NetworkManager mostra `10.0.2.15` i la ruta `10.0.2.2`, dades de la xarxa NAT que poden variar segons l'entorn; no sÃ³n una concessiÃ³ de Kea a `SMX-LAB`.
+En aquest exemple, la MAC de l'adaptador NAT de VirtualBox coincideix amb la de `enp0s3`. El perfil de NetworkManager mostra `10.0.2.15` i la ruta `10.0.2.2`, dades de la xarxa NAT que poden variar segons l'entorn; no són una concessió de Kea a `SMX-LAB`.
 
-![Adaptador NAT de Zorin a VirtualBox i MAC coincident amb la interfÃ­cie enp0s3](./Imatges/10a-zorin-nat-mac.png)
+![Adaptador NAT de Zorin a VirtualBox i MAC coincident amb la interfície enp0s3](./Imatges/02_Installacio_Zorin_OS/10a-zorin-nat-mac.png)
 
-![Detalls de la connexiÃ³ NAT del client Zorin: IP, ruta predeterminada i DNS](./Imatges/10b-zorin-nat-connexio.png)
+![Detalls de la connexió NAT del client Zorin: IP, ruta predeterminada i DNS](./Imatges/02_Installacio_Zorin_OS/10b-zorin-nat-connexio.png)
 
-**Pregunta de control:** l'adreÃ§a IPv4 rebuda en NAT serÃ  la mateixa que rebrÃ  del servidor Kea a `SMX-LAB`? No necessÃ riament. SÃ³n xarxes i servidors DHCP diferents.
+**Pregunta de control:** l'adreça IPv4 rebuda en NAT serà la mateixa que rebrà del servidor Kea a `SMX-LAB`? No necessàriament. Són xarxes i servidors DHCP diferents.
 
 ---
 
 <a id="fase-5"></a>
 
-## Fase 5. ConservaciÃ³ de la base
+## Fase 5. Conservació de la base
 
-Desa una base recuperable, revisa els resultats i recull les evidÃ¨ncies de la preparaciÃ³.
+Desa una base recuperable, revisa els resultats i recull les evidències de la preparació.
 
 ### 12. Crear la base reutilitzable
 
-> **Objectiu:** conservar un punt funcional abans de comenÃ§ar les prÃ ctiques.
+> **Objectiu:** conservar un punt funcional abans de començar les pràctiques.
 >
-> **Resultat esperat:** pots tornar a una instalÂ·laciÃ³ neta i actualitzada si una configuraciÃ³ posterior falla.
+> **Resultat esperat:** pots tornar a una instal·lació neta i actualitzada si una configuració posterior falla.
 
-#### 12.1 Neteja prÃ¨via
+#### 12.1 Neteja prèvia
 
 1. Tanca aplicacions obertes.
 2. Comprova que no hi ha actualitzacions en curs.
-3. Buida la paperera si Ã©s necessari.
-4. Apaga correctament la mÃ quina:
+3. Buida la paperera si és necessari.
+4. Apaga correctament la màquina:
 
 ```bash
 sudo poweroff
 ```
 
-#### 12.2 Crear una instantÃ nia
+#### 12.2 Crear una instantània
 
 Amb la VM apagada:
 
-1. Obre la secciÃ³ **InstantÃ nies** de VirtualBox.
-2. Crea una instantÃ nia amb el nom:
+1. Obre la secció **Instantànies** de VirtualBox.
+2. Crea una instantània amb el nom:
 
 ```text
-BASE_ZORIN_INSTALÂ·LAT_ACTUALITZAT
+BASE_ZORIN_INSTAL·LAT_ACTUALITZAT
 ```
 
-3. A la descripciÃ³, anota la versiÃ³ de Zorin, la data i que l'adaptador estÃ  en NAT.
+3. A la descripció, anota la versió de Zorin, la data i que l'adaptador està en NAT.
 
 #### 12.3 Opcional: exportar una OVA
 
-Si el docent demana una cÃ²pia portable:
+Si el docent demana una còpia portable:
 
-1. Selecciona **Fitxer â†’ Exporta un servei virtualitzat** o l'opciÃ³ equivalent.
+1. Selecciona **Fitxer ? Exporta un servei virtualitzat** o l'opció equivalent.
 2. Selecciona `ZorinClient_BASE`.
-3. Desa l'OVA en una ubicaciÃ³ amb espai suficient.
-4. No donis per vÃ lida l'exportaciÃ³ nomÃ©s perquÃ¨ existeix el fitxer: si Ã©s una entrega, importa-la i comprova-la segons les indicacions del docent.
+3. Desa l'OVA en una ubicació amb espai suficient.
+4. No donis per vàlida l'exportació només perquè existeix el fitxer: si és una entrega, importa-la i comprova-la segons les indicacions del docent.
 
 > [!IMPORTANT]
-> Una instantÃ nia depÃ¨n de la VM original. Una OVA Ã©s una exportaciÃ³ pensada per transportar o recrear la mÃ quina. No sÃ³n el mateix mecanisme.
+> Una instantània depèn de la VM original. Una OVA és una exportació pensada per transportar o recrear la màquina. No són el mateix mecanisme.
 
-<!-- CAPTURA 11: instantÃ nia creada amb el nom indicat i VM apagada. Fitxer suggerit: imatges/11-instantania-base.png -->
+<!-- CAPTURA 11: instantània creada amb el nom indicat i VM apagada. Fitxer suggerit: imatges/11-instantania-base.png -->
 
-#### ComprovaciÃ³ final
+#### Comprovació final
 
-Marca cada punt nomÃ©s quan l'hagis verificat:
+Marca cada punt només quan l'hagis verificat:
 
 - [ ] La VM es diu `ZorinClient_BASE`.
-- [ ] La ISO provÃ© del web oficial i el SHA-256 coincideix.
+- [ ] La ISO prové del web oficial i el SHA-256 coincideix.
 - [ ] Zorin arrenca des del disc virtual sense la ISO.
-- [ ] L'usuari pot iniciar sessiÃ³.
+- [ ] L'usuari pot iniciar sessió.
 - [ ] El teclat, la pantalla i el terminal funcionen.
-- [ ] El sistema identifica correctament la versiÃ³ instalÂ·lada.
+- [ ] El sistema identifica correctament la versió instal·lada.
 - [ ] `apt update` i `apt upgrade` han finalitzat correctament.
-- [ ] L'adaptador 1 estÃ  en NAT.
-- [ ] S'han identificat interfÃ­cie, MAC, IPv4, ruta i DNS.
-- [ ] S'ha creat una instantÃ nia amb la VM apagada.
+- [ ] L'adaptador 1 està en NAT.
+- [ ] S'han identificat interfície, MAC, IPv4, ruta i DNS.
+- [ ] S'ha creat una instantània amb la VM apagada.
 - [ ] La base original encara no s'ha connectat a `SMX-LAB`.
 
-#### EvidÃ¨ncies recomanades
+#### Evidències recomanades
 
-| EvidÃ¨ncia | QuÃ¨ ha de demostrar |
+| Evidència | Què ha de demostrar |
 |---|---|
-| Captura 01 | ISO oficial i versiÃ³ |
-| Captura 02 | CoincidÃ¨ncia SHA-256 |
-| Captures 03â€“04 | ConfiguraciÃ³ de la VM, disc, ISO i NAT |
-| Captures 05â€“07 | Inici, instalÂ·laciÃ³ i primer arrencada |
-| Captures 08â€“09 | Identitat del sistema i actualitzaciÃ³ |
-| Captura 10 | ConfiguraciÃ³ de xarxa en NAT |
-| Captura 11 | InstantÃ nia final de la base |
+| Captura 01 | ISO oficial i versió |
+| Captura 02 | Coincidència SHA-256 |
+| Captures 03–04 | Configuració de la VM, disc, ISO i NAT |
+| Captures 05–07 | Inici, instal·lació i primer arrencada |
+| Captures 08–09 | Identitat del sistema i actualització |
+| Captura 10 | Configuració de xarxa en NAT |
+| Captura 11 | Instantània final de la base |
 
-Les captures han de ser prÃ²pies, llegibles i Ãºtils. No capturis cada clic: selecciona evidÃ¨ncies que demostrin decisions i resultats.
+Les captures han de ser pròpies, llegibles i útils. No capturis cada clic: selecciona evidències que demostrin decisions i resultats.
 
-#### Preguntes de reflexiÃ³
+#### Preguntes de reflexió
 
-1. Per quÃ¨ Zorin i Ubuntu Server han de ser VM independents?
-2. Quina diferÃ¨ncia hi ha entre la ISO i el disc VDI?
-3. Per quÃ¨ calculem el SHA-256 abans d'instalÂ·lar?
-4. Per quÃ¨ utilitzem NAT durant la preparaciÃ³?
-5. Quin DHCP configura el client mentre estÃ  en NAT?
-6. Per quÃ¨ no podem utilitzar aquesta concessiÃ³ per demostrar que Kea funciona?
-7. Quina diferÃ¨ncia hi ha entre una instantÃ nia i una OVA?
-8. Quines dades recolliries si el client tÃ© IP perÃ² no resol noms?
+1. Per què Zorin i Ubuntu Server han de ser VM independents?
+2. Quina diferència hi ha entre la ISO i el disc VDI?
+3. Per què calculem el SHA-256 abans d'instal·lar?
+4. Per què utilitzem NAT durant la preparació?
+5. Quin DHCP configura el client mentre està en NAT?
+6. Per què no podem utilitzar aquesta concessió per demostrar que Kea funciona?
+7. Quina diferència hi ha entre una instantània i una OVA?
+8. Quines dades recolliries si el client té IP però no resol noms?
 
 ---
 
 ## Consulta i ajuda
 
-### PreparaciÃ³ per a la prÃ ctica de DHCP amb Kea
+### Preparació per a la pràctica de DHCP amb Kea
 
 No facis encara aquests canvis si el docent no ha iniciat l'activitat de Kea. Quan arribi el moment:
 
-1. Es crearÃ  una cÃ²pia de treball de `ZorinClient_BASE`.
-2. Es mantindrÃ  la base original apagada.
-3. El client deixarÃ  d'utilitzar NAT durant la prova controlada.
-4. Es connectarÃ  a la xarxa interna `SMX-LAB`.
-5. IPv4 quedarÃ  en mode automÃ tic.
-6. El client demanarÃ  la configuraciÃ³ al servidor Kea d'Ubuntu Server.
+1. Es crearà una còpia de treball de `ZorinClient_BASE`.
+2. Es mantindrà la base original apagada.
+3. El client deixarà d'utilitzar NAT durant la prova controlada.
+4. Es connectarà a la xarxa interna `SMX-LAB`.
+5. IPv4 quedarà en mode automàtic.
+6. El client demanarà la configuració al servidor Kea d'Ubuntu Server.
 
 | Fase | Qui proporciona DHCP? | Xarxa |
 |---|---|---|
-| InstalÂ·laciÃ³ i actualitzaciÃ³ | VirtualBox | NAT |
-| PrÃ ctica de Kea | Ubuntu Server amb Kea | `SMX-LAB` |
+| Instal·lació i actualització | VirtualBox | NAT |
+| Pràctica de Kea | Ubuntu Server amb Kea | `SMX-LAB` |
 
-Aquesta separaciÃ³ permet saber quin servidor estÃ  responent i evita interpretar una concessiÃ³ de NAT com una prova correcta de Kea.
+Aquesta separació permet saber quin servidor està responent i evita interpretar una concessió de NAT com una prova correcta de Kea.
 
-### ResoluciÃ³ d'incidÃ¨ncies
+### Resolució d'incidències
 
-Segueix aquest ordre: **observa el sÃ­mptoma, recull dades, formula una hipÃ²tesi, comprova-la i documenta la soluciÃ³**.
+Segueix aquest ordre: **observa el símptoma, recull dades, formula una hipòtesi, comprova-la i documenta la solució**.
 
-| SÃ­mptoma | Possible causa | ComprovaciÃ³ i segÃ¼ent pas |
+| Símptoma | Possible causa | Comprovació i següent pas |
 |---|---|---|
-| No apareix Ubuntu (64-bit) | VirtualitzaciÃ³ desactivada o hipervisor en conflicte | Comprova VT-x/AMD-V i la configuraciÃ³ de l'amfitriÃ³ |
+| No apareix Ubuntu (64-bit) | Virtualització desactivada o hipervisor en conflicte | Comprova VT-x/AMD-V i la configuració de l'amfitrió |
 | La VM no arrenca la ISO | ISO no muntada o ordre d'arrencada incorrecte | Revisa Emmagatzematge i Sistema |
-| La ISO dona errors | DescÃ rrega corrupta | Compara el SHA-256 i torna a descarregar si no coincideix |
-| L'instalÂ·lador no cap a la pantalla | ResoluciÃ³ virtual massa baixa | Augmenta-la o mou la finestra amb `Super` |
-| La instalÂ·laciÃ³ Ã©s molt lenta | Poca RAM/CPU o disc fÃ­sic saturat | Revisa recursos sense esgotar l'amfitriÃ³ |
-| DesprÃ©s de reiniciar torna l'instalÂ·lador | ISO encara connectada | Retira-la de la unitat Ã²ptica virtual |
-| Apareix `No bootable medium` | No s'ha instalÂ·lat al disc o ordre incorrecte | Comprova el disc virtual i repeteix el procÃ©s si cal |
-| No hi ha Internet en NAT | Adaptador desactivat, configuraciÃ³ o DNS | Revisa VirtualBox, IP, ruta i resoluciÃ³ de noms |
-| La pantalla es veu malament | Controlador grÃ fic o 3D | Prova un altre controlador grÃ fic o desactiva 3D |
+| La ISO dona errors | Descàrrega corrupta | Compara el SHA-256 i torna a descarregar si no coincideix |
+| L'instal·lador no cap a la pantalla | Resolució virtual massa baixa | Augmenta-la o mou la finestra amb `Super` |
+| La instal·lació és molt lenta | Poca RAM/CPU o disc físic saturat | Revisa recursos sense esgotar l'amfitrió |
+| Després de reiniciar torna l'instal·lador | ISO encara connectada | Retira-la de la unitat òptica virtual |
+| Apareix `No bootable medium` | No s'ha instal·lat al disc o ordre incorrecte | Comprova el disc virtual i repeteix el procés si cal |
+| No hi ha Internet en NAT | Adaptador desactivat, configuració o DNS | Revisa VirtualBox, IP, ruta i resolució de noms |
+| La pantalla es veu malament | Controlador gràfic o 3D | Prova un altre controlador gràfic o desactiva 3D |
 | No es pot actualitzar | Xarxa, DNS, repositori o APT ocupat | Llegeix l'error i comprova cada capa abans d'actuar |
-| La MAC de Linux no coincideix | S'ha mirat un altre adaptador | Compara el nÃºmero d'adaptador i el nom de la interfÃ­cie |
+| La MAC de Linux no coincideix | S'ha mirat un altre adaptador | Compara el número d'adaptador i el nom de la interfície |
 
 ### Fonts de consulta
 
-- [DescÃ rrega oficial de Zorin OS](https://zorin.com/os/download/)
-- [Zorin Help Â· InstalÂ·lar Zorin OS a VirtualBox](https://help.zorin.com/docs/getting-started/install-zorin-os-in-virtualbox/)
-- [Zorin Help Â· InstalÂ·lar Zorin OS](https://help.zorin.com/docs/getting-started/install-zorin-os/)
-- [Zorin Help Â· Requisits del sistema](https://help.zorin.com/docs/getting-started/system-requirements/)
-- [Zorin Help Â· Comprovar la integritat de la ISO](https://help.zorin.com/docs/getting-started/check-the-integrity-of-your-copy-of-zorin-os/)
+- [Descàrrega oficial de Zorin OS](https://zorin.com/os/download/)
+- [Zorin Help · Instal·lar Zorin OS a VirtualBox](https://help.zorin.com/docs/getting-started/install-zorin-os-in-virtualbox/)
+- [Zorin Help · Instal·lar Zorin OS](https://help.zorin.com/docs/getting-started/install-zorin-os/)
+- [Zorin Help · Requisits del sistema](https://help.zorin.com/docs/getting-started/system-requirements/)
+- [Zorin Help · Comprovar la integritat de la ISO](https://help.zorin.com/docs/getting-started/check-the-integrity-of-your-copy-of-zorin-os/)
 
-> Consulta sempre les instruccions de la versiÃ³ instalÂ·lada. Els noms i l'ordre d'algunes pantalles poden variar entre versions de Zorin OS i VirtualBox.
+> Consulta sempre les instruccions de la versió instal·lada. Els noms i l'ordre d'algunes pantalles poden variar entre versions de Zorin OS i VirtualBox.
 
 
 
+
+---
+
+**Navegació:** [? Ubuntu Server](./01_Ubuntu_Server.md) · [? Índex](../README.md#lliçons-principals) · [Repàs TCP/IP ?](./03_Repas_TCP_IP_Guide_Activity.md)
 
 ---
 
-**NavegaciÃ³:** [â† Ubuntu Server](./01_Ubuntu_Server.md) Â· [â†‘ Ãndex](../README.md#lliÃ§ons-principals) Â· [RepÃ s TCP/IP â†’](./03_Repas_TCP_IP_Guide_Activity.md)
-
----

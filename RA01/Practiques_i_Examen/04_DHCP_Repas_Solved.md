@@ -1,57 +1,57 @@
-Ôªø# Activitat resolta: Desplegament, configuraci√≥ i an√†lisi de Kea DHCP
+# Activitat resolta: Desplegament, configuraciÛ i an‡lisi de Kea DHCP
 
-> **Model de resoluci√≥ i guia d'evid√®ncies.** Aquesta versi√≥ serveix per estudiar i preparar la pr√†ctica. Personalitza les explicacions amb les teves paraules i substitueix els marcadors de captura per evid√®ncies reals de la teva m√†quina. No lliuris captures simulades ni exemples com si fossin execucions pr√≤pies.
+> **Model de resoluciÛ i guia d'evidËncies.** Aquesta versiÛ serveix per estudiar i preparar la pr‡ctica. Personalitza les explicacions amb les teves paraules i substitueix els marcadors de captura per evidËncies reals de la teva m‡quina. No lliuris captures simulades ni exemples com si fossin execucions prÚpies.
 
 ## Objectiu
 
-Demostrar el domini te√≤ric i pr√†ctic de la gesti√≥ d'adre√ßament IP din√†mic amb Kea DHCP4 en Linux: entendre DORA i el tr√†nsit DHCP, configurar subxarxes, pools i reserves, validar i diagnosticar el servei, provar els clients i representar-ne els components amb un mapa conceptual.
+Demostrar el domini teÚric i pr‡ctic de la gestiÛ d'adreÁament IP din‡mic amb Kea DHCP4 en Linux: entendre DORA i el tr‡nsit DHCP, configurar subxarxes, pools i reserves, validar i diagnosticar el servei, provar els clients i representar-ne els components amb un mapa conceptual.
 
 ## Escenari i convencions
 
-L'empresa *TechMatar√≥ SL* necessita un servidor DHCP per a una xarxa d'oficina `192.168.X.0/24`.
+L'empresa *TechMatarÛ SL* necessita un servidor DHCP per a una xarxa d'oficina `192.168.X.0/24`.
 
-- **`X` representa el tercer octet assignat a l'alumne/a.** Substitueix-lo per un nombre v√†lid entre 0 i 255 abans d'executar comandes o desar la configuraci√≥.
-- Els exemples de configuraci√≥ d'aquesta guia fan servir **`X = 14`**. Canvia totes les aparicions de `14` pel valor que et correspongui.
-- L'enunciat demana la interf√≠cie `eth0`. Si el sistema li ha assignat un altre nom, identifica'l amb `ip -br link`, fes servir la interf√≠cie real a la configuraci√≥ i explica aquesta adaptaci√≥.
-- El nom de servei, el cam√≠ del fitxer de configuraci√≥ i el nom de la interf√≠cie poden variar segons la distribuci√≥ i la instal¬∑laci√≥. Comprova'ls al teu sistema.
+- **`X` representa el tercer octet assignat a l'alumne/a.** Substitueix-lo per un nombre v‡lid entre 0 i 255 abans d'executar comandes o desar la configuraciÛ.
+- Els exemples de configuraciÛ d'aquesta guia fan servir **`X = 14`**. Canvia totes les aparicions de `14` pel valor que et correspongui.
+- L'enunciat demana la interfÌcie `eth0`. Si el sistema li ha assignat un altre nom, identifica'l amb `ip -br link`, fes servir la interfÌcie real a la configuraciÛ i explica aquesta adaptaciÛ.
+- El nom de servei, el camÌ del fitxer de configuraciÛ i el nom de la interfÌcie poden variar segons la distribuciÛ i la instal∑laciÛ. Comprova'ls al teu sistema.
 
-## Bloc 1. Fonaments del protocol i an√†lisi de tr√†fic
+## Bloc 1. Fonaments del protocol i an‡lisi de tr‡fic
 
-### 1.1 Proc√©s de negociaci√≥ DHCP (DORA)
+### 1.1 ProcÈs de negociaciÛ DHCP (DORA)
 
-| Fase | Qui l'envia | Funci√≥ |
+| Fase | Qui l'envia | FunciÛ |
 |---|---|---|
-| **Discover** | Client ‚Üí servidor(s) DHCP | El client encara no t√© una adre√ßa configurada i cerca servidors DHCP disponibles. |
-| **Offer** | Servidor ‚Üí client | El servidor ofereix una adre√ßa i els par√†metres de xarxa que proposa concedir. |
-| **Request** | Client ‚Üí servidor(s) DHCP | El client indica quina oferta accepta. En la selecci√≥ inicial s'envia normalment en broadcast perqu√® els servidors que han ofert una adre√ßa s√†piguen quina s'ha triat. |
-| **Acknowledge (ACK)** | Servidor ‚Üí client | El servidor confirma la concessi√≥ i comunica la configuraci√≥ DHCP acordada. |
+| **Discover** | Client ? servidor(s) DHCP | El client encara no tÈ una adreÁa configurada i cerca servidors DHCP disponibles. |
+| **Offer** | Servidor ? client | El servidor ofereix una adreÁa i els par‡metres de xarxa que proposa concedir. |
+| **Request** | Client ? servidor(s) DHCP | El client indica quina oferta accepta. En la selecciÛ inicial s'envia normalment en broadcast perquË els servidors que han ofert una adreÁa s‡piguen quina s'ha triat. |
+| **Acknowledge (ACK)** | Servidor ? client | El servidor confirma la concessiÛ i comunica la configuraciÛ DHCP acordada. |
 
 #### Broadcast i unicast
 
-En l'intercanvi inicial, el **Discover** i el **Request** s√≥n habitualment broadcast. El client encara no t√© una configuraci√≥ IP normal i, en la fase de selecci√≥, el Request tamb√© informa els altres servidors de quina oferta s'ha acceptat.
+En l'intercanvi inicial, el **Discover** i el **Request** sÛn habitualment broadcast. El client encara no tÈ una configuraciÛ IP normal i, en la fase de selecciÛ, el Request tambÈ informa els altres servidors de quina oferta s'ha acceptat.
 
-L'**Offer** i l'**ACK** poden arribar en broadcast o unicast. La tria dep√®n, entre altres factors, del *broadcast flag* del missatge DHCP i de si el client pot rebre un paquet unicast abans de configurar la seva adre√ßa. Per tant, no √©s correcte afirmar que totes quatre fases s√≥n sempre broadcast o assignar un √∫nic tipus a Offer i ACK sense mirar les condicions i la captura. La captura mostra qu√® ha passat en aquella xarxa concreta.
+L'**Offer** i l'**ACK** poden arribar en broadcast o unicast. La tria depËn, entre altres factors, del *broadcast flag* del missatge DHCP i de si el client pot rebre un paquet unicast abans de configurar la seva adreÁa. Per tant, no Ès correcte afirmar que totes quatre fases sÛn sempre broadcast o assignar un ˙nic tipus a Offer i ACK sense mirar les condicions i la captura. La captura mostra quË ha passat en aquella xarxa concreta.
 
-<!-- CAPTURA 1: Col¬∑loca aqu√≠ una captura pr√≤pia de Wireshark o tcpdump amb la negociaci√≥ d'un mateix client. Cal que s'hi identifiquin Discover, Offer, Request i ACK, les adreces d'origen/destinaci√≥ i, si s√≥n visibles, els ports. Si no es captura alguna fase, explica-ho al peu. -->
-> **[CAPTURA 1 ‚Äî Negociaci√≥ DORA]** Insereix una captura pr√≤pia de Wireshark o `tcpdump` amb els missatges del mateix client. Identifica Discover, Offer, Request i ACK; si una fase no apareix, explica per qu√®. La captura ha de permetre llegir les adreces d'origen/destinaci√≥ i, si √©s possible, els ports.
+<!-- CAPTURA 1: Col∑loca aquÌ una captura prÚpia de Wireshark o tcpdump amb la negociaciÛ d'un mateix client. Cal que s'hi identifiquin Discover, Offer, Request i ACK, les adreces d'origen/destinaciÛ i, si sÛn visibles, els ports. Si no es captura alguna fase, explica-ho al peu. -->
+> **[CAPTURA 1 ó NegociaciÛ DORA]** Insereix una captura prÚpia de Wireshark o `tcpdump` amb els missatges del mateix client. Identifica Discover, Offer, Request i ACK; si una fase no apareix, explica per quË. La captura ha de permetre llegir les adreces d'origen/destinaciÛ i, si Ès possible, els ports.
 
-### 1.2 Ports, cap√ßalera DHCP i opcions
+### 1.2 Ports, capÁalera DHCP i opcions
 
-- **Client DHCP:** UDP font `68` ‚Üí UDP destinaci√≥ `67`.
-- **Servidor DHCP:** UDP font `67` ‚Üí UDP destinaci√≥ `68`.
-- **`chaddr` (*client hardware address*):** camp de la cap√ßalera BOOTP/DHCP que cont√© l'adre√ßa de maquinari del client, habitualment la MAC de la interf√≠cie. L'opci√≥ DHCP 61, *Client Identifier*, tamb√© pot identificar el client; no s'ha de confondre amb `chaddr`.
-- **Opci√≥ 3 ‚Äî Router:** porta d'enlla√ß per defecte.
-- **Opci√≥ 6 ‚Äî Domain Name Server:** llista de servidors DNS.
-- **Opci√≥ 15 ‚Äî Domain Name:** nom de domini.
+- **Client DHCP:** UDP font `68` ? UDP destinaciÛ `67`.
+- **Servidor DHCP:** UDP font `67` ? UDP destinaciÛ `68`.
+- **`chaddr` (*client hardware address*):** camp de la capÁalera BOOTP/DHCP que contÈ l'adreÁa de maquinari del client, habitualment la MAC de la interfÌcie. L'opciÛ DHCP 61, *Client Identifier*, tambÈ pot identificar el client; no s'ha de confondre amb `chaddr`.
+- **OpciÛ 3 ó Router:** porta d'enllaÁ per defecte.
+- **OpciÛ 6 ó Domain Name Server:** llista de servidors DNS.
+- **OpciÛ 15 ó Domain Name:** nom de domini.
 
-<!-- CAPTURA 2: Insereix aqu√≠ una captura real del detall d'un paquet DHCP. Mostra UDP 67/68, el camp chaddr (o l'opci√≥ Client Identifier) i les opcions 3 Router, 6 DNS i 15 Domain Name. -->
-> **[CAPTURA 2 ‚Äî Detall de paquet DHCP]** Afegeix una captura real amb els ports UDP i el detall dels camps `chaddr` o Client Identifier. Si uses Wireshark, desplega tamb√© les opcions 3, 6 i 15 en un paquet Offer o ACK.
+<!-- CAPTURA 2: Insereix aquÌ una captura real del detall d'un paquet DHCP. Mostra UDP 67/68, el camp chaddr (o l'opciÛ Client Identifier) i les opcions 3 Router, 6 DNS i 15 Domain Name. -->
+> **[CAPTURA 2 ó Detall de paquet DHCP]** Afegeix una captura real amb els ports UDP i el detall dels camps `chaddr` o Client Identifier. Si uses Wireshark, desplega tambÈ les opcions 3, 6 i 15 en un paquet Offer o ACK.
 
-## Bloc 2. Configuraci√≥ del servidor Kea DHCP4
+## Bloc 2. ConfiguraciÛ del servidor Kea DHCP4
 
 ### 2.1 Exemple complet de `kea-dhcp4.conf`
 
-El fragment seg√ºent √©s un exemple per a `X = 14`. Cal desar-lo a la ruta de configuraci√≥ corresponent a la instal¬∑laci√≥. La reserva `.20` queda fora del pool din√†mic `.50‚Äì.200`.
+El fragment seg¸ent Ès un exemple per a `X = 14`. Cal desar-lo a la ruta de configuraciÛ corresponent a la instal∑laciÛ. La reserva `.20` queda fora del pool din‡mic `.50ñ.200`.
 
 ```json
 {
@@ -104,52 +104,52 @@ El fragment seg√ºent √©s un exemple per a `X = 14`. Cal desar-lo a la ruta de co
 
 **Abans d'iniciar el servei:**
 
-1. Canvia `14` pel teu n√∫mero de xarxa tant a la subxarxa com al pool, al router i a la reserva.
-2. Comprova el nom real de la interf√≠cie. Si no √©s `eth0`, substitueix-lo i documenta per qu√®.
-3. La porta d'enlla√ß anunciada (`192.168.X.1`) ha de correspondre a un encaminador o dispositiu que pugui fer de gateway a la xarxa real. DHCP pot lliurar aquesta opci√≥ encara que no hi hagi encaminament funcional.
+1. Canvia `14` pel teu n˙mero de xarxa tant a la subxarxa com al pool, al router i a la reserva.
+2. Comprova el nom real de la interfÌcie. Si no Ès `eth0`, substitueix-lo i documenta per quË.
+3. La porta d'enllaÁ anunciada (`192.168.X.1`) ha de correspondre a un encaminador o dispositiu que pugui fer de gateway a la xarxa real. DHCP pot lliurar aquesta opciÛ encara que no hi hagi encaminament funcional.
 4. Assegura't que el pool no inclou adreces d'infraestructura ni la IP reservada.
 
-<!-- CAPTURA 3: Col¬∑loca aqu√≠ una captura llegible del teu kea-dhcp4.conf real. Han de veure's el valor de X, la interf√≠cie, memfile/persist, temps, subxarxa/pool, option-data i reservation. Inclou el cam√≠ del fitxer i el prompt o editor. -->
-> **[CAPTURA 3 ‚Äî Configuraci√≥ Kea]** Mostra el fitxer real, amb el teu valor de `X`, la interf√≠cie correcta, el pool, les opcions i la reserva. La captura ha de ser llegible i incloure el prompt o l'editor amb el cam√≠ del fitxer.
+<!-- CAPTURA 3: Col∑loca aquÌ una captura llegible del teu kea-dhcp4.conf real. Han de veure's el valor de X, la interfÌcie, memfile/persist, temps, subxarxa/pool, option-data i reservation. Inclou el camÌ del fitxer i el prompt o editor. -->
+> **[CAPTURA 3 ó ConfiguraciÛ Kea]** Mostra el fitxer real, amb el teu valor de `X`, la interfÌcie correcta, el pool, les opcions i la reserva. La captura ha de ser llegible i incloure el prompt o l'editor amb el camÌ del fitxer.
 
-### 2.2 Validaci√≥ del fitxer
+### 2.2 ValidaciÛ del fitxer
 
-La comprovaci√≥ m√©s √∫til √©s la validaci√≥ de configuraci√≥ pr√≤pia de Kea, que comprova tamb√© elements que un validador JSON gen√®ric no coneix:
+La comprovaciÛ mÈs ˙til Ès la validaciÛ de configuraciÛ prÚpia de Kea, que comprova tambÈ elements que un validador JSON genËric no coneix:
 
 ```bash
 sudo kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
 ```
 
-Un resultat correcte indica que la configuraci√≥ es pot analitzar sense errors. Si la ruta difereix, consulta la configuraci√≥ real del servei. Tamb√© es pot comprovar la sintaxi JSON, per separat:
+Un resultat correcte indica que la configuraciÛ es pot analitzar sense errors. Si la ruta difereix, consulta la configuraciÛ real del servei. TambÈ es pot comprovar la sintaxi JSON, per separat:
 
 ```bash
 python3 -m json.tool /etc/kea/kea-dhcp4.conf
 ```
 
-`json.tool` nom√©s valida la sintaxi JSON; no substitueix `kea-dhcp4 -t` per validar la configuraci√≥ de Kea.
+`json.tool` nomÈs valida la sintaxi JSON; no substitueix `kea-dhcp4 -t` per validar la configuraciÛ de Kea.
 
-<!-- CAPTURA 4: Col¬∑loca aqu√≠ el terminal amb kea-dhcp4 -t i la ruta del fitxer de configuraci√≥ real. Mostra la sortida completa sense errors; json.tool √©s una comprovaci√≥ addicional, no substitueix la validaci√≥ Kea. -->
-> **[CAPTURA 4 ‚Äî Validaci√≥]** Inclou l'ordre `kea-dhcp4 -t` executada contra el fitxer que realment utilitza el servei i la sortida completa sense errors. Si tamb√© mostres `json.tool`, indica que √©s nom√©s una comprovaci√≥ JSON.
+<!-- CAPTURA 4: Col∑loca aquÌ el terminal amb kea-dhcp4 -t i la ruta del fitxer de configuraciÛ real. Mostra la sortida completa sense errors; json.tool Ès una comprovaciÛ addicional, no substitueix la validaciÛ Kea. -->
+> **[CAPTURA 4 ó ValidaciÛ]** Inclou l'ordre `kea-dhcp4 -t` executada contra el fitxer que realment utilitza el servei i la sortida completa sense errors. Si tambÈ mostres `json.tool`, indica que Ès nomÈs una comprovaciÛ JSON.
 
-## Bloc 3. Reserva est√†tica per MAC
+## Bloc 3. Reserva est‡tica per MAC
 
-La reserva de l'exemple associa `aa:bb:cc:11:22:33` amb `192.168.14.20` i el nom `impresora-dir`. En una xarxa real, la MAC ha de correspondre a la interf√≠cie de la impressora; en aquesta activitat s'utilitza la MAC fict√≠cia indicada a l'enunciat.
+La reserva de l'exemple associa `aa:bb:cc:11:22:33` amb `192.168.14.20` i el nom `impresora-dir`. En una xarxa real, la MAC ha de correspondre a la interfÌcie de la impressora; en aquesta activitat s'utilitza la MAC fictÌcia indicada a l'enunciat.
 
 Comprova aquests punts:
 
-- La reserva √©s dins de l'objecte de la subxarxa (`subnet4`).
-- L'adre√ßa reservada pertany a la subxarxa.
-- La reserva no se solapa amb el pool din√†mic.
-- Despr√©s d'aplicar-la, un client amb aquella MAC rep l'adre√ßa prevista.
+- La reserva Ès dins de l'objecte de la subxarxa (`subnet4`).
+- L'adreÁa reservada pertany a la subxarxa.
+- La reserva no se solapa amb el pool din‡mic.
+- DesprÈs d'aplicar-la, un client amb aquella MAC rep l'adreÁa prevista.
 
-<!-- CAPTURA 5: Afegeix una captura de la reserva i una comprovaci√≥ posterior al servidor/client que relacioni la MAC aa:bb:cc:11:22:33, la IP reservada i hostname impresora-dir. Utilitza nom√©s les dades de laboratori de l'activitat. -->
-> **[CAPTURA 5 ‚Äî Reserva i concessi√≥]** Mostra la reserva configurada i una comprovaci√≥ posterior de la concessi√≥ associada a la MAC i al nom d'host. No exposis dades personals o adreces de xarxes alienes a la pr√†ctica.
+<!-- CAPTURA 5: Afegeix una captura de la reserva i una comprovaciÛ posterior al servidor/client que relacioni la MAC aa:bb:cc:11:22:33, la IP reservada i hostname impresora-dir. Utilitza nomÈs les dades de laboratori de l'activitat. -->
+> **[CAPTURA 5 ó Reserva i concessiÛ]** Mostra la reserva configurada i una comprovaciÛ posterior de la concessiÛ associada a la MAC i al nom d'host. No exposis dades personals o adreces de xarxes alienes a la pr‡ctica.
 
-## Bloc 4. Comprovaci√≥, diagn√≤stic i resoluci√≥ d'incid√®ncies
+## Bloc 4. ComprovaciÛ, diagnÚstic i resoluciÛ d'incidËncies
 
 ### 4.1 Estat i control del servei al servidor
 
-En instal¬∑lacions Ubuntu que utilitzen la unitat `kea-dhcp4-server`:
+En instal∑lacions Ubuntu que utilitzen la unitat `kea-dhcp4-server`:
 
 ```bash
 sudo systemctl status kea-dhcp4-server
@@ -157,13 +157,13 @@ sudo systemctl restart kea-dhcp4-server
 sudo systemctl stop kea-dhcp4-server
 ```
 
-Per iniciar-lo i activar-ne l'arrencada autom√†tica:
+Per iniciar-lo i activar-ne l'arrencada autom‡tica:
 
 ```bash
 sudo systemctl enable --now kea-dhcp4-server
 ```
 
-Si la unitat no existeix, cerca el nom instal¬∑lat al sistema amb `systemctl list-unit-files '*kea*'` i fes servir la unitat correcta.
+Si la unitat no existeix, cerca el nom instal∑lat al sistema amb `systemctl list-unit-files '*kea*'` i fes servir la unitat correcta.
 
 ### 4.2 Logs i cessions
 
@@ -174,29 +174,29 @@ sudo journalctl -u kea-dhcp4-server --since today --no-pager
 sudo journalctl -fu kea-dhcp4-server
 ```
 
-La segona ordre segueix els logs en temps real; acaba-la amb `Ctrl+C`. Kea tamb√© pot tenir un fitxer de log configurat espec√≠ficament, aix√≠ que cal comprovar la configuraci√≥ i no confondre aquest log amb el fitxer de cessions.
+La segona ordre segueix els logs en temps real; acaba-la amb `Ctrl+C`. Kea tambÈ pot tenir un fitxer de log configurat especÌficament, aixÌ que cal comprovar la configuraciÛ i no confondre aquest log amb el fitxer de cessions.
 
-Amb el motor `memfile`, el fitxer de concessions √©s el valor de `lease-database.name`. En l'exemple d'aquesta guia:
+Amb el motor `memfile`, el fitxer de concessions Ès el valor de `lease-database.name`. En l'exemple d'aquesta guia:
 
 ```text
 /var/lib/kea/kea-leases4.csv
 ```
 
-La ruta pot canviar si s'ha configurat un nom diferent. El CSV cont√© dades de concessi√≥; els logs, en canvi, registren esdeveniments i incid√®ncies.
+La ruta pot canviar si s'ha configurat un nom diferent. El CSV contÈ dades de concessiÛ; els logs, en canvi, registren esdeveniments i incidËncies.
 
 <!-- CAPTURA 6: Insereix captures del resultat de systemctl status, de journalctl -u kea-dhcp4-server amb missatges pertinents, i del fitxer CSV configurat a lease-database.name. Distingeix visualment el log del fitxer de leases i oculta dades no relacionades. -->
-> **[CAPTURA 6 ‚Äî Servei, logs i leases]** Afegeix captures reals de `systemctl status`, de `journalctl` amb missatges rellevants i de la consulta del CSV de leases. Evita mostrar registres complets amb informaci√≥ de dispositius no relacionats.
+> **[CAPTURA 6 ó Servei, logs i leases]** Afegeix captures reals de `systemctl status`, de `journalctl` amb missatges rellevants i de la consulta del CSV de leases. Evita mostrar registres complets amb informaciÛ de dispositius no relacionats.
 
 ### 4.3 Proves des d'un client Linux
 
-Primer identifica la interf√≠cie de client:
+Primer identifica la interfÌcie de client:
 
 ```bash
 ip -br link
 ip -br address
 ```
 
-Amb `dhclient`, substitueix `enp0s3` per la interf√≠cie real:
+Amb `dhclient`, substitueix `enp0s3` per la interfÌcie real:
 
 ```bash
 sudo dhclient -r enp0s3
@@ -205,19 +205,19 @@ ip address show dev enp0s3
 ip route
 ```
 
-En un equip gestionat per NetworkManager, es pot renovar la connexi√≥ amb `nmcli`. Consulta primer el nom del perfil:
+En un equip gestionat per NetworkManager, es pot renovar la connexiÛ amb `nmcli`. Consulta primer el nom del perfil:
 
 ```bash
 nmcli connection show
-sudo nmcli connection down "Connexi√≥ cablejada 1"
-sudo nmcli connection up "Connexi√≥ cablejada 1"
+sudo nmcli connection down "ConnexiÛ cablejada 1"
+sudo nmcli connection up "ConnexiÛ cablejada 1"
 ```
 
-Substitueix el nom d'exemple pel perfil real. `ip addr flush` esborra adreces de la interf√≠cie, per√≤ no √©s equivalent a alliberar correctament una concessi√≥ DHCP; √©s preferible fer servir `dhclient -r` o renovar el perfil de NetworkManager.
+Substitueix el nom d'exemple pel perfil real. `ip addr flush` esborra adreces de la interfÌcie, perÚ no Ès equivalent a alliberar correctament una concessiÛ DHCP; Ès preferible fer servir `dhclient -r` o renovar el perfil de NetworkManager.
 
 ### 4.4 Proves des d'un client Windows
 
-Obre el s√≠mbol del sistema i executa:
+Obre el sÌmbol del sistema i executa:
 
 ```text
 ipconfig /release
@@ -225,36 +225,36 @@ ipconfig /renew
 ipconfig /all
 ```
 
-`/release` allibera la configuraci√≥ DHCP actual, `/renew` en sol¬∑licita una de nova i `/all` permet comprovar l'adre√ßa, la m√†scara, el gateway, els DNS i el servidor DHCP.
+`/release` allibera la configuraciÛ DHCP actual, `/renew` en sol∑licita una de nova i `/all` permet comprovar l'adreÁa, la m‡scara, el gateway, els DNS i el servidor DHCP.
 
-<!-- CAPTURA 7: Col¬∑loca una captura Linux amb l'alliberament/renovaci√≥ i comprovaci√≥ ip address/ip route, i una captura Windows amb ipconfig /release, /renew i /all. Mostra el prompt o el terminal real i l'adre√ßa/opcions rebudes. -->
-> **[CAPTURA 7 ‚Äî Renovaci√≥ dels clients]** Inclou captures pr√≤pies de la renovaci√≥ en Linux i Windows i de la comprovaci√≥ de la configuraci√≥ resultant. El prompt ha de ser visible a les ordres de terminal; a Windows, mostra la finestra i el resultat d'`ipconfig /all`.
+<!-- CAPTURA 7: Col∑loca una captura Linux amb l'alliberament/renovaciÛ i comprovaciÛ ip address/ip route, i una captura Windows amb ipconfig /release, /renew i /all. Mostra el prompt o el terminal real i l'adreÁa/opcions rebudes. -->
+> **[CAPTURA 7 ó RenovaciÛ dels clients]** Inclou captures prÚpies de la renovaciÛ en Linux i Windows i de la comprovaciÛ de la configuraciÛ resultant. El prompt ha de ser visible a les ordres de terminal; a Windows, mostra la finestra i el resultat d'`ipconfig /all`.
 
-### 4.5 Captura de tr√†fic amb tcpdump o Wireshark
+### 4.5 Captura de tr‡fic amb tcpdump o Wireshark
 
-Al servidor, inicia una captura a la interf√≠cie de servei:
+Al servidor, inicia una captura a la interfÌcie de servei:
 
 ```bash
 sudo tcpdump -ni eth0 -vvv 'udp port 67 or udp port 68'
 ```
 
-Substitueix `eth0` si el servei escolta a una altra interf√≠cie. Tamb√© pots capturar amb Wireshark i aplicar el filtre DHCP; segons la versi√≥, el protocol pot apar√®ixer com `DHCP` o `BOOTP`. Relaciona els quatre missatges amb el mateix client i no dedueixis broadcast/unicast nom√©s pel nom del missatge: comprova les adreces de destinaci√≥ i el broadcast flag.
+Substitueix `eth0` si el servei escolta a una altra interfÌcie. TambÈ pots capturar amb Wireshark i aplicar el filtre DHCP; segons la versiÛ, el protocol pot aparËixer com `DHCP` o `BOOTP`. Relaciona els quatre missatges amb el mateix client i no dedueixis broadcast/unicast nomÈs pel nom del missatge: comprova les adreces de destinaciÛ i el broadcast flag.
 
-<!-- CAPTURA 8: Insereix una captura real de tcpdump o Wireshark amb paquets DHCP observats al laboratori. Anota el tipus broadcast/unicast a partir de les adreces de destinaci√≥ i, si √©s rellevant, el broadcast flag; no ho dedueixis nom√©s del nom DORA. -->
-> **[CAPTURA 8 ‚Äî Tr√†fic DHCP]** Insereix una captura real de `tcpdump` o Wireshark que mostri els paquets DHCP observats i anota quins s√≥n broadcast i quins unicast en aquesta execuci√≥.
+<!-- CAPTURA 8: Insereix una captura real de tcpdump o Wireshark amb paquets DHCP observats al laboratori. Anota el tipus broadcast/unicast a partir de les adreces de destinaciÛ i, si Ès rellevant, el broadcast flag; no ho dedueixis nomÈs del nom DORA. -->
+> **[CAPTURA 8 ó Tr‡fic DHCP]** Insereix una captura real de `tcpdump` o Wireshark que mostri els paquets DHCP observats i anota quins sÛn broadcast i quins unicast en aquesta execuciÛ.
 
 ## Bloc 5. Mapa conceptual del servei DHCP
 
 El mapa final ha de connectar visualment aquests nodes, sense afegir-ne definicions extenses:
 
 - **Transport:** UDP 67 i 68; broadcast i unicast.
-- **DORA:** Discover ‚Üí Offer ‚Üí Request ‚Üí Acknowledge.
-- **Configuraci√≥ `kea-dhcp4.conf`:** `interfaces-config`, `lease-database`, `valid-lifetime`, `renew-timer`, `subnet4`, `pools`, `option-data` i `reservations`.
-- **Identificaci√≥:** MAC (`hw-address`) i nom d'host (`hostname`).
-- **Gesti√≥:** dimoni `kea-dhcp4-server`, fitxer de concessions `kea-leases4.csv` i logs consultables amb `journalctl`.
-- **Diagn√≤stic:** captura amb `tcpdump`/Wireshark i proves de client amb `ipconfig`/`dhclient`.
+- **DORA:** Discover ? Offer ? Request ? Acknowledge.
+- **ConfiguraciÛ `kea-dhcp4.conf`:** `interfaces-config`, `lease-database`, `valid-lifetime`, `renew-timer`, `subnet4`, `pools`, `option-data` i `reservations`.
+- **IdentificaciÛ:** MAC (`hw-address`) i nom d'host (`hostname`).
+- **GestiÛ:** dimoni `kea-dhcp4-server`, fitxer de concessions `kea-leases4.csv` i logs consultables amb `journalctl`.
+- **DiagnÚstic:** captura amb `tcpdump`/Wireshark i proves de client amb `ipconfig`/`dhclient`.
 
-Una possible estructura de relacions √©s:
+Una possible estructura de relacions Ès:
 
 ```mermaid
 flowchart TD
@@ -281,53 +281,53 @@ flowchart TD
     DHCP --> SVC["kea-dhcp4-server"]
     SVC --> LEASE["kea-leases4.csv"]
     SVC --> LOG["journalctl"]
-    DHCP --> DIAG["Diagn√≤stic"]
+    DHCP --> DIAG["DiagnÚstic"]
     DIAG --> CAP["tcpdump / Wireshark"]
     DIAG --> CLI["ipconfig / dhclient"]
 ```
 
-<!-- CAPTURA 9: Insereix aqu√≠ la imatge final del mapa conceptual (o una captura n√≠tida de l'esquema renderitzat). Ha d'incloure tots els nodes obligatoris i relacions, text llegible a mida PDF i fletxes sense solapaments. -->
-> **[CAPTURA 9 ‚Äî Mapa conceptual final]** Integra al PDF el mapa final en una imatge n√≠tida i llegible. Comprova que tots els termes obligatoris hi apareguin i que les fletxes expressin relacions clares. El diagrama Mermaid anterior √©s una base textual que pots renderitzar i adaptar.
+<!-- CAPTURA 9: Insereix aquÌ la imatge final del mapa conceptual (o una captura nÌtida de l'esquema renderitzat). Ha d'incloure tots els nodes obligatoris i relacions, text llegible a mida PDF i fletxes sense solapaments. -->
+> **[CAPTURA 9 ó Mapa conceptual final]** Integra al PDF el mapa final en una imatge nÌtida i llegible. Comprova que tots els termes obligatoris hi apareguin i que les fletxes expressin relacions clares. El diagrama Mermaid anterior Ès una base textual que pots renderitzar i adaptar.
 
 ### Prompt per generar una imatge del mapa conceptual
 
 ```text
-Crea un mapa conceptual did√†ctic, net i llegible, en catal√†, en format horitzontal A4 (proporci√≥ aproximada 16:9), amb fons blanc i estil vectorial. Tema central: ¬´Servei DHCP (Kea)¬ª. Organitza els conceptes en grups de colors suaus i connecta'ls amb fletxes fines i etiquetes breus de relaci√≥. Inclou EXACTAMENT aquests textos, amb aquesta ortografia i sense inventar-ne d'altres:
+Crea un mapa conceptual did‡ctic, net i llegible, en catal‡, en format horitzontal A4 (proporciÛ aproximada 16:9), amb fons blanc i estil vectorial. Tema central: ´Servei DHCP (Kea)ª. Organitza els conceptes en grups de colors suaus i connecta'ls amb fletxes fines i etiquetes breus de relaciÛ. Inclou EXACTAMENT aquests textos, amb aquesta ortografia i sense inventar-ne d'altres:
 
-1) ¬´Transport¬ª: ¬´UDP 67¬ª, ¬´UDP 68¬ª, ¬´Broadcast¬ª, ¬´Unicast¬ª.
-2) ¬´Cicle DORA¬ª: ¬´Discover¬ª ‚Üí ¬´Offer¬ª ‚Üí ¬´Request¬ª ‚Üí ¬´Acknowledge¬ª.
-3) ¬´kea-dhcp4.conf¬ª: ¬´interfaces-config¬ª, ¬´lease-database¬ª, ¬´valid-lifetime¬ª, ¬´renew-timer¬ª, ¬´subnet4¬ª, ¬´pools¬ª, ¬´option-data¬ª, ¬´reservations¬ª.
-4) ¬´Identificaci√≥¬ª: ¬´hw-address (MAC)¬ª, ¬´hostname¬ª.
-5) ¬´Gesti√≥¬ª: ¬´kea-dhcp4-server¬ª, ¬´kea-leases4.csv¬ª, ¬´journalctl¬ª.
-6) ¬´Diagn√≤stic¬ª: ¬´tcpdump¬ª, ¬´Wireshark¬ª, ¬´ipconfig¬ª, ¬´dhclient¬ª.
+1) ´Transportª: ´UDP 67ª, ´UDP 68ª, ´Broadcastª, ´Unicastª.
+2) ´Cicle DORAª: ´Discoverª ? ´Offerª ? ´Requestª ? ´Acknowledgeª.
+3) ´kea-dhcp4.confª: ´interfaces-configª, ´lease-databaseª, ´valid-lifetimeª, ´renew-timerª, ´subnet4ª, ´poolsª, ´option-dataª, ´reservationsª.
+4) ´IdentificaciÛª: ´hw-address (MAC)ª, ´hostnameª.
+5) ´GestiÛª: ´kea-dhcp4-serverª, ´kea-leases4.csvª, ´journalctlª.
+6) ´DiagnÚsticª: ´tcpdumpª, ´Wiresharkª, ´ipconfigª, ´dhclientª.
 
-Mostra que ¬´reservations¬ª es relaciona amb ¬´hw-address (MAC)¬ª i ¬´hostname¬ª, que ¬´subnet4¬ª cont√© ¬´pools¬ª, ¬´option-data¬ª i ¬´reservations¬ª, i que ¬´kea-dhcp4-server¬ª es relaciona amb els logs ¬´journalctl¬ª i les cessions ¬´kea-leases4.csv¬ª. Connecta tamb√© el servei amb DORA, transport i diagn√≤stic. No incloguis adreces IP, MAC concretes, explicacions en par√†grafs, captures de pantalla ni interf√≠cies de programari. Prioritza l'ortografia exacta i la llegibilitat; deixa espai entre nodes i evita que les fletxes travessin els textos. El resultat ha de ser una infografia original, sense logotips ni marques.
+Mostra que ´reservationsª es relaciona amb ´hw-address (MAC)ª i ´hostnameª, que ´subnet4ª contÈ ´poolsª, ´option-dataª i ´reservationsª, i que ´kea-dhcp4-serverª es relaciona amb els logs ´journalctlª i les cessions ´kea-leases4.csvª. Connecta tambÈ el servei amb DORA, transport i diagnÚstic. No incloguis adreces IP, MAC concretes, explicacions en par‡grafs, captures de pantalla ni interfÌcies de programari. Prioritza l'ortografia exacta i la llegibilitat; deixa espai entre nodes i evita que les fletxes travessin els textos. El resultat ha de ser una infografia original, sense logotips ni marques.
 ```
 
-> **Revisi√≥ manual de la imatge:** els generadors d'imatges poden alterar o deformar textos t√®cnics. Abans d'integrar-la al PDF, comprova tots els noms i, si cal, corregeix les etiquetes manualment o utilitza el diagrama Mermaid per obtenir una versi√≥ precisa.
+> **RevisiÛ manual de la imatge:** els generadors d'imatges poden alterar o deformar textos tËcnics. Abans d'integrar-la al PDF, comprova tots els noms i, si cal, corregeix les etiquetes manualment o utilitza el diagrama Mermaid per obtenir una versiÛ precisa.
 
 ## Requisits de lliurament
 
-1. PDF √∫nic: `M0227_RA1_Nom_Cognom.pdf`.
-2. Lliura tamb√© el Markdown font i l'enlla√ß al repositori GitHub on estigui publicat, amb totes les imatges i recursos consultables.
-3. Redacta les explicacions amb paraules pr√≤pies; aquest document resolt √©s material de suport, no una mem√≤ria personal que es pugui lliurar sense adaptar.
-4. Inclou captures reals de la teva terminal o client, amb el prompt visible quan sigui aplicable. No utilitzis imatges generades per simular evid√®ncies.
+1. PDF ˙nic: `M0227_RA1_Nom_Cognom.pdf`.
+2. Lliura tambÈ el Markdown font i l'enllaÁ al repositori GitHub on estigui publicat, amb totes les imatges i recursos consultables.
+3. Redacta les explicacions amb paraules prÚpies; aquest document resolt Ès material de suport, no una memÚria personal que es pugui lliurar sense adaptar.
+4. Inclou captures reals de la teva terminal o client, amb el prompt visible quan sigui aplicable. No utilitzis imatges generades per simular evidËncies.
 5. Integra el mapa conceptual al mateix PDF.
 
-## R√∫brica d'avaluaci√≥ (10 punts)
+## R˙brica d'avaluaciÛ (10 punts)
 
 Cada criteri es valora en quatre nivells. Es poden assignar valors intermedis quan l'assoliment queda entre dos nivells.
 
-| Criteri | No assolit | B√†sic | Assolit | Excel¬∑lent |
+| Criteri | No assolit | B‡sic | Assolit | Excel∑lent |
 |---|---|---|---|---|
-| **1. Fonaments DHCP, DORA i an√†lisi de paquets (1,5 p.)** | No descriu correctament les fases DORA ni identifica els ports o camps demanats. **0 p.** | Descriu algunes fases o dades, per√≤ hi ha confusions importants sobre ports, broadcast/unicast o opcions DHCP. **0,375 p.** | Identifica correctament la majoria dels missatges, ports i opcions, amb alguna explicaci√≥ incompleta. **0,75 p.** | Explica amb precisi√≥ la funci√≥ de les quatre fases, el tipus de comunicaci√≥ sense relay, els ports, el camp d'identificaci√≥ del client i les opcions DHCP demanades. **1,5 p.** |
-| **2. Configuraci√≥ JSON de Kea DHCP4 (2 p.)** | No presenta una configuraci√≥ o cont√© errors que n'impedeixen l'√∫s. **0 p.** | Configuraci√≥ parcial; falten diversos par√†metres o hi ha errors en la interf√≠cie, subxarxa, pool, temps o opcions. **0,5 p.** | Configuraci√≥ gaireb√© completa i coherent, amb alguna omissi√≥ o error menor. **1 p.** | Presenta una estructura JSON coherent amb `eth0`, `memfile` persistent, temps de cessi√≥ i renovaci√≥, subxarxa, pool i totes les opcions de xarxa requerides. **2 p.** |
-| **3. Reserva est√†tica i validaci√≥ de sintaxi (1 p.)** | No inclou la reserva ni indica com validar la configuraci√≥. **0 p.** | Inclou una reserva incompleta o proposa una comprovaci√≥ insuficient o incorrecta. **0,25 p.** | Reserva i m√®tode de validaci√≥ correctes, per√≤ falta algun valor o detall explicatiu. **0,5 p.** | Inclou correctament `hw-address`, IP i `hostname`, i indica una eina o comanda adequada per validar el fitxer abans d'iniciar el servei. **1 p.** |
-| **4. Comprovaci√≥ i diagn√≤stic del servidor (1 p.)** | No indica com comprovar el servei, consultar els logs ni localitzar les cessions. **0 p.** | Dona algunes comandes o rutes, per√≤ s√≥n incompletes o confuses. **0,25 p.** | Inclou les comprovacions principals amb alguna mancan√ßa menor. **0,5 p.** | Indica com verificar, reiniciar i aturar el servei, consultar els registres i localitzar el fitxer de cessions `memfile`. **1 p.** |
-| **5. Procediments des dels clients Linux i Windows (1 p.)** | No presenta procediments √∫tils per renovar la configuraci√≥ DHCP. **0 p.** | Les comandes d'un dels sistemes s√≥n incompletes o incorrectes. **0,25 p.** | Inclou comandes funcionals per a Linux i Windows, per√≤ amb algun pas o explicaci√≥ absent. **0,5 p.** | Especifica com alliberar i obtenir una adre√ßa nova tant en Linux com en Windows, amb comandes adequades i identificaci√≥ de la interf√≠cie quan calgui. **1 p.** |
-| **6. Mapa conceptual DHCP (1,5 p.)** | No lliura el mapa o no es pot llegir. **0 p.** | El mapa √©s parcial i omet molts conceptes o relacions obligatoris. **0,375 p.** | Inclou la majoria dels conceptes requerits, per√≤ hi ha omissions o relacions poc clares. **0,75 p.** | Presenta un esquema llegible i ben connectat amb tots els conceptes obligatoris: protocols, DORA, configuraci√≥ Kea, identificaci√≥, cessions, servei, logs i diagn√≤stic. **1,5 p.** |
-| **7. Qualitat t√®cnica, evid√®ncies i redacci√≥ pr√≤pia (1 p.)** | Document insuficient, sense evid√®ncies verificables o amb contingut copiat. **0 p.** | Explicacions superficials o captures absents, incompletes o sense prompt identificable. **0,25 p.** | Documentaci√≥ adequada, per√≤ amb algunes explicacions, evid√®ncies o reflexions poc desenvolupades. **0,5 p.** | Document ben estructurat, amb captures pr√≤pies, explicacions t√®cniques, justificaci√≥ de decisions, comprovacions i reflexi√≥ sobre incid√®ncies. **1 p.** |
-| **8. Markdown i publicaci√≥ a GitHub (1 p.)** | No lliura el `.md` ni un enlla√ß funcional al repositori. **0 p.** | Lliura el Markdown o l'enlla√ß, per√≤ el document √©s incomplet, dif√≠cil de consultar o el repositori no permet accedir als recursos. **0,25 p.** | Publica el `.md` i el lliura amb un enlla√ß consultable, amb petites mancances de format, organitzaci√≥ o presentaci√≥. **0,5 p.** | Lliura un Markdown complet, ben estructurat i llegible, amb codi i imatges ben enlla√ßats, i un repositori GitHub accessible amb el PDF i els recursos necessaris. **1 p.** |
+| **1. Fonaments DHCP, DORA i an‡lisi de paquets (1,5 p.)** | No descriu correctament les fases DORA ni identifica els ports o camps demanats. **0 p.** | Descriu algunes fases o dades, perÚ hi ha confusions importants sobre ports, broadcast/unicast o opcions DHCP. **0,375 p.** | Identifica correctament la majoria dels missatges, ports i opcions, amb alguna explicaciÛ incompleta. **0,75 p.** | Explica amb precisiÛ la funciÛ de les quatre fases, el tipus de comunicaciÛ sense relay, els ports, el camp d'identificaciÛ del client i les opcions DHCP demanades. **1,5 p.** |
+| **2. ConfiguraciÛ JSON de Kea DHCP4 (2 p.)** | No presenta una configuraciÛ o contÈ errors que n'impedeixen l'˙s. **0 p.** | ConfiguraciÛ parcial; falten diversos par‡metres o hi ha errors en la interfÌcie, subxarxa, pool, temps o opcions. **0,5 p.** | ConfiguraciÛ gairebÈ completa i coherent, amb alguna omissiÛ o error menor. **1 p.** | Presenta una estructura JSON coherent amb `eth0`, `memfile` persistent, temps de cessiÛ i renovaciÛ, subxarxa, pool i totes les opcions de xarxa requerides. **2 p.** |
+| **3. Reserva est‡tica i validaciÛ de sintaxi (1 p.)** | No inclou la reserva ni indica com validar la configuraciÛ. **0 p.** | Inclou una reserva incompleta o proposa una comprovaciÛ insuficient o incorrecta. **0,25 p.** | Reserva i mËtode de validaciÛ correctes, perÚ falta algun valor o detall explicatiu. **0,5 p.** | Inclou correctament `hw-address`, IP i `hostname`, i indica una eina o comanda adequada per validar el fitxer abans d'iniciar el servei. **1 p.** |
+| **4. ComprovaciÛ i diagnÚstic del servidor (1 p.)** | No indica com comprovar el servei, consultar els logs ni localitzar les cessions. **0 p.** | Dona algunes comandes o rutes, perÚ sÛn incompletes o confuses. **0,25 p.** | Inclou les comprovacions principals amb alguna mancanÁa menor. **0,5 p.** | Indica com verificar, reiniciar i aturar el servei, consultar els registres i localitzar el fitxer de cessions `memfile`. **1 p.** |
+| **5. Procediments des dels clients Linux i Windows (1 p.)** | No presenta procediments ˙tils per renovar la configuraciÛ DHCP. **0 p.** | Les comandes d'un dels sistemes sÛn incompletes o incorrectes. **0,25 p.** | Inclou comandes funcionals per a Linux i Windows, perÚ amb algun pas o explicaciÛ absent. **0,5 p.** | Especifica com alliberar i obtenir una adreÁa nova tant en Linux com en Windows, amb comandes adequades i identificaciÛ de la interfÌcie quan calgui. **1 p.** |
+| **6. Mapa conceptual DHCP (1,5 p.)** | No lliura el mapa o no es pot llegir. **0 p.** | El mapa Ès parcial i omet molts conceptes o relacions obligatoris. **0,375 p.** | Inclou la majoria dels conceptes requerits, perÚ hi ha omissions o relacions poc clares. **0,75 p.** | Presenta un esquema llegible i ben connectat amb tots els conceptes obligatoris: protocols, DORA, configuraciÛ Kea, identificaciÛ, cessions, servei, logs i diagnÚstic. **1,5 p.** |
+| **7. Qualitat tËcnica, evidËncies i redacciÛ prÚpia (1 p.)** | Document insuficient, sense evidËncies verificables o amb contingut copiat. **0 p.** | Explicacions superficials o captures absents, incompletes o sense prompt identificable. **0,25 p.** | DocumentaciÛ adequada, perÚ amb algunes explicacions, evidËncies o reflexions poc desenvolupades. **0,5 p.** | Document ben estructurat, amb captures prÚpies, explicacions tËcniques, justificaciÛ de decisions, comprovacions i reflexiÛ sobre incidËncies. **1 p.** |
+| **8. Markdown i publicaciÛ a GitHub (1 p.)** | No lliura el `.md` ni un enllaÁ funcional al repositori. **0 p.** | Lliura el Markdown o l'enllaÁ, perÚ el document Ès incomplet, difÌcil de consultar o el repositori no permet accedir als recursos. **0,25 p.** | Publica el `.md` i el lliura amb un enllaÁ consultable, amb petites mancances de format, organitzaciÛ o presentaciÛ. **0,5 p.** | Lliura un Markdown complet, ben estructurat i llegible, amb codi i imatges ben enllaÁats, i un repositori GitHub accessible amb el PDF i els recursos necessaris. **1 p.** |
 
 **Total: 10 punts.**
 
@@ -337,6 +337,7 @@ Cada criteri es valora en quatre nivells. Es poden assignar valors intermedis qu
 
 ---
 
-**Navegaci√≥:** [‚Üê Activitat Avaluaci√≥](./03_DHCP_Repas_Unsolved.md) ¬∑ [‚Üë √çndex](../../README.md#pr√†ctiques-i-examen) ¬∑ [Control DHCP ‚Üí](./05_Control_DHCP_Solucionari.md)
+**NavegaciÛ:** [? Activitat AvaluaciÛ](./03_DHCP_Repas_Unsolved.md) ∑ [? Õndex](../../README.md#pr‡ctiques-i-examen) ∑ [Control DHCP ?](./05_Control_DHCP_Solucionari.md)
 
 ---
+

@@ -4,6 +4,17 @@ Aquest repositori recull els materials, guies i pràctiques del mòdul professio
 
 Al llarg del mòdul configurarem i administrarem serveis de xarxa en entorns Linux: preparació de servidors, configuració de xarxa, accés remot, resolució de noms, serveis web, compartició de recursos i altres serveis necessaris en una infraestructura informàtica.
 
+---
+
+## 👥 Docents participants
+
+| Rol | Nom | GitHub |
+|-----|------|--------|
+| **Montador del repositori** | Martí Zamora Merino | [@martizamoramerino](https://github.com/martizamoramerino) |
+| **Copyright original de continguts** | Carlos Alonso García | [@carlesalonso](https://github.com/carlesalonso) |
+
+---
+
 ## 📚 Estructura del repositori
 
 El repositori organitza els continguts per **Resultats d'Aprenentatge (RA)**:
@@ -54,7 +65,7 @@ Resolució de noms i gestió de zones DNS.
 | Portada | Lliçó | Descripció | Temps |
 |---------|-------|-----------|-------|
 | ![Portada](RA02/Imatges/01_ServeisDeNoms/00-portada-dns.png) | **[01 · Serveis de noms: introducció al DNS](RA02/01_ServeisDeNoms.md)** | Guia de DNS des de l'espai de noms i les consultes fins a configuració del client, zones i registres. | 90 min |
-| ![Portada](RA02/Imatges/02_Comandes_DNS/00-comandes-dns-portada.png) | **[02 · Comandes bàsiques de diagnosi DNS](RA02/02_Comandes_DNS_Guia.md)** | Guia d'estudi de `dig`, `nslookup` i `host`, amb exemples i diagnosi. | 45 min |
+| ![Portada](RA02/Imatges/02_Comandes_DNS/00-comandes-dns-portada.png) | **[02 · Comandes bàsiques de diagnosi DNS](RA02/02_Comandes_DNS.md)** | Guia d'estudi de `dig`, `nslookup` i `host`, amb exemples i diagnosi. | 45 min |
 
 ### Pràctiques i Examen
 
@@ -92,7 +103,7 @@ Segueix aquesta ruta d'aprenentatge:
 Segueix aquesta ruta:
 
 1. Estudi teòric: **[RA02/01_ServeisDeNoms.md](RA02/01_ServeisDeNoms.md)**
-2. Referència de comandes: **[RA02/02_Comandes_DNS_Guia.md](RA02/02_Comandes_DNS_Guia.md)**
+2. Referència de comandes: **[RA02/02_Comandes_DNS.md](RA02/02_Comandes_DNS.md)**
 3. Pràctica de consultoria: **[RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md](RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md)**
 4. Control de DNS: **[RA02/Practiques_i_Examen/02_Control_01_DNS_Solucionari.md](RA02/Practiques_i_Examen/02_Control_01_DNS_Solucionari.md)**
 
@@ -144,7 +155,7 @@ Cada document MD segueix aquesta estructura:
 
 **Contingut principal:**
 - [01 · Serveis de Noms DNS](RA02/01_ServeisDeNoms.md)
-- [02 · Comandes DNS](RA02/02_Comandes_DNS_Guia.md)
+- [02 · Comandes DNS](RA02/02_Comandes_DNS.md)
 
 **Pràctiques i Examen:**
 - [Practiques › 01 · Pràctica Consultoria DNS](RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md)

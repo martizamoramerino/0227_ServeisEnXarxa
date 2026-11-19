@@ -1,64 +1,64 @@
-Ôªø![Portada](./Imatges/00-servei-dhcp-portada.png)
+![Portada](./Imatges/04_Teoria_DHCP/00-servei-dhcp-portada.png)
 
 ---
 
 
-**Navegaci√≥:** [‚Üê Rep√†s TCP/IP](./03_Repas_TCP_IP_Guide_Activity.md) ¬∑ [‚Üë √çndex](../README.md#lli√ßons-principals) ¬∑ [Guia de Rep√†s RA01 ‚Üí](./05_RA01_Guia_Repas.md)
-# Introducci√≥ al servei DHCP
+**NavegaciÛ:** [? Rep‡s TCP/IP](./03_Repas_TCP_IP_Guide_Activity.md) ∑ [? Õndex](../README.md#lliÁons-principals) ∑ [Guia de Rep‡s RA01 ?](./05_RA01_Guia_Repas.md)
+# IntroducciÛ al servei DHCP
 
-> **MP 0227 ¬∑ Serveis de xarxa ¬∑ 2n SMX**
+> **MP 0227 ∑ Serveis de xarxa ∑ 2n SMX**
 
-Guia d'estudi, an√†lisi i diagnosi de la primera lli√ß√≥ de DHCP, basada en la presentaci√≥ *AA1 Teoria DHCP* i en la guia docent de la sessi√≥.
+Guia d'estudi, an‡lisi i diagnosi de la primera lliÁÛ de DHCP, basada en la presentaciÛ *AA1 Teoria DHCP* i en la guia docent de la sessiÛ.
 
-Quan un ordinador es connecta a una xarxa necessita una configuraci√≥ coherent per comunicar-se. En una aula amb trenta equips, introduir-la manualment a cada ordinador √©s lent i facilita els errors. **DHCP permet que un client sol¬∑liciti aquesta configuraci√≥ i que un servidor la proporcioni segons les regles definides per l'administrador.**
+Quan un ordinador es connecta a una xarxa necessita una configuraciÛ coherent per comunicar-se. En una aula amb trenta equips, introduir-la manualment a cada ordinador Ès lent i facilita els errors. **DHCP permet que un client sol∑liciti aquesta configuraciÛ i que un servidor la proporcioni segons les regles definides per l'administrador.**
 
-En aquesta guia aprendr√†s qu√® rep el client, com funciona l'intercanvi DHCP, quant dura una concessi√≥ i qu√® pots comprovar quan la configuraci√≥ no √©s l'esperada. Al final aplicar√†s aquestes idees a diversos casos de diagnosi.
+En aquesta guia aprendr‡s quË rep el client, com funciona l'intercanvi DHCP, quant dura una concessiÛ i quË pots comprovar quan la configuraciÛ no Ès l'esperada. Al final aplicar‡s aquestes idees a diversos casos de diagnosi.
 
 > [!IMPORTANT]
-> Les adreces i configuracions dels exemples serveixen per raonar. No les copi√Øs en una xarxa real sense verificar abans la subxarxa, les interf√≠cies, els serveis existents i el disseny acordat.
+> Les adreces i configuracions dels exemples serveixen per raonar. No les copiÔs en una xarxa real sense verificar abans la subxarxa, les interfÌcies, els serveis existents i el disseny acordat.
 
 ## Ruta de treball
 
-| Fase | Apartats | Qu√® aconseguir√†s? |
+| Fase | Apartats | QuË aconseguir‡s? |
 |---|---|---|
-| **[Fase 1. Fonaments del protocol](#fase-1)** | 1‚Äì4 | Entendre qu√® lliura DHCP, com es negocia i com es renova una concessi√≥. |
-| **[Fase 2. Client i disseny del servei](#fase-2)** | 5‚Äì8 | Comprovar un client i dissenyar pools, √†mbits, interf√≠cies i relay. |
-| **[Fase 3. Incid√®ncies i protecci√≥](#fase-3)** | 9 | Distingir fallades, configuracions no autoritzades i mesures de protecci√≥. |
-| **[Fase 4. Aplicaci√≥ i consolidaci√≥](#fase-4)** | 10‚Äì12 | Resoldre casos, contrastar el procediment i autoavaluar-se. |
+| **[Fase 1. Fonaments del protocol](#fase-1)** | 1ñ4 | Entendre quË lliura DHCP, com es negocia i com es renova una concessiÛ. |
+| **[Fase 2. Client i disseny del servei](#fase-2)** | 5ñ8 | Comprovar un client i dissenyar pools, ‡mbits, interfÌcies i relay. |
+| **[Fase 3. IncidËncies i protecciÛ](#fase-3)** | 9 | Distingir fallades, configuracions no autoritzades i mesures de protecciÛ. |
+| **[Fase 4. AplicaciÛ i consolidaciÛ](#fase-4)** | 10ñ12 | Resoldre casos, contrastar el procediment i autoavaluar-se. |
 
 > [!TIP]
 > La primera vegada, segueix els apartats en ordre. Per repassar, llegeix l'**objectiu** i el **resultat esperat** de cada bloc i ves directament al concepte que encara no puguis justificar.
 
-## √çndex
+## Õndex
 
-- **Preparaci√≥:** [Objectius i resultats esperats](#objectius-i-resultats-esperats) ¬∑ [Convencions](#convencions-de-la-guia)
-- **[Fase 1 ‚Äî Fonaments del protocol](#fase-1):** [1. Dades necess√†ries](#1-abans-de-dhcp-qu√®-necessita-un-equip) ¬∑ [2. Qu√® aporta DHCP](#2-qu√®-√©s-dhcp-i-qu√®-aporta) ¬∑ [3. Ports i DORA](#3-ports-i-conversa-entre-client-i-servidor) ¬∑ [4. Concessions](#4-concessions-renovacions-i-altres-missatges)
-- **[Fase 2 ‚Äî Client i disseny del servei](#fase-2):** [5. Comprovar el client](#5-com-comprovar-qu√®-ha-rebut-el-client) ¬∑ [6. Sense resposta](#6-qu√®-passa-si-ning√∫-respon) ¬∑ [7. Preparar el servidor](#7-com-es-prepara-un-servidor-dhcp) ¬∑ [8. DHCP relay](#8-dhcp-relay-clients-i-servidor-en-xarxes-diferents)
-- **[Fase 3 ‚Äî Incid√®ncies i protecci√≥](#fase-3):** [9. Fallades i protecci√≥](#9-qu√®-pot-fallar-i-com-es-protegeix-dhcp)
-- **[Fase 4 ‚Äî Aplicaci√≥ i consolidaci√≥](#fase-4):** [10. Activitats](#10-pr√†ctica-dan√†lisi-i-diagnosi) ¬∑ [11. Solucionari](#11-solucionari-raonat) ¬∑ [12. Autoavaluaci√≥](#12-autoavaluaci√≥-final)
+- **PreparaciÛ:** [Objectius i resultats esperats](#objectius-i-resultats-esperats) ∑ [Convencions](#convencions-de-la-guia)
+- **[Fase 1 ó Fonaments del protocol](#fase-1):** [1. Dades necess‡ries](#1-abans-de-dhcp-quË-necessita-un-equip) ∑ [2. QuË aporta DHCP](#2-quË-Ès-dhcp-i-quË-aporta) ∑ [3. Ports i DORA](#3-ports-i-conversa-entre-client-i-servidor) ∑ [4. Concessions](#4-concessions-renovacions-i-altres-missatges)
+- **[Fase 2 ó Client i disseny del servei](#fase-2):** [5. Comprovar el client](#5-com-comprovar-quË-ha-rebut-el-client) ∑ [6. Sense resposta](#6-quË-passa-si-ning˙-respon) ∑ [7. Preparar el servidor](#7-com-es-prepara-un-servidor-dhcp) ∑ [8. DHCP relay](#8-dhcp-relay-clients-i-servidor-en-xarxes-diferents)
+- **[Fase 3 ó IncidËncies i protecciÛ](#fase-3):** [9. Fallades i protecciÛ](#9-quË-pot-fallar-i-com-es-protegeix-dhcp)
+- **[Fase 4 ó AplicaciÛ i consolidaciÛ](#fase-4):** [10. Activitats](#10-pr‡ctica-dan‡lisi-i-diagnosi) ∑ [11. Solucionari](#11-solucionari-raonat) ∑ [12. AutoavaluaciÛ](#12-autoavaluaciÛ-final)
 - **Consulta i ajuda:** [Fonts i autoria](#fonts-i-autoria)
 
 ---
 
-## Preparaci√≥
+## PreparaciÛ
 
 ### Objectius i resultats esperats
 
-En acabar, haur√†s de poder:
+En acabar, haur‡s de poder:
 
-1. Distingir la configuraci√≥ IP manual de la configuraci√≥ obtinguda per DHCP.
-2. Explicar les funcions del client, el servidor, el pool, la reserva i la concessi√≥.
-3. Reconstruir l'intercanvi **Discover ‚Üí Offer ‚Üí Request ‚Üí ACK**.
-4. Interpretar una renovaci√≥, un alliberament i una adre√ßa IPv4 d'enlla√ß local.
-5. Calcular la capacitat d'un pool i comprovar que les opcions lliurades s√≥n coherents.
-6. Explicar quan cal un *DHCP relay* i per qu√® pot fallar el servei entre subxarxes.
-7. Identificar els s√≠mptomes d'un servidor no autoritzat, d'un pool esgotat i d'una configuraci√≥ de protecci√≥ incorrecta.
+1. Distingir la configuraciÛ IP manual de la configuraciÛ obtinguda per DHCP.
+2. Explicar les funcions del client, el servidor, el pool, la reserva i la concessiÛ.
+3. Reconstruir l'intercanvi **Discover ? Offer ? Request ? ACK**.
+4. Interpretar una renovaciÛ, un alliberament i una adreÁa IPv4 d'enllaÁ local.
+5. Calcular la capacitat d'un pool i comprovar que les opcions lliurades sÛn coherents.
+6. Explicar quan cal un *DHCP relay* i per quË pot fallar el servei entre subxarxes.
+7. Identificar els sÌmptomes d'un servidor no autoritzat, d'un pool esgotat i d'una configuraciÛ de protecciÛ incorrecta.
 
 ### Convencions de la guia
 
-Llegeix els exemples, intenta resoldre les preguntes sense mirar el solucionari i justifica cada conclusi√≥ amb una dada observable. Quan facis una pr√†ctica, anota qu√® esperaves, qu√® has obtingut i quina hip√≤tesi comprovar√†s despr√©s.
+Llegeix els exemples, intenta resoldre les preguntes sense mirar el solucionari i justifica cada conclusiÛ amb una dada observable. Quan facis una pr‡ctica, anota quË esperaves, quË has obtingut i quina hipÚtesi comprovar‡s desprÈs.
 
-Els comentaris HTML que comencen per `IMATGE` o `CAPTURA` indiquen on conv√© incorporar un esquema o una evid√®ncia de la pr√†ctica. Es veuen quan s'edita el Markdown, per√≤ no en la vista de lectura de GitHub. Els noms de fitxer proposats s√≥n orientatius; adapta la ruta a l'estructura del repositori i publica nom√©s les captures que hagis revisat.
+Els comentaris HTML que comencen per `IMATGE` o `CAPTURA` indiquen on convÈ incorporar un esquema o una evidËncia de la pr‡ctica. Es veuen quan s'edita el Markdown, perÚ no en la vista de lectura de GitHub. Els noms de fitxer proposats sÛn orientatius; adapta la ruta a l'estructura del repositori i publica nomÈs les captures que hagis revisat.
 
 ---
 
@@ -66,75 +66,75 @@ Els comentaris HTML que comencen per `IMATGE` o `CAPTURA` indiquen on conv√© inc
 
 ## Fase 1. Fonaments del protocol
 
-Ent√©n les dades, els actors i el cicle d'una concessi√≥.
+EntÈn les dades, els actors i el cicle d'una concessiÛ.
 
-### 1. Abans de DHCP: qu√® necessita un equip?
+### 1. Abans de DHCP: quË necessita un equip?
 
-> **Objectiu:** recordar quines dades necessita una interf√≠cie i separar les funcions de DHCP, DNS i encaminament.
+> **Objectiu:** recordar quines dades necessita una interfÌcie i separar les funcions de DHCP, DNS i encaminament.
 >
-> **Resultat esperat:** expliques la funci√≥ d'IP, prefix, porta d'enlla√ß i DNS i identifiques quines dades pot proporcionar DHCP.
+> **Resultat esperat:** expliques la funciÛ d'IP, prefix, porta d'enllaÁ i DNS i identifiques quines dades pot proporcionar DHCP.
 
-Recuperem quatre dades de la sessi√≥ de TCP/IP:
+Recuperem quatre dades de la sessiÛ de TCP/IP:
 
 | Dada | Pregunta que resol | Exemple dins de l'aula |
 |---|---|---|
-| Adre√ßa IPv4 | Quina adre√ßa t√© aquesta interf√≠cie? | `192.168.50.120` |
-| M√†scara o prefix | Quines adreces considera de la seva subxarxa? | `255.255.255.0` o `/24` |
-| Porta d'enlla√ß | A quin router envia el tr√†nsit destinat a altres xarxes? | `192.168.50.1` |
-| DNS | A quin servei demana l'adre√ßa associada a un nom? | La IP del servidor DNS que utilitza l'aula |
+| AdreÁa IPv4 | Quina adreÁa tÈ aquesta interfÌcie? | `192.168.50.120` |
+| M‡scara o prefix | Quines adreces considera de la seva subxarxa? | `255.255.255.0` o `/24` |
+| Porta d'enllaÁ | A quin router envia el tr‡nsit destinat a altres xarxes? | `192.168.50.1` |
+| DNS | A quin servei demana l'adreÁa associada a un nom? | La IP del servidor DNS que utilitza l'aula |
 
-En aquest exemple, `192.168.50.120/24` pertany a `192.168.50.0/24`. La porta d'enlla√ß `192.168.50.1` √©s del mateix segment. **El servidor DHCP pot comunicar la IP del servidor DNS, per√≤ no √©s, per aquest motiu, qui resol els noms.** Tampoc ha de ser necess√†riament el mateix equip que fa de porta d'enlla√ß.
+En aquest exemple, `192.168.50.120/24` pertany a `192.168.50.0/24`. La porta d'enllaÁ `192.168.50.1` Ès del mateix segment. **El servidor DHCP pot comunicar la IP del servidor DNS, perÚ no Ès, per aquest motiu, qui resol els noms.** Tampoc ha de ser necess‡riament el mateix equip que fa de porta d'enllaÁ.
 
-Una **adre√ßa MAC** identifica una interf√≠cie dins de l'enlla√ß local; una **adre√ßa IP** participa en la comunicaci√≥ i l'encaminament entre xarxes. Una reserva DHCP pot utilitzar la MAC o un identificador de client per recon√®ixer a qui ha de lliurar una adre√ßa determinada.
+Una **adreÁa MAC** identifica una interfÌcie dins de l'enllaÁ local; una **adreÁa IP** participa en la comunicaciÛ i l'encaminament entre xarxes. Una reserva DHCP pot utilitzar la MAC o un identificador de client per reconËixer a qui ha de lliurar una adreÁa determinada.
 
-> **Pregunta de control:** si el m√≤bil mostra que est√† connectat al Wi-Fi, ja saps que t√© una IP, una passarel¬∑la i un DNS correctes? No: estar associat a la xarxa sense fil i disposar d'una configuraci√≥ IP √∫til s√≥n comprovacions diferents.
+> **Pregunta de control:** si el mÚbil mostra que est‡ connectat al Wi-Fi, ja saps que tÈ una IP, una passarel∑la i un DNS correctes? No: estar associat a la xarxa sense fil i disposar d'una configuraciÛ IP ˙til sÛn comprovacions diferents.
 
-<!-- IMATGE 01 ‚Äî PROMPT: Crea un esquema vectorial original d'un client de l'aula amb IP 192.168.50.120/24, porta d'enlla√ß 192.168.50.1, servidor DHCP 192.168.50.2 i servidor DNS representat com a servei diferenciat. Mostra amb fletxes qu√® proporciona DHCP i qu√® fa DNS. Utilitza etiquetes clares en catal√† i no imitis una captura de pantalla. Fitxer suggerit: source/02_Teoria_DHCP/01-dades-de-xarxa-i-dhcp.png -->
-![Qu√® fa el DHCP i DNS?](./Imatges/01-dades-de-xarxa-i-dhcp.png)
+<!-- IMATGE 01 ó PROMPT: Crea un esquema vectorial original d'un client de l'aula amb IP 192.168.50.120/24, porta d'enllaÁ 192.168.50.1, servidor DHCP 192.168.50.2 i servidor DNS representat com a servei diferenciat. Mostra amb fletxes quË proporciona DHCP i quË fa DNS. Utilitza etiquetes clares en catal‡ i no imitis una captura de pantalla. Fitxer suggerit: source/02_Teoria_DHCP/01-dades-de-xarxa-i-dhcp.png -->
+![QuË fa el DHCP i DNS?](./Imatges/04_Teoria_DHCP/01-dades-de-xarxa-i-dhcp.png)
 
-### 2. Qu√® √©s DHCP i qu√® aporta?
+### 2. QuË Ès DHCP i quË aporta?
 
-> **Objectiu:** distingir configuraci√≥ manual, assignaci√≥ din√†mica, reserva i concessi√≥ permanent.
+> **Objectiu:** distingir configuraciÛ manual, assignaciÛ din‡mica, reserva i concessiÛ permanent.
 >
 > **Resultat esperat:** pots indicar on es configura cada modalitat i si el client continua o no utilitzant DHCP.
 
-**DHCP** (*Dynamic Host Configuration Protocol*) √©s un protocol de configuraci√≥ autom√†tica. El **client DHCP** demana dades per a una interf√≠cie i el **servidor DHCP** respon segons els √†mbits, els rangs i les opcions que ha configurat l'administrador. Pot lliurar l'adre√ßa, la m√†scara, la porta d'enlla√ß, els DNS i altres par√†metres.
+**DHCP** (*Dynamic Host Configuration Protocol*) Ès un protocol de configuraciÛ autom‡tica. El **client DHCP** demana dades per a una interfÌcie i el **servidor DHCP** respon segons els ‡mbits, els rangs i les opcions que ha configurat l'administrador. Pot lliurar l'adreÁa, la m‡scara, la porta d'enllaÁ, els DNS i altres par‡metres.
 
-*Client* i *servidor* descriuen **funcions**, no tipus invariables de m√†quina. Per exemple, Ubuntu Server pot actuar com a client DHCP a la interf√≠cie NAT per obtenir acc√©s a Internet. Aix√≤ no vol dir que ja ofereixi el servei DHCP als equips de la xarxa interna.
+*Client* i *servidor* descriuen **funcions**, no tipus invariables de m‡quina. Per exemple, Ubuntu Server pot actuar com a client DHCP a la interfÌcie NAT per obtenir accÈs a Internet. AixÚ no vol dir que ja ofereixi el servei DHCP als equips de la xarxa interna.
 
-#### Configuraci√≥ manual i configuraci√≥ centralitzada
+#### ConfiguraciÛ manual i configuraciÛ centralitzada
 
-| Situaci√≥ | On s'escriu la configuraci√≥? | Qu√® cal tenir present? |
+| SituaciÛ | On s'escriu la configuraciÛ? | QuË cal tenir present? |
 |---|---|---|
-| IP est√†tica configurada al client | A l'ordinador, la impressora o un altre dispositiu | Cal revisar-lo individualment quan canvia una dada. |
-| Assignaci√≥ din√†mica per DHCP | Al servidor; el client demana una adre√ßa disponible | L'adre√ßa es concedeix durant un temps determinat. |
-| Reserva DHCP | Al servidor es vincula una adre√ßa a un client identificat | El client **continua configurat per utilitzar DHCP**. |
-| Assignaci√≥ permanent mitjan√ßant DHCP | Al servidor es preveu una assignaci√≥ sense caducitat | El protocol ho permet, per√≤ √©s menys habitual que una concessi√≥ temporal. |
+| IP est‡tica configurada al client | A l'ordinador, la impressora o un altre dispositiu | Cal revisar-lo individualment quan canvia una dada. |
+| AssignaciÛ din‡mica per DHCP | Al servidor; el client demana una adreÁa disponible | L'adreÁa es concedeix durant un temps determinat. |
+| Reserva DHCP | Al servidor es vincula una adreÁa a un client identificat | El client **continua configurat per utilitzar DHCP**. |
+| AssignaciÛ permanent mitjanÁant DHCP | Al servidor es preveu una assignaciÛ sense caducitat | El protocol ho permet, perÚ Ès menys habitual que una concessiÛ temporal. |
 
-Una reserva √©s √∫til, per exemple, per a una impressora que volem trobar sempre a la mateixa IP sense introduir-la manualment al dispositiu. La presentaci√≥ utilitza l'expressi√≥ ¬´assignaci√≥ est√†tica o manual¬ª dins del servei DHCP: fixa't **on es fa l'assignaci√≥**, perqu√® aix√≤ √©s diferent de configurar una IP manual al client.
+Una reserva Ès ˙til, per exemple, per a una impressora que volem trobar sempre a la mateixa IP sense introduir-la manualment al dispositiu. La presentaciÛ utilitza l'expressiÛ ´assignaciÛ est‡tica o manualª dins del servei DHCP: fixa't **on es fa l'assignaciÛ**, perquË aixÚ Ès diferent de configurar una IP manual al client.
 
-DHCP redueix les tasques repetitives i facilita modificar la configuraci√≥ en un punt central. Tamb√© crea una depend√®ncia del servei: un client nou pot quedar-se sense configuraci√≥ si no obt√© resposta. **Una fallada del servidor no elimina de cop les concessions que els clients encara tenen vigents.** Un error a la configuraci√≥ central, en canvi, es pot distribuir a molts equips quan renovin o obtinguin la concessi√≥.
+DHCP redueix les tasques repetitives i facilita modificar la configuraciÛ en un punt central. TambÈ crea una dependËncia del servei: un client nou pot quedar-se sense configuraciÛ si no obtÈ resposta. **Una fallada del servidor no elimina de cop les concessions que els clients encara tenen vigents.** Un error a la configuraciÛ central, en canvi, es pot distribuir a molts equips quan renovin o obtinguin la concessiÛ.
 
-> **Pensa-hi:** si canvia el DNS de l'escola, qu√® modificaries en un entorn amb trenta ordinadors configurats manualment? I en un entorn amb DHCP? El segon cas √©s m√©s f√†cil de mantenir, per√≤ el canvi arribar√† als clients quan tornin a obtenir o renovar les opcions, no necess√†riament en el mateix instant.
+> **Pensa-hi:** si canvia el DNS de l'escola, quË modificaries en un entorn amb trenta ordinadors configurats manualment? I en un entorn amb DHCP? El segon cas Ès mÈs f‡cil de mantenir, perÚ el canvi arribar‡ als clients quan tornin a obtenir o renovar les opcions, no necess‡riament en el mateix instant.
 
 ### 3. Ports i conversa entre client i servidor
 
-> **Objectiu:** reconstruir l'intercanvi DHCPv4 i relacionar cada sentit de la comunicaci√≥ amb UDP 67 i 68.
+> **Objectiu:** reconstruir l'intercanvi DHCPv4 i relacionar cada sentit de la comunicaciÛ amb UDP 67 i 68.
 >
-> **Resultat esperat:** ordenes DORA, identifiques emissor i receptor i expliques per qu√® una oferta encara no √©s una concessi√≥ confirmada.
+> **Resultat esperat:** ordenes DORA, identifiques emissor i receptor i expliques per quË una oferta encara no Ès una concessiÛ confirmada.
 
 DHCP per a IPv4 utilitza **UDP**. En l'intercanvi directe habitual, el client envia peticions des del port **68** cap al port **67** del servidor; el servidor respon des del port **67** cap al port **68** del client.
 
-| Sentit de la comunicaci√≥ | Port UDP d'origen | Port UDP de destinaci√≥ |
+| Sentit de la comunicaciÛ | Port UDP d'origen | Port UDP de destinaciÛ |
 |---|---:|---:|
-| Client ‚Üí servidor | 68 | 67 |
-| Servidor ‚Üí client | 67 | 68 |
+| Client ? servidor | 68 | 67 |
+| Servidor ? client | 67 | 68 |
 
-Un **port UDP** √©s un identificador de la capa de transport; no √©s el connector f√≠sic d'un switch. Permetre TCP 67 en un tallafoc, per exemple, no equival a permetre el tr√†nsit DHCPv4 que utilitza UDP.
+Un **port UDP** Ès un identificador de la capa de transport; no Ès el connector fÌsic d'un switch. Permetre TCP 67 en un tallafoc, per exemple, no equival a permetre el tr‡nsit DHCPv4 que utilitza UDP.
 
-Quan el client encara no disposa d'una adre√ßa IPv4, pot enviar el primer missatge amb **origen `0.0.0.0`** i fer servir el broadcast local per buscar servidors. El broadcast no travessa ordin√†riament un router cap a altres subxarxes. M√©s endavant veurem com s'at√©n un client si el servidor √©s en una altra xarxa.
+Quan el client encara no disposa d'una adreÁa IPv4, pot enviar el primer missatge amb **origen `0.0.0.0`** i fer servir el broadcast local per buscar servidors. El broadcast no travessa ordin‡riament un router cap a altres subxarxes. MÈs endavant veurem com s'atÈn un client si el servidor Ès en una altra xarxa.
 
-> **Recordatori:** *broadcast* vol dir enviar un missatge a tots els dispositius del segment que el reben; *unicast* vol dir adre√ßar-lo a un dest√≠ concret. No tots els missatges de totes les situacions DHCP s'envien sempre per broadcast.
+> **Recordatori:** *broadcast* vol dir enviar un missatge a tots els dispositius del segment que el reben; *unicast* vol dir adreÁar-lo a un destÌ concret. No tots els missatges de totes les situacions DHCP s'envien sempre per broadcast.
 
 #### L'intercanvi inicial DORA
 
@@ -142,53 +142,53 @@ Per memoritzar l'ordre dels quatre missatges principals, utilitzem **DORA**:
 
 | Pas | Missatge | Emissor | Significat |
 |---:|---|---|---|
-| 1 | `DHCPDISCOVER` | Client | ¬´Hi ha algun servidor que em pugui configurar?¬ª |
-| 2 | `DHCPOFFER` | Servidor | ¬´Et proposo aquesta adre√ßa i aquestes opcions.¬ª |
-| 3 | `DHCPREQUEST` | Client | ¬´Demano aquesta oferta.¬ª |
-| 4 | `DHCPACK` | Servidor | ¬´Confirmo la concessi√≥ i les opcions.¬ª |
+| 1 | `DHCPDISCOVER` | Client | ´Hi ha algun servidor que em pugui configurar?ª |
+| 2 | `DHCPOFFER` | Servidor | ´Et proposo aquesta adreÁa i aquestes opcions.ª |
+| 3 | `DHCPREQUEST` | Client | ´Demano aquesta oferta.ª |
+| 4 | `DHCPACK` | Servidor | ´Confirmo la concessiÛ i les opcions.ª |
 
-Si responen dos servidors, el client pot rebre m√©s d'una oferta. Quan demana una oferta, deixa clar quin servidor ha seleccionat. **Una oferta encara no √©s una concessi√≥ confirmada**: cal interpretar tamb√© el `REQUEST` i l'`ACK`. L'enviament concret d'`OFFER` i `ACK` pot ser per unicast o broadcast segons l'estat del client i l'intercanvi; el diagrama simplificat de les diapositives serveix per entendre l'ordre, no per fixar un √∫nic tipus d'enviament.
+Si responen dos servidors, el client pot rebre mÈs d'una oferta. Quan demana una oferta, deixa clar quin servidor ha seleccionat. **Una oferta encara no Ès una concessiÛ confirmada**: cal interpretar tambÈ el `REQUEST` i l'`ACK`. L'enviament concret d'`OFFER` i `ACK` pot ser per unicast o broadcast segons l'estat del client i l'intercanvi; el diagrama simplificat de les diapositives serveix per entendre l'ordre, no per fixar un ˙nic tipus d'enviament.
 
-<!-- IMATGE 02 ‚Äî PROMPT: Dissenya un diagrama original de seq√º√®ncia DORA amb client, servidor DHCP A i servidor DHCP B. Representa Discover, dues ofertes, Request que selecciona A i ACK d'A; ressalta que l'oferta no √©s encara una concessi√≥ confirmada. No etiquetis tots els Offer i ACK com a broadcast obligatori. Usa fletxes diferenciades i missatges llegibles. Fitxer suggerit: source/02_Teoria_DHCP/02-sequencia-dora.png -->
-![DORA: De la recerca a la concesi√≥](./Imatges/02-sequencia-dora.png)
-<!-- CAPTURA RECOMANADA ‚Äî DORA A WIRESHARK: captura pr√≤pia filtrada amb `dhcp` o `bootp` on apareguin, en ordre, Discover, Offer, Request i ACK. Mostra les columnes origen, destinaci√≥, protocol i informaci√≥; destaca UDP 68‚Üí67 i 67‚Üí68 i anonimitza qualsevol dada no necess√†ria. Fitxer suggerit: source/02_Teoria_DHCP/02b-dora-wireshark.png -->
-![DORA "Captura" de WireShark](./Imatges/02b-dora-wireshark.png)
+<!-- IMATGE 02 ó PROMPT: Dissenya un diagrama original de seq¸Ëncia DORA amb client, servidor DHCP A i servidor DHCP B. Representa Discover, dues ofertes, Request que selecciona A i ACK d'A; ressalta que l'oferta no Ès encara una concessiÛ confirmada. No etiquetis tots els Offer i ACK com a broadcast obligatori. Usa fletxes diferenciades i missatges llegibles. Fitxer suggerit: source/02_Teoria_DHCP/02-sequencia-dora.png -->
+![DORA: De la recerca a la concesiÛ](./Imatges/04_Teoria_DHCP/02-sequencia-dora.png)
+<!-- CAPTURA RECOMANADA ó DORA A WIRESHARK: captura prÚpia filtrada amb `dhcp` o `bootp` on apareguin, en ordre, Discover, Offer, Request i ACK. Mostra les columnes origen, destinaciÛ, protocol i informaciÛ; destaca UDP 68?67 i 67?68 i anonimitza qualsevol dada no necess‡ria. Fitxer suggerit: source/02_Teoria_DHCP/02b-dora-wireshark.png -->
+![DORA "Captura" de WireShark](./Imatges/04_Teoria_DHCP/02b-dora-wireshark.png)
 
-**Exercici breu:** tres companys representen un client i dos servidors. Cada servidor proposa una adre√ßa diferent. Qui pot decidir quina oferta es demana? En quin missatge queda confirmada la concessi√≥?
+**Exercici breu:** tres companys representen un client i dos servidors. Cada servidor proposa una adreÁa diferent. Qui pot decidir quina oferta es demana? En quin missatge queda confirmada la concessiÛ?
 
 ### 4. Concessions, renovacions i altres missatges
 
-> **Objectiu:** interpretar la durada d'una concessi√≥, els instants T1 i T2 i els missatges `RELEASE`, `NAK` i `DECLINE`.
+> **Objectiu:** interpretar la durada d'una concessiÛ, els instants T1 i T2 i els missatges `RELEASE`, `NAK` i `DECLINE`.
 >
-> **Resultat esperat:** calcules els moments de renovaci√≥ i venciment i no confons una fallada temporal del servidor amb una concessi√≥ ja caducada.
+> **Resultat esperat:** calcules els moments de renovaciÛ i venciment i no confons una fallada temporal del servidor amb una concessiÛ ja caducada.
 
-Una **concessi√≥** (*lease*) estableix durant quant temps pot fer servir el client l'adre√ßa assignada. Si ja disposa d'una concessi√≥, intenta renovar-la abans que caduqui. **Renovar no implica haver de canviar d'IP.**
+Una **concessiÛ** (*lease*) estableix durant quant temps pot fer servir el client l'adreÁa assignada. Si ja disposa d'una concessiÛ, intenta renovar-la abans que caduqui. **Renovar no implica haver de canviar d'IP.**
 
-#### Exemple d'una concessi√≥ de vuit hores
+#### Exemple d'una concessiÛ de vuit hores
 
-Suposem que una concessi√≥ comen√ßa a les **09.00** i dura **8 hores**. Si no es renova, acaba a les **17.00**. Els temps T1 i T2 predeterminats es calculen com a percentatges de la durada; poden configurar-se amb altres valors.
+Suposem que una concessiÛ comenÁa a les **09.00** i dura **8 hores**. Si no es renova, acaba a les **17.00**. Els temps T1 i T2 predeterminats es calculen com a percentatges de la durada; poden configurar-se amb altres valors.
 
-| Moment | C√†lcul | Qu√® intenta fer el client? |
+| Moment | C‡lcul | QuË intenta fer el client? |
 |---|---|---|
-| 09.00 | Inici | Utilitza la configuraci√≥ confirmada. |
-| 13.00 | T1 = 50 % de 8 h = 4 h | Intenta renovar amb el servidor que li va concedir l'adre√ßa. |
-| 16.00 | T2 = 87,5 % de 8 h = 7 h | Si no ha pogut renovar, intenta obtenir la renovaci√≥ mitjan√ßant broadcast. |
-| 17.00 | 8 h transcorregudes | Si segueix sense renovar, la concessi√≥ expira i ha de deixar d'utilitzar aquella adre√ßa. |
+| 09.00 | Inici | Utilitza la configuraciÛ confirmada. |
+| 13.00 | T1 = 50 % de 8 h = 4 h | Intenta renovar amb el servidor que li va concedir l'adreÁa. |
+| 16.00 | T2 = 87,5 % de 8 h = 7 h | Si no ha pogut renovar, intenta obtenir la renovaciÛ mitjanÁant broadcast. |
+| 17.00 | 8 h transcorregudes | Si segueix sense renovar, la concessiÛ expira i ha de deixar d'utilitzar aquella adreÁa. |
 
-Si el servidor deixa de respondre a les 10.00, el client d'aquest exemple **no perd autom√†ticament la IP a les 10.00**. Cal mirar si la seva concessi√≥ continua vigent i si es pot renovar abans del venciment.
+Si el servidor deixa de respondre a les 10.00, el client d'aquest exemple **no perd autom‡ticament la IP a les 10.00**. Cal mirar si la seva concessiÛ continua vigent i si es pot renovar abans del venciment.
 
-<!-- IMATGE 03 ‚Äî PROMPT: Crea una l√≠nia temporal d'una concessi√≥ de 8 hores iniciada a les 09.00. Situa T1 a les 13.00, T2 a les 16.00 i el venciment a les 17.00. Distingueix les renovacions fallides d'una concessi√≥ ja caducada. Comprova la coher√®ncia de l'escala i mant√©n els horaris exactes. Fitxer suggerit: source/02_Teoria_DHCP/03-concessio-t1-t2.png -->
-![Concessi√≥ DHCP de 8 hores](./Imatges/03-concessio-t1-t2.png)
+<!-- IMATGE 03 ó PROMPT: Crea una lÌnia temporal d'una concessiÛ de 8 hores iniciada a les 09.00. Situa T1 a les 13.00, T2 a les 16.00 i el venciment a les 17.00. Distingueix les renovacions fallides d'una concessiÛ ja caducada. Comprova la coherËncia de l'escala i mantÈn els horaris exactes. Fitxer suggerit: source/02_Teoria_DHCP/03-concessio-t1-t2.png -->
+![ConcessiÛ DHCP de 8 hores](./Imatges/04_Teoria_DHCP/03-concessio-t1-t2.png)
 
 #### Missatges per a situacions diferents
 
-| Missatge | Qui l'envia? | Per qu√®? |
+| Missatge | Qui l'envia? | Per quË? |
 |---|---|---|
-| `DHCPRELEASE` | Client | Comunica que deixa d'utilitzar la concessi√≥. |
-| `DHCPNAK` | Servidor | Rebutja la petici√≥ d'una adre√ßa que no √©s adequada en aquell context. |
-| `DHCPDECLINE` | Client | Avisa que ha detectat que l'adre√ßa proposada sembla estar en √∫s. |
+| `DHCPRELEASE` | Client | Comunica que deixa d'utilitzar la concessiÛ. |
+| `DHCPNAK` | Servidor | Rebutja la peticiÛ d'una adreÁa que no Ès adequada en aquell context. |
+| `DHCPDECLINE` | Client | Avisa que ha detectat que l'adreÁa proposada sembla estar en ˙s. |
 
-Per exemple, un port√†til es pot connectar en una altra xarxa i intentar recuperar una IP que tenia abans. Un servidor pot respondre amb un `NAK` si aquella petici√≥ no √©s v√†lida per a la nova xarxa. **Un pool sense adreces disponibles no es diagnostica simplement perqu√® aparegui un `NAK`**: en aquest cas, el servidor pot no oferir cap adre√ßa.
+Per exemple, un port‡til es pot connectar en una altra xarxa i intentar recuperar una IP que tenia abans. Un servidor pot respondre amb un `NAK` si aquella peticiÛ no Ès v‡lida per a la nova xarxa. **Un pool sense adreces disponibles no es diagnostica simplement perquË aparegui un `NAK`**: en aquest cas, el servidor pot no oferir cap adreÁa.
 
 ---
 
@@ -198,13 +198,13 @@ Per exemple, un port√†til es pot connectar en una altra xarxa i intentar recuper
 
 Observa el client abans de dissenyar o modificar el servidor.
 
-### 5. Com comprovar qu√® ha rebut el client
+### 5. Com comprovar quË ha rebut el client
 
-> **Objectiu:** consultar la configuraci√≥ efectiva d'un client Windows o Ubuntu a la interf√≠cie correcta.
+> **Objectiu:** consultar la configuraciÛ efectiva d'un client Windows o Ubuntu a la interfÌcie correcta.
 >
-> **Resultat esperat:** localitzes IP, prefix, gateway, DNS, servidor DHCP i vig√®ncia de la concessi√≥, quan l'eina els mostra.
+> **Resultat esperat:** localitzes IP, prefix, gateway, DNS, servidor DHCP i vigËncia de la concessiÛ, quan l'eina els mostra.
 
-Configurar una interf√≠cie perqu√® obtingui una adre√ßa autom√†ticament √©s nom√©s el primer pas. **Despr√©s cal llegir la configuraci√≥ real.** Comprova la interf√≠cie correcta: un ordinador pot tenir alhora Ethernet, Wi-Fi, VPN i adaptadors virtuals.
+Configurar una interfÌcie perquË obtingui una adreÁa autom‡ticament Ès nomÈs el primer pas. **DesprÈs cal llegir la configuraciÛ real.** Comprova la interfÌcie correcta: un ordinador pot tenir alhora Ethernet, Wi-Fi, VPN i adaptadors virtuals.
 
 #### En un client Windows
 
@@ -212,10 +212,10 @@ Configurar una interf√≠cie perqu√® obtingui una adre√ßa autom√†ticament √©s nom√
 ipconfig /all
 ```
 
-Busca almenys l'adre√ßa IPv4, la m√†scara, la passarel¬∑la predeterminada, els DNS, la indicaci√≥ que DHCP est√† habilitat i, quan hi consti, el servidor DHCP i les hores d'inici i venciment de la concessi√≥. Mira totes les dades: es pot tenir la IP autom√†tica i el DNS establert manualment.
+Busca almenys l'adreÁa IPv4, la m‡scara, la passarel∑la predeterminada, els DNS, la indicaciÛ que DHCP est‡ habilitat i, quan hi consti, el servidor DHCP i les hores d'inici i venciment de la concessiÛ. Mira totes les dades: es pot tenir la IP autom‡tica i el DNS establert manualment.
 
-<!-- CAPTURA 04: Sortida pr√≤pia d'ipconfig /all d'un client Windows que hagi obtingut DHCP. Enquadra l'adaptador correcte i destaca IPv4, m√†scara, porta d'enlla√ß, DNS, servidor DHCP i vig√®ncia de la concessi√≥; oculta identificadors i informaci√≥ sensible no necessaris. Fitxer suggerit: source/02_Teoria_DHCP/04-client-windows-ipconfig.png -->
-![DHCP Client Windows](./Imatges/04-client-windows-ipconfig.png)
+<!-- CAPTURA 04: Sortida prÚpia d'ipconfig /all d'un client Windows que hagi obtingut DHCP. Enquadra l'adaptador correcte i destaca IPv4, m‡scara, porta d'enllaÁ, DNS, servidor DHCP i vigËncia de la concessiÛ; oculta identificadors i informaciÛ sensible no necessaris. Fitxer suggerit: source/02_Teoria_DHCP/04-client-windows-ipconfig.png -->
+![DHCP Client Windows](./Imatges/04_Teoria_DHCP/04-client-windows-ipconfig.png)
 
 #### En un client Ubuntu
 
@@ -225,274 +225,274 @@ ip route
 resolvectl status
 ```
 
-`ip -br a` resumeix les adreces de les interf√≠cies; `ip route` mostra per on s'enviar√† el tr√†nsit cap a altres xarxes; `resolvectl status` ajuda a revisar els DNS configurats. Si la xarxa utilitza Netplan, `dhcp4: true` en una interf√≠cie **activa el comportament de client DHCPv4** d'aquella interf√≠cie. No instal¬∑la ni activa un servidor DHCP per als altres equips.
+`ip -br a` resumeix les adreces de les interfÌcies; `ip route` mostra per on s'enviar‡ el tr‡nsit cap a altres xarxes; `resolvectl status` ajuda a revisar els DNS configurats. Si la xarxa utilitza Netplan, `dhcp4: true` en una interfÌcie **activa el comportament de client DHCPv4** d'aquella interfÌcie. No instal∑la ni activa un servidor DHCP per als altres equips.
 
-<!-- CAPTURA 05: Terminal d'un client Ubuntu del laboratori amb les sortides de ip -br a, ip route i resolvectl status. Assenyala la interf√≠cie del laboratori, la IP rebuda, la ruta per defecte si n'hi ha i els DNS efectius. Fitxer suggerit: source/02_Teoria_DHCP/05-client-linux-comprovacions.png -->
+<!-- CAPTURA 05: Terminal d'un client Ubuntu del laboratori amb les sortides de ip -br a, ip route i resolvectl status. Assenyala la interfÌcie del laboratori, la IP rebuda, la ruta per defecte si n'hi ha i els DNS efectius. Fitxer suggerit: source/02_Teoria_DHCP/05-client-linux-comprovacions.png -->
 
-> **No copi√Øs les IP de les captures:** les adreces de l'exemple depenen de com s'hagi configurat la xarxa on fas la pr√†ctica. Justifica les conclusions amb la sortida del teu equip.
+> **No copiÔs les IP de les captures:** les adreces de l'exemple depenen de com s'hagi configurat la xarxa on fas la pr‡ctica. Justifica les conclusions amb la sortida del teu equip.
 
-### 6. Qu√® passa si ning√∫ respon?
+### 6. QuË passa si ning˙ respon?
 
-> **Objectiu:** recon√®ixer l'adre√ßament IPv4 d'enlla√ß local i seguir una diagnosi ordenada quan no arriba cap concessi√≥.
+> **Objectiu:** reconËixer l'adreÁament IPv4 d'enllaÁ local i seguir una diagnosi ordenada quan no arriba cap concessiÛ.
 >
-> **Resultat esperat:** interpretes una adre√ßa `169.254.x.x` com una pista i determines quines comprovacions cal fer abans de modificar la xarxa.
+> **Resultat esperat:** interpretes una adreÁa `169.254.x.x` com una pista i determines quines comprovacions cal fer abans de modificar la xarxa.
 
-El client pot estar configurat en mode autom√†tic i, malgrat aix√≤, no obtenir cap concessi√≥. Segons el sistema i la seva configuraci√≥, pot mostrar una adre√ßa IPv4 d'enlla√ß local dins de **`169.254.0.0/16`**. A Windows, l'autoconfiguraci√≥ IPv4 d'aquest tipus s'anomena habitualment **APIPA**. En el mecanisme definit per al protocol, les adreces seleccionades autom√†ticament van de `169.254.1.0` a `169.254.254.255`.
+El client pot estar configurat en mode autom‡tic i, malgrat aixÚ, no obtenir cap concessiÛ. Segons el sistema i la seva configuraciÛ, pot mostrar una adreÁa IPv4 d'enllaÁ local dins de **`169.254.0.0/16`**. A Windows, l'autoconfiguraciÛ IPv4 d'aquest tipus s'anomena habitualment **APIPA**. En el mecanisme definit per al protocol, les adreces seleccionades autom‡ticament van de `169.254.1.0` a `169.254.254.255`.
 
-Una adre√ßa `169.254.x.x` √©s una **pista**: indica que aquell client no mostra la configuraci√≥ DHCP que esper√†vem. Pot facilitar comunicaci√≥ entre equips del mateix enlla√ß que tinguin adreces compatibles, per√≤ no dona per si sola una sortida normal a Internet. La selecci√≥ de l'adre√ßa incorpora comprovacions amb ARP per evitar duplicats. No assumeixis que tots els sistemes Linux activaran autom√†ticament aquest comportament per a IPv4; dep√®n del gestor de xarxa i de la configuraci√≥.
+Una adreÁa `169.254.x.x` Ès una **pista**: indica que aquell client no mostra la configuraciÛ DHCP que esper‡vem. Pot facilitar comunicaciÛ entre equips del mateix enllaÁ que tinguin adreces compatibles, perÚ no dona per si sola una sortida normal a Internet. La selecciÛ de l'adreÁa incorpora comprovacions amb ARP per evitar duplicats. No assumeixis que tots els sistemes Linux activaran autom‡ticament aquest comportament per a IPv4; depËn del gestor de xarxa i de la configuraciÛ.
 
-<!-- IMATGE 06 ‚Äî PROMPT: Crea una infografia comparant dos clients de la mateixa aula: un ha obtingut 192.168.50.120/24, porta d'enlla√ß i DNS per DHCP; l'altre mostra 169.254.23.8/16 sense la configuraci√≥ esperada. Mostra l'abast local de l'adre√ßa d'enlla√ß local i preguntes de diagnosi, sense afirmar que qualsevol Linux l'assignar√†. Fes servir icones i etiquetes clares, no captures reals. Fitxer suggerit: source/02_Teoria_DHCP/06-dhcp-versus-ip-enllac-local.png -->
-![DHCP Client Ubuntu](./Imatges/05-client-linux-comprovacions.png)
+<!-- IMATGE 06 ó PROMPT: Crea una infografia comparant dos clients de la mateixa aula: un ha obtingut 192.168.50.120/24, porta d'enllaÁ i DNS per DHCP; l'altre mostra 169.254.23.8/16 sense la configuraciÛ esperada. Mostra l'abast local de l'adreÁa d'enllaÁ local i preguntes de diagnosi, sense afirmar que qualsevol Linux l'assignar‡. Fes servir icones i etiquetes clares, no captures reals. Fitxer suggerit: source/02_Teoria_DHCP/06-dhcp-versus-ip-enllac-local.png -->
+![DHCP Client Ubuntu](./Imatges/04_Teoria_DHCP/05-client-linux-comprovacions.png)
 
-**Seq√º√®ncia de diagnosi si esperaves DHCP i no ha funcionat:**
+**Seq¸Ëncia de diagnosi si esperaves DHCP i no ha funcionat:**
 
-1. **Enlla√ß:** la interf√≠cie est√† activa i el cable o adaptador virtual est√† connectat?
-2. **Xarxa correcta:** en una VM, quin mode t√© l'adaptador? Es troba al mateix segment que els clients i el servidor previstos?
-3. **Client:** est√† en mode DHCP a la interf√≠cie adequada? Hi ha alguna configuraci√≥ manual que interfereixi?
-4. **Configuraci√≥ obtinguda:** quina IP, m√†scara, passarel¬∑la i DNS mostra realment?
+1. **EnllaÁ:** la interfÌcie est‡ activa i el cable o adaptador virtual est‡ connectat?
+2. **Xarxa correcta:** en una VM, quin mode tÈ l'adaptador? Es troba al mateix segment que els clients i el servidor previstos?
+3. **Client:** est‡ en mode DHCP a la interfÌcie adequada? Hi ha alguna configuraciÛ manual que interfereixi?
+4. **ConfiguraciÛ obtinguda:** quina IP, m‡scara, passarel∑la i DNS mostra realment?
 5. **Servidor i abast:** hi ha un servidor DHCP accessible i un pool amb adreces disponibles?
-6. **Si hi ha routers entre xarxes:** hi ha *relay* i un √†mbit adequat per al segment del client?
-7. **Evid√®ncies:** anota la hip√≤tesi, la prova i el resultat abans de modificar res m√©s.
+6. **Si hi ha routers entre xarxes:** hi ha *relay* i un ‡mbit adequat per al segment del client?
+7. **EvidËncies:** anota la hipÚtesi, la prova i el resultat abans de modificar res mÈs.
 
-En **NAT**, VirtualBox pot proporcionar DHCP a la xarxa virtual. En **mode pont**, la VM dep√®n del que ofereixi la xarxa f√≠sica. En una **xarxa interna**, cal un servidor DHCP accessible si vols assignaci√≥ autom√†tica. Passar de NAT a pont **no implica sempre** perdre DHCP: dep√®n de la xarxa de destinaci√≥.
+En **NAT**, VirtualBox pot proporcionar DHCP a la xarxa virtual. En **mode pont**, la VM depËn del que ofereixi la xarxa fÌsica. En una **xarxa interna**, cal un servidor DHCP accessible si vols assignaciÛ autom‡tica. Passar de NAT a pont **no implica sempre** perdre DHCP: depËn de la xarxa de destinaciÛ.
 
-> **Pregunta de control:** si esperaves `192.168.50.x` i observes `169.254.23.8`, qu√® comprovaries abans de reinstal¬∑lar el sistema? El mode i l'estat de l'adaptador, la configuraci√≥ del client, la pres√®ncia del servidor i el recorregut de la petici√≥.
+> **Pregunta de control:** si esperaves `192.168.50.x` i observes `169.254.23.8`, quË comprovaries abans de reinstal∑lar el sistema? El mode i l'estat de l'adaptador, la configuraciÛ del client, la presËncia del servidor i el recorregut de la peticiÛ.
 
 ### 7. Com es prepara un servidor DHCP?
 
-> **Objectiu:** definir una subxarxa, un pool, les opcions, la durada i les interf√≠cies que atendr√† el servei.
+> **Objectiu:** definir una subxarxa, un pool, les opcions, la durada i les interfÌcies que atendr‡ el servei.
 >
 > **Resultat esperat:** calcules la capacitat real del pool i no la confons amb la capacitat total de la subxarxa.
 
-Un servei DHCP pot funcionar en un router, en alguns switches amb aquesta funci√≥ o en un servidor Windows o Linux. **La funci√≥ del dispositiu importa m√©s que el seu nom:** instal¬∑lar Ubuntu Server no significa que ja s'hagi configurat DHCP; oferir DHCP tampoc converteix autom√†ticament aquell equip en el router de la xarxa.
+Un servei DHCP pot funcionar en un router, en alguns switches amb aquesta funciÛ o en un servidor Windows o Linux. **La funciÛ del dispositiu importa mÈs que el seu nom:** instal∑lar Ubuntu Server no significa que ja s'hagi configurat DHCP; oferir DHCP tampoc converteix autom‡ticament aquell equip en el router de la xarxa.
 
 #### Subxarxa, pool i opcions
 
 Suposem aquesta proposta per a l'aula:
 
-| Element | Valor d'exemple | Per a qu√® serveix? |
+| Element | Valor d'exemple | Per a quË serveix? |
 |---|---|---|
-| Subxarxa | `192.168.50.0/24` | Defineix la xarxa de qu√® parlem. |
-| Porta d'enlla√ß | `192.168.50.1` | Destinaci√≥ dels clients per anar a altres xarxes, si el router hi dona acc√©s. |
+| Subxarxa | `192.168.50.0/24` | Defineix la xarxa de quË parlem. |
+| Porta d'enllaÁ | `192.168.50.1` | DestinaciÛ dels clients per anar a altres xarxes, si el router hi dona accÈs. |
 | Servidor DHCP | `192.168.50.2` | Equip que ofereix el servei DHCP a la xarxa de l'aula. |
-| Pool | `192.168.50.100`‚Äì`192.168.50.149` | Adreces que el servidor pot distribuir din√†micament. |
-| Temps de concessi√≥ | 8 hores | Durada prevista de cada assignaci√≥. |
-| DNS | L'adre√ßa del servei DNS real de l'entorn | Resoluci√≥ de noms segons la xarxa configurada. |
+| Pool | `192.168.50.100`ñ`192.168.50.149` | Adreces que el servidor pot distribuir din‡micament. |
+| Temps de concessiÛ | 8 hores | Durada prevista de cada assignaciÛ. |
+| DNS | L'adreÁa del servei DNS real de l'entorn | ResoluciÛ de noms segons la xarxa configurada. |
 
-La **subxarxa** `/24` cont√© 256 adreces; en l'√∫s IPv4 convencional de l'exercici, hi ha 254 adreces de host possibles. Aix√≤ **no vol dir que el pool tingui 254 adreces**. El pool proposat cont√©:
+La **subxarxa** `/24` contÈ 256 adreces; en l'˙s IPv4 convencional de l'exercici, hi ha 254 adreces de host possibles. AixÚ **no vol dir que el pool tingui 254 adreces**. El pool proposat contÈ:
 
 ```text
-149 ‚àí 100 + 1 = 50 adreces
+149 - 100 + 1 = 50 adreces
 ```
 
-El `+1` inclou el primer i l'√∫ltim valor. No restem dues adreces m√©s al resultat: `.100` i `.149` s√≥n adreces de host v√†lides; l'adre√ßa de xarxa `.0` i el broadcast `.255` ja s√≥n fora del pool. Les adreces de la passarel¬∑la i del servidor DHCP tamb√© s√≥n fora del rang i no es repartiran com a adreces din√†miques d'aquest pool.
+El `+1` inclou el primer i l'˙ltim valor. No restem dues adreces mÈs al resultat: `.100` i `.149` sÛn adreces de host v‡lides; l'adreÁa de xarxa `.0` i el broadcast `.255` ja sÛn fora del pool. Les adreces de la passarel∑la i del servidor DHCP tambÈ sÛn fora del rang i no es repartiran com a adreces din‡miques d'aquest pool.
 
-<!-- IMATGE 07 ‚Äî PROMPT: Dibuixa una barra de la subxarxa 192.168.50.0/24 amb xarxa .0, passarel¬∑la .1, servidor DHCP .2, pool .100‚Äì.149 de 50 adreces i broadcast .255. Distingeix clarament subxarxa, hosts possibles i rang repartible. Alinea les etiquetes i comprova tots els l√≠mits num√®rics. Fitxer suggerit: source/02_Teoria_DHCP/07-subxarxa-i-pool-dhcp.png -->
-![Subxarxa i Pool](./Imatges/07-subxarxa-i-pool-dhcp.png)
+<!-- IMATGE 07 ó PROMPT: Dibuixa una barra de la subxarxa 192.168.50.0/24 amb xarxa .0, passarel∑la .1, servidor DHCP .2, pool .100ñ.149 de 50 adreces i broadcast .255. Distingeix clarament subxarxa, hosts possibles i rang repartible. Alinea les etiquetes i comprova tots els lÌmits numËrics. Fitxer suggerit: source/02_Teoria_DHCP/07-subxarxa-i-pool-dhcp.png -->
+![Subxarxa i Pool](./Imatges/04_Teoria_DHCP/07-subxarxa-i-pool-dhcp.png)
 
-#### Llegir una configuraci√≥ sense confondre capacitats
+#### Llegir una configuraciÛ sense confondre capacitats
 
-En la captura de Windows Server de la presentaci√≥, el rang va de **`192.168.2.120` a `192.168.2.175`** amb m√†scara `/24` i passarel¬∑la `192.168.2.1`. Hi ha tres quantitats diferents:
+En la captura de Windows Server de la presentaciÛ, el rang va de **`192.168.2.120` a `192.168.2.175`** amb m‡scara `/24` i passarel∑la `192.168.2.1`. Hi ha tres quantitats diferents:
 
-| Qu√® estem comptant? | C√†lcul | Resultat |
+| QuË estem comptant? | C‡lcul | Resultat |
 |---|---:|---:|
 | Adreces totals de la subxarxa `/24` | `2^8` | 256 |
-| Hosts assignables habituals de la subxarxa | `256 ‚àí 2` | 254 |
-| Adreces de l'interval `.120`‚Äì`.175` | `175 ‚àí 120 + 1` | 56 |
+| Hosts assignables habituals de la subxarxa | `256 - 2` | 254 |
+| Adreces de l'interval `.120`ñ`.175` | `175 - 120 + 1` | 56 |
 
-Si 60 clients nous necessiten alhora una adre√ßa **nom√©s d'aquest pool** i no se n'allibera cap, en falten quatre. Consulta tamb√© si hi ha exclusions, reserves o concessions vigents abans de donar per fet que totes les 56 adreces estan lliures.
+Si 60 clients nous necessiten alhora una adreÁa **nomÈs d'aquest pool** i no se n'allibera cap, en falten quatre. Consulta tambÈ si hi ha exclusions, reserves o concessions vigents abans de donar per fet que totes les 56 adreces estan lliures.
 
-Les dues captures de routers de la presentaci√≥ mostren **configuracions diferents**. Si una comen√ßa en `.100` i permet 50 clients, l'√∫ltima adre√ßa del rang ser√† `.149`. Si una altra va de `.100` a `.199`, cont√© 100 adreces. Una concessi√≥ de `10080` **minuts** equival a `10080 √∑ 60 √∑ 24 = 7 dies`. Mira sempre la unitat que utilitza cada interf√≠cie.
+Les dues captures de routers de la presentaciÛ mostren **configuracions diferents**. Si una comenÁa en `.100` i permet 50 clients, l'˙ltima adreÁa del rang ser‡ `.149`. Si una altra va de `.100` a `.199`, contÈ 100 adreces. Una concessiÛ de `10080` **minuts** equival a `10080 ˜ 60 ˜ 24 = 7 dies`. Mira sempre la unitat que utilitza cada interfÌcie.
 
-<!-- CAPTURA 08: Reproducci√≥ pr√≤pia d'una configuraci√≥ de pool DHCP d'un router o servidor del laboratori. Ressalta inici, final, m√†scara, porta d'enlla√ß, DNS i unitat de la concessi√≥; acompanya-la del c√†lcul de capacitat. No cal copiar captures de la presentaci√≥. Fitxer suggerit: source/02_Teoria_DHCP/08-lectura-configuracio-pool.png -->
-![Lectura Configuraci√≥](./Imatges/08-lectura-configuracio-pool.png)
+<!-- CAPTURA 08: ReproducciÛ prÚpia d'una configuraciÛ de pool DHCP d'un router o servidor del laboratori. Ressalta inici, final, m‡scara, porta d'enllaÁ, DNS i unitat de la concessiÛ; acompanya-la del c‡lcul de capacitat. No cal copiar captures de la presentaciÛ. Fitxer suggerit: source/02_Teoria_DHCP/08-lectura-configuracio-pool.png -->
+![Lectura ConfiguraciÛ](./Imatges/04_Teoria_DHCP/08-lectura-configuracio-pool.png)
 
-#### √Ämbits i interf√≠cies
+#### ¿mbits i interfÌcies
 
-Un servidor pot administrar diverses subxarxes, sempre que conegui l'**√†mbit** que correspon als clients de cadascuna. En una VM amb interf√≠cie NAT i interf√≠cie interna, tamb√© cal escollir **per quina xarxa oferir√† el servei**. En el laboratori de l'exemple, els clients s√≥n a la xarxa interna: cal evitar oferir el DHCP de pr√†ctiques per una interf√≠cie diferent de la prevista.
+Un servidor pot administrar diverses subxarxes, sempre que conegui l'**‡mbit** que correspon als clients de cadascuna. En una VM amb interfÌcie NAT i interfÌcie interna, tambÈ cal escollir **per quina xarxa oferir‡ el servei**. En el laboratori de l'exemple, els clients sÛn a la xarxa interna: cal evitar oferir el DHCP de pr‡ctiques per una interfÌcie diferent de la prevista.
 
-> **Recorda:** un √†mbit descriu la configuraci√≥ d'una subxarxa; un pool delimita les adreces que el servidor pot repartir dins d'aquell √†mbit. Les reserves i les opcions, com porta d'enlla√ß i DNS, completen el disseny.
+> **Recorda:** un ‡mbit descriu la configuraciÛ d'una subxarxa; un pool delimita les adreces que el servidor pot repartir dins d'aquell ‡mbit. Les reserves i les opcions, com porta d'enllaÁ i DNS, completen el disseny.
 
 ### 8. DHCP relay: clients i servidor en xarxes diferents
 
-> **Objectiu:** entendre per qu√® el broadcast inicial no arriba directament a una altra subxarxa i qu√® aporta un relay.
+> **Objectiu:** entendre per quË el broadcast inicial no arriba directament a una altra subxarxa i quË aporta un relay.
 >
-> **Resultat esperat:** identifiques el relay, l'√†mbit i el recorregut de retorn que cal comprovar quan falla una xarxa remota.
+> **Resultat esperat:** identifiques el relay, l'‡mbit i el recorregut de retorn que cal comprovar quan falla una xarxa remota.
 
-El `DHCPDISCOVER` inicial pot sortir per **broadcast local**, que un router no reenvia normalment a una altra subxarxa. Si el servidor DHCP √©s en una xarxa diferent, un **agent *DHCP relay*** rep la petici√≥ dels clients i la tramet al servidor. El servidor pot utilitzar la informaci√≥ sobre la xarxa d'origen, com ara el camp `giaddr`, per escollir l'√†mbit adequat i enviar la resposta pel cam√≠ corresponent.
+El `DHCPDISCOVER` inicial pot sortir per **broadcast local**, que un router no reenvia normalment a una altra subxarxa. Si el servidor DHCP Ès en una xarxa diferent, un **agent *DHCP relay*** rep la peticiÛ dels clients i la tramet al servidor. El servidor pot utilitzar la informaciÛ sobre la xarxa d'origen, com ara el camp `giaddr`, per escollir l'‡mbit adequat i enviar la resposta pel camÌ corresponent.
 
-**Exemple:** una aula √©s a `192.168.10.0/24` i una altra a `192.168.20.0/24`. Poden utilitzar un servidor DHCP central, sempre que el relay i els √†mbits de totes dues xarxes estiguin ben configurats. **El relay no tria lliurement l'adre√ßa que correspon a cada client:** trasllada la petici√≥ i aporta la informaci√≥ necess√†ria perqu√® el servidor prengui la decisi√≥.
+**Exemple:** una aula Ès a `192.168.10.0/24` i una altra a `192.168.20.0/24`. Poden utilitzar un servidor DHCP central, sempre que el relay i els ‡mbits de totes dues xarxes estiguin ben configurats. **El relay no tria lliurement l'adreÁa que correspon a cada client:** trasllada la peticiÛ i aporta la informaciÛ necess‡ria perquË el servidor prengui la decisiÛ.
 
-<!-- IMATGE 09 ‚Äî PROMPT: Crea un diagrama original amb dues subxarxes, 192.168.10.0/24 i 192.168.20.0/24, un router que actua com a DHCP relay i un servidor central. Mostra el broadcast local del client fins al relay, la petici√≥ que el relay envia al servidor i l'√†mbit escollit per a la xarxa d'origen. Diferencia visualment els segments i etiqueta les fletxes en catal√†. Fitxer suggerit: source/02_Teoria_DHCP/09-dhcp-relay-dues-subxarxes.png -->
-![DHCP Relay Entre Xarxes](./Imatges/09-dhcp-relay-dues-subxarxes.png)
+<!-- IMATGE 09 ó PROMPT: Crea un diagrama original amb dues subxarxes, 192.168.10.0/24 i 192.168.20.0/24, un router que actua com a DHCP relay i un servidor central. Mostra el broadcast local del client fins al relay, la peticiÛ que el relay envia al servidor i l'‡mbit escollit per a la xarxa d'origen. Diferencia visualment els segments i etiqueta les fletxes en catal‡. Fitxer suggerit: source/02_Teoria_DHCP/09-dhcp-relay-dues-subxarxes.png -->
+![DHCP Relay Entre Xarxes](./Imatges/04_Teoria_DHCP/09-dhcp-relay-dues-subxarxes.png)
 
-Quan un client d'una altra subxarxa no rep configuraci√≥, investiga **on s'atura l'intercanvi**: el relay escolta la xarxa correcta? Pot arribar al servidor? El servidor t√© un √†mbit per a la xarxa del client? La resposta pot tornar? Aquesta comprovaci√≥ √©s m√©s √∫til que canviar opcions a l'atzar.
+Quan un client d'una altra subxarxa no rep configuraciÛ, investiga **on s'atura l'intercanvi**: el relay escolta la xarxa correcta? Pot arribar al servidor? El servidor tÈ un ‡mbit per a la xarxa del client? La resposta pot tornar? Aquesta comprovaciÛ Ès mÈs ˙til que canviar opcions a l'atzar.
 
 ---
 
 <a id="fase-3"></a>
 
-## Fase 3. Incid√®ncies i protecci√≥
+## Fase 3. IncidËncies i protecciÛ
 
-Diferencia indisponibilitat, configuraci√≥ incorrecta i activitat no autoritzada.
+Diferencia indisponibilitat, configuraciÛ incorrecta i activitat no autoritzada.
 
-### 9. Qu√® pot fallar i com es protegeix DHCP?
+### 9. QuË pot fallar i com es protegeix DHCP?
 
-> **Objectiu:** distingir un pool esgotat, *starvation*, un servidor no autoritzat i una confirmaci√≥ falsa, i entendre DHCP snooping.
+> **Objectiu:** distingir un pool esgotat, *starvation*, un servidor no autoritzat i una confirmaciÛ falsa, i entendre DHCP snooping.
 >
-> **Resultat esperat:** relaciones cada s√≠mptoma amb les dades que cal observar i situes correctament els ports de confian√ßa.
+> **Resultat esperat:** relaciones cada sÌmptoma amb les dades que cal observar i situes correctament els ports de confianÁa.
 
-DHCP pressuposa que els clients rebran una configuraci√≥ √∫til d'un servidor adequat. Una fallada de disponibilitat i una configuraci√≥ manipulada provoquen problemes diferents:
+DHCP pressuposa que els clients rebran una configuraciÛ ˙til d'un servidor adequat. Una fallada de disponibilitat i una configuraciÛ manipulada provoquen problemes diferents:
 
-| Situaci√≥ | Qu√® passa? | Quines dades observaries? |
+| SituaciÛ | QuË passa? | Quines dades observaries? |
 |---|---|---|
 | Pool esgotat | No hi ha prou adreces noves per als clients que les demanen. | Capacitat del pool, adreces lliures, concessions actives i venciments. |
-| *DHCP starvation* | Moltes peticions que semblen de clients diferents intenten ocupar les adreces del pool. | Peticions an√≤males i ocupaci√≥ sobtada; l'esgotament **per si sol** no demostra un atac. |
-| Servidor DHCP no autoritzat (*rogue*) | Un dispositiu distribueix par√†metres inesperats, per error o intencionadament. | Servidor que ha concedit la IP, passarel¬∑la i DNS rebuts per diversos clients. |
-| Intent de falsa confirmaci√≥ (*ACK injection*) | S'intenta introduir una resposta manipulada dins d'un intercanvi. | Coher√®ncia dels missatges, del servidor i de la transacci√≥. |
+| *DHCP starvation* | Moltes peticions que semblen de clients diferents intenten ocupar les adreces del pool. | Peticions anÚmales i ocupaciÛ sobtada; l'esgotament **per si sol** no demostra un atac. |
+| Servidor DHCP no autoritzat (*rogue*) | Un dispositiu distribueix par‡metres inesperats, per error o intencionadament. | Servidor que ha concedit la IP, passarel∑la i DNS rebuts per diversos clients. |
+| Intent de falsa confirmaciÛ (*ACK injection*) | S'intenta introduir una resposta manipulada dins d'un intercanvi. | CoherËncia dels missatges, del servidor i de la transacciÛ. |
 
-Per exemple, un router connectat per error amb DHCP activat podria repartir una passarel¬∑la o un DNS incorrectes. Que dos ordinadors de la mateixa aula rebin **servidors DHCP diferents** √©s una dada que cal investigar; compara tamb√© IP, m√†scara, passarel¬∑la i DNS. Una configuraci√≥ de DNS o passarel¬∑la incorrecta pot impedir la comunicaci√≥ o dirigir-la on no correspon, per√≤ no implica autom√†ticament que es pugui llegir tot el tr√†nsit xifrat.
+Per exemple, un router connectat per error amb DHCP activat podria repartir una passarel∑la o un DNS incorrectes. Que dos ordinadors de la mateixa aula rebin **servidors DHCP diferents** Ès una dada que cal investigar; compara tambÈ IP, m‡scara, passarel∑la i DNS. Una configuraciÛ de DNS o passarel∑la incorrecta pot impedir la comunicaciÛ o dirigir-la on no correspon, perÚ no implica autom‡ticament que es pugui llegir tot el tr‡nsit xifrat.
 
-L'expressi√≥ ¬´guanya el primer ACK¬ª simplifica massa el cas d'una confirmaci√≥ falsa. **El client no ha d'acceptar qualsevol `ACK` nom√©s perqu√® arriba abans:** la resposta ha de correspondre a l'estat i a la transacci√≥ que est√† duent a terme.
+L'expressiÛ ´guanya el primer ACKª simplifica massa el cas d'una confirmaciÛ falsa. **El client no ha d'acceptar qualsevol `ACK` nomÈs perquË arriba abans:** la resposta ha de correspondre a l'estat i a la transacciÛ que est‡ duent a terme.
 
 #### DHCP snooping
 
-En switches que disposen d'aquesta funci√≥, **DHCP snooping** distingeix entre ports **de confian√ßa**, pels quals poden arribar respostes del servidor leg√≠tim, i ports **no fiables**, on connecten habitualment els clients. Aix√≠ es poden filtrar missatges que intenten fer de servidor des d'un port de client. Alguns equips tamb√© permeten limitar la taxa de missatges per reduir l'ab√∫s de peticions.
+En switches que disposen d'aquesta funciÛ, **DHCP snooping** distingeix entre ports **de confianÁa**, pels quals poden arribar respostes del servidor legÌtim, i ports **no fiables**, on connecten habitualment els clients. AixÌ es poden filtrar missatges que intenten fer de servidor des d'un port de client. Alguns equips tambÈ permeten limitar la taxa de missatges per reduir l'ab˙s de peticions.
 
-Aqu√≠ *port* significa **port f√≠sic o l√≤gic del switch**, diferent dels ports **UDP 67 i 68**. Les peticions leg√≠times dels clients han de poder entrar pels ports no fiables. Si marques com a no fiable el cam√≠ pel qual arriba el servidor leg√≠tim, pots bloquejar-ne les respostes; si declares de confian√ßa ports de clients sense criteri, debilites la protecci√≥. Les ubicacions correctes depenen de la topologia real.
+AquÌ *port* significa **port fÌsic o lÚgic del switch**, diferent dels ports **UDP 67 i 68**. Les peticions legÌtimes dels clients han de poder entrar pels ports no fiables. Si marques com a no fiable el camÌ pel qual arriba el servidor legÌtim, pots bloquejar-ne les respostes; si declares de confianÁa ports de clients sense criteri, debilites la protecciÛ. Les ubicacions correctes depenen de la topologia real.
 
-<!-- IMATGE 10 ‚Äî PROMPT: Dissenya un esquema original d'un switch amb clients en ports no fiables, servidor DHCP leg√≠tim darrere d'un port de confian√ßa i servidor no autoritzat en un port de client. Dibuixa Discover perm√®s des del client, Offer leg√≠tim acceptat i Offer del servidor no autoritzat filtrat; distingeix ports del switch i ports UDP. Usa llegenda clara i no representis una captura d'una interf√≠cie real. Fitxer suggerit: source/02_Teoria_DHCP/10-dhcp-snooping-ports.png -->
-![DHCP Snooping Ports](./Imatges/10-dhcp-snooping-ports.png)
+<!-- IMATGE 10 ó PROMPT: Dissenya un esquema original d'un switch amb clients en ports no fiables, servidor DHCP legÌtim darrere d'un port de confianÁa i servidor no autoritzat en un port de client. Dibuixa Discover permËs des del client, Offer legÌtim acceptat i Offer del servidor no autoritzat filtrat; distingeix ports del switch i ports UDP. Usa llegenda clara i no representis una captura d'una interfÌcie real. Fitxer suggerit: source/02_Teoria_DHCP/10-dhcp-snooping-ports.png -->
+![DHCP Snooping Ports](./Imatges/04_Teoria_DHCP/10-dhcp-snooping-ports.png)
 
-**Monitoritzar** el tr√†nsit ajuda a detectar un problema; **filtrar-lo** al switch √©s una mesura diferent. En una incid√®ncia cal identificar el servidor real que ha respost, revisar les concessions i comprovar que el cam√≠ cap al servidor leg√≠tim continua operatiu.
+**Monitoritzar** el tr‡nsit ajuda a detectar un problema; **filtrar-lo** al switch Ès una mesura diferent. En una incidËncia cal identificar el servidor real que ha respost, revisar les concessions i comprovar que el camÌ cap al servidor legÌtim continua operatiu.
 
 ---
 
 <a id="fase-4"></a>
 
-## Fase 4. Aplicaci√≥ i consolidaci√≥
+## Fase 4. AplicaciÛ i consolidaciÛ
 
-Resol els casos, documenta el criteri i consulta despr√©s el solucionari.
+Resol els casos, documenta el criteri i consulta desprÈs el solucionari.
 
-### 10. Pr√†ctica d'an√†lisi i diagnosi
+### 10. Pr‡ctica d'an‡lisi i diagnosi
 
-> **Objectiu:** aplicar els conceptes a nou situacions de configuraci√≥, c√†lcul i diagnosi.
+> **Objectiu:** aplicar els conceptes a nou situacions de configuraciÛ, c‡lcul i diagnosi.
 >
-> **Resultat esperat:** cada resposta inclou la dada observada, el criteri utilitzat i una conclusi√≥ verificable.
+> **Resultat esperat:** cada resposta inclou la dada observada, el criteri utilitzat i una conclusiÛ verificable.
 
-Respon amb una justificaci√≥. Si fas les comprovacions en un equip real o en una VM, conserva una captura curta de l'evid√®ncia i explica quina conclusi√≥ n'extreus.
+Respon amb una justificaciÛ. Si fas les comprovacions en un equip real o en una VM, conserva una captura curta de l'evidËncia i explica quina conclusiÛ n'extreus.
 
-#### Qu√® has de lliurar
+#### QuË has de lliurar
 
-| Activitats | Evid√®ncia m√≠nima |
+| Activitats | EvidËncia mÌnima |
 |---|---|
-| 1‚Äì4 | Resposta, concepte aplicat i justificaci√≥ breu. |
-| 5 | C√†lcul complet de capacitat, inclosos els dos extrems del pool. |
-| 6‚Äì8 | Hip√≤tesi, dades que la sustenten i comprovacions en ordre. |
-| 9 | Taula de valor esperat, valor observat i conclusi√≥, amb les sortides rellevants. |
+| 1ñ4 | Resposta, concepte aplicat i justificaciÛ breu. |
+| 5 | C‡lcul complet de capacitat, inclosos els dos extrems del pool. |
+| 6ñ8 | HipÚtesi, dades que la sustenten i comprovacions en ordre. |
+| 9 | Taula de valor esperat, valor observat i conclusiÛ, amb les sortides rellevants. |
 
 > [!WARNING]
-> No consultis l'apartat 11 fins que hagis escrit el teu procediment. El solucionari permet detectar el primer pas incorrecte; no substitueix l'evid√®ncia d'una pr√†ctica real.
+> No consultis l'apartat 11 fins que hagis escrit el teu procediment. El solucionari permet detectar el primer pas incorrecte; no substitueix l'evidËncia d'una pr‡ctica real.
 
-#### Activitat 1 ¬∑ Les quatre dades
+#### Activitat 1 ∑ Les quatre dades
 
-Un ordinador mostra `192.168.50.125/24`, porta d'enlla√ß `192.168.50.1` i un DNS proporcionat pel centre. Indica quina √©s la xarxa, quin paper fa la porta d'enlla√ß i per qu√® el fet de rebre la IP del DNS per DHCP no converteix DHCP en un servei de resoluci√≥ de noms.
+Un ordinador mostra `192.168.50.125/24`, porta d'enllaÁ `192.168.50.1` i un DNS proporcionat pel centre. Indica quina Ès la xarxa, quin paper fa la porta d'enllaÁ i per quË el fet de rebre la IP del DNS per DHCP no converteix DHCP en un servei de resoluciÛ de noms.
 
-#### Activitat 2 ¬∑ Concessi√≥ o adre√ßa manual?
+#### Activitat 2 ∑ ConcessiÛ o adreÁa manual?
 
-Una impressora sempre rep `192.168.50.140`, per√≤ a les seves opcions de xarxa consta que obt√© l'adre√ßa autom√†ticament. Proposa una explicaci√≥ plausible i indica on comprovaries aquesta configuraci√≥.
+Una impressora sempre rep `192.168.50.140`, perÚ a les seves opcions de xarxa consta que obtÈ l'adreÁa autom‡ticament. Proposa una explicaciÛ plausible i indica on comprovaries aquesta configuraciÛ.
 
-#### Activitat 3 ¬∑ Ordena la negociaci√≥
+#### Activitat 3 ∑ Ordena la negociaciÛ
 
-Ordena `ACK`, `Request`, `Discover` i `Offer`. Despr√©s explica per qu√® no √©s correcte afirmar que el client ja disposa d'una concessi√≥ confirmada tan bon punt rep una oferta.
+Ordena `ACK`, `Request`, `Discover` i `Offer`. DesprÈs explica per quË no Ès correcte afirmar que el client ja disposa d'una concessiÛ confirmada tan bon punt rep una oferta.
 
-#### Activitat 4 ¬∑ La concessi√≥ no √©s infinita
+#### Activitat 4 ∑ La concessiÛ no Ès infinita
 
-Una concessi√≥ de 8 hores comen√ßa a les 09.00. Si s'utilitzen els valors predeterminats de T1 i T2, indica a quina hora es produeix cada intent i quan ven√ß la concessi√≥ si no es pot renovar. Qu√® passa si el servidor deixa de respondre a les 10.00?
+Una concessiÛ de 8 hores comenÁa a les 09.00. Si s'utilitzen els valors predeterminats de T1 i T2, indica a quina hora es produeix cada intent i quan venÁ la concessiÛ si no es pot renovar. QuË passa si el servidor deixa de respondre a les 10.00?
 
-#### Activitat 5 ¬∑ Pool i capacitat
+#### Activitat 5 ∑ Pool i capacitat
 
-El rang disponible va de `192.168.50.80` a `192.168.50.119`, inclosos. Quantes adreces cont√©? Si n'hi ha 35 ocupades per concessions vigents i no hi ha altres restriccions, quantes en queden per a clients nous?
+El rang disponible va de `192.168.50.80` a `192.168.50.119`, inclosos. Quantes adreces contÈ? Si n'hi ha 35 ocupades per concessions vigents i no hi ha altres restriccions, quantes en queden per a clients nous?
 
-#### Activitat 6 ¬∑ La IP inesperada
+#### Activitat 6 ∑ La IP inesperada
 
-Un Windows de l'aula hauria de rebre `192.168.50.x`, per√≤ `ipconfig /all` mostra `169.254.23.8`. Anota tres comprovacions concretes, en un ordre raonable. Explica per qu√® aquesta IP no demostra que el servidor DHCP hagi funcionat.
+Un Windows de l'aula hauria de rebre `192.168.50.x`, perÚ `ipconfig /all` mostra `169.254.23.8`. Anota tres comprovacions concretes, en un ordre raonable. Explica per quË aquesta IP no demostra que el servidor DHCP hagi funcionat.
 
-#### Activitat 7 ¬∑ Una altra subxarxa
+#### Activitat 7 ∑ Una altra subxarxa
 
-Els clients de `192.168.20.0/24` no arriben a un servidor DHCP que funciona per als clients de `192.168.10.0/24`. Podria ser normal sense cap configuraci√≥ addicional? Quines dues peces revisaries per fer servir un √∫nic servidor per a totes dues xarxes?
+Els clients de `192.168.20.0/24` no arriben a un servidor DHCP que funciona per als clients de `192.168.10.0/24`. Podria ser normal sense cap configuraciÛ addicional? Quines dues peces revisaries per fer servir un ˙nic servidor per a totes dues xarxes?
 
-#### Activitat 8 ¬∑ Compara dos clients
+#### Activitat 8 ∑ Compara dos clients
 
-Dos ordinadors de la mateixa aula tenen IP de la mateixa subxarxa, per√≤ un ha rebut `192.168.50.1` com a porta d'enlla√ß i l'altre `192.168.50.254`. La navegaci√≥ del segon falla. Quines dades de les concessions comparar√†s i quina possible causa investigar√†s?
+Dos ordinadors de la mateixa aula tenen IP de la mateixa subxarxa, perÚ un ha rebut `192.168.50.1` com a porta d'enllaÁ i l'altre `192.168.50.254`. La navegaciÛ del segon falla. Quines dades de les concessions comparar‡s i quina possible causa investigar‡s?
 
-<!-- CAPTURA 11: Dues sortides pr√≤pies i anonimitzades d'ipconfig /all de clients del mateix segment amb difer√®ncies en servidor DHCP, porta d'enlla√ß o DNS. Ressalta els camps que fonamenten la hip√≤tesi de diagnosi; evita incloure noms personals o identificadors innecessaris. Fitxer suggerit: source/02_Teoria_DHCP/11-comparacio-clients-dhcp.png -->
-![Comparaci√≥ Clients](./Imatges/11-comparacio-clients-dhcp.png)
+<!-- CAPTURA 11: Dues sortides prÚpies i anonimitzades d'ipconfig /all de clients del mateix segment amb diferËncies en servidor DHCP, porta d'enllaÁ o DNS. Ressalta els camps que fonamenten la hipÚtesi de diagnosi; evita incloure noms personals o identificadors innecessaris. Fitxer suggerit: source/02_Teoria_DHCP/11-comparacio-clients-dhcp.png -->
+![ComparaciÛ Clients](./Imatges/04_Teoria_DHCP/11-comparacio-clients-dhcp.png)
 
-#### Activitat 9 ¬∑ Verifica el teu equip
+#### Activitat 9 ∑ Verifica el teu equip
 
-Quan tinguis disponible la xarxa de pr√†ctiques, comprova el client amb `ipconfig /all` o amb `ip -br a`, `ip route` i `resolvectl status`, segons el sistema. Fes una taula amb **valor esperat**, **valor observat** i **conclusi√≥** per a IP, prefix, porta d'enlla√ß i DNS. Si hi ha una difer√®ncia, formula una hip√≤tesi i escull una prova que la pugui confirmar o descartar.
+Quan tinguis disponible la xarxa de pr‡ctiques, comprova el client amb `ipconfig /all` o amb `ip -br a`, `ip route` i `resolvectl status`, segons el sistema. Fes una taula amb **valor esperat**, **valor observat** i **conclusiÛ** per a IP, prefix, porta d'enllaÁ i DNS. Si hi ha una diferËncia, formula una hipÚtesi i escull una prova que la pugui confirmar o descartar.
 
 ### 11. Solucionari raonat
 
-> **Objectiu:** contrastar el procediment i corregir el primer concepte o comprovaci√≥ incorrectes.
+> **Objectiu:** contrastar el procediment i corregir el primer concepte o comprovaciÛ incorrectes.
 >
-> **Resultat esperat:** expliques el perqu√® de cada soluci√≥ i pots resoldre un cas equivalent sense copiar-ne la resposta.
+> **Resultat esperat:** expliques el perquË de cada soluciÛ i pots resoldre un cas equivalent sense copiar-ne la resposta.
 
-Consulta'l **despr√©s** de justificar les teves respostes. Les sortides de les ordres poden variar segons l'entorn; el que has de comparar √©s el m√®tode de comprovaci√≥.
+Consulta'l **desprÈs** de justificar les teves respostes. Les sortides de les ordres poden variar segons l'entorn; el que has de comparar Ès el mËtode de comprovaciÛ.
 
-#### Soluci√≥ de l'activitat 1 ¬∑ Les quatre dades
+#### SoluciÛ de l'activitat 1 ∑ Les quatre dades
 
-`192.168.50.125/24` √©s de `192.168.50.0/24`. La porta d'enlla√ß √©s el router previst per arribar a altres xarxes. DHCP comunica una adre√ßa de DNS; el servidor DNS √©s qui resol els noms.
+`192.168.50.125/24` Ès de `192.168.50.0/24`. La porta d'enllaÁ Ès el router previst per arribar a altres xarxes. DHCP comunica una adreÁa de DNS; el servidor DNS Ès qui resol els noms.
 
-#### Soluci√≥ de l'activitat 2 ¬∑ Concessi√≥ o adre√ßa manual
+#### SoluciÛ de l'activitat 2 ∑ ConcessiÛ o adreÁa manual
 
-√âs compatible amb una **reserva DHCP**. Busca la reserva i la identificaci√≥ del client al servidor, i comprova que la impressora es mant√© en mode autom√†tic.
+…s compatible amb una **reserva DHCP**. Busca la reserva i la identificaciÛ del client al servidor, i comprova que la impressora es mantÈ en mode autom‡tic.
 
-#### Soluci√≥ de l'activitat 3 ¬∑ Negociaci√≥ DORA
+#### SoluciÛ de l'activitat 3 ∑ NegociaciÛ DORA
 
-Discover ‚Üí Offer ‚Üí Request ‚Üí ACK. L'oferta √©s una proposta; l'ACK confirma la concessi√≥ despr√©s de la petici√≥.
+Discover ? Offer ? Request ? ACK. L'oferta Ès una proposta; l'ACK confirma la concessiÛ desprÈs de la peticiÛ.
 
-#### Soluci√≥ de l'activitat 4 ¬∑ Durada de la concessi√≥
+#### SoluciÛ de l'activitat 4 ∑ Durada de la concessiÛ
 
-T1 √©s a les 13.00, T2 a les 16.00 i el venciment a les 17.00 si no es renova. Una fallada del servidor a les 10.00 no invalida de cop una concessi√≥ que encara √©s vigent.
+T1 Ès a les 13.00, T2 a les 16.00 i el venciment a les 17.00 si no es renova. Una fallada del servidor a les 10.00 no invalida de cop una concessiÛ que encara Ès vigent.
 
-#### Soluci√≥ de l'activitat 5 ¬∑ Pool i capacitat
+#### SoluciÛ de l'activitat 5 ∑ Pool i capacitat
 
-`119 ‚àí 80 + 1 = 40` adreces; `40 ‚àí 35 = 5` potencialment lliures, amb les condicions indicades a l'enunciat.
+`119 - 80 + 1 = 40` adreces; `40 - 35 = 5` potencialment lliures, amb les condicions indicades a l'enunciat.
 
-#### Soluci√≥ de l'activitat 6 ¬∑ IP inesperada
+#### SoluciÛ de l'activitat 6 ∑ IP inesperada
 
-Revisa l'enlla√ß i l'adaptador, el mode DHCP del client i l'acc√©s al servidor o al relay. `169.254.x.x` √©s una pista d'autoconfiguraci√≥ d'enlla√ß local, no una prova d'una concessi√≥ DHCP correcta.
+Revisa l'enllaÁ i l'adaptador, el mode DHCP del client i l'accÈs al servidor o al relay. `169.254.x.x` Ès una pista d'autoconfiguraciÛ d'enllaÁ local, no una prova d'una concessiÛ DHCP correcta.
 
-#### Soluci√≥ de l'activitat 7 ¬∑ Una altra subxarxa
+#### SoluciÛ de l'activitat 7 ∑ Una altra subxarxa
 
-El broadcast inicial no travessa normalment el router. Cal revisar el **relay** per a la xarxa dels clients i l'**√†mbit** corresponent al servidor; tamb√© s'ha de garantir la comunicaci√≥ entre relay i servidor.
+El broadcast inicial no travessa normalment el router. Cal revisar el **relay** per a la xarxa dels clients i l'**‡mbit** corresponent al servidor; tambÈ s'ha de garantir la comunicaciÛ entre relay i servidor.
 
-#### Soluci√≥ de l'activitat 8 ¬∑ Comparar dos clients
+#### SoluciÛ de l'activitat 8 ∑ Comparar dos clients
 
-Compara servidor DHCP, IP, prefix, passarel¬∑la, DNS i per√≠ode de concessi√≥. Una possibilitat √©s un servidor DHCP no autoritzat o connectat per error; encara cal comprovar-la abans de concloure-ho.
+Compara servidor DHCP, IP, prefix, passarel∑la, DNS i perÌode de concessiÛ. Una possibilitat Ès un servidor DHCP no autoritzat o connectat per error; encara cal comprovar-la abans de concloure-ho.
 
-#### Soluci√≥ de l'activitat 9 ¬∑ Verificar l'equip
+#### SoluciÛ de l'activitat 9 ∑ Verificar l'equip
 
-No hi ha una taula de valors √∫nica. Una bona resposta aporta la sortida rellevant, una comparaci√≥ amb el disseny de la xarxa i una prova concreta de la hip√≤tesi formulada.
+No hi ha una taula de valors ˙nica. Una bona resposta aporta la sortida rellevant, una comparaciÛ amb el disseny de la xarxa i una prova concreta de la hipÚtesi formulada.
 
-### 12. Autoavaluaci√≥ final
+### 12. AutoavaluaciÛ final
 
 > **Objectiu:** comprovar si pots recuperar i aplicar els conceptes sense consultar la guia.
 >
-> **Resultat esperat:** pots explicar els punts seg√ºents amb un exemple o una dada observable.
+> **Resultat esperat:** pots explicar els punts seg¸ents amb un exemple o una dada observable.
 
-- DHCP proporciona una configuraci√≥ segons unes regles; **tenir una IP no demostra per si sol que DHCP hagi funcionat b√©**.
+- DHCP proporciona una configuraciÛ segons unes regles; **tenir una IP no demostra per si sol que DHCP hagi funcionat bÈ**.
 - Una reserva es prepara al servidor mentre el client continua utilitzant DHCP.
-- DORA descriu l'intercanvi inicial; una oferta no √©s la confirmaci√≥ final.
-- Una concessi√≥ es pot renovar. T1, T2 i venciment s√≥n moments diferents.
-- La mida de la subxarxa i la mida del pool **no s√≥n la mateixa dada**.
-- Sense resposta DHCP, alguns clients poden utilitzar una adre√ßa IPv4 d'enlla√ß local; el comportament dep√®n del sistema i la configuraci√≥.
-- Per atendre clients d'una altra subxarxa amb un servidor central, es pot utilitzar un relay i un √†mbit adequat.
-- Davant d'una incid√®ncia, comprova la configuraci√≥ real, identifica d'on prov√© i documenta la prova que sost√© la teva conclusi√≥.
+- DORA descriu l'intercanvi inicial; una oferta no Ès la confirmaciÛ final.
+- Una concessiÛ es pot renovar. T1, T2 i venciment sÛn moments diferents.
+- La mida de la subxarxa i la mida del pool **no sÛn la mateixa dada**.
+- Sense resposta DHCP, alguns clients poden utilitzar una adreÁa IPv4 d'enllaÁ local; el comportament depËn del sistema i la configuraciÛ.
+- Per atendre clients d'una altra subxarxa amb un servidor central, es pot utilitzar un relay i un ‡mbit adequat.
+- Davant d'una incidËncia, comprova la configuraciÛ real, identifica d'on provÈ i documenta la prova que sostÈ la teva conclusiÛ.
 
-Si algun punt no √©s clar, torna a l'objectiu de l'apartat corresponent, construeix un exemple propi i comprova'l amb una configuraci√≥ o una captura del laboratori.
+Si algun punt no Ès clar, torna a l'objectiu de l'apartat corresponent, construeix un exemple propi i comprova'l amb una configuraciÛ o una captura del laboratori.
 
 ---
 
@@ -502,23 +502,24 @@ Si algun punt no √©s clar, torna a l'objectiu de l'apartat corresponent, constru
 
 Materials docents de partida:
 
-- **AA1_TeoriaDHCP.pdf**, *UD2.AA1 Servei DHCP*, Carlos Alonso Mart√≠nez, versi√≥ 2025-08-05. La presentaci√≥ indica una llic√®ncia **CC BY-NC-ND 4.0**.
-- **Guia_docent_Teoria_DHCP.docx**, orientacions docents, correccions t√®cniques, exemples i preguntes de comprovaci√≥.
+- **AA1_TeoriaDHCP.pdf**, *UD2.AA1 Servei DHCP*, Carlos Alonso MartÌnez, versiÛ 2025-08-05. La presentaciÛ indica una llicËncia **CC BY-NC-ND 4.0**.
+- **Guia_docent_Teoria_DHCP.docx**, orientacions docents, correccions tËcniques, exemples i preguntes de comprovaciÛ.
 
-Aquesta guia d'estudi √©s una explicaci√≥ original basada en els continguts de la sessi√≥ i en la guia docent aportada. Els esquemes i les captures indicats als comentaris s'han de preparar per al repositori de l'assignatura.
+Aquesta guia d'estudi Ès una explicaciÛ original basada en els continguts de la sessiÛ i en la guia docent aportada. Els esquemes i les captures indicats als comentaris s'han de preparar per al repositori de l'assignatura.
 
-Fonts t√®cniques per ampliar i comprovar els matisos del protocol:
+Fonts tËcniques per ampliar i comprovar els matisos del protocol:
 
-- [RFC 2131 ‚Äî Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131): missatges DHCP, concessions, renovaci√≥ i relay.
-- [RFC 3927 ‚Äî Dynamic Configuration of IPv4 Link-Local Addresses](https://www.rfc-editor.org/rfc/rfc3927): adreces `169.254.x.x`, comprovaci√≥ de conflictes i abast local.
-- [Documentaci√≥ de Netplan ‚Äî configuraci√≥ YAML](https://netplan.readthedocs.io/en/latest/netplan-yaml/): `dhcp4` i configuraci√≥ d'enlla√ß local.
-- [Cisco ‚Äî DHCP snooping en switches Catalyst](https://www.cisco.com/c/en/us/support/docs/ip/dynamic-host-configuration-protocol-dhcp-dhcpv6/217055-operate-and-troubleshoot-dhcp-snooping.html): ports de confian√ßa, filtratge i comprovacions.
+- [RFC 2131 ó Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131): missatges DHCP, concessions, renovaciÛ i relay.
+- [RFC 3927 ó Dynamic Configuration of IPv4 Link-Local Addresses](https://www.rfc-editor.org/rfc/rfc3927): adreces `169.254.x.x`, comprovaciÛ de conflictes i abast local.
+- [DocumentaciÛ de Netplan ó configuraciÛ YAML](https://netplan.readthedocs.io/en/latest/netplan-yaml/): `dhcp4` i configuraciÛ d'enllaÁ local.
+- [Cisco ó DHCP snooping en switches Catalyst](https://www.cisco.com/c/en/us/support/docs/ip/dynamic-host-configuration-protocol-dhcp-dhcpv6/217055-operate-and-troubleshoot-dhcp-snooping.html): ports de confianÁa, filtratge i comprovacions.
 
 
 
+
+---
+
+**NavegaciÛ:** [? Rep‡s TCP/IP](./03_Repas_TCP_IP_Guide_Activity.md) ∑ [? Õndex](../README.md#lliÁons-principals) ∑ [Guia de Rep‡s RA01 ?](./05_RA01_Guia_Repas.md)
 
 ---
 
-**Navegaci√≥:** [‚Üê Rep√†s TCP/IP](./03_Repas_TCP_IP_Guide_Activity.md) ¬∑ [‚Üë √çndex](../README.md#lli√ßons-principals) ¬∑ [Guia de Rep√†s RA01 ‚Üí](./05_RA01_Guia_Repas.md)
-
----

@@ -1,81 +1,81 @@
-Ôªø<!-- IMATGE 00 ‚Äî PROMPT: Crea una portada horitzontal original per a una guia de diagnosi DNS de 2n SMX. Inclou el t√≠tol ¬´09 ¬∑ Comandes b√†siques de diagnosi DNS¬ª i el subt√≠tol ¬´dig ¬∑ nslookup ¬∑ host¬ª. Representa una consulta que viatja d'un ordinador amb terminal cap a un resolutor i un servidor DNS, amb fletxes clares i icones de xarxa. Utilitza una paleta blau fosc i cian coherent amb les altres portades del repositori, tipografia gran i llegible i composici√≥ neta. Textos en catal√†, sense sortides de terminal falses ni captures de pantalla. Desa-la com a ./Imatges/02_Comandes_DNS/00-comandes-dns-portada.png. -->
-![Portada: comandes b√†siques de diagnosi DNS](./Imatges/02_Comandes_DNS/00-comandes-dns-portada.png)
+<!-- IMATGE 00 ó PROMPT: Crea una portada horitzontal original per a una guia de diagnosi DNS de 2n SMX. Inclou el tÌtol ´09 ∑ Comandes b‡siques de diagnosi DNSª i el subtÌtol ´dig ∑ nslookup ∑ hostª. Representa una consulta que viatja d'un ordinador amb terminal cap a un resolutor i un servidor DNS, amb fletxes clares i icones de xarxa. Utilitza una paleta blau fosc i cian coherent amb les altres portades del repositori, tipografia gran i llegible i composiciÛ neta. Textos en catal‡, sense sortides de terminal falses ni captures de pantalla. Desa-la com a ./Imatges/02_Comandes_DNS/00-comandes-dns-portada.png. -->
+![Portada: comandes b‡siques de diagnosi DNS](./Imatges/02_Comandes_DNS/00-comandes-dns-portada.png)
 
 ---
 
 
-**Navegaci√≥:** [‚Üê Serveis de Noms](./01_Serveis_De_Noms.md) ¬∑ [‚Üë √çndex](../README.md#lli√ßons-principals) ¬∑ [Pr√†ctiques DNS ‚Üí](./Practiques_i_Examen/01_DNS_Repas_Unsolved.md)
-# Comandes b√†siques de diagnosi DNS
+**NavegaciÛ:** [? Serveis de Noms](./01_Serveis_De_Noms.md) ∑ [? Õndex](../README.md#lliÁons-principals) ∑ [Pr‡ctiques DNS ?](./Practiques_i_Examen/01_DNS_Repas_Unsolved.md)
+# Comandes b‡siques de diagnosi DNS
 
-> **MP 0227 ¬∑ Serveis de xarxa ¬∑ 2n SMX ¬∑ RA2**
+> **MP 0227 ∑ Serveis de xarxa ∑ 2n SMX ∑ RA2**
 
-Guia d'estudi i consulta de les comandes essencials per diagnosticar la resoluci√≥ de noms i explorar la jerarquia DNS. Desenvolupa els conceptes de la presentaci√≥ **AA02_ComandesDNS.pdf**, adre√ßada als estudiants de 2n SMX.
+Guia d'estudi i consulta de les comandes essencials per diagnosticar la resoluciÛ de noms i explorar la jerarquia DNS. Desenvolupa els conceptes de la presentaciÛ **AA02_ComandesDNS.pdf**, adreÁada als estudiants de 2n SMX.
 
-Ara que coneixem la teoria del DNS i els servidors autoritatius, √©s moment de practicar les comandes que utilitzen els professionals per validar la configuraci√≥, auditar zones i solucionar problemes de resoluci√≥. Aquestes eines permeten consultar registres, navegar per la jerarquia i comprovar els temps de resposta.
+Ara que coneixem la teoria del DNS i els servidors autoritatius, Ès moment de practicar les comandes que utilitzen els professionals per validar la configuraciÛ, auditar zones i solucionar problemes de resoluciÛ. Aquestes eines permeten consultar registres, navegar per la jerarquia i comprovar els temps de resposta.
 
-L'activitat que cal executar i documentar es troba a la guia d'auditoria de DNS: [Projecte de Consultoria DNS](08_Practica_Diagnosi_DNS_Unsolved.md). Els valors de demostraci√≥ d'aquesta guia no substitueixen els de l'activitat.
+L'activitat que cal executar i documentar es troba a la guia d'auditoria de DNS: [Projecte de Consultoria DNS](08_Practica_Diagnosi_DNS_Unsolved.md). Els valors de demostraciÛ d'aquesta guia no substitueixen els de l'activitat.
 
-## Xuleta r√†pida
+## Xuleta r‡pida
 
-La imatge seg√ºent resumeix les comandes m√©s habituals de `dig`, `nslookup` i `host`, juntament amb algunes pistes per interpretar-ne les respostes. Fes-la servir com a refer√®ncia r√†pida; els apartats seg√ºents expliquen les ordres amb m√©s detall.
+La imatge seg¸ent resumeix les comandes mÈs habituals de `dig`, `nslookup` i `host`, juntament amb algunes pistes per interpretar-ne les respostes. Fes-la servir com a referËncia r‡pida; els apartats seg¸ents expliquen les ordres amb mÈs detall.
 
-![Xuleta r√†pida de comandes DNS: dig, nslookup, host i interpretaci√≥ de respostes](./Imatges/02_Comandes_DNS/01-xuleta-rapida-dns.png)
+![Xuleta r‡pida de comandes DNS: dig, nslookup, host i interpretaciÛ de respostes](./Imatges/02_Comandes_DNS/01-xuleta-rapida-dns.png)
 
 ## Ruta de treball
 
-| Fase | Apartats | Qu√® aconseguir√†s? |
+| Fase | Apartats | QuË aconseguir‡s? |
 |---|---|---|
-| **[Fase 1. Herramientas fundamentales](#fase-1)** | 1‚Äì2 | Identificar les eines de diagnosi i escollir l'adequada segons la tasca. |
-| **[Fase 2. Consultes DNS amb `dig`](#fase-2)** | 3‚Äì7 | Executar consultes autoritzades, iteratives i explorar la jerarquia. |
-| **[Fase 3. Resoluci√≥ amb `nslookup`](#fase-3)** | 8‚Äì11 | Consultar en mode interactiu, canviar servidors i interpretar respostes. |
-| **[Fase 4. Verificaci√≥ r√†pida amb `host`](#fase-4)** | 12‚Äì13 | Extreure informaci√≥ essencial de forma concisa. |
-| **[Fase 5. Consolidaci√≥ i diagnosi](#fase-5)** | 14‚Äì15 | Diagnosticar problemes reals i justificar conclusions. |
+| **[Fase 1. Herramientas fundamentales](#fase-1)** | 1ñ2 | Identificar les eines de diagnosi i escollir l'adequada segons la tasca. |
+| **[Fase 2. Consultes DNS amb `dig`](#fase-2)** | 3ñ7 | Executar consultes autoritzades, iteratives i explorar la jerarquia. |
+| **[Fase 3. ResoluciÛ amb `nslookup`](#fase-3)** | 8ñ11 | Consultar en mode interactiu, canviar servidors i interpretar respostes. |
+| **[Fase 4. VerificaciÛ r‡pida amb `host`](#fase-4)** | 12ñ13 | Extreure informaciÛ essencial de forma concisa. |
+| **[Fase 5. ConsolidaciÛ i diagnosi](#fase-5)** | 14ñ15 | Diagnosticar problemes reals i justificar conclusions. |
 
 > [!TIP]
-> La primera vegada, segueix els apartats en ordre per entendre l'√∫s de cadascun. Per repassar, consulta l'**objectiu** i el **resultat esperat** de cada apartat per localitzar la comanda que necessitis.
+> La primera vegada, segueix els apartats en ordre per entendre l'˙s de cadascun. Per repassar, consulta l'**objectiu** i el **resultat esperat** de cada apartat per localitzar la comanda que necessitis.
 
-## √çndex
+## Õndex
 
-- **Preparaci√≥:** [Objectius i resultats esperats](#objectius-i-resultats-esperats) ¬∑ [Convencions](#convencions-de-la-guia) ¬∑ [Requisits previs](#requisits-previs)
-- **[Fase 1 ‚Äî Herramientas fundamentales](#fase-1):** [1. Eines disponibles](#1-eines-disponibles-per-diagnosticar-dns) ¬∑ [2. Instal¬∑laci√≥](#2-instal¬∑laci√≥-i-verificaci√≥)
-- **[Fase 2 ‚Äî Consultes amb `dig`](#fase-2):** [3. Sintaxi b√†sica](#3-sintaxi-b√†sica-de-dig) ¬∑ [4. Registres](#4-consultar-tipus-de-registres) ¬∑ [5. Jerarquia](#5-explorar-la-jerarquia-dns) ¬∑ [6. Iterativa](#6-consultes-iteratives-amb-dig) ¬∑ [7. Analitzar la resposta](#7-analitzar-la-resposta-de-dig)
-- **[Fase 3 ‚Äî Consultes amb `nslookup`](#fase-3):** [8. Mode interactiu](#8-nslookup-mode-interactiu) ¬∑ [9. Comandes √∫tils](#9-comandes-del-mode-interactiu) ¬∑ [10. Canviar servidor](#10-canviar-el-servidor-de-consulta) ¬∑ [11. Casos d'√∫s](#11-casos-d√∫s-amb-nslookup)
-- **[Fase 4 ‚Äî Verificaci√≥ r√†pida amb `host`](#fase-4):** [12. Sintaxi i √∫s](#12-sintaxi-de-host) ¬∑ [13. Comparaci√≥ amb altres eines](#13-comparaci√≥-dig-vs-nslookup-vs-host)
-- **[Fase 5 ‚Äî Consolidaci√≥](#fase-5):** [14. Diagnosi de problemes](#14-diagnosi-de-problemes-reals) ¬∑ [15. Autoavaluaci√≥](#15-autoavaluaci√≥-final)
-- **Consulta i ajuda:** [Xuleta r√†pida](#xuleta-rapida) ¬∑ [Fonts i documentaci√≥](#fonts-i-documentaci√≥)
+- **PreparaciÛ:** [Objectius i resultats esperats](#objectius-i-resultats-esperats) ∑ [Convencions](#convencions-de-la-guia) ∑ [Requisits previs](#requisits-previs)
+- **[Fase 1 ó Herramientas fundamentales](#fase-1):** [1. Eines disponibles](#1-eines-disponibles-per-diagnosticar-dns) ∑ [2. Instal∑laciÛ](#2-instal∑laciÛ-i-verificaciÛ)
+- **[Fase 2 ó Consultes amb `dig`](#fase-2):** [3. Sintaxi b‡sica](#3-sintaxi-b‡sica-de-dig) ∑ [4. Registres](#4-consultar-tipus-de-registres) ∑ [5. Jerarquia](#5-explorar-la-jerarquia-dns) ∑ [6. Iterativa](#6-consultes-iteratives-amb-dig) ∑ [7. Analitzar la resposta](#7-analitzar-la-resposta-de-dig)
+- **[Fase 3 ó Consultes amb `nslookup`](#fase-3):** [8. Mode interactiu](#8-nslookup-mode-interactiu) ∑ [9. Comandes ˙tils](#9-comandes-del-mode-interactiu) ∑ [10. Canviar servidor](#10-canviar-el-servidor-de-consulta) ∑ [11. Casos d'˙s](#11-casos-d˙s-amb-nslookup)
+- **[Fase 4 ó VerificaciÛ r‡pida amb `host`](#fase-4):** [12. Sintaxi i ˙s](#12-sintaxi-de-host) ∑ [13. ComparaciÛ amb altres eines](#13-comparaciÛ-dig-vs-nslookup-vs-host)
+- **[Fase 5 ó ConsolidaciÛ](#fase-5):** [14. Diagnosi de problemes](#14-diagnosi-de-problemes-reals) ∑ [15. AutoavaluaciÛ](#15-autoavaluaciÛ-final)
+- **Consulta i ajuda:** [Xuleta r‡pida](#xuleta-rapida) ∑ [Fonts i documentaciÛ](#fonts-i-documentaciÛ)
 
 ---
 
-## Preparaci√≥
+## PreparaciÛ
 
 ### Objectius i resultats esperats
 
-En acabar, haur√†s de poder:
+En acabar, haur‡s de poder:
 
 1. Escollir l'eina adequada (`dig`, `nslookup` o `host`) segons la tasca de diagnosi.
-2. Executar consultes a servidors DNS espec√≠fics i interpretar les seccions de la resposta.
-3. Distingir una resposta autoritativa d'una resposta en mem√≤ria cau.
-4. Reconstruir una consulta recursiva i una consulta iterativa mitjan√ßant observacions reals.
+2. Executar consultes a servidors DNS especÌfics i interpretar les seccions de la resposta.
+3. Distingir una resposta autoritativa d'una resposta en memÚria cau.
+4. Reconstruir una consulta recursiva i una consulta iterativa mitjanÁant observacions reals.
 5. Explorar la jerarquia DNS fins a arribar a un servidor autoritatiu.
-6. Detectar problemes de resoluci√≥ analitzant els codis de resposta i els temps de resposta.
+6. Detectar problemes de resoluciÛ analitzant els codis de resposta i els temps de resposta.
 
 ### Convencions de la guia
 
-Els exemples utilitzen dominis p√∫blics com `example.com`, `tecnocampus.cat` i `google.com` per observar respostes reals. Les adreces IP de servidors DNS p√∫blics (com `8.8.8.8`, `1.1.1.1` o els *root servers*) s√≥n v√†lides en una xarxa amb acc√©s a Internet.
+Els exemples utilitzen dominis p˙blics com `example.com`, `tecnocampus.cat` i `google.com` per observar respostes reals. Les adreces IP de servidors DNS p˙blics (com `8.8.8.8`, `1.1.1.1` o els *root servers*) sÛn v‡lides en una xarxa amb accÈs a Internet.
 
 > [!IMPORTANT]
-> Dins d'una xarxa a√Øllada de laboratori (`SMX-LAB` sense NAT), les consultes a servidors p√∫blics no funcionaran. Utilitza servidors locals dins de la mateixa xarxa o configura la NAT per a la interf√≠cie de sortida.
+> Dins d'una xarxa aÔllada de laboratori (`SMX-LAB` sense NAT), les consultes a servidors p˙blics no funcionaran. Utilitza servidors locals dins de la mateixa xarxa o configura la NAT per a la interfÌcie de sortida.
 
-Els comentaris HTML que comencen per `IMATGE` o `CAPTURA` indiquen on conv√© incorporar esquemes, diagrames o captures de terminal. Es veuen quan s'edita el Markdown, per√≤ no en la vista de lectura. Els noms de fitxer proposats s√≥n orientatius.
+Els comentaris HTML que comencen per `IMATGE` o `CAPTURA` indiquen on convÈ incorporar esquemes, diagrames o captures de terminal. Es veuen quan s'edita el Markdown, perÚ no en la vista de lectura. Els noms de fitxer proposats sÛn orientatius.
 
 ### Requisits previs
 
-- Disposar d'una m√†quina Linux (Ubuntu, Zorin OS o similar) o macOS amb acc√©s a una terminal.
-- Haver estudiat la [guia de teoria DNS](07_ServeisDeNoms.md) i con√®ixer els conceptes de:
+- Disposar d'una m‡quina Linux (Ubuntu, Zorin OS o similar) o macOS amb accÈs a una terminal.
+- Haver estudiat la [guia de teoria DNS](07_ServeisDeNoms.md) i conËixer els conceptes de:
   - Registres DNS (A, AAAA, MX, NS, SOA, CNAME, TXT).
   - Servidors autoritatius i recursius.
   - Consultes recursives i iteratives.
-- Tenir acc√©s a Internet o a un entorn de laboratori amb servidors DNS configurats.
+- Tenir accÈs a Internet o a un entorn de laboratori amb servidors DNS configurats.
 
 ---
 
@@ -87,44 +87,44 @@ Identifica les eines disponibles i quan utilitza cada una.
 
 ### 1. Eines disponibles per diagnosticar DNS
 
-> **Objectiu:** con√®ixer l'abast i la profunditat de cada eina.
+> **Objectiu:** conËixer l'abast i la profunditat de cada eina.
 >
 > **Resultat esperat:** pots recomanar quina eina utilitzar per a cada tipus de consulta.
 
 Existeixen diverses comandes per consultar DNS. Cadascuna ofereix un nivell de detall i flexibilitat diferent:
 
-| Eina | Disponibilitat | Nivell de detall | √ös principal | Cas d'√∫s |
+| Eina | Disponibilitat | Nivell de detall | ⁄s principal | Cas d'˙s |
 |---|---|---|---|---|
-| **`dig`** | Linux, macOS, Windows (WSL) | Molt alt; mostra totes les seccions | Diagnosi avan√ßada i auditoria | Explorar jerarquia, comprovar DNSSEC, analitzar resposta completa |
-| **`nslookup`** | Linux, macOS, Windows (nativa) | Alt; mode interactiu | Consultes interactives i debug | Canviar servidors, fer m√∫ltiples consultes, comparar respostes |
-| **`host`** | Linux, macOS | Baix; sortida compacta | Consulta r√†pida i verificaci√≥ | Confirmar una IP r√†pidament, consulta simple sense detalles |
-| **`getent`** | Linux | Baix; sense xarxa directa | Resoluci√≥ local | Verificar el cach√© local del sistema, ordre de fonts |
-| **`systemd-resolve`** | Linux (systemd) | Mitj√†; diagnosi del resolutor | Diagnosi del servei del sistema | Comprovar configuraci√≥ local, TTL residual, cach√© |
+| **`dig`** | Linux, macOS, Windows (WSL) | Molt alt; mostra totes les seccions | Diagnosi avanÁada i auditoria | Explorar jerarquia, comprovar DNSSEC, analitzar resposta completa |
+| **`nslookup`** | Linux, macOS, Windows (nativa) | Alt; mode interactiu | Consultes interactives i debug | Canviar servidors, fer m˙ltiples consultes, comparar respostes |
+| **`host`** | Linux, macOS | Baix; sortida compacta | Consulta r‡pida i verificaciÛ | Confirmar una IP r‡pidament, consulta simple sense detalles |
+| **`getent`** | Linux | Baix; sense xarxa directa | ResoluciÛ local | Verificar el cachÈ local del sistema, ordre de fonts |
+| **`systemd-resolve`** | Linux (systemd) | Mitj‡; diagnosi del resolutor | Diagnosi del servei del sistema | Comprovar configuraciÛ local, TTL residual, cachÈ |
 
-Per comen√ßar, ens enfocarem en les tres primeres: `dig`, `nslookup` i `host`, que s√≥n els est√†ndards de la ind√∫stria.
+Per comenÁar, ens enfocarem en les tres primeres: `dig`, `nslookup` i `host`, que sÛn els est‡ndards de la ind˙stria.
 
-<!-- IMATGE 01 ‚Äî PROMPT: Crea un diagrama vectorial mostrando el flujo de una consulta DNS desde el cliente local, pasando por el resolvedor del sistema (systemd-resolve), at√© llegar a dig/nslookup/host. Etiqueta claramente "local caching resolver", "recursive query", "authoritative server", y la respuesta. -->
+<!-- IMATGE 01 ó PROMPT: Crea un diagrama vectorial mostrando el flujo de una consulta DNS desde el cliente local, pasando por el resolvedor del sistema (systemd-resolve), atÈ llegar a dig/nslookup/host. Etiqueta claramente "local caching resolver", "recursive query", "authoritative server", y la respuesta. -->
 
-### 2. Instal¬∑laci√≥ i verificaci√≥
+### 2. Instal∑laciÛ i verificaciÛ
 
 > **Objectiu:** garantir que les eines estan disponibles a l'entorn.
 >
-> **Resultat esperat:** pots verificar la versi√≥ i els par√†metres disponibles.
+> **Resultat esperat:** pots verificar la versiÛ i els par‡metres disponibles.
 
 #### A Ubuntu/Debian/Zorin OS:
 
 ```bash
-# Instal¬∑lar el paquet dnsutils que inclou dig, nslookup i host
+# Instal∑lar el paquet dnsutils que inclou dig, nslookup i host
 sudo apt update
 sudo apt install -y dnsutils
 
-# Verificar que dig est√† disponible
+# Verificar que dig est‡ disponible
 dig -v
 
-# Verificar que nslookup est√† disponible
+# Verificar que nslookup est‡ disponible
 nslookup -version
 
-# Verificar que host est√† disponible
+# Verificar que host est‡ disponible
 host -V
 ```
 
@@ -140,7 +140,7 @@ host -V
 
 #### A Windows (WSL):
 
-Dins de Windows Subsystem for Linux (WSL), instal¬∑la el mateix paquet:
+Dins de Windows Subsystem for Linux (WSL), instal∑la el mateix paquet:
 
 ```bash
 sudo apt update
@@ -149,7 +149,7 @@ sudo apt install -y dnsutils
 
 #### A Windows (natiu):
 
-`nslookup` ja forma part de Windows. `dig` i `host` es poden instal¬∑lar amb eines com Cygwin, MSYS2 o WSL.
+`nslookup` ja forma part de Windows. `dig` i `host` es poden instal∑lar amb eines com Cygwin, MSYS2 o WSL.
 
 ---
 
@@ -157,15 +157,15 @@ sudo apt install -y dnsutils
 
 ## Fase 2. Consultes DNS amb `dig`
 
-Explora la jerarquia i obt√© informaci√≥ detallada sobre registres.
+Explora la jerarquia i obtÈ informaciÛ detallada sobre registres.
 
-### 3. Sintaxi b√†sica de `dig`
+### 3. Sintaxi b‡sica de `dig`
 
-> **Objectiu:** con√®ixer l'estructura de la comanda i els arguments principals.
+> **Objectiu:** conËixer l'estructura de la comanda i els arguments principals.
 >
-> **Resultat esperat:** pots construir una consulta `dig` sense consultar la documentaci√≥.
+> **Resultat esperat:** pots construir una consulta `dig` sense consultar la documentaciÛ.
 
-La sintaxi b√†sica de `dig` √©s:
+La sintaxi b‡sica de `dig` Ès:
 
 ```bash
 dig [@servidor] [nom] [tipus] [opcions]
@@ -173,41 +173,41 @@ dig [@servidor] [nom] [tipus] [opcions]
 
 - **`@servidor`** (opcional): especifica el servidor DNS a consultar. Si es costa, es consulta el servidor DNS configurado del sistema.
 - **`nom`**: el nom de domini que vols consultar (p. ex., `example.com`).
-- **`tipus`**: el tipus de registre (A, AAAA, MX, NS, SOA, CNAME, TXT, ALL, etc.). Per defecte √©s `A`.
+- **`tipus`**: el tipus de registre (A, AAAA, MX, NS, SOA, CNAME, TXT, ALL, etc.). Per defecte Ès `A`.
 - **`opcions`**: banderes com `+short`, `+trace`, `+nocmd`, etc.
 
-#### Exemple b√†sic:
+#### Exemple b‡sic:
 
 ```bash
 # Consultar el registre A de example.com
 dig example.com
 
-# Equivalent expl√≠cit
+# Equivalent explÌcit
 dig example.com A
 
 # Consultar al servidor 8.8.8.8
 dig @8.8.8.8 example.com
 
-# Consultar nom√©s el registre A de forma compacta
+# Consultar nomÈs el registre A de forma compacta
 dig example.com +short
 ```
 
 ### 4. Consultar tipus de registres
 
-> **Objectiu:** obtenir informaci√≥ espec√≠fica d'un domini.
+> **Objectiu:** obtenir informaciÛ especÌfica d'un domini.
 >
 > **Resultat esperat:** saps usar `dig` per a cadascun dels tipus principals.
 
-Cada tipus de registre proporciona informaci√≥ diferent:
+Cada tipus de registre proporciona informaciÛ diferent:
 
-| Tipus | Informaci√≥ | Comanda d'exemple |
+| Tipus | InformaciÛ | Comanda d'exemple |
 |---|---|---|
-| **A** | Adre√ßa IPv4 | `dig example.com A` |
-| **AAAA** | Adre√ßa IPv6 | `dig example.com AAAA` |
-| **CNAME** | Alias can√≤nic | `dig www.example.com CNAME` |
+| **A** | AdreÁa IPv4 | `dig example.com A` |
+| **AAAA** | AdreÁa IPv6 | `dig example.com AAAA` |
+| **CNAME** | Alias canÚnic | `dig www.example.com CNAME` |
 | **MX** | Servidors de correu | `dig example.com MX` |
 | **NS** | Servidors de noms autoritatius | `dig example.com NS` |
-| **SOA** | Dades de l'administrador i n√∫meros de s√®rie | `dig example.com SOA` |
+| **SOA** | Dades de l'administrador i n˙meros de sËrie | `dig example.com SOA` |
 | **TXT** | Registres de text (SPF, DKIM, etc.) | `dig example.com TXT` |
 | **ANY** o **ALL** | Tots els registres disponibles | `dig example.com ANY` |
 
@@ -244,20 +244,20 @@ tecnocampus.cat.        3600    IN      NS      ns4.example.com.
 
 > **Objectiu:** navegar per l'arbre de DNS seguint les delegacions.
 >
-> **Resultat esperat:** pots reproduir la resoluci√≥ pas a pas d'un domini des de l'arrel.
+> **Resultat esperat:** pots reproduir la resoluciÛ pas a pas d'un domini des de l'arrel.
 
-La opci√≥ `+trace` de `dig` mostra cadascun dels passos que segueix una consulta recursiva:
+La opciÛ `+trace` de `dig` mostra cadascun dels passos que segueix una consulta recursiva:
 
 ```bash
 dig example.com +trace
 ```
 
-Aquesta comanda mostrar√†:
+Aquesta comanda mostrar‡:
 
 1. Els servidors arrel (`.`).
 2. Els servidors TLD (`.com`).
 3. Els servidors autoritatius de `example.com`.
-4. Finalment, la resposta amb l'adre√ßa IP.
+4. Finalment, la resposta amb l'adreÁa IP.
 
 #### Comanda de jerarquia completa:
 
@@ -265,49 +265,49 @@ Aquesta comanda mostrar√†:
 dig example.com +trace +nocmd
 ```
 
-La bandera `+nocmd` elimina la l√≠nia de comanda inicial, donant una sortida m√©s neta per a estudiar.
+La bandera `+nocmd` elimina la lÌnia de comanda inicial, donant una sortida mÈs neta per a estudiar.
 
-<!-- CAPTURA 01 ‚Äî PROMPT: Executa 'dig tecnocampus.cat +trace' en una terminal Linux i captura el resultat. Mostra totes les l√≠nies de resposta. -->
+<!-- CAPTURA 01 ó PROMPT: Executa 'dig tecnocampus.cat +trace' en una terminal Linux i captura el resultat. Mostra totes les lÌnies de resposta. -->
 
 ### 6. Consultes iteratives amb `dig`
 
 > **Objectiu:** distingir recursives d'iteratives i observar el comportament.
 >
-> **Resultat esperat:** entens la difer√®ncia en el tr√†nsit de xarxa.
+> **Resultat esperat:** entens la diferËncia en el tr‡nsit de xarxa.
 
 Per defecte, `dig` realitza una consulta **recursiva**. Per simular una consulta **iterativa**, cal:
 
-1. Desactivar la recursi√≥ amb `+norec`.
+1. Desactivar la recursiÛ amb `+norec`.
 2. Consultar directament un servidor autoritatiu.
 
 #### Exemple de consulta recursiva (per defecte):
 
 ```bash
-# Consulta recursiva: el servidor far√† el treball per tu
+# Consulta recursiva: el servidor far‡ el treball per tu
 dig @8.8.8.8 example.com
 ```
 
 #### Exemple de consulta iterativa:
 
 ```bash
-# Consulta iterativa: sense recursi√≥
+# Consulta iterativa: sense recursiÛ
 dig @a.root-servers.net example.com +norec
 ```
 
 Comparant les dues:
 
-| Consulta | Servidor | Recursi√≥ | Resposta |
+| Consulta | Servidor | RecursiÛ | Resposta |
 |---|---|---|---|
-| Recursiva | 8.8.8.8 (resolutor p√∫blic) | Activada | Adre√ßa IP de `example.com` |
-| Iterativa | a.root-servers.net (servidor arrel) | Desactivada | Refer√®ncia als servidors `.com` |
+| Recursiva | 8.8.8.8 (resolutor p˙blic) | Activada | AdreÁa IP de `example.com` |
+| Iterativa | a.root-servers.net (servidor arrel) | Desactivada | ReferËncia als servidors `.com` |
 
 ### 7. Analitzar la resposta de `dig`
 
-> **Objectiu:** interpretar cada secci√≥ del resultat.
+> **Objectiu:** interpretar cada secciÛ del resultat.
 >
 > **Resultat esperat:** saps identificar la resposta, els autoritats i el temps.
 
-Una resposta t√≠pica de `dig` consta de quatre seccions:
+Una resposta tÌpica de `dig` consta de quatre seccions:
 
 ```
 ;; QUESTION SECTION:
@@ -317,24 +317,24 @@ Una resposta t√≠pica de `dig` consta de quatre seccions:
 example.com.            86400   IN      A       93.184.216.34
 
 ;; AUTHORITY SECTION:
-(pot contenir servidors autoritatius si la resposta √©s parcial)
+(pot contenir servidors autoritatius si la resposta Ès parcial)
 
 ;; ADDITIONAL SECTION:
-(informaci√≥ addicional, com adreces dels servidors de noms)
+(informaciÛ addicional, com adreces dels servidors de noms)
 ```
 
-**Interpretaci√≥:**
+**InterpretaciÛ:**
 
 - **QUESTION:** quin registre s'ha consultat.
 - **ANSWER:** la resposta (o buit si no hi ha registre).
 - **AUTHORITY:** els servidors autoritatius per a aquesta zona (sovint buida en respostes completes).
-- **ADDITIONAL:** informaci√≥ addicional per a resoldre l'autoritat.
+- **ADDITIONAL:** informaciÛ addicional per a resoldre l'autoritat.
 
 **Elements importants:**
 
 - **TTL**: Temps de vida del registre (en segons). Per exemple, `86400` = 1 dia.
 - **IN**: Classe de registre (quasi sempre `IN` per a Internet).
-- **Status**: a la cap√ßalera (FLAGS), busca:
+- **Status**: a la capÁalera (FLAGS), busca:
   - `aa` (Authoritative Answer): la resposta ve d'un servidor autoritatiu.
   - `ad` (Authentic Data): la resposta va ser validada amb DNSSEC.
   - `ra` (Recursion Available): el servidor admet consultes recursives.
@@ -343,17 +343,17 @@ example.com.            86400   IN      A       93.184.216.34
 
 <a id="fase-3"></a>
 
-## Fase 3. Resoluci√≥ amb `nslookup`
+## Fase 3. ResoluciÛ amb `nslookup`
 
-Consulta interactiva i flexible per a m√∫ltiples queries.
+Consulta interactiva i flexible per a m˙ltiples queries.
 
 ### 8. `nslookup` mode interactiu
 
 > **Objectiu:** dominar el mode interactiu de `nslookup`.
 >
-> **Resultat esperat:** pots fer m√∫ltiples consultes sense repetir l'ordre de comanda.
+> **Resultat esperat:** pots fer m˙ltiples consultes sense repetir l'ordre de comanda.
 
-El mode interactiu de `nslookup` permet fer v√†ries consultes en seq√º√®ncia dins d'una √∫nica sessi√≥.
+El mode interactiu de `nslookup` permet fer v‡ries consultes en seq¸Ëncia dins d'una ˙nica sessiÛ.
 
 #### Iniciar el mode interactiu:
 
@@ -361,7 +361,7 @@ El mode interactiu de `nslookup` permet fer v√†ries consultes en seq√º√®ncia din
 nslookup
 ```
 
-Veur√†s un prompt:
+Veur‡s un prompt:
 
 ```
 >
@@ -369,7 +369,7 @@ Veur√†s un prompt:
 
 Dins d'aquest prompt, pots executar comandes sense repetir `nslookup` cada vegada.
 
-#### Exemple de sessi√≥ interactiva:
+#### Exemple de sessiÛ interactiva:
 
 ```bash
 $ nslookup
@@ -393,11 +393,11 @@ google.com      mail exchanger = 10 smtp.google.com.
 
 ### 9. Comandes del mode interactiu
 
-> **Objectiu:** con√®ixer les principals comandes disponibles dins del mode.
+> **Objectiu:** conËixer les principals comandes disponibles dins del mode.
 >
 > **Resultat esperat:** pots configurar tipus de registre, canviar servidor i sortir.
 
-| Comanda | Funci√≥ | Exemple |
+| Comanda | FunciÛ | Exemple |
 |---|---|---|
 | `set type=TIPO` | Estableix el tipus de registre a consultar | `set type=MX` |
 | `set query=TIPO` | Alias de `set type` | `set query=SOA` |
@@ -412,9 +412,9 @@ google.com      mail exchanger = 10 smtp.google.com.
 
 ### 10. Canviar el servidor de consulta
 
-> **Objectiu:** consultar espec√≠ficament un servidor autoritatiu.
+> **Objectiu:** consultar especÌficament un servidor autoritatiu.
 >
-> **Resultat esperat:** saps verificar si la resposta √©s autoritativa o en cach√©.
+> **Resultat esperat:** saps verificar si la resposta Ès autoritativa o en cachÈ.
 
 Dins de `nslookup`, canviar servidor permet verificar directament amb els autoritatius:
 
@@ -439,11 +439,11 @@ Address: 93.184.216.34
 
 Nota que ara la resposta marca "Authoritative answers" en lloc de "Non-authoritative answer".
 
-### 11. Casos d'√∫s amb `nslookup`
+### 11. Casos d'˙s amb `nslookup`
 
-> **Objectiu:** aplicar `nslookup` a diagn√≤stics reals.
+> **Objectiu:** aplicar `nslookup` a diagnÚstics reals.
 >
-> **Resultat esperat:** pots solucionar problemes de resoluci√≥.
+> **Resultat esperat:** pots solucionar problemes de resoluciÛ.
 
 #### Cas 1: Verificar si un servidor public DNS respon
 
@@ -453,7 +453,7 @@ $ nslookup
 > google.com
 ```
 
-#### Cas 2: Comprovar la resoluci√≥ inversa (PTR)
+#### Cas 2: Comprovar la resoluciÛ inversa (PTR)
 
 ```bash
 $ nslookup
@@ -462,13 +462,13 @@ $ nslookup
 > 34.216.184.93.in-addr.arpa
 ```
 
-O m√©s senzill amb la notaci√≥ de punt invers:
+O mÈs senzill amb la notaciÛ de punt invers:
 
 ```bash
 $ nslookup 93.184.216.34
 ```
 
-#### Cas 3: Explorar m√∫ltiples registres d'un domini
+#### Cas 3: Explorar m˙ltiples registres d'un domini
 
 ```bash
 $ nslookup
@@ -480,29 +480,29 @@ $ nslookup
 
 <a id="fase-4"></a>
 
-## Fase 4. Verificaci√≥ r√†pida amb `host`
+## Fase 4. VerificaciÛ r‡pida amb `host`
 
-Extreu informaci√≥ essencial de forma concisa.
+Extreu informaciÛ essencial de forma concisa.
 
 ### 12. Sintaxi de `host`
 
-> **Objectiu:** aprendre la forma m√©s r√†pida de consultar DNS.
+> **Objectiu:** aprendre la forma mÈs r‡pida de consultar DNS.
 >
-> **Resultat esperat:** pots executar consultes simples en una √∫nica comanda.
+> **Resultat esperat:** pots executar consultes simples en una ˙nica comanda.
 
-La sintaxi de `host` √©s la m√©s senzilla:
+La sintaxi de `host` Ès la mÈs senzilla:
 
 ```bash
 host [opcions] [nom] [@servidor]
 ```
 
-#### Exemples b√†sics:
+#### Exemples b‡sics:
 
 ```bash
-# Consultar adre√ßa IPv4
+# Consultar adreÁa IPv4
 host example.com
 
-# Consultar adre√ßa IPv6
+# Consultar adreÁa IPv6
 host example.com
 
 # Consultar servidors de noms
@@ -511,11 +511,11 @@ host -t NS example.com
 # Consultar al servidor 8.8.8.8
 host example.com 8.8.8.8
 
-# Resoluci√≥ inversa
+# ResoluciÛ inversa
 host 93.184.216.34
 ```
 
-#### Sortida t√≠pica:
+#### Sortida tÌpica:
 
 ```bash
 $ host example.com
@@ -528,7 +528,7 @@ example.com nameserver a.iana-servers.net.
 example.com nameserver b.iana-servers.net.
 ```
 
-### 13. Comparaci√≥: `dig` vs `nslookup` vs `host`
+### 13. ComparaciÛ: `dig` vs `nslookup` vs `host`
 
 > **Objectiu:** escollir l'eina adequada per a cada tasca.
 >
@@ -536,31 +536,31 @@ example.com nameserver b.iana-servers.net.
 
 | Tasca | Millor eina | Comanda |
 |---|---|---|
-| Consulta r√†pida de domini | `host` | `host example.com` |
+| Consulta r‡pida de domini | `host` | `host example.com` |
 | Detall complet de la resposta | `dig` | `dig example.com` |
-| M√∫ltiples consultes consecutives | `nslookup` | `nslookup` + `example.com` |
+| M˙ltiples consultes consecutives | `nslookup` | `nslookup` + `example.com` |
 | Explorar jerarquia completa | `dig` | `dig example.com +trace` |
 | Verificar DNSSEC | `dig` | `dig example.com +dnssec` |
 | Debug iteratiu | `nslookup` | `nslookup` + `set type=...` |
-| Resoluci√≥ inversa r√†pida | `host` | `host 93.184.216.34` |
+| ResoluciÛ inversa r‡pida | `host` | `host 93.184.216.34` |
 
 ---
 
 <a id="fase-5"></a>
 
-## Fase 5. Consolidaci√≥ i diagnosi
+## Fase 5. ConsolidaciÛ i diagnosi
 
-Aplica les eines a casos reals i diagn√≤stics.
+Aplica les eines a casos reals i diagnÚstics.
 
 ### 14. Diagnosi de problemes reals
 
 > **Objectiu:** identificar i resoldre problemes comuns de DNS.
 >
-> **Resultat esperat:** saps tractar incid√®ncies de resoluci√≥.
+> **Resultat esperat:** saps tractar incidËncies de resoluciÛ.
 
 #### Problema 1: "Dominio no resuelto"
 
-**S√≠mptoma:** `dig example.com` retorna `status: NXDOMAIN` (no existeix el domini).
+**SÌmptoma:** `dig example.com` retorna `status: NXDOMAIN` (no existeix el domini).
 
 ```bash
 $ dig example.com
@@ -572,7 +572,7 @@ $ dig example.com
 
 **Diagnosi:**
 
-1. Verifica si el domini est√† registrat correctament.
+1. Verifica si el domini est‡ registrat correctament.
 2. Consulta el servidor autoritatiu directamente:
    ```bash
    dig @ns1.example.com example.com
@@ -584,33 +584,33 @@ $ dig example.com
 
 #### Problema 2: "Temps d'espera esgotat"
 
-**S√≠mptoma:** `dig` o `nslookup` tarden excessivament o mostren "timeout".
+**SÌmptoma:** `dig` o `nslookup` tarden excessivament o mostren "timeout".
 
 ```bash
 $ dig example.com
 ; <<>> DiG 9.18.1 <<>> example.com
 ;; (...)
-;; Query time: 5001 msec  ‚Üê Molt lent
+;; Query time: 5001 msec  ? Molt lent
 ```
 
 **Diagnosi:**
 
-1. Verifica si hi ha connexi√≥ a Internet:
+1. Verifica si hi ha connexiÛ a Internet:
    ```bash
    ping 8.8.8.8
    ```
-2. Canvia a un servidor DNS p√∫blic:
+2. Canvia a un servidor DNS p˙blic:
    ```bash
    dig @8.8.8.8 example.com
    ```
-3. Comprova si el servidor est√† responent:
+3. Comprova si el servidor est‡ responent:
    ```bash
    dig @ns1.example.com example.com +timeout=2
    ```
 
 #### Problema 3: "Resposta en cau d'una xarxa anterior"
 
-**S√≠mptoma:** Es rep una resposta que no √©s autoritativa (`Non-authoritative answer`).
+**SÌmptoma:** Es rep una resposta que no Ès autoritativa (`Non-authoritative answer`).
 
 ```bash
 $ nslookup example.com
@@ -624,54 +624,54 @@ Address: 93.184.216.34
 
 **Diagnosi:**
 
-La resposta ve d'un cach√© intermedi (resolutor), no del servidor autoritatiu. Per obtenir la resposta autoritativa:
+La resposta ve d'un cachÈ intermedi (resolutor), no del servidor autoritatiu. Per obtenir la resposta autoritativa:
 
 ```bash
 dig @ns1.example.com example.com
 ```
 
-Comprova el TTL per saber quan expirar√° la entrada en cau:
+Comprova el TTL per saber quan expirar· la entrada en cau:
 
 ```bash
 dig example.com +nocmd +noall +answer
 ```
 
-### 15. Autoavaluaci√≥ final
+### 15. AutoavaluaciÛ final
 
 > **Objectiu:** validar que has assolit els objectius.
 
-Respon les preguntes seg√ºents sense consultar la guia. Comprova les teves respostes amb la pr√†ctica real.
+Respon les preguntes seg¸ents sense consultar la guia. Comprova les teves respostes amb la pr‡ctica real.
 
-1. **Difer√®ncia entre `dig`, `nslookup` i `host`:**
-   - Quina eina triaries per a una consulta √∫nica r√†pida? Per a una auditoria completa?
+1. **DiferËncia entre `dig`, `nslookup` i `host`:**
+   - Quina eina triaries per a una consulta ˙nica r‡pida? Per a una auditoria completa?
 
 2. **Jerarquia DNS:**
    - Executa `dig example.com +trace`. Quants passos es mostren fins a arribar a la resposta final?
 
 3. **Consulta autoritativa:**
-   - Consulta els servidors de noms de `google.com` amb `dig`. Despr√©s, consulta directament a un d'ells per obtenir l'adre√ßa IP de `google.com`. Compara les respostes.
+   - Consulta els servidors de noms de `google.com` amb `dig`. DesprÈs, consulta directament a un d'ells per obtenir l'adreÁa IP de `google.com`. Compara les respostes.
 
-4. **Resoluci√≥ inversa:**
-   - Resol la IP `8.8.8.8` de forma inversa. Quin nom de servidor DNS obt√©?
+4. **ResoluciÛ inversa:**
+   - Resol la IP `8.8.8.8` de forma inversa. Quin nom de servidor DNS obtÈ?
 
 5. **TTL i cau:**
-   - Consulta el TTL de `google.com` amb `dig +nocmd +noall +answer`. Interpretaci√≥: si el cach√© local expira despr√©s del TTL, per quant de temps es mant√© la informaci√≥ en mem√≤ria?
+   - Consulta el TTL de `google.com` amb `dig +nocmd +noall +answer`. InterpretaciÛ: si el cachÈ local expira desprÈs del TTL, per quant de temps es mantÈ la informaciÛ en memÚria?
 
 ---
 
-## Fonts i documentaci√≥
+## Fonts i documentaciÛ
 
-- [RFC 1034: Domain Names ‚Äî Concepts and Facilities](https://tools.ietf.org/html/rfc1034)
-- [RFC 1035: Domain Names ‚Äî Implementation and Specification](https://tools.ietf.org/html/rfc1035)
+- [RFC 1034: Domain Names ó Concepts and Facilities](https://tools.ietf.org/html/rfc1034)
+- [RFC 1035: Domain Names ó Implementation and Specification](https://tools.ietf.org/html/rfc1035)
 - Manual d'`dig`: `man dig`
 - Manual de `nslookup`: `man nslookup`
 - Manual de `host`: `man host`
-- [ISC BIND ‚Äî Documentaci√≥ oficial](https://www.isc.org/bind/)
-- Presentaci√≥ de classe: **AA02_ComandesDNS.pdf**
+- [ISC BIND ó DocumentaciÛ oficial](https://www.isc.org/bind/)
+- PresentaciÛ de classe: **AA02_ComandesDNS.pdf**
 
 ---
 
-> **Nota:** Aquesta guia acompanya els conceptes te√≤rics de [Serveis de noms: introducci√≥ al DNS](07_ServeisDeNoms.md) i prepara per a la pr√†ctica de [Consultoria DNS](08_Practica_Diagnosi_DNS_Unsolved.md).
+> **Nota:** Aquesta guia acompanya els conceptes teÚrics de [Serveis de noms: introducciÛ al DNS](07_ServeisDeNoms.md) i prepara per a la pr‡ctica de [Consultoria DNS](08_Practica_Diagnosi_DNS_Unsolved.md).
 
 
 
@@ -679,6 +679,8 @@ Respon les preguntes seg√ºents sense consultar la guia. Comprova les teves respo
 
 ---
 
-**Navegaci√≥:** [‚Üê Serveis de Noms](./01_Serveis_De_Noms.md) ¬∑ [‚Üë √çndex](../README.md#lli√ßons-principals) ¬∑ [Pr√†ctiques DNS ‚Üí](./Practiques_i_Examen/01_DNS_Repas_Unsolved.md)
+**NavegaciÛ:** [? Serveis de Noms](./01_Serveis_De_Noms.md) ∑ [? Õndex](../README.md#lliÁons-principals) ∑ [Pr‡ctiques DNS ?](./Practiques_i_Examen/01_DNS_Repas_Unsolved.md)
 
 ---
+
+

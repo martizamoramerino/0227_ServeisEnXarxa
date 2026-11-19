@@ -1,58 +1,58 @@
-Ôªø![Portada](./Imatges/00-repas-xarxes-tcp-ip-portada.png)
+![Portada](./Imatges/03_Repas_TCP_IP/00-repas-xarxes-tcp-ip-portada.png)
 
 ---
 
 
-**Navegaci√≥:** [‚Üê Installaci√≥ Zorin OS](./02_Installacio_Zorin_OS.md) ¬∑ [‚Üë √çndex](../README.md#lli√ßons-principals) ¬∑ [Teoria DHCP ‚Üí](./04_Teoria_DHCP_Guide.md)
-# Rep√†s de xarxes TCP/IP
+**NavegaciÛ:** [? InstallaciÛ Zorin OS](./02_Installacio_Zorin_OS.md) ∑ [? Õndex](../README.md#lliÁons-principals) ∑ [Teoria DHCP ?](./04_Teoria_DHCP_Guide.md)
+# Rep‡s de xarxes TCP/IP
 
-> **MP 0227 ¬∑ Serveis de xarxa ¬∑ 2n SMX**
+> **MP 0227 ∑ Serveis de xarxa ∑ 2n SMX**
 
-Guia d'estudi, pr√†ctica i consulta basada en les diapositives *00_XarxesTCP_IP* i en les activitats de rep√†s. El prop√≤sit no √©s memoritzar definicions: √©s interpretar una configuraci√≥, calcular-ne les dades, justificar una decisi√≥ i diagnosticar una incid√®ncia sense fer canvis a cegues.
+Guia d'estudi, pr‡ctica i consulta basada en les diapositives *00_XarxesTCP_IP* i en les activitats de rep‡s. El propÚsit no Ès memoritzar definicions: Ès interpretar una configuraciÛ, calcular-ne les dades, justificar una decisiÛ i diagnosticar una incidËncia sense fer canvis a cegues.
 
-En acabar disposar√†s d'una √∫nica font amb la teoria essencial, els procediments de c√†lcul, vuit activitats graduades, un solucionari raonat i una autoavaluaci√≥ final.
+En acabar disposar‡s d'una ˙nica font amb la teoria essencial, els procediments de c‡lcul, vuit activitats graduades, un solucionari raonat i una autoavaluaciÛ final.
 
 > [!IMPORTANT]
-> Les adreces dels exemples no s√≥n instruccions per reconfigurar l'ordinador. En les activitats d'observaci√≥, consulta primer la configuraci√≥ real i identifica la interf√≠cie abans d'interpretar-ne les dades.
+> Les adreces dels exemples no sÛn instruccions per reconfigurar l'ordinador. En les activitats d'observaciÛ, consulta primer la configuraciÛ real i identifica la interfÌcie abans d'interpretar-ne les dades.
 
 ## Ruta de treball
 
-| Fase | Apartats | Qu√® aconseguir√†s? |
+| Fase | Apartats | QuË aconseguir‡s? |
 |---|---|---|
-| **[Fase 1. Fonaments](#fase-1)** | 1‚Äì2 | Distingir protocols, capes, MAC, IP, ports i tipus d'adreces. |
-| **[Fase 2. C√†lcul i diagnosi](#fase-2)** | 3‚Äì7 | Calcular subxarxes i interpretar configuracions, rutes, transports i NAT. |
-| **[Fase 3. Aplicaci√≥ i comprovaci√≥](#fase-3)** | 8‚Äì10 | Resoldre activitats, contrastar el procediment i autoavaluar-te. |
+| **[Fase 1. Fonaments](#fase-1)** | 1ñ2 | Distingir protocols, capes, MAC, IP, ports i tipus d'adreces. |
+| **[Fase 2. C‡lcul i diagnosi](#fase-2)** | 3ñ7 | Calcular subxarxes i interpretar configuracions, rutes, transports i NAT. |
+| **[Fase 3. AplicaciÛ i comprovaciÛ](#fase-3)** | 8ñ10 | Resoldre activitats, contrastar el procediment i autoavaluar-te. |
 
 > [!TIP]
 > La primera vegada, segueix l'ordre dels apartats. Per repassar, consulta l'**objectiu** i el **resultat esperat** de cada bloc i ves directament al punt que encara no puguis justificar.
 
-## √çndex
+## Õndex
 
-- **Preparaci√≥:** [Objectius i resultats esperats](#objectius-i-resultats-esperats) ¬∑ [Convencions](#convencions-de-la-guia)
-- **[Fase 1 ‚Äî Fonaments](#fase-1):** [1. Conceptes, capes i identificadors](#1-per-qu√®-necessitem-protocols-i-adreces) ¬∑ [2. IPv4, IPv6 i tipus d'adreces](#2-adreces-ipv4-i-ipv6)
-- **[Fase 2 ‚Äî C√†lcul i diagnosi](#fase-2):** [3. M√†scares i c√†lcul de subxarxes](#3-la-m√†scara-de-subxarxa) ¬∑ [4. IP, passarel¬∑la, DNS i diagnosi](#4-configuraci√≥-dun-equip-ip-m√†scara-gateway-i-dns) ¬∑ [5. Encaminament i taules de rutes](#5-encaminament-entre-xarxes) ¬∑ [6. TCP, UDP, ports i `netstat`](#6-tcp-udp-i-ports) ¬∑ [7. NAT, PAT i CG-NAT](#7-nat-pat-i-cg-nat)
-- **[Fase 3 ‚Äî Aplicaci√≥ i comprovaci√≥](#fase-3):** [8. Activitats](#8-pr√†ctica-del-c√†lcul-al-diagn√≤stic) ¬∑ [9. Solucionari raonat](#9-solucionari-raonat-de-les-activitats) ¬∑ [10. Autoavaluaci√≥](#10-autoavaluaci√≥-final)
+- **PreparaciÛ:** [Objectius i resultats esperats](#objectius-i-resultats-esperats) ∑ [Convencions](#convencions-de-la-guia)
+- **[Fase 1 ó Fonaments](#fase-1):** [1. Conceptes, capes i identificadors](#1-per-quË-necessitem-protocols-i-adreces) ∑ [2. IPv4, IPv6 i tipus d'adreces](#2-adreces-ipv4-i-ipv6)
+- **[Fase 2 ó C‡lcul i diagnosi](#fase-2):** [3. M‡scares i c‡lcul de subxarxes](#3-la-m‡scara-de-subxarxa) ∑ [4. IP, passarel∑la, DNS i diagnosi](#4-configuraciÛ-dun-equip-ip-m‡scara-gateway-i-dns) ∑ [5. Encaminament i taules de rutes](#5-encaminament-entre-xarxes) ∑ [6. TCP, UDP, ports i `netstat`](#6-tcp-udp-i-ports) ∑ [7. NAT, PAT i CG-NAT](#7-nat-pat-i-cg-nat)
+- **[Fase 3 ó AplicaciÛ i comprovaciÛ](#fase-3):** [8. Activitats](#8-pr‡ctica-del-c‡lcul-al-diagnÚstic) ∑ [9. Solucionari raonat](#9-solucionari-raonat-de-les-activitats) ∑ [10. AutoavaluaciÛ](#10-autoavaluaciÛ-final)
 - **Consulta i ajuda:** [Fonts del material docent](#fonts-del-material-docent)
 
 ---
 
-## Preparaci√≥
+## PreparaciÛ
 
 ### Objectius i resultats esperats
 
-En acabar aquest rep√†s haur√†s de poder:
+En acabar aquest rep‡s haur‡s de poder:
 
-1. Recon√®ixer qu√® fan IP, TCP, UDP, les adreces MAC i els ports.
-2. Interpretar una adre√ßa IPv4 i una m√†scara, en format decimal o CIDR.
-3. Calcular l'adre√ßa de xarxa, el broadcast i el rang d'adreces assignables, i escollir una mida de subxarxa adequada.
-4. Comprovar si la porta d'enlla√ß √©s coherent amb la xarxa de l'equip.
+1. ReconËixer quË fan IP, TCP, UDP, les adreces MAC i els ports.
+2. Interpretar una adreÁa IPv4 i una m‡scara, en format decimal o CIDR.
+3. Calcular l'adreÁa de xarxa, el broadcast i el rang d'adreces assignables, i escollir una mida de subxarxa adequada.
+4. Comprovar si la porta d'enllaÁ Ès coherent amb la xarxa de l'equip.
 5. Interpretar una taula d'encaminament i el significat d'una ruta per defecte.
 6. Explicar el paper de NAT, PAT i CG-NAT i observar connexions amb `netstat`.
 7. Configurar i comprovar una petita topologia amb encaminament RIP a Packet Tracer.
 
 ### Convencions de la guia
 
-Llegeix la teoria i tapa els exemples resolts abans de repetir-ne els c√†lculs. Fes les activitats 1‚Äì8 sense consultar el solucionari i escriu sempre el procediment, no nom√©s el resultat. En les comprovacions amb un equip real, anota **valor esperat, valor observat i conclusi√≥** abans de canviar la configuraci√≥.
+Llegeix la teoria i tapa els exemples resolts abans de repetir-ne els c‡lculs. Fes les activitats 1ñ8 sense consultar el solucionari i escriu sempre el procediment, no nomÈs el resultat. En les comprovacions amb un equip real, anota **valor esperat, valor observat i conclusiÛ** abans de canviar la configuraciÛ.
 
 ---
 
@@ -60,83 +60,83 @@ Llegeix la teoria i tapa els exemples resolts abans de repetir-ne els c√†lculs. 
 
 ## Fase 1. Fonaments
 
-Ent√©n qu√® identifica cada dada i quina funci√≥ compleix.
+EntÈn quË identifica cada dada i quina funciÛ compleix.
 
-### 1. Per qu√® necessitem protocols i adreces?
+### 1. Per quË necessitem protocols i adreces?
 
-> **Objectiu:** relacionar les capes de TCP/IP amb els identificadors que intervenen en una comunicaci√≥.
+> **Objectiu:** relacionar les capes de TCP/IP amb els identificadors que intervenen en una comunicaciÛ.
 >
-> **Resultat esperat:** pots explicar, amb un exemple, qu√® identifiquen una MAC, una IP i un port sense confondre'n la funci√≥.
+> **Resultat esperat:** pots explicar, amb un exemple, quË identifiquen una MAC, una IP i un port sense confondre'n la funciÛ.
 
-Una **xarxa** interconnecta equips per intercanviar dades. Una **intranet** √©s una xarxa d'√∫s intern que pot fer servir els mateixos protocols que Internet. **Internet** interconnecta xarxes diferents a trav√©s d'encaminadors o *routers*; els paquets poden travessar diversos routers abans d'arribar a la destinaci√≥.
+Una **xarxa** interconnecta equips per intercanviar dades. Una **intranet** Ès una xarxa d'˙s intern que pot fer servir els mateixos protocols que Internet. **Internet** interconnecta xarxes diferents a travÈs d'encaminadors o *routers*; els paquets poden travessar diversos routers abans d'arribar a la destinaciÛ.
 
-Un protocol √©s un conjunt de regles que permeten comunicar-se als equips. **TCP/IP** √©s el nom habitual de la fam√≠lia de protocols emprada en aquestes comunicacions. Les funcions s'organitzen en capes:
+Un protocol Ès un conjunt de regles que permeten comunicar-se als equips. **TCP/IP** Ès el nom habitual de la famÌlia de protocols emprada en aquestes comunicacions. Les funcions s'organitzen en capes:
 
-| Capa o funci√≥ | Exemples | Qu√® resol? |
+| Capa o funciÛ | Exemples | QuË resol? |
 |---|---|---|
-| Aplicaci√≥ | HTTP(S), DNS, correu | Quina informaci√≥ o servei intercanviem? |
+| AplicaciÛ | HTTP(S), DNS, correu | Quina informaciÛ o servei intercanviem? |
 | Transport | TCP, UDP | Com s'envien les dades entre processos? |
-| Internet | IP, ICMP | A quina adre√ßa IP s'envia el paquet i per on s'encamina? |
-| Acc√©s a la xarxa | Ethernet, Wi-Fi | Com es transmet dins de l'enlla√ß local? |
+| Internet | IP, ICMP | A quina adreÁa IP s'envia el paquet i per on s'encamina? |
+| AccÈs a la xarxa | Ethernet, Wi-Fi | Com es transmet dins de l'enllaÁ local? |
 
-<!-- IMATGE 01 ‚Äî PROMPT: Crea una infografia vectorial original, clara i llegible, sobre les quatre capes de la pila TCP/IP. Mostra un missatge que baixa per les capes de l'emissor i puja per les del receptor; etiqueta HTTP/DNS, TCP/UDP i ports, IP, Ethernet/Wi-Fi i MAC. No afegeixis protocols sense explicar-los ni imitis una captura real. Fitxer suggerit: imatges/pila-tcp-ip.png -->
-![Pila TCP/IP](./Imatges/01-pila-tcp-ip.png)
+<!-- IMATGE 01 ó PROMPT: Crea una infografia vectorial original, clara i llegible, sobre les quatre capes de la pila TCP/IP. Mostra un missatge que baixa per les capes de l'emissor i puja per les del receptor; etiqueta HTTP/DNS, TCP/UDP i ports, IP, Ethernet/Wi-Fi i MAC. No afegeixis protocols sense explicar-los ni imitis una captura real. Fitxer suggerit: imatges/pila-tcp-ip.png -->
+![Pila TCP/IP](./Imatges/03_Repas_TCP_IP/01-pila-tcp-ip.png)
 
 #### Identificadors que no s'han de confondre
 
-- **MAC:** identifica una interf√≠cie de xarxa en l'enlla√ß local. En Ethernet √©s habitual una adre√ßa de **48 bits**, representada en hexadecimal, per exemple `00:00:0C:52:72:EB`. Sovint els primers bits identifiquen el fabricant. No √©s una adre√ßa amb qu√® encaminem paquets entre xarxes IP.
-- **IP:** √©s l'adre√ßa l√≤gica emprada per identificar la interf√≠cie en una xarxa IP i permetre l'encaminament. Pot canviar en variar la configuraci√≥ o la xarxa.
-- **Port:** n√∫mero de la capa de transport que ajuda a identificar el servei o proc√©s que envia o rep dades, per exemple el port de destinaci√≥ `443` en moltes connexions HTTPS. Un port t√© **16 bits** i pot valer de `0` a `65535`.
+- **MAC:** identifica una interfÌcie de xarxa en l'enllaÁ local. En Ethernet Ès habitual una adreÁa de **48 bits**, representada en hexadecimal, per exemple `00:00:0C:52:72:EB`. Sovint els primers bits identifiquen el fabricant. No Ès una adreÁa amb quË encaminem paquets entre xarxes IP.
+- **IP:** Ès l'adreÁa lÚgica emprada per identificar la interfÌcie en una xarxa IP i permetre l'encaminament. Pot canviar en variar la configuraciÛ o la xarxa.
+- **Port:** n˙mero de la capa de transport que ajuda a identificar el servei o procÈs que envia o rep dades, per exemple el port de destinaciÛ `443` en moltes connexions HTTPS. Un port tÈ **16 bits** i pot valer de `0` a `65535`.
 
-> **Exemple:** en una connexi√≥ web, la IP identifica el servidor al qual es vol arribar, mentre que el port de destinaci√≥ ajuda a lliurar les dades al servei web. La MAC s'utilitza per lliurar una trama en cada enlla√ß local del trajecte.
+> **Exemple:** en una connexiÛ web, la IP identifica el servidor al qual es vol arribar, mentre que el port de destinaciÛ ajuda a lliurar les dades al servei web. La MAC s'utilitza per lliurar una trama en cada enllaÁ local del trajecte.
 
 ### 2. Adreces IPv4 i IPv6
 
-> **Objectiu:** recon√®ixer el format d'IPv4 i IPv6 i distingir adreces privades, p√∫bliques i de bucle local.
+> **Objectiu:** reconËixer el format d'IPv4 i IPv6 i distingir adreces privades, p˙bliques i de bucle local.
 >
-> **Resultat esperat:** identifiques correctament els blocs privats IPv4 i no dedueixes la mida d'una xarxa sense con√®ixer-ne el prefix.
+> **Resultat esperat:** identifiques correctament els blocs privats IPv4 i no dedueixes la mida d'una xarxa sense conËixer-ne el prefix.
 
 #### IPv4
 
-Una adre√ßa **IPv4** t√© **32 bits**, agrupats en quatre octets decimals separats per punts: `172.0.2.15`. Cada octet representa un valor de `0` a `255`. Una IP tota sola no indica quina part identifica la xarxa: tamb√© cal con√®ixer-ne la **m√†scara** o la longitud de prefix.
+Una adreÁa **IPv4** tÈ **32 bits**, agrupats en quatre octets decimals separats per punts: `172.0.2.15`. Cada octet representa un valor de `0` a `255`. Una IP tota sola no indica quina part identifica la xarxa: tambÈ cal conËixer-ne la **m‡scara** o la longitud de prefix.
 
 #### IPv6
 
-Una adre√ßa **IPv6** t√© **128 bits** i s'escriu en grups hexadecimals separats per dos punts, per exemple `1080:0:0:0:8:800:200C:417A`. Els zeros es poden abreujar seguint les regles d'IPv6. Les comunicacions IPv6 utilitzen adreces *unicast*, *multicast* i *anycast*; IPv6 **no utilitza broadcast**.
+Una adreÁa **IPv6** tÈ **128 bits** i s'escriu en grups hexadecimals separats per dos punts, per exemple `1080:0:0:0:8:800:200C:417A`. Els zeros es poden abreujar seguint les regles d'IPv6. Les comunicacions IPv6 utilitzen adreces *unicast*, *multicast* i *anycast*; IPv6 **no utilitza broadcast**.
 
-El c√†lcul de subxarxes dels exercicis d'aquesta guia es fa amb **IPv4**.
+El c‡lcul de subxarxes dels exercicis d'aquesta guia es fa amb **IPv4**.
 
-#### Adreces privades, p√∫bliques i de bucle local
+#### Adreces privades, p˙bliques i de bucle local
 
-| Tipus | Rang o exemple | √ös |
+| Tipus | Rang o exemple | ⁄s |
 |---|---|---|
-| IPv4 privada | `10.0.0.0/8` | Xarxes internes; no s'encamina directament per Internet p√∫blica. |
-| IPv4 privada | `172.16.0.0/12` | De `172.16.0.0` a `172.31.255.255`. **No** tot `172.0.0.0/8` √©s privat. |
+| IPv4 privada | `10.0.0.0/8` | Xarxes internes; no s'encamina directament per Internet p˙blica. |
+| IPv4 privada | `172.16.0.0/12` | De `172.16.0.0` a `172.31.255.255`. **No** tot `172.0.0.0/8` Ès privat. |
 | IPv4 privada | `192.168.0.0/16` | Xarxes internes habituals. |
 | Bucle local | `127.0.0.0/8`; habitualment `127.0.0.1` | Permet comunicar-se amb el mateix equip. |
-| P√∫blica | Per exemple, una adre√ßa p√∫blica assignada a una connexi√≥ | Pot ser encaminable per Internet, segons la seva assignaci√≥ i les pol√≠tiques de xarxa. |
+| P˙blica | Per exemple, una adreÁa p˙blica assignada a una connexiÛ | Pot ser encaminable per Internet, segons la seva assignaciÛ i les polÌtiques de xarxa. |
 
-Les **classes A, B i C** s√≥n una manera hist√≤rica de classificar IPv4 segons el primer octet: A (`1‚Äì126`, amb excepcions d'√∫s especial), B (`128‚Äì191`) i C (`192‚Äì223`). Les m√†scares hist√≤riques eren `/8`, `/16` i `/24`, respectivament. **Avui la classe no determina la mida real de la xarxa:** la determina la m√†scara expl√≠cita. Per aix√≤, `192.168.14.3/16` t√© una IP del rang anomenat classe C, per√≤ la xarxa configurada t√© prefix `/16`.
+Les **classes A, B i C** sÛn una manera histÚrica de classificar IPv4 segons el primer octet: A (`1ñ126`, amb excepcions d'˙s especial), B (`128ñ191`) i C (`192ñ223`). Les m‡scares histÚriques eren `/8`, `/16` i `/24`, respectivament. **Avui la classe no determina la mida real de la xarxa:** la determina la m‡scara explÌcita. Per aixÚ, `192.168.14.3/16` tÈ una IP del rang anomenat classe C, perÚ la xarxa configurada tÈ prefix `/16`.
 
-> **Pregunta de control:** `172.26.50.23` √©s privada? S√≠: el segon octet, `26`, √©s dins de l'interval privat `16‚Äì31`.
+> **Pregunta de control:** `172.26.50.23` Ès privada? SÌ: el segon octet, `26`, Ès dins de l'interval privat `16ñ31`.
 
 ---
 
 <a id="fase-2"></a>
 
-## Fase 2. C√†lcul i diagnosi
+## Fase 2. C‡lcul i diagnosi
 
-Calcula primer; interpreta i comprova despr√©s.
+Calcula primer; interpreta i comprova desprÈs.
 
-### 3. La m√†scara de subxarxa
+### 3. La m‡scara de subxarxa
 
-> **Objectiu:** convertir entre prefix i m√†scara i calcular xarxa, broadcast, rang assignable i capacitat.
+> **Objectiu:** convertir entre prefix i m‡scara i calcular xarxa, broadcast, rang assignable i capacitat.
 >
-> **Resultat esperat:** resols un c√†lcul per m√®tode binari o per blocs i pots justificar cadascun dels l√≠mits obtinguts.
+> **Resultat esperat:** resols un c‡lcul per mËtode binari o per blocs i pots justificar cadascun dels lÌmits obtinguts.
 
-La m√†scara marca amb bits **1** la part de xarxa i amb bits **0** la part disponible per identificar adreces dins d'aquella xarxa. Les m√†scares IPv4 ordin√†ries tenen els uns consecutius a l'esquerra; la notaci√≥ **CIDR** n'indica el nombre despr√©s d'una barra.
+La m‡scara marca amb bits **1** la part de xarxa i amb bits **0** la part disponible per identificar adreces dins d'aquella xarxa. Les m‡scares IPv4 ordin‡ries tenen els uns consecutius a l'esquerra; la notaciÛ **CIDR** n'indica el nombre desprÈs d'una barra.
 
-| M√†scara decimal | Prefix | Bits per a adreces del bloc | Adreces totals |
+| M‡scara decimal | Prefix | Bits per a adreces del bloc | Adreces totals |
 |---|---:|---:|---:|
 | `255.0.0.0` | `/8` | 24 | `2^24` |
 | `255.224.0.0` | `/11` | 21 | `2^21` |
@@ -146,14 +146,14 @@ La m√†scara marca amb bits **1** la part de xarxa i amb bits **0** la part dispo
 | `255.255.255.0` | `/24` | 8 | `256` |
 | `255.255.255.192` | `/26` | 6 | `64` |
 
-Per exemple, `255.255.255.192` t√© **26 bits a 1**: els primers 24 corresponen als tres primers octets i l'√∫ltim octet, `192`, √©s `11000000` en binari. Per aix√≤ s'escriu `/26`.
+Per exemple, `255.255.255.192` tÈ **26 bits a 1**: els primers 24 corresponen als tres primers octets i l'˙ltim octet, `192`, Ès `11000000` en binari. Per aixÚ s'escriu `/26`.
 
-<!-- IMATGE 02 ‚Äî PROMPT: Crea un esquema horitzontal dels 32 bits d'una IPv4 i d'una m√†scara /26; ressalta en colors diferents els 26 bits de xarxa i els 6 bits restants. Usa 192.168.22.15/26 i escriu 192 = 11000000. Mant√©n les xifres alineades i llegibles, amb estil vectorial did√†ctic. Fitxer suggerit: imatges/mascara-26-bits.png -->
-![M√†scara de 26 bits](./Imatges/02-mascara-26-bits.png)
+<!-- IMATGE 02 ó PROMPT: Crea un esquema horitzontal dels 32 bits d'una IPv4 i d'una m‡scara /26; ressalta en colors diferents els 26 bits de xarxa i els 6 bits restants. Usa 192.168.22.15/26 i escriu 192 = 11000000. MantÈn les xifres alineades i llegibles, amb estil vectorial did‡ctic. Fitxer suggerit: imatges/mascara-26-bits.png -->
+![M‡scara de 26 bits](./Imatges/03_Repas_TCP_IP/02-mascara-26-bits.png)
 
 #### De decimal a binari sense saltar passos
 
-Cada posici√≥ d'un octet t√© un pes fix:
+Cada posiciÛ d'un octet tÈ un pes fix:
 
 ```text
 Pes:        128  64  32  16   8   4   2   1
@@ -161,107 +161,107 @@ Pes:        128  64  32  16   8   4   2   1
 240:          1   1   1   1   0   0   0   0  = 128 + 64 + 32 + 16
 ```
 
-Per convertir `153`, es recorren els pesos d'esquerra a dreta: s'escriu `1` si el pes hi cap i es resta; si no hi cap, s'escriu `0`. El resultat √©s `10011001`. Els zeros inicials tamb√© compten: per exemple, `70` s'escriu `01000110` en un octet.
+Per convertir `153`, es recorren els pesos d'esquerra a dreta: s'escriu `1` si el pes hi cap i es resta; si no hi cap, s'escriu `0`. El resultat Ès `10011001`. Els zeros inicials tambÈ compten: per exemple, `70` s'escriu `01000110` en un octet.
 
-Per obtenir la xarxa de `192.168.223.153/28`, nom√©s cal desenvolupar l'octet on talla la m√†scara:
+Per obtenir la xarxa de `192.168.223.153/28`, nomÈs cal desenvolupar l'octet on talla la m‡scara:
 
 ```text
 IP 153:       1 0 0 1 1 0 0 1
-M√†scara 240:  1 1 1 1 0 0 0 0
+M‡scara 240:  1 1 1 1 0 0 0 0
 AND:          1 0 0 1 0 0 0 0  = 144
 ```
 
-La xarxa √©s `192.168.223.144`. Per trobar el broadcast, es conserven els quatre bits de xarxa i es posen a `1` els quatre bits d'equip: `10011111`, que val `159`.
+La xarxa Ès `192.168.223.144`. Per trobar el broadcast, es conserven els quatre bits de xarxa i es posen a `1` els quatre bits d'equip: `10011111`, que val `159`.
 
-<!-- IMATGE 03A ‚Äî PROMPT: Genera una graella did√†ctica de 8 columnes amb els pesos 128‚Äì1 i tres files: IP 153 (10011001), m√†scara 240 (11110000) i resultat AND 144 (10010000). Diferencia amb dos colors els bits de xarxa i els bits d'equip, i afegeix el broadcast 159 (10011111). Revisa que totes les xifres bin√†ries siguin exactes i llegibles. Fitxer suggerit: source/01_Repas_TCP_IP/03a-and-binari-28.png -->
-![AND Binari i Broadcast amb /28](./Imatges/03a-and-binari-28.png)
+<!-- IMATGE 03A ó PROMPT: Genera una graella did‡ctica de 8 columnes amb els pesos 128ñ1 i tres files: IP 153 (10011001), m‡scara 240 (11110000) i resultat AND 144 (10010000). Diferencia amb dos colors els bits de xarxa i els bits d'equip, i afegeix el broadcast 159 (10011111). Revisa que totes les xifres bin‡ries siguin exactes i llegibles. Fitxer suggerit: source/01_Repas_TCP_IP/03a-and-binari-28.png -->
+![AND Binari i Broadcast amb /28](./Imatges/03_Repas_TCP_IP/03a-and-binari-28.png)
 
-#### Com es calcula l'adre√ßa de xarxa?
+#### Com es calcula l'adreÁa de xarxa?
 
-Es fa una operaci√≥ **AND bit a bit** entre la IP i la m√†scara: `1 AND 1 = 1`; qualsevol altra combinaci√≥ dona `0`. Els bits de l'equip passen a zero i obtenim l'**adre√ßa de xarxa**.
+Es fa una operaciÛ **AND bit a bit** entre la IP i la m‡scara: `1 AND 1 = 1`; qualsevol altra combinaciÛ dona `0`. Els bits de l'equip passen a zero i obtenim l'**adreÁa de xarxa**.
 
 ```text
 IP:       172.  0.  2. 15
-M√†scara:  255.255.255.  0   (/24)
+M‡scara:  255.255.255.  0   (/24)
 Xarxa:    172.  0.  2.  0
 ```
 
-El **broadcast** s'obt√© posant tots els bits de la part d'equip a `1`: en aquest exemple, `172.0.2.255`. En una xarxa IPv4 convencional, ni l'adre√ßa de xarxa ni la de broadcast s'assignen a equips. Les adreces assignables van de `172.0.2.1` a `172.0.2.254`.
+El **broadcast** s'obtÈ posant tots els bits de la part d'equip a `1`: en aquest exemple, `172.0.2.255`. En una xarxa IPv4 convencional, ni l'adreÁa de xarxa ni la de broadcast s'assignen a equips. Les adreces assignables van de `172.0.2.1` a `172.0.2.254`.
 
-Per als exercicis de subxarxes habituals, si hi ha `h` bits d'equip: **adreces totals = `2^h`** i **adreces assignables = `2^h ‚àí 2`**. Aquesta resta descriu els casos convencionals dels exercicis; hi ha usos especials de prefixes molt curts com `/31` i `/32`.
+Per als exercicis de subxarxes habituals, si hi ha `h` bits d'equip: **adreces totals = `2^h`** i **adreces assignables = `2^h - 2`**. Aquesta resta descriu els casos convencionals dels exercicis; hi ha usos especials de prefixes molt curts com `/31` i `/32`.
 
-#### M√®tode r√†pid dels blocs
+#### MËtode r‡pid dels blocs
 
-Quan el valor de la m√†scara canvia en un octet, calcula **`256 ‚àí valor de la m√†scara`** en aquell octet. El resultat √©s la mida dels blocs.
+Quan el valor de la m‡scara canvia en un octet, calcula **`256 - valor de la m‡scara`** en aquell octet. El resultat Ès la mida dels blocs.
 
-**Exemple 1: `192.168.223.153/28`.** La m√†scara √©s `255.255.255.240`; els blocs de l'√∫ltim octet s√≥n de `256 ‚àí 240 = 16`: `0‚Äì15`, `16‚Äì31`, ‚Ä¶, `144‚Äì159`. El valor `153` cau al bloc `144‚Äì159`:
+**Exemple 1: `192.168.223.153/28`.** La m‡scara Ès `255.255.255.240`; els blocs de l'˙ltim octet sÛn de `256 - 240 = 16`: `0ñ15`, `16ñ31`, Ö, `144ñ159`. El valor `153` cau al bloc `144ñ159`:
 
-| Xarxa | Primera assignable | √öltima assignable | Broadcast |
+| Xarxa | Primera assignable | ⁄ltima assignable | Broadcast |
 |---|---|---|---|
 | `192.168.223.144/28` | `192.168.223.145` | `192.168.223.158` | `192.168.223.159` |
 
-**Exemple 2: `10.254.96.104/22`.** La m√†scara √©s `255.255.252.0`. En el **tercer octet**, el bloc √©s de `256 ‚àí 252 = 4`: `‚Ä¶ 92‚Äì95`, `96‚Äì99`, `100‚Äì103 ‚Ä¶`. El valor `96` cau al bloc `96‚Äì99`. Com que el quart octet pertany a l'equip, la xarxa √©s `10.254.96.0`, el broadcast √©s `10.254.99.255` i les adreces assignables van de `10.254.96.1` a `10.254.99.254`.
+**Exemple 2: `10.254.96.104/22`.** La m‡scara Ès `255.255.252.0`. En el **tercer octet**, el bloc Ès de `256 - 252 = 4`: `Ö 92ñ95`, `96ñ99`, `100ñ103 Ö`. El valor `96` cau al bloc `96ñ99`. Com que el quart octet pertany a l'equip, la xarxa Ès `10.254.96.0`, el broadcast Ès `10.254.99.255` i les adreces assignables van de `10.254.96.1` a `10.254.99.254`.
 
-**Exemple 3: `8.45.127.12/20`.** En el tercer octet, `256 ‚àí 240 = 16` i `127` cau al bloc `112‚Äì127`. La xarxa √©s `8.45.112.0` i el broadcast `8.45.127.255`. Observa que un bloc pot abra√ßar diversos valors del tercer octet.
+**Exemple 3: `8.45.127.12/20`.** En el tercer octet, `256 - 240 = 16` i `127` cau al bloc `112ñ127`. La xarxa Ès `8.45.112.0` i el broadcast `8.45.127.255`. Observa que un bloc pot abraÁar diversos valors del tercer octet.
 
-<!-- IMATGE 03 ‚Äî PROMPT: Dibuixa una recta num√®rica did√†ctica de blocs /22 en el tercer octet. Mostra els intervals 92‚Äì95, 96‚Äì99 i 100‚Äì103; destaca la IP 10.254.96.104 i els extrems 10.254.96.0 i 10.254.99.255. Mant√©n els valors exactes i diferencia visualment el bloc que cont√© la IP. Fitxer suggerit: imatges/blocs-subxarxes-22.png -->
-![Bloc SubXarxa /22](./Imatges/03-blocs-subxarxes-22.png)
+<!-- IMATGE 03 ó PROMPT: Dibuixa una recta numËrica did‡ctica de blocs /22 en el tercer octet. Mostra els intervals 92ñ95, 96ñ99 i 100ñ103; destaca la IP 10.254.96.104 i els extrems 10.254.96.0 i 10.254.99.255. MantÈn els valors exactes i diferencia visualment el bloc que contÈ la IP. Fitxer suggerit: imatges/blocs-subxarxes-22.png -->
+![Bloc SubXarxa /22](./Imatges/03_Repas_TCP_IP/03-blocs-subxarxes-22.png)
 
 #### Procediment que pots repetir sempre
 
-1. Converteix la m√†scara a prefix, o identifica l'octet en qu√® no √©s `255` ni `0`.
-2. Calcula la mida del bloc (`256 ‚àí octet de la m√†scara`).
-3. Busca el m√∫ltiple d'aquesta mida immediatament inferior o igual a l'octet de la IP.
+1. Converteix la m‡scara a prefix, o identifica l'octet en quË no Ès `255` ni `0`.
+2. Calcula la mida del bloc (`256 - octet de la m‡scara`).
+3. Busca el m˙ltiple d'aquesta mida immediatament inferior o igual a l'octet de la IP.
 4. Escriu la **xarxa** posant a zero els octets restants de l'equip.
-5. Escriu el **broadcast** amb l'√∫ltim valor del bloc i `255` als octets restants.
-6. Suma 1 a la xarxa per trobar la primera IP assignable i resta 1 al broadcast per trobar l'√∫ltima.
+5. Escriu el **broadcast** amb l'˙ltim valor del bloc i `255` als octets restants.
+6. Suma 1 a la xarxa per trobar la primera IP assignable i resta 1 al broadcast per trobar l'˙ltima.
 
-> **Comprovaci√≥:** aplica la m√†scara a dues IP. Si el resultat √©s la mateixa adre√ßa de xarxa, s√≥n dins de la mateixa subxarxa IPv4.
+> **ComprovaciÛ:** aplica la m‡scara a dues IP. Si el resultat Ès la mateixa adreÁa de xarxa, sÛn dins de la mateixa subxarxa IPv4.
 
 #### Escollir la mida i dividir un bloc
 
-Quan el problema parteix d'un nombre de dispositius, compta totes les interf√≠cies que necessitaran una IP: ordinadors, impressores, servidors i la interf√≠cie del router. Despr√©s busca el menor nombre de bits d'equip `h` que compleixi `2^h ‚àí 2 ‚â• dispositius` en una subxarxa convencional.
+Quan el problema parteix d'un nombre de dispositius, compta totes les interfÌcies que necessitaran una IP: ordinadors, impressores, servidors i la interfÌcie del router. DesprÈs busca el menor nombre de bits d'equip `h` que compleixi `2^h - 2 = dispositius` en una subxarxa convencional.
 
-**Exemple:** 50 ordinadors, 2 impressores i 1 interf√≠cie de router necessiten 53 IP assignables. Amb 5 bits hi ha `2^5 ‚àí 2 = 30` hosts, insuficients; amb 6 bits n'hi ha `2^6 ‚àí 2 = 62`. Per tant, el prefix m√≠nim √©s `/26` (`32 ‚àí 6 = 26`).
+**Exemple:** 50 ordinadors, 2 impressores i 1 interfÌcie de router necessiten 53 IP assignables. Amb 5 bits hi ha `2^5 - 2 = 30` hosts, insuficients; amb 6 bits n'hi ha `2^6 - 2 = 62`. Per tant, el prefix mÌnim Ès `/26` (`32 - 6 = 26`).
 
-Si es divideix `192.168.10.0/24` en quatre subxarxes iguals, calen 2 bits per identificar-les (`2^2 = 4`). El nou prefix √©s `/26` i els blocs comencen cada 64 adreces:
+Si es divideix `192.168.10.0/24` en quatre subxarxes iguals, calen 2 bits per identificar-les (`2^2 = 4`). El nou prefix Ès `/26` i els blocs comencen cada 64 adreces:
 
 | Subxarxa | Hosts assignables | Broadcast |
 |---|---|---|
-| `192.168.10.0/26` | `.1‚Äì.62` | `.63` |
-| `192.168.10.64/26` | `.65‚Äì.126` | `.127` |
-| `192.168.10.128/26` | `.129‚Äì.190` | `.191` |
-| `192.168.10.192/26` | `.193‚Äì.254` | `.255` |
+| `192.168.10.0/26` | `.1ñ.62` | `.63` |
+| `192.168.10.64/26` | `.65ñ.126` | `.127` |
+| `192.168.10.128/26` | `.129ñ.190` | `.191` |
+| `192.168.10.192/26` | `.193ñ.254` | `.255` |
 
-<!-- IMATGE 03B ‚Äî PROMPT: Crea una barra de 192.168.10.0/24 dividida en quatre blocs /26 iguals. Marca xarxa, interval assignable i broadcast de cada bloc, i mostra que 4 √ó 64 = 256 adreces. Fes servir un codi de colors consistent i etiqueta els valors amb precisi√≥. Fitxer suggerit: source/01_Repas_TCP_IP/03b-divisio-24-en-26.png -->
-![Dividir una xarxa /24 en quatre xarxes /26](./Imatges/03b-divisio-24-en-26.png)
+<!-- IMATGE 03B ó PROMPT: Crea una barra de 192.168.10.0/24 dividida en quatre blocs /26 iguals. Marca xarxa, interval assignable i broadcast de cada bloc, i mostra que 4 ◊ 64 = 256 adreces. Fes servir un codi de colors consistent i etiqueta els valors amb precisiÛ. Fitxer suggerit: source/01_Repas_TCP_IP/03b-divisio-24-en-26.png -->
+![Dividir una xarxa /24 en quatre xarxes /26](./Imatges/03_Repas_TCP_IP/03b-divisio-24-en-26.png)
 
-### 4. Configuraci√≥ d'un equip: IP, m√†scara, gateway i DNS
+### 4. ConfiguraciÛ d'un equip: IP, m‡scara, gateway i DNS
 
-> **Objectiu:** interpretar conjuntament les dades b√†siques d'una interf√≠cie i seguir una diagnosi per capes.
+> **Objectiu:** interpretar conjuntament les dades b‡siques d'una interfÌcie i seguir una diagnosi per capes.
 >
-> **Resultat esperat:** determines si el gateway √©s coherent i diferencies un problema local, d'encaminament, de DNS o de servei.
+> **Resultat esperat:** determines si el gateway Ès coherent i diferencies un problema local, d'encaminament, de DNS o de servei.
 
 Per comunicar-se, un equip acostuma a necessitar:
 
-- **IP:** la seva adre√ßa en aquella xarxa.
-- **M√†scara:** indica quines destinacions considera locals.
-- **Porta d'enlla√ß predeterminada (*gateway*):** la IP del router a la qual envia paquets destinats a altres xarxes. En una configuraci√≥ habitual, ha de ser **dins de la mateixa subxarxa** que l'equip.
-- **Servidor DNS:** tradueix noms com `www.upc.edu` a adreces IP. **No √©s necess√†riament la porta d'enlla√ß**.
+- **IP:** la seva adreÁa en aquella xarxa.
+- **M‡scara:** indica quines destinacions considera locals.
+- **Porta d'enllaÁ predeterminada (*gateway*):** la IP del router a la qual envia paquets destinats a altres xarxes. En una configuraciÛ habitual, ha de ser **dins de la mateixa subxarxa** que l'equip.
+- **Servidor DNS:** tradueix noms com `www.upc.edu` a adreces IP. **No Ès necess‡riament la porta d'enllaÁ**.
 
-<!-- IMATGE 04 ‚Äî PROMPT: Genera una pantalla esquem√†tica, no una captura real, de configuraci√≥ d'un PC amb 192.168.10.20/24, gateway 192.168.10.1 i DNS 1.1.1.1. Indica que el DNS √©s nom√©s un exemple i que gateway i PC comparteixen la xarxa 192.168.10.0/24. Estil net i llegible, sense logotips de programari. Fitxer suggerit: imatges/configuracio-ip.png -->
-![Configuraci√≥ IP](./Imatges/04-configuracio-ip.png)
+<!-- IMATGE 04 ó PROMPT: Genera una pantalla esquem‡tica, no una captura real, de configuraciÛ d'un PC amb 192.168.10.20/24, gateway 192.168.10.1 i DNS 1.1.1.1. Indica que el DNS Ès nomÈs un exemple i que gateway i PC comparteixen la xarxa 192.168.10.0/24. Estil net i llegible, sense logotips de programari. Fitxer suggerit: imatges/configuracio-ip.png -->
+![ConfiguraciÛ IP](./Imatges/03_Repas_TCP_IP/04-configuracio-ip.png)
 
-**Diagnosi d'una configuraci√≥:**
+**Diagnosi d'una configuraciÛ:**
 
-1. Identifica la IP i la m√†scara de l'equip; calcula'n la xarxa.
-2. Aplica la mateixa m√†scara a la IP del gateway. Obt√© la mateixa xarxa?
+1. Identifica la IP i la m‡scara de l'equip; calcula'n la xarxa.
+2. Aplica la mateixa m‡scara a la IP del gateway. ObtÈ la mateixa xarxa?
 3. Comprova que IP i gateway no siguin ni adreces de xarxa ni de broadcast.
-4. Prova d'arribar al gateway. Despr√©s prova una IP externa i, finalment, un nom de domini. Si la IP funciona i el nom no, revisa DNS.
+4. Prova d'arribar al gateway. DesprÈs prova una IP externa i, finalment, un nom de domini. Si la IP funciona i el nom no, revisa DNS.
 
-> **Exemple d'error:** `170.100.4.10/24` pertany a `170.100.4.0/24`. Un gateway `170.100.5.140` √©s en una altra subxarxa i no serveix com a porta d'enlla√ß local en la configuraci√≥ ordin√†ria plantejada.
+> **Exemple d'error:** `170.100.4.10/24` pertany a `170.100.4.0/24`. Un gateway `170.100.5.140` Ès en una altra subxarxa i no serveix com a porta d'enllaÁ local en la configuraciÛ ordin‡ria plantejada.
 
-#### Consultar la configuraci√≥ real i diagnosticar per capes
+#### Consultar la configuraciÛ real i diagnosticar per capes
 
 En Windows, `ipconfig /all` mostra les dades de cada adaptador i `route print` permet consultar les rutes. En Ubuntu, les consultes equivalents es poden separar:
 
@@ -273,32 +273,32 @@ resolvectl status
 ip neigh
 ```
 
-No interpretis una IP sense identificar abans la interf√≠cie. Una m√†quina virtual pot tenir alhora un adaptador NAT i un de xarxa interna, cadascun amb una funci√≥ diferent.
+No interpretis una IP sense identificar abans la interfÌcie. Una m‡quina virtual pot tenir alhora un adaptador NAT i un de xarxa interna, cadascun amb una funciÛ diferent.
 
-| Prova | Qu√® comprova principalment? | Qu√® no demostra tota sola? |
+| Prova | QuË comprova principalment? | QuË no demostra tota sola? |
 |---|---|---|
-| `ping 127.0.0.1` o `ping ::1` | Pila local i *loopback* | Connexi√≥ amb la xarxa f√≠sica o virtual |
-| `ping <IP-del-gateway>` | Arribada al seg√ºent salt local, si respon ICMP | Acc√©s a Internet o funcionament de DNS |
-| `ping 1.1.1.1` | Connectivitat IP fins a aquella destinaci√≥, si respon | Resoluci√≥ de noms ni qualsevol altre servei |
-| `nslookup nom.exemple` o `getent hosts nom.exemple` | Resoluci√≥ del nom consultat | Que el servei final estigui disponible |
-| `Test-NetConnection host -Port 22` o `nc -vz host 22` | Intent de connexi√≥ al port indicat | Que l'aplicaci√≥ funcioni correctament despr√©s de connectar |
+| `ping 127.0.0.1` o `ping ::1` | Pila local i *loopback* | ConnexiÛ amb la xarxa fÌsica o virtual |
+| `ping <IP-del-gateway>` | Arribada al seg¸ent salt local, si respon ICMP | AccÈs a Internet o funcionament de DNS |
+| `ping 1.1.1.1` | Connectivitat IP fins a aquella destinaciÛ, si respon | ResoluciÛ de noms ni qualsevol altre servei |
+| `nslookup nom.exemple` o `getent hosts nom.exemple` | ResoluciÛ del nom consultat | Que el servei final estigui disponible |
+| `Test-NetConnection host -Port 22` o `nc -vz host 22` | Intent de connexiÛ al port indicat | Que l'aplicaciÛ funcioni correctament desprÈs de connectar |
 
-Segueix un ordre: **enlla√ß ‚Üí IP i prefix ‚Üí ve√≠/gateway ‚Üí ruta ‚Üí connectivitat per IP ‚Üí DNS ‚Üí port i servei**. Formula una hip√≤tesi i canvia una sola cosa cada vegada.
+Segueix un ordre: **enllaÁ ? IP i prefix ? veÌ/gateway ? ruta ? connectivitat per IP ? DNS ? port i servei**. Formula una hipÚtesi i canvia una sola cosa cada vegada.
 
-<!-- IMATGE 04A ‚Äî PROMPT: Dissenya un diagrama de diagnosi en set passos: enlla√ß, IP/prefix, ve√≠ o gateway, ruta, prova per IP, DNS i servei/port. A cada pas associa una ordre de Windows i una d'Ubuntu i mostra on s'atura la diagnosi segons el primer resultat incorrecte. Organitza'l com un flux llegible i comprova que les ordres siguin correctes abans de representar-les. Fitxer suggerit: source/01_Repas_TCP_IP/04a-diagnosi-per-capes.png -->
-![Diagnosi per capes en set passos](./Imatges/04a-diagnosi-per-capes.png)
+<!-- IMATGE 04A ó PROMPT: Dissenya un diagrama de diagnosi en set passos: enllaÁ, IP/prefix, veÌ o gateway, ruta, prova per IP, DNS i servei/port. A cada pas associa una ordre de Windows i una d'Ubuntu i mostra on s'atura la diagnosi segons el primer resultat incorrecte. Organitza'l com un flux llegible i comprova que les ordres siguin correctes abans de representar-les. Fitxer suggerit: source/01_Repas_TCP_IP/04a-diagnosi-per-capes.png -->
+<!-- Missing image: 04a-diagnosi-per-capes.png -->
 
 ### 5. Encaminament entre xarxes
 
-> **Objectiu:** entendre com un equip o un router tria entre lliurament directe, una ruta espec√≠fica i la ruta per defecte.
+> **Objectiu:** entendre com un equip o un router tria entre lliurament directe, una ruta especÌfica i la ruta per defecte.
 >
-> **Resultat esperat:** selecciones la ruta de prefix m√©s llarg i identifiques correctament el seg√ºent salt.
+> **Resultat esperat:** selecciones la ruta de prefix mÈs llarg i identifiques correctament el seg¸ent salt.
 
-Un equip envia directament a una destinaci√≥ **de la seva subxarxa**. Si la destinaci√≥ √©s fora, lliura el paquet a la **porta d'enlla√ß**. El router consulta la seva **taula d'encaminament**, que cont√© xarxes de destinaci√≥, m√†scares i, si cal, el seg√ºent salt.
+Un equip envia directament a una destinaciÛ **de la seva subxarxa**. Si la destinaciÛ Ès fora, lliura el paquet a la **porta d'enllaÁ**. El router consulta la seva **taula d'encaminament**, que contÈ xarxes de destinaciÛ, m‡scares i, si cal, el seg¸ent salt.
 
-Quan diverses rutes coincideixen amb la IP de destinaci√≥, s'escull la **coincid√®ncia de prefix m√©s llarg**: la ruta amb m√©s bits de xarxa. `0.0.0.0/0` √©s la **ruta per defecte** i s'utilitza si no hi ha cap ruta m√©s espec√≠fica. A la taula de l'activitat, `0.0.0.0` a la columna *seg√ºent salt* significa que la xarxa √©s directament connectada; no s'ha de confondre amb una destinaci√≥ `0.0.0.0/0`.
+Quan diverses rutes coincideixen amb la IP de destinaciÛ, s'escull la **coincidËncia de prefix mÈs llarg**: la ruta amb mÈs bits de xarxa. `0.0.0.0/0` Ès la **ruta per defecte** i s'utilitza si no hi ha cap ruta mÈs especÌfica. A la taula de l'activitat, `0.0.0.0` a la columna *seg¸ent salt* significa que la xarxa Ès directament connectada; no s'ha de confondre amb una destinaciÛ `0.0.0.0/0`.
 
-| Destinaci√≥ | M√†scara | Seg√ºent salt |
+| DestinaciÛ | M‡scara | Seg¸ent salt |
 |---|---|---|
 | `10.10.20.0` | `255.255.255.224` (`/27`) | `10.1.2.2` |
 | `10.10.30.0` | `255.255.255.128` (`/25`) | `10.1.3.2` |
@@ -306,29 +306,29 @@ Quan diverses rutes coincideixen amb la IP de destinaci√≥, s'escull la **coincid
 | `10.1.3.0` | `255.255.255.0` (`/24`) | `0.0.0.0` (directe) |
 | `0.0.0.0` | `0.0.0.0` (`/0`) | `10.1.4.254` |
 
-**Exemple:** `10.10.20.9` √©s dins de `10.10.20.0/27`, que cobreix del `.0` al `.31`: el router l'envia a `10.1.2.2`. `10.10.20.36` cau fora d'aquest bloc i, si no hi ha cap altra coincid√®ncia, segueix la ruta per defecte.
+**Exemple:** `10.10.20.9` Ès dins de `10.10.20.0/27`, que cobreix del `.0` al `.31`: el router l'envia a `10.1.2.2`. `10.10.20.36` cau fora d'aquest bloc i, si no hi ha cap altra coincidËncia, segueix la ruta per defecte.
 
-<!-- IMATGE 05 ‚Äî PROMPT: Crea un diagrama de dues xarxes locals, un router i una petita taula de rutes. Mostra en colors diferents un paquet que segueix la ruta /27 i un altre que segueix la ruta /0. Fes evident el seg√ºent salt sense afegir adreces que no s'especifiquen. Fitxer suggerit: imatges/rutes-i-seguent-salt.png -->
-![Rutes i seg√ºent salt](./Imatges/05-rutes-i-seguent-salt.png)
+<!-- IMATGE 05 ó PROMPT: Crea un diagrama de dues xarxes locals, un router i una petita taula de rutes. Mostra en colors diferents un paquet que segueix la ruta /27 i un altre que segueix la ruta /0. Fes evident el seg¸ent salt sense afegir adreces que no s'especifiquen. Fitxer suggerit: imatges/rutes-i-seguent-salt.png -->
+![Rutes i seg¸ent salt](./Imatges/03_Repas_TCP_IP/05-rutes-i-seguent-salt.png)
 
 ### 6. TCP, UDP i ports
 
-> **Objectiu:** comparar TCP i UDP i interpretar ports, estats i processos en una observaci√≥ real.
+> **Objectiu:** comparar TCP i UDP i interpretar ports, estats i processos en una observaciÛ real.
 >
-> **Resultat esperat:** expliques qu√® demostra una l√≠nia de `netstat` i qu√® no es pot concloure nom√©s a partir d'aquella l√≠nia.
+> **Resultat esperat:** expliques quË demostra una lÌnia de `netstat` i quË no es pot concloure nomÈs a partir d'aquella lÌnia.
 
-La capa de transport permet la comunicaci√≥ entre aplicacions. **TCP** estableix una connexi√≥, numera dades, detecta p√®rdues i les retransmet quan cal, i lliura el flux de bytes en ordre. **UDP** envia datagrames sense establir una connexi√≥ d'aquest tipus i no proporciona per si mateix aquestes garanties; una aplicaci√≥ pot afegir els mecanismes que necessiti.
+La capa de transport permet la comunicaciÛ entre aplicacions. **TCP** estableix una connexiÛ, numera dades, detecta pËrdues i les retransmet quan cal, i lliura el flux de bytes en ordre. **UDP** envia datagrames sense establir una connexiÛ d'aquest tipus i no proporciona per si mateix aquestes garanties; una aplicaciÛ pot afegir els mecanismes que necessiti.
 
-| Caracter√≠stica | TCP | UDP |
+| CaracterÌstica | TCP | UDP |
 |---|---|---|
-| Connexi√≥ abans d'intercanviar dades | S√≠ | No, en el sentit de TCP |
-| Garantia de lliurament i ordre del protocol de transport | S√≠, mentre la connexi√≥ funciona | No |
+| ConnexiÛ abans d'intercanviar dades | SÌ | No, en el sentit de TCP |
+| Garantia de lliurament i ordre del protocol de transport | SÌ, mentre la connexiÛ funciona | No |
 | Exemples habituals | HTTPS sobre TCP, SSH | DNS habitualment, comunicacions en temps real i QUIC/HTTP/3 |
 
-<!-- IMATGE 05A ‚Äî PROMPT: Compara TCP i UDP en dues columnes. A TCP mostra SYN, SYN-ACK, ACK i despr√©s dades numerades amb confirmaci√≥; a UDP mostra datagrames independents sense establiment equivalent. Inclou un port d'origen temporal i un port de destinaci√≥ del servei, sense valors concrets, i evita afirmar que UDP √©s sempre m√©s r√†pid. Usa diagrames de seq√º√®ncia nets i etiquetes llegibles. Fitxer suggerit: source/01_Repas_TCP_IP/05a-tcp-udp-i-ports.png -->
-![TCP i UDP: Com viatgen les dades](./Imatges/05a-tcp-udp-i-ports.png)
+<!-- IMATGE 05A ó PROMPT: Compara TCP i UDP en dues columnes. A TCP mostra SYN, SYN-ACK, ACK i desprÈs dades numerades amb confirmaciÛ; a UDP mostra datagrames independents sense establiment equivalent. Inclou un port d'origen temporal i un port de destinaciÛ del servei, sense valors concrets, i evita afirmar que UDP Ès sempre mÈs r‡pid. Usa diagrames de seq¸Ëncia nets i etiquetes llegibles. Fitxer suggerit: source/01_Repas_TCP_IP/05a-tcp-udp-i-ports.png -->
+<!-- Missing image: 05a-tcp-udp-i-ports.png -->
 
-**UDP no significa sempre ¬´m√©s r√†pid¬ª**, ni TCP assegura que un servei remot funcioni correctament: l'elecci√≥ dep√®n dels requisits de l'aplicaci√≥. Els ports `0‚Äì1023` s√≥n coneguts o *well-known*; `1024‚Äì49151`, registrats; `49152‚Äì65535`, din√†mics/privats. Un client sovint utilitza un port d'origen temporal i es connecta al port de destinaci√≥ del servei.
+**UDP no significa sempre ´mÈs r‡pidª**, ni TCP assegura que un servei remot funcioni correctament: l'elecciÛ depËn dels requisits de l'aplicaciÛ. Els ports `0ñ1023` sÛn coneguts o *well-known*; `1024ñ49151`, registrats; `49152ñ65535`, din‡mics/privats. Un client sovint utilitza un port d'origen temporal i es connecta al port de destinaciÛ del servei.
 
 #### Observar les connexions amb `netstat` (Windows)
 
@@ -341,72 +341,72 @@ netstat -abno -p TCP
 tasklist /FI "PID eq 1234"
 ```
 
-<!-- CAPTURA RECOMANADA ‚Äî LECTURA DE NETSTAT: sortida pr√≤pia de `netstat -ano -p TCP` amb una √∫nica fila anotada. Assenyala adre√ßa local i port, adre√ßa remota i port, estat i PID; difumina IP p√∫bliques o dades sensibles. Afegeix al costat la consulta del PID amb `tasklist`. Fitxer suggerit: source/01_Repas_TCP_IP/05b-netstat-anotat.png -->
+<!-- CAPTURA RECOMANADA ó LECTURA DE NETSTAT: sortida prÚpia de `netstat -ano -p TCP` amb una ˙nica fila anotada. Assenyala adreÁa local i port, adreÁa remota i port, estat i PID; difumina IP p˙bliques o dades sensibles. Afegeix al costat la consulta del PID amb `tasklist`. Fitxer suggerit: source/01_Repas_TCP_IP/05b-netstat-anotat.png -->
 
-- `-a` mostra connexions i ports d'escolta; `-n`, adreces i ports num√®rics; `-o`, el **PID** del proc√©s; `-b`, l'executable associat (pot requerir permisos d'administrador).
+- `-a` mostra connexions i ports d'escolta; `-n`, adreces i ports numËrics; `-o`, el **PID** del procÈs; `-b`, l'executable associat (pot requerir permisos d'administrador).
 - A TCP pots trobar estats com `LISTENING` o `ESTABLISHED`. A UDP no hi ha un estat `ESTABLISHED` equivalent al de TCP.
-- Si obres una web, pots trobar diverses connexions perqu√® el navegador carrega recursos de diferents dominis. Una web pot fer servir **QUIC/HTTP/3 sobre UDP**; per aix√≤ no sempre veur√†s la connexi√≥ que busques com a TCP cap al port `443`.
-- `nslookup www.upc.edu` permet comparar la resoluci√≥ DNS amb les adreces remotes observades, per√≤ l'adre√ßa efectiva pot variar. **No identifiquis una pestanya nom√©s a partir d'una l√≠nia de `netstat`.**
+- Si obres una web, pots trobar diverses connexions perquË el navegador carrega recursos de diferents dominis. Una web pot fer servir **QUIC/HTTP/3 sobre UDP**; per aixÚ no sempre veur‡s la connexiÛ que busques com a TCP cap al port `443`.
+- `nslookup www.upc.edu` permet comparar la resoluciÛ DNS amb les adreces remotes observades, perÚ l'adreÁa efectiva pot variar. **No identifiquis una pestanya nomÈs a partir d'una lÌnia de `netstat`.**
 
 ### 7. NAT, PAT i CG-NAT
 
-> **Objectiu:** distingir traducci√≥ d'adreces, traducci√≥ de ports, publicaci√≥ de serveis i CG-NAT.
+> **Objectiu:** distingir traducciÛ d'adreces, traducciÛ de ports, publicaciÛ de serveis i CG-NAT.
 >
-> **Resultat esperat:** descrius el recorregut d'anada i tornada d'una connexi√≥ i no confons NAT amb un tallafoc.
+> **Resultat esperat:** descrius el recorregut d'anada i tornada d'una connexiÛ i no confons NAT amb un tallafoc.
 
-En una xarxa local, els equips acostumen a tenir adreces **privades**. Perqu√® puguin iniciar comunicacions cap a Internet, el router pot fer una **traducci√≥ d'adreces** (*NAT*): canvia una adre√ßa d'origen privada per una adre√ßa utilitzada a l'exterior i conserva l'associaci√≥ necess√†ria per fer arribar les respostes a l'equip correcte.
+En una xarxa local, els equips acostumen a tenir adreces **privades**. PerquË puguin iniciar comunicacions cap a Internet, el router pot fer una **traducciÛ d'adreces** (*NAT*): canvia una adreÁa d'origen privada per una adreÁa utilitzada a l'exterior i conserva l'associaciÛ necess‡ria per fer arribar les respostes a l'equip correcte.
 
-Quan molts equips comparteixen **una IP p√∫blica**, el router tamb√© diferencia les comunicacions amb els **ports**: aix√≤ s'anomena habitualment **PAT**, **NAPT** o *masquerade*. Exemple il¬∑lustratiu:
+Quan molts equips comparteixen **una IP p˙blica**, el router tambÈ diferencia les comunicacions amb els **ports**: aixÚ s'anomena habitualment **PAT**, **NAPT** o *masquerade*. Exemple il∑lustratiu:
 
-| Origen dins de la LAN | Traducci√≥ que surt a Internet |
+| Origen dins de la LAN | TraducciÛ que surt a Internet |
 |---|---|
 | `192.168.1.2:2045` | `72.12.1.3:2045` |
 | `192.168.1.2:4497` | `72.12.1.3:2834` |
 | `192.168.1.3:2299` | `72.12.1.3:9834` |
 
-El router registra aquestes associacions mentre s√≥n actives. En el tr√†nsit de tornada, les consulta per lliurar cada resposta al dispositiu corresponent. La **traducci√≥ de destinaci√≥** (*DNAT*) es pot fer servir, per exemple, per redirigir cap a un servidor intern les peticions que arriben a un port publicat.
+El router registra aquestes associacions mentre sÛn actives. En el tr‡nsit de tornada, les consulta per lliurar cada resposta al dispositiu corresponent. La **traducciÛ de destinaciÛ** (*DNAT*) es pot fer servir, per exemple, per redirigir cap a un servidor intern les peticions que arriben a un port publicat.
 
-<!-- IMATGE 06 ‚Äî PROMPT: Crea un diagrama original de NAT/PAT amb dos clients privats, un router amb una IP p√∫blica i un servidor remot. Afegeix una petita taula amb les parelles IP:port abans i despr√©s de PAT i dibuixa el recorregut de la resposta. No imitis cap figura existent; mant√©n les adreces d'exemple diferenciades i llegibles. Fitxer suggerit: imatges/nat-pat.png -->
-![NAT i PAT](./Imatges/06-nat-pat.png)
+<!-- IMATGE 06 ó PROMPT: Crea un diagrama original de NAT/PAT amb dos clients privats, un router amb una IP p˙blica i un servidor remot. Afegeix una petita taula amb les parelles IP:port abans i desprÈs de PAT i dibuixa el recorregut de la resposta. No imitis cap figura existent; mantÈn les adreces d'exemple diferenciades i llegibles. Fitxer suggerit: imatges/nat-pat.png -->
+![NAT i PAT](./Imatges/03_Repas_TCP_IP/06-nat-pat.png)
 
-Amb **CG-NAT**, tamb√© el prove√Ødor d'Internet fa una traducci√≥ i diversos clients poden compartir adreces p√∫bliques. Aix√≤ pot dificultar que una petici√≥ iniciada des d'Internet arribi directament a un servidor de casa, encara que es configurin ports al router dom√®stic. Per investigar-ho, compara l'adre√ßa **WAN del teu router** amb l'adre√ßa p√∫blica observada a Internet i consulta el prove√Ødor; un `tracert` pot aportar pistes, per√≤ **per si sol no demostra** que hi hagi CG-NAT.
+Amb **CG-NAT**, tambÈ el proveÔdor d'Internet fa una traducciÛ i diversos clients poden compartir adreces p˙bliques. AixÚ pot dificultar que una peticiÛ iniciada des d'Internet arribi directament a un servidor de casa, encara que es configurin ports al router domËstic. Per investigar-ho, compara l'adreÁa **WAN del teu router** amb l'adreÁa p˙blica observada a Internet i consulta el proveÔdor; un `tracert` pot aportar pistes, perÚ **per si sol no demostra** que hi hagi CG-NAT.
 
-> **Recorda:** NAT no substitueix un tallafoc. Les regles d'acc√©s i la traducci√≥ d'adreces s√≥n decisions diferents.
+> **Recorda:** NAT no substitueix un tallafoc. Les regles d'accÈs i la traducciÛ d'adreces sÛn decisions diferents.
 
 ---
 
 <a id="fase-3"></a>
 
-## Fase 3. Aplicaci√≥ i comprovaci√≥
+## Fase 3. AplicaciÛ i comprovaciÛ
 
-Resol, documenta el procediment i contrasta'l despr√©s.
+Resol, documenta el procediment i contrasta'l desprÈs.
 
-### 8. Pr√†ctica: del c√†lcul al diagn√≤stic
+### 8. Pr‡ctica: del c‡lcul al diagnÚstic
 
-> **Objectiu:** aplicar els conceptes en c√†lculs, observacions del sistema i una topologia encaminada.
+> **Objectiu:** aplicar els conceptes en c‡lculs, observacions del sistema i una topologia encaminada.
 >
-> **Resultat esperat:** lliures resultats justificats, evid√®ncies interpretades i comprovacions reprodu√Øbles.
+> **Resultat esperat:** lliures resultats justificats, evidËncies interpretades i comprovacions reproduÔbles.
 
-Fes primer els exercicis sense consultar una calculadora de subxarxes. Despr√©s comprova els resultats i **justifica el procediment**: mida del bloc, xarxa, rang i broadcast. En els exercicis amb equips reals, recull evid√®ncies de les ordres i explica qu√® has dedu√Øt.
+Fes primer els exercicis sense consultar una calculadora de subxarxes. DesprÈs comprova els resultats i **justifica el procediment**: mida del bloc, xarxa, rang i broadcast. En els exercicis amb equips reals, recull evidËncies de les ordres i explica quË has deduÔt.
 
-#### Qu√® has de lliurar
+#### QuË has de lliurar
 
-| Activitats | Evid√®ncia m√≠nima |
+| Activitats | EvidËncia mÌnima |
 |---|---|
-| 1‚Äì4 | C√†lcul o criteri utilitzat, resultat i justificaci√≥ breu. |
-| 5 | Ordres, fragments rellevants de la sortida i interpretaci√≥. |
-| 6 | Fitxer de Packet Tracer, taula d'adre√ßament i proves de connectivitat i rutes. |
-| 7 | Dimensionament, l√≠mits dels blocs i comprovaci√≥ de continu√Øtat. |
-| 8 | Valor esperat, valor observat, hip√≤tesi, prova i conclusi√≥. |
+| 1ñ4 | C‡lcul o criteri utilitzat, resultat i justificaciÛ breu. |
+| 5 | Ordres, fragments rellevants de la sortida i interpretaciÛ. |
+| 6 | Fitxer de Packet Tracer, taula d'adreÁament i proves de connectivitat i rutes. |
+| 7 | Dimensionament, lÌmits dels blocs i comprovaciÛ de continuÔtat. |
+| 8 | Valor esperat, valor observat, hipÚtesi, prova i conclusiÛ. |
 
 > [!WARNING]
 > No consultis l'apartat 9 fins que hagis escrit el teu procediment. El solucionari serveix per localitzar l'error de raonament, no per substituir-lo.
 
-#### Activitat 1 ¬∑ Adre√ßament IPv4
+#### Activitat 1 ∑ AdreÁament IPv4
 
-Per a cada parella, indica la **classe hist√≤rica**, si la m√†scara √©s la que corresponia per defecte a la classe, la **xarxa**, la **primera i l'√∫ltima IP assignables** i el **broadcast**.
+Per a cada parella, indica la **classe histÚrica**, si la m‡scara Ès la que corresponia per defecte a la classe, la **xarxa**, la **primera i l'˙ltima IP assignables** i el **broadcast**.
 
-| Adre√ßa IP | M√†scara | Classe | Per defecte? | Xarxa | 1a assignable | √öltima assignable | Broadcast |
+| AdreÁa IP | M‡scara | Classe | Per defecte? | Xarxa | 1a assignable | ⁄ltima assignable | Broadcast |
 |---|---|---|---|---|---|---|---|
 | `192.168.14.3` | `255.255.0.0` | | | | | | |
 | `10.23.31.7` | `255.255.255.0` | | | | | | |
@@ -417,188 +417,188 @@ Per a cada parella, indica la **classe hist√≤rica**, si la m√†scara √©s la que c
 
 **Pista:** identifica l'octet on canvia el bloc; amb `/11`, fixa't en el **segon** octet.
 
-#### Activitat 2 ¬∑ Justificar una subxarxa
+#### Activitat 2 ∑ Justificar una subxarxa
 
-Quina xarxa i quin broadcast corresponen a `10.254.96.104` amb m√†scara `255.255.252.0`? Escriu els c√†lculs i tria l'opci√≥. **En les opcions s'escriu primer el broadcast i despr√©s la xarxa.**
+Quina xarxa i quin broadcast corresponen a `10.254.96.104` amb m‡scara `255.255.252.0`? Escriu els c‡lculs i tria l'opciÛ. **En les opcions s'escriu primer el broadcast i desprÈs la xarxa.**
 
-- a) `10.254.255.255` ‚Äì `10.254.0.0`
-- b) `10.255.255.255` ‚Äì `10.0.0.0`
-- c) `10.254.96.255` ‚Äì `10.254.96.0`
-- d) `10.254.99.255` ‚Äì `10.254.96.0`
+- a) `10.254.255.255` ñ `10.254.0.0`
+- b) `10.255.255.255` ñ `10.0.0.0`
+- c) `10.254.96.255` ñ `10.254.96.0`
+- d) `10.254.99.255` ñ `10.254.96.0`
 
-#### Activitat 3 ¬∑ Revisar configuracions
+#### Activitat 3 ∑ Revisar configuracions
 
-Decideix si aquestes configuracions poden funcionar com s'han plantejat. Calcula la xarxa de l'IP i comprova **la xarxa i el tipus d'adre√ßa del gateway**:
+Decideix si aquestes configuracions poden funcionar com s'han plantejat. Calcula la xarxa de l'IP i comprova **la xarxa i el tipus d'adreÁa del gateway**:
 
-1. IP `170.100.4.10`; m√†scara `255.255.255.0`; gateway `170.100.5.140`.
-2. IP `201.100.4.10`; m√†scara `255.255.255.0`; gateway `201.100.4.255`.
+1. IP `170.100.4.10`; m‡scara `255.255.255.0`; gateway `170.100.5.140`.
+2. IP `201.100.4.10`; m‡scara `255.255.255.0`; gateway `201.100.4.255`.
 
-#### Activitat 4 ¬∑ Llegir rutes
+#### Activitat 4 ∑ Llegir rutes
 
-Utilitza la taula de l'apartat 5. Per a cada destinaci√≥, indica **quina ruta coincideix**, quin √©s el **seg√ºent salt** i per qu√®:
+Utilitza la taula de l'apartat 5. Per a cada destinaciÛ, indica **quina ruta coincideix**, quin Ès el **seg¸ent salt** i per quË:
 
 - a) `10.10.20.36`
 - b) `10.10.20.9`
 - c) `10.1.2.3`
 - d) `10.10.30.16`
 
-#### Activitat 5 ¬∑ Connexions del teu ordinador
+#### Activitat 5 ∑ Connexions del teu ordinador
 
-1. Obre `www.upc.edu` al navegador i observa les connexions establertes. Pots relacionar-ne alguna amb la p√†gina? Indica **quines dades ho suggereixen** i quines limitacions t√© la comprovaci√≥.
-2. Mostra els ports UDP i, separadament, les connexions TCP establertes. Quina difer√®ncia veus a la columna d'estat? Explica-la.
-3. Determina el proc√©s associat a algunes connexions TCP amb el **PID** o amb l'opci√≥ `-b`.
+1. Obre `www.upc.edu` al navegador i observa les connexions establertes. Pots relacionar-ne alguna amb la p‡gina? Indica **quines dades ho suggereixen** i quines limitacions tÈ la comprovaciÛ.
+2. Mostra els ports UDP i, separadament, les connexions TCP establertes. Quina diferËncia veus a la columna d'estat? Explica-la.
+3. Determina el procÈs associat a algunes connexions TCP amb el **PID** o amb l'opciÛ `-b`.
 
-**Evid√®ncia que has d'entregar:** ordres executades, fragments rellevants de la sortida i una explicaci√≥ breu. No copi√Øs una llista extensa de connexions sense interpretar-la.
+**EvidËncia que has d'entregar:** ordres executades, fragments rellevants de la sortida i una explicaciÛ breu. No copiÔs una llista extensa de connexions sense interpretar-la.
 
-#### Activitat 6 ¬∑ Topologia a Packet Tracer
+#### Activitat 6 ∑ Topologia a Packet Tracer
 
-Completa les IP i m√†scares de tots els ordinadors, de la impressora i de les interf√≠cies dels routers en **l'esquema original de l'activitat**. Representa la xarxa a Packet Tracer i comprova la comunicaci√≥ amb **RIPv2** entre routers.
+Completa les IP i m‡scares de tots els ordinadors, de la impressora i de les interfÌcies dels routers en **l'esquema original de l'activitat**. Representa la xarxa a Packet Tracer i comprova la comunicaciÛ amb **RIPv2** entre routers.
 
-<!-- IMATGE 07 ‚Äî NECESS√ÄRIA PER A L'ACTIVITAT 6 ‚Äî PROMPT: Crea una topologia de xarxa original, sense copiar ni calcar cap figura d'un PDF o d'una altra font. Ha de contenir PC0‚ÄìPC12, Printer0, Router2 i Router0, els enlla√ßos, les tres xarxes RED 1/2/3 i espais amb etiquetes grogues d'adreces parcials. Organitza els dispositius de manera clara i deixa les adreces parcials sense completar perqu√® l'alumne resolgui l'activitat. Fitxer suggerit: imatges/activitat-6-topologia.png -->
-![Topologia de xarxes](./Imatges/07-topologia.png)
+<!-- IMATGE 07 ó NECESS¿RIA PER A L'ACTIVITAT 6 ó PROMPT: Crea una topologia de xarxa original, sense copiar ni calcar cap figura d'un PDF o d'una altra font. Ha de contenir PC0ñPC12, Printer0, Router2 i Router0, els enllaÁos, les tres xarxes RED 1/2/3 i espais amb etiquetes grogues d'adreces parcials. Organitza els dispositius de manera clara i deixa les adreces parcials sense completar perquË l'alumne resolgui l'activitat. Fitxer suggerit: imatges/activitat-6-topologia.png -->
+![Topologia de xarxes](./Imatges/03_Repas_TCP_IP/07-topologia.png)
 
-**Dades visibles a l'esquema, per poder preparar la pr√†ctica:**
+**Dades visibles a l'esquema, per poder preparar la pr‡ctica:**
 
 | Zona | Pistes que proporciona la figura |
 |---|---|
-| Xarxa 1, esquerra | Els PC0‚ÄìPC5 acaben en `.20`, `.21`, `.22`, `.23`, `.24` i `.25`; PC1 comen√ßa per `192.`; PC3 cont√© `.168.`; PC5 acaba en `.10.25`; la interf√≠cie del router cap a la LAN acaba en `.1`; hi ha m√†scares `/24` indicades. |
-| PC12, connectat directament a Router2 | PC12 t√© `192.168.1.10` i la interf√≠cie corresponent de Router2 acaba en `.254/24`. |
-| Entre Router2 i Router0 | El tram cont√© `10.0.0.1` i `10.0.0.2/8`. |
-| Xarxa 2, dalt a la dreta | PC7 acaba en `.50.22`, PC8 en `.50.23`; la impressora √©s `172.26.255.254`; la interf√≠cie de Router0 acaba en `.33.1/16`. |
-| Xarxa 3, baix a la dreta | La interf√≠cie de Router0 √©s `192.168.30.1`; els tres PC acaben en `.9`, `.10` i `.11`; PC10 indica `/24`. |
+| Xarxa 1, esquerra | Els PC0ñPC5 acaben en `.20`, `.21`, `.22`, `.23`, `.24` i `.25`; PC1 comenÁa per `192.`; PC3 contÈ `.168.`; PC5 acaba en `.10.25`; la interfÌcie del router cap a la LAN acaba en `.1`; hi ha m‡scares `/24` indicades. |
+| PC12, connectat directament a Router2 | PC12 tÈ `192.168.1.10` i la interfÌcie corresponent de Router2 acaba en `.254/24`. |
+| Entre Router2 i Router0 | El tram contÈ `10.0.0.1` i `10.0.0.2/8`. |
+| Xarxa 2, dalt a la dreta | PC7 acaba en `.50.22`, PC8 en `.50.23`; la impressora Ès `172.26.255.254`; la interfÌcie de Router0 acaba en `.33.1/16`. |
+| Xarxa 3, baix a la dreta | La interfÌcie de Router0 Ès `192.168.30.1`; els tres PC acaben en `.9`, `.10` i `.11`; PC10 indica `/24`. |
 
 **Ordre de treball recomanat:**
 
-1. Dedueix la **xarxa i la m√†scara** de cada segment. Justifica com has completat els octets.
-2. Assigna una IP i la porta d'enlla√ß correcta a cada dispositiu. Cada interf√≠cie del router ha de tenir una IP del seu segment.
-3. Configura les interf√≠cies dels routers i activa-les. Comprova amb `show ip interface brief` que estan operatives.
+1. Dedueix la **xarxa i la m‡scara** de cada segment. Justifica com has completat els octets.
+2. Assigna una IP i la porta d'enllaÁ correcta a cada dispositiu. Cada interfÌcie del router ha de tenir una IP del seu segment.
+3. Configura les interfÌcies dels routers i activa-les. Comprova amb `show ip interface brief` que estan operatives.
 4. Comprova primer `ping` entre equips de la **mateixa xarxa** i cap al seu gateway.
 5. Activa `router rip`, `version 2` i `no auto-summary` als dos routers; anuncia les xarxes connectades a cadascun.
-6. Fes `show ip route` i comprova que hi ha rutes remotes indicades amb `R`. Despr√©s prova `ping` entre xarxes diferents i desa evid√®ncies.
+6. Fes `show ip route` i comprova que hi ha rutes remotes indicades amb `R`. DesprÈs prova `ping` entre xarxes diferents i desa evidËncies.
 
-> **Si falla:** comprova, en aquest ordre, IP/m√†scara, gateway, estat de les interf√≠cies, connexi√≥ f√≠sica, xarxes anunciades a RIP i ruta de retorn. Documenta la hip√≤tesi, la prova que fas i el resultat.
+> **Si falla:** comprova, en aquest ordre, IP/m‡scara, gateway, estat de les interfÌcies, connexiÛ fÌsica, xarxes anunciades a RIP i ruta de retorn. Documenta la hipÚtesi, la prova que fas i el resultat.
 
-#### Activitat 7 ¬∑ Dimensionar i dividir subxarxes
+#### Activitat 7 ∑ Dimensionar i dividir subxarxes
 
-1. Una aula necessita adreces per a 50 ordinadors, 2 impressores i la interf√≠cie del router. Quin √©s el prefix m√©s llarg que encara permet allotjar tots els dispositius en una subxarxa IPv4 convencional? Indica m√†scara, adreces totals, hosts assignables i marge lliure.
-2. Divideix `192.168.10.0/24` en quatre subxarxes iguals. Per a cadascuna, escriu la xarxa amb prefix, el primer i l'√∫ltim host i el broadcast. Comprova que no hi hagi buits ni solapaments.
+1. Una aula necessita adreces per a 50 ordinadors, 2 impressores i la interfÌcie del router. Quin Ès el prefix mÈs llarg que encara permet allotjar tots els dispositius en una subxarxa IPv4 convencional? Indica m‡scara, adreces totals, hosts assignables i marge lliure.
+2. Divideix `192.168.10.0/24` en quatre subxarxes iguals. Per a cadascuna, escriu la xarxa amb prefix, el primer i l'˙ltim host i el broadcast. Comprova que no hi hagi buits ni solapaments.
 
-#### Activitat 8 ¬∑ Diagnosi amb evid√®ncies
+#### Activitat 8 ∑ Diagnosi amb evidËncies
 
-Un equip t√© `192.168.50.20/24`, gateway `192.168.50.1` i DNS `192.168.50.2`. Pot arribar al gateway i a `1.1.1.1`, per√≤ `www.upc.edu` no es resol.
+Un equip tÈ `192.168.50.20/24`, gateway `192.168.50.1` i DNS `192.168.50.2`. Pot arribar al gateway i a `1.1.1.1`, perÚ `www.upc.edu` no es resol.
 
-1. Quines parts de la configuraci√≥ ja tenen evid√®ncia de funcionar?
-2. Quina √©s la hip√≤tesi inicial m√©s concreta?
+1. Quines parts de la configuraciÛ ja tenen evidËncia de funcionar?
+2. Quina Ès la hipÚtesi inicial mÈs concreta?
 3. Escriu una prova adequada per a Windows i una per a Ubuntu.
-4. Explica per qu√® canviar la m√†scara o la porta d'enlla√ß no seria el primer pas justificat.
+4. Explica per quË canviar la m‡scara o la porta d'enllaÁ no seria el primer pas justificat.
 
 ### 9. Solucionari raonat de les activitats
 
-> **Objectiu:** contrastar el m√®tode seguit i corregir el primer pas incorrecte.
+> **Objectiu:** contrastar el mËtode seguit i corregir el primer pas incorrecte.
 >
-> **Resultat esperat:** pots explicar per qu√® cada resposta √©s correcta i tornar a resoldre un cas equivalent sense copiar el resultat.
+> **Resultat esperat:** pots explicar per quË cada resposta Ès correcta i tornar a resoldre un cas equivalent sense copiar el resultat.
 
-> **Com utilitzar aquest apartat:** resol primer les activitats 1‚Äì8 i consulta les respostes per detectar quin pas del teu raonament ha fallat. En la pr√†ctica amb l'ordinador, compara el **m√®tode**: les adreces, els PID i les connexions observades canviaran segons l'equip.
+> **Com utilitzar aquest apartat:** resol primer les activitats 1ñ8 i consulta les respostes per detectar quin pas del teu raonament ha fallat. En la pr‡ctica amb l'ordinador, compara el **mËtode**: les adreces, els PID i les connexions observades canviaran segons l'equip.
 
-#### Soluci√≥ de l'activitat 1 ¬∑ Adreces de xarxa
+#### SoluciÛ de l'activitat 1 ∑ Adreces de xarxa
 
-| IP i m√†scara | Classe hist√≤rica | M√†scara per defecte? | Adre√ßa de xarxa | Primera IP assignable | √öltima IP assignable | Broadcast |
+| IP i m‡scara | Classe histÚrica | M‡scara per defecte? | AdreÁa de xarxa | Primera IP assignable | ⁄ltima IP assignable | Broadcast |
 |---|---|---|---|---|---|---|
-| `192.168.14.3` ¬∑ `255.255.0.0` (`/16`) | C | No: seria `/24` | `192.168.0.0` | `192.168.0.1` | `192.168.255.254` | `192.168.255.255` |
-| `10.23.31.7` ¬∑ `255.255.255.0` (`/24`) | A | No: seria `/8` | `10.23.31.0` | `10.23.31.1` | `10.23.31.254` | `10.23.31.255` |
-| `8.45.127.12` ¬∑ `255.0.0.0` (`/8`) | A | S√≠ | `8.0.0.0` | `8.0.0.1` | `8.255.255.254` | `8.255.255.255` |
-| `8.45.127.12` ¬∑ `255.255.240.0` (`/20`) | A | No: seria `/8` | `8.45.112.0` | `8.45.112.1` | `8.45.127.254` | `8.45.127.255` |
-| `223.145.90.131` ¬∑ `255.255.255.192` (`/26`) | C | No: seria `/24` | `223.145.90.128` | `223.145.90.129` | `223.145.90.190` | `223.145.90.191` |
-| `140.30.23.31` ¬∑ `255.224.0.0` (`/11`) | B | No: seria `/16` | `140.0.0.0` | `140.0.0.1` | `140.31.255.254` | `140.31.255.255` |
+| `192.168.14.3` ∑ `255.255.0.0` (`/16`) | C | No: seria `/24` | `192.168.0.0` | `192.168.0.1` | `192.168.255.254` | `192.168.255.255` |
+| `10.23.31.7` ∑ `255.255.255.0` (`/24`) | A | No: seria `/8` | `10.23.31.0` | `10.23.31.1` | `10.23.31.254` | `10.23.31.255` |
+| `8.45.127.12` ∑ `255.0.0.0` (`/8`) | A | SÌ | `8.0.0.0` | `8.0.0.1` | `8.255.255.254` | `8.255.255.255` |
+| `8.45.127.12` ∑ `255.255.240.0` (`/20`) | A | No: seria `/8` | `8.45.112.0` | `8.45.112.1` | `8.45.127.254` | `8.45.127.255` |
+| `223.145.90.131` ∑ `255.255.255.192` (`/26`) | C | No: seria `/24` | `223.145.90.128` | `223.145.90.129` | `223.145.90.190` | `223.145.90.191` |
+| `140.30.23.31` ∑ `255.224.0.0` (`/11`) | B | No: seria `/16` | `140.0.0.0` | `140.0.0.1` | `140.31.255.254` | `140.31.255.255` |
 
-**Justificaci√≥ dels casos que acostumen a generar dubtes:**
+**JustificaciÛ dels casos que acostumen a generar dubtes:**
 
-1. `192.168.14.3/16`: `255.255.0.0` fixa els **dos primers octets**. La xarxa √©s `192.168.0.0`; que l'adre√ßa comenci per `192` no converteix la m√†scara configurada en `/24`.
-2. `10.23.31.7/24`: la m√†scara fixa els **tres primers octets**. Xarxa `10.23.31.0`, broadcast `10.23.31.255`.
-3. `8.45.127.12/8`: nom√©s queda fix el primer octet; les IP de la xarxa van des de `8.0.0.0` fins a `8.255.255.255`.
-4. `8.45.127.12/20`: al tercer octet, el pas √©s `256 ‚àí 240 = 16`; `127` pertany a `112‚Äì127`. Posa el quart octet a `0` per a la xarxa i a `255` per al broadcast.
-5. `223.145.90.131/26`: a l'√∫ltim octet, el pas √©s `256 ‚àí 192 = 64`; `131` pertany a `128‚Äì191`. La xarxa acaba en `.128` i el broadcast en `.191`.
-6. `140.30.23.31/11`: al **segon octet**, el pas √©s `256 ‚àí 224 = 32`; `30` pertany a `0‚Äì31`. Com que els altres dos octets s√≥n de la part d'equip, xarxa `140.0.0.0` i broadcast `140.31.255.255`.
+1. `192.168.14.3/16`: `255.255.0.0` fixa els **dos primers octets**. La xarxa Ès `192.168.0.0`; que l'adreÁa comenci per `192` no converteix la m‡scara configurada en `/24`.
+2. `10.23.31.7/24`: la m‡scara fixa els **tres primers octets**. Xarxa `10.23.31.0`, broadcast `10.23.31.255`.
+3. `8.45.127.12/8`: nomÈs queda fix el primer octet; les IP de la xarxa van des de `8.0.0.0` fins a `8.255.255.255`.
+4. `8.45.127.12/20`: al tercer octet, el pas Ès `256 - 240 = 16`; `127` pertany a `112ñ127`. Posa el quart octet a `0` per a la xarxa i a `255` per al broadcast.
+5. `223.145.90.131/26`: a l'˙ltim octet, el pas Ès `256 - 192 = 64`; `131` pertany a `128ñ191`. La xarxa acaba en `.128` i el broadcast en `.191`.
+6. `140.30.23.31/11`: al **segon octet**, el pas Ès `256 - 224 = 32`; `30` pertany a `0ñ31`. Com que els altres dos octets sÛn de la part d'equip, xarxa `140.0.0.0` i broadcast `140.31.255.255`.
 
-La classe respon nom√©s a la pregunta hist√≤rica de l'enunciat. **Tots els l√≠mits d'aquestes subxarxes provenen de la m√†scara que acompanya cada IP.**
+La classe respon nomÈs a la pregunta histÚrica de l'enunciat. **Tots els lÌmits d'aquestes subxarxes provenen de la m‡scara que acompanya cada IP.**
 
-#### Soluci√≥ de l'activitat 2 ¬∑ C√†lcul `/22`
+#### SoluciÛ de l'activitat 2 ∑ C‡lcul `/22`
 
-`255.255.252.0` √©s `/22`: els dos primers octets aporten **16 bits de xarxa** i `252` en binari √©s `11111100`, que n'aporta **6 m√©s** al tercer octet (`16 + 6 = 22`). El salt dels blocs en el tercer octet √©s `256 ‚àí 252 = 4`.
+`255.255.252.0` Ès `/22`: els dos primers octets aporten **16 bits de xarxa** i `252` en binari Ès `11111100`, que n'aporta **6 mÈs** al tercer octet (`16 + 6 = 22`). El salt dels blocs en el tercer octet Ès `256 - 252 = 4`.
 
 ```text
 Tercer octet de la IP: 96
-Bloc que el cont√©:    96‚Äì99
+Bloc que el contÈ:    96ñ99
 Xarxa:                10.254.96.0
 Broadcast:            10.254.99.255
 Primera assignable:   10.254.96.1
-√öltima assignable:    10.254.99.254
+⁄ltima assignable:    10.254.99.254
 ```
 
-**Resposta correcta: d)** `10.254.99.255 ‚Äì 10.254.96.0`. L'opci√≥ c) tracta err√≤niament la xarxa com si acab√©s en `96.255`, cosa que correspondria a un bloc `/24` i ignoraria que el `/22` abra√ßa quatre valors del tercer octet.
+**Resposta correcta: d)** `10.254.99.255 ñ 10.254.96.0`. L'opciÛ c) tracta errÚniament la xarxa com si acabÈs en `96.255`, cosa que correspondria a un bloc `/24` i ignoraria que el `/22` abraÁa quatre valors del tercer octet.
 
-#### Soluci√≥ de l'activitat 3 ¬∑ Validar les portes d'enlla√ß
+#### SoluciÛ de l'activitat 3 ∑ Validar les portes d'enllaÁ
 
-| IP de l'equip i m√†scara | Xarxa de l'equip | Gateway proposat | Conclusi√≥ |
+| IP de l'equip i m‡scara | Xarxa de l'equip | Gateway proposat | ConclusiÛ |
 |---|---|---|---|
-| `170.100.4.10/24` | `170.100.4.0/24` | `170.100.5.140` | **Incorrecte en aquesta configuraci√≥:** el gateway √©s a `170.100.5.0/24`, una altra subxarxa. |
-| `201.100.4.10/24` | `201.100.4.0/24` | `201.100.4.255` | **Incorrecte:** aquesta √©s l'adre√ßa de broadcast de la xarxa, no una IP assignable al router. |
+| `170.100.4.10/24` | `170.100.4.0/24` | `170.100.5.140` | **Incorrecte en aquesta configuraciÛ:** el gateway Ès a `170.100.5.0/24`, una altra subxarxa. |
+| `201.100.4.10/24` | `201.100.4.0/24` | `201.100.4.255` | **Incorrecte:** aquesta Ès l'adreÁa de broadcast de la xarxa, no una IP assignable al router. |
 
-**Raonament:** aplica `255.255.255.0` a l'equip i a la porta d'enlla√ß. En la configuraci√≥ ordin√†ria de l'exercici, el router que actua de gateway ha de tenir una IP assignable **dins de la subxarxa local**. Una adre√ßa com `170.100.4.1` o `201.100.4.1` seria coherent *si √©s la que realment t√© configurada la interf√≠cie del router*; no la inventis en una instal¬∑laci√≥ real.
+**Raonament:** aplica `255.255.255.0` a l'equip i a la porta d'enllaÁ. En la configuraciÛ ordin‡ria de l'exercici, el router que actua de gateway ha de tenir una IP assignable **dins de la subxarxa local**. Una adreÁa com `170.100.4.1` o `201.100.4.1` seria coherent *si Ès la que realment tÈ configurada la interfÌcie del router*; no la inventis en una instal∑laciÛ real.
 
-#### Soluci√≥ de l'activitat 4 ¬∑ Selecci√≥ de rutes
+#### SoluciÛ de l'activitat 4 ∑ SelecciÛ de rutes
 
-| IP de destinaci√≥ | Ruta utilitzada | Seg√ºent salt | Justificaci√≥ |
+| IP de destinaciÛ | Ruta utilitzada | Seg¸ent salt | JustificaciÛ |
 |---|---|---|---|
-| a) `10.10.20.36` | Ruta per defecte `0.0.0.0/0` | `10.1.4.254` | `10.10.20.0/27` nom√©s cobreix de `10.10.20.0` a `10.10.20.31`; `.36` en queda fora. |
-| b) `10.10.20.9` | `10.10.20.0/27` | `10.1.2.2` | `.9` √©s dins del bloc `.0‚Äì.31`. |
-| c) `10.1.2.3` | `10.1.2.0/24` | Lliurament directe | La xarxa `10.1.2.0/24` √©s directament connectada; la taula marca `0.0.0.0` com a seg√ºent salt. |
+| a) `10.10.20.36` | Ruta per defecte `0.0.0.0/0` | `10.1.4.254` | `10.10.20.0/27` nomÈs cobreix de `10.10.20.0` a `10.10.20.31`; `.36` en queda fora. |
+| b) `10.10.20.9` | `10.10.20.0/27` | `10.1.2.2` | `.9` Ès dins del bloc `.0ñ.31`. |
+| c) `10.1.2.3` | `10.1.2.0/24` | Lliurament directe | La xarxa `10.1.2.0/24` Ès directament connectada; la taula marca `0.0.0.0` com a seg¸ent salt. |
 | d) `10.10.30.16` | `10.10.30.0/25` | `10.1.3.2` | `/25` cobreix de `10.10.30.0` a `10.10.30.127`. |
 
-**Justificaci√≥ addicional:** `255.255.255.224` vol dir blocs de `256 ‚àí 224 = 32` a l'√∫ltim octet. La taula **no** cont√© una ruta `10.10.20.32/27`; per aix√≤ `.36` usa la ruta per defecte. No n'hi ha prou que les dues adreces comencin per `10.10.20`.
+**JustificaciÛ addicional:** `255.255.255.224` vol dir blocs de `256 - 224 = 32` a l'˙ltim octet. La taula **no** contÈ una ruta `10.10.20.32/27`; per aixÚ `.36` usa la ruta per defecte. No n'hi ha prou que les dues adreces comencin per `10.10.20`.
 
-#### Soluci√≥ orientativa de l'activitat 5 ¬∑ `netstat`
+#### SoluciÛ orientativa de l'activitat 5 ∑ `netstat`
 
-No hi ha una captura de sortida √∫nica correcta: dep√®n del sistema, les aplicacions obertes, les connexions actives i si el navegador utilitza TCP o QUIC sobre UDP. Una resposta completa ha d'incloure **les ordres, les observacions i la justificaci√≥**.
+No hi ha una captura de sortida ˙nica correcta: depËn del sistema, les aplicacions obertes, les connexions actives i si el navegador utilitza TCP o QUIC sobre UDP. Una resposta completa ha d'incloure **les ordres, les observacions i la justificaciÛ**.
 
-1. **Identificar una connexi√≥ web:** obre `www.upc.edu`, executa `netstat -ano -p TCP | findstr ESTABLISHED` i compara les IP remotes amb `nslookup www.upc.edu`. Una IP remota al port `443`, relacionada amb les adreces que resol el domini, **pot ser** una de les connexions del navegador. La relaci√≥ no √©s necess√†riament un√≠voca: hi pot haver recursos de tercers, adreces canviants, connexions reutilitzades o QUIC/HTTP/3 via UDP. Comprova tamb√© el PID del navegador.
-2. **UDP i TCP:** `netstat -ano -p UDP` mostra sockets i ports locals UDP; no mostra un estat `ESTABLISHED` equivalent al de TCP perqu√® UDP no estableix una connexi√≥ TCP entre extrems. `netstat -ano -p TCP` s√≠ que permet distingir sockets `LISTENING`, connexions `ESTABLISHED`, etc. No confonguis ¬´port UDP obert¬ª amb un servei accessible necess√†riament des d'Internet.
-3. **Proc√©s:** pren el PID de la darrera columna de `netstat -ano -p TCP` i consulta `tasklist /FI "PID eq 1234"`, substituint `1234` pel PID observat. Com a alternativa, obre la terminal com a administrador i executa `netstat -abno -p TCP` per veure executables quan el sistema ho permet.
+1. **Identificar una connexiÛ web:** obre `www.upc.edu`, executa `netstat -ano -p TCP | findstr ESTABLISHED` i compara les IP remotes amb `nslookup www.upc.edu`. Una IP remota al port `443`, relacionada amb les adreces que resol el domini, **pot ser** una de les connexions del navegador. La relaciÛ no Ès necess‡riament unÌvoca: hi pot haver recursos de tercers, adreces canviants, connexions reutilitzades o QUIC/HTTP/3 via UDP. Comprova tambÈ el PID del navegador.
+2. **UDP i TCP:** `netstat -ano -p UDP` mostra sockets i ports locals UDP; no mostra un estat `ESTABLISHED` equivalent al de TCP perquË UDP no estableix una connexiÛ TCP entre extrems. `netstat -ano -p TCP` sÌ que permet distingir sockets `LISTENING`, connexions `ESTABLISHED`, etc. No confonguis ´port UDP obertª amb un servei accessible necess‡riament des d'Internet.
+3. **ProcÈs:** pren el PID de la darrera columna de `netstat -ano -p TCP` i consulta `tasklist /FI "PID eq 1234"`, substituint `1234` pel PID observat. Com a alternativa, obre la terminal com a administrador i executa `netstat -abno -p TCP` per veure executables quan el sistema ho permet.
 
-**Exemple de redacci√≥ de conclusions:** ¬´He observat una connexi√≥ TCP `ESTABLISHED` amb destinaci√≥ al port `443`, associada al PID del navegador. La comparaci√≥ DNS suggereix que correspon a la p√†gina visitada, per√≤ no puc assegurar-ho nom√©s a partir de `netstat` perqu√® el navegador mant√© diverses connexions.¬ª
+**Exemple de redacciÛ de conclusions:** ´He observat una connexiÛ TCP `ESTABLISHED` amb destinaciÛ al port `443`, associada al PID del navegador. La comparaciÛ DNS suggereix que correspon a la p‡gina visitada, perÚ no puc assegurar-ho nomÈs a partir de `netstat` perquË el navegador mantÈ diverses connexions.ª
 
-#### Soluci√≥ de l'activitat 6 ¬∑ Adre√ßament i RIPv2
+#### SoluciÛ de l'activitat 6 ∑ AdreÁament i RIPv2
 
-La figura dona **parts** de les IP. La soluci√≥ seg√ºent completa tots els camps de manera coherent amb aquestes pistes; qualsevol assignaci√≥ alternativa nom√©s seria v√†lida si respect√©s tots els valors que ja apareixen a l'esquema, les m√†scares i l'abs√®ncia de duplicats.
+La figura dona **parts** de les IP. La soluciÛ seg¸ent completa tots els camps de manera coherent amb aquestes pistes; qualsevol assignaciÛ alternativa nomÈs seria v‡lida si respectÈs tots els valors que ja apareixen a l'esquema, les m‡scares i l'absËncia de duplicats.
 
-<!-- CAPTURA DE SOLUCI√ì ‚Äî ACTIVITAT 6: topologia final de Packet Tracer amb totes les IP completades. Ha de permetre comparar-la amb l'enunciat, per√≤ no substitueix la taula d'adre√ßament ni les proves `show ip route` i `ping`. -->
-![Esquema de la soluci√≥](./Imatges/08-activitat-packet-tracer.png)
+<!-- CAPTURA DE SOLUCI” ó ACTIVITAT 6: topologia final de Packet Tracer amb totes les IP completades. Ha de permetre comparar-la amb l'enunciat, perÚ no substitueix la taula d'adreÁament ni les proves `show ip route` i `ping`. -->
+![Esquema de la soluciÛ](./Imatges/03_Repas_TCP_IP/08-activitat-packet-tracer.png)
 
-| Xarxa | Dispositiu o interf√≠cie | IP/prefix | Porta d'enlla√ß de l'equip |
+| Xarxa | Dispositiu o interfÌcie | IP/prefix | Porta d'enllaÁ de l'equip |
 |---|---|---|---|
-| **RED 1: `192.168.10.0/24`** | Router2, interf√≠cie cap a RED 1 | `192.168.10.1/24` | ‚Äî |
+| **RED 1: `192.168.10.0/24`** | Router2, interfÌcie cap a RED 1 | `192.168.10.1/24` | ó |
 | | PC0 | `192.168.10.20/24` | `192.168.10.1` |
 | | PC1 | `192.168.10.21/24` | `192.168.10.1` |
 | | PC2 | `192.168.10.22/24` | `192.168.10.1` |
 | | PC3 | `192.168.10.23/24` | `192.168.10.1` |
 | | PC4 | `192.168.10.24/24` | `192.168.10.1` |
 | | PC5 | `192.168.10.25/24` | `192.168.10.1` |
-| **Connexi√≥ PC12: `192.168.1.0/24`** | Router2, interf√≠cie cap a PC12 | `192.168.1.254/24` | ‚Äî |
+| **ConnexiÛ PC12: `192.168.1.0/24`** | Router2, interfÌcie cap a PC12 | `192.168.1.254/24` | ó |
 | | PC12 | `192.168.1.10/24` | `192.168.1.254` |
-| **Enlla√ß entre routers: `10.0.0.0/8`** | Router2, interf√≠cie cap a Router0 | `10.0.0.1/8` | ‚Äî |
-| | Router0, interf√≠cie cap a Router2 | `10.0.0.2/8` | ‚Äî |
-| **RED 2: `172.26.0.0/16`** | Router0, interf√≠cie cap a RED 2 | `172.26.33.1/16` | ‚Äî |
+| **EnllaÁ entre routers: `10.0.0.0/8`** | Router2, interfÌcie cap a Router0 | `10.0.0.1/8` | ó |
+| | Router0, interfÌcie cap a Router2 | `10.0.0.2/8` | ó |
+| **RED 2: `172.26.0.0/16`** | Router0, interfÌcie cap a RED 2 | `172.26.33.1/16` | ó |
 | | PC7 | `172.26.50.22/16` | `172.26.33.1` |
 | | PC8 | `172.26.50.23/16` | `172.26.33.1` |
 | | Printer0 | `172.26.255.254/16` | `172.26.33.1` |
-| **RED 3: `192.168.30.0/24`** | Router0, interf√≠cie cap a RED 3 | `192.168.30.1/24` | ‚Äî |
+| **RED 3: `192.168.30.0/24`** | Router0, interfÌcie cap a RED 3 | `192.168.30.1/24` | ó |
 | | PC9 | `192.168.30.9/24` | `192.168.30.1` |
 | | PC10 | `192.168.30.10/24` | `192.168.30.1` |
 | | PC11 | `192.168.30.11/24` | `192.168.30.1` |
 
-**Per qu√® les IP de RED 2 amb tercers octets diferents es veuen?** Amb `/16` s√≥n fixos nom√©s `172.26`. Per aix√≤ `172.26.33.1`, `172.26.50.22` i `172.26.255.254` s√≥n a `172.26.0.0/16`. El broadcast √©s `172.26.255.255`; la IP de la impressora acabada en `.254` continua sent assignable. PC12 √©s una xarxa **separada** de RED 1 encara que tots dos segments comencin per `192.168`.
+**Per quË les IP de RED 2 amb tercers octets diferents es veuen?** Amb `/16` sÛn fixos nomÈs `172.26`. Per aixÚ `172.26.33.1`, `172.26.50.22` i `172.26.255.254` sÛn a `172.26.0.0/16`. El broadcast Ès `172.26.255.255`; la IP de la impressora acabada en `.254` continua sent assignable. PC12 Ès una xarxa **separada** de RED 1 encara que tots dos segments comencin per `192.168`.
 
-**Configuraci√≥ orientativa de RIP a Cisco IOS:** substitueix els noms de les interf√≠cies pels del model de router que hagis triat a Packet Tracer. Despr√©s de configurar la IP/m√†scara de cada interf√≠cie, activa-la amb `no shutdown`.
+**ConfiguraciÛ orientativa de RIP a Cisco IOS:** substitueix els noms de les interfÌcies pels del model de router que hagis triat a Packet Tracer. DesprÈs de configurar la IP/m‡scara de cada interfÌcie, activa-la amb `no shutdown`.
 
 ```text
 Router2# configure terminal
@@ -618,9 +618,9 @@ Router0(config-router)# network 192.168.30.0
 Router0(config-router)# network 10.0.0.0
 ```
 
-El comandament `network` de RIP habilita el protocol a les interf√≠cies que pertanyen a les xarxes indicades; **RIPv2** transporta les m√†scares de les rutes i `no auto-summary` evita que es resumeixin autom√†ticament als l√≠mits de les xarxes hist√≤riques. Les rutes de les xarxes directament connectades apareixen com a connectades (`C`); les apreses per RIP, com a `R`.
+El comandament `network` de RIP habilita el protocol a les interfÌcies que pertanyen a les xarxes indicades; **RIPv2** transporta les m‡scares de les rutes i `no auto-summary` evita que es resumeixin autom‡ticament als lÌmits de les xarxes histÚriques. Les rutes de les xarxes directament connectades apareixen com a connectades (`C`); les apreses per RIP, com a `R`.
 
-**Comprovaci√≥ m√≠nima:**
+**ComprovaciÛ mÌnima:**
 
 ```text
 Router2# show ip interface brief
@@ -630,57 +630,57 @@ PC0> ping 192.168.30.11
 PC12> ping 172.26.255.254
 ```
 
-Primer prova el gateway local des de cada PC. Si funciona el `ping` local per√≤ falla entre xarxes, revisa que cada router anunci√Ø tamb√© **l'enlla√ß `10.0.0.0/8`**, que hagin aparegut rutes `R` i que els PC de destinaci√≥ tinguin la porta d'enlla√ß correcta. RIP pot necessitar una estona per intercanviar les rutes.
+Primer prova el gateway local des de cada PC. Si funciona el `ping` local perÚ falla entre xarxes, revisa que cada router anunciÔ tambÈ **l'enllaÁ `10.0.0.0/8`**, que hagin aparegut rutes `R` i que els PC de destinaciÛ tinguin la porta d'enllaÁ correcta. RIP pot necessitar una estona per intercanviar les rutes.
 
-#### Soluci√≥ de l'activitat 7 ¬∑ Dimensionament i divisi√≥
+#### SoluciÛ de l'activitat 7 ∑ Dimensionament i divisiÛ
 
-1. Calen `50 + 2 + 1 = 53` adreces assignables. Amb 5 bits d'equip, `2^5 ‚àí 2 = 30`, que no √©s suficient. Amb 6 bits, `2^6 ‚àí 2 = 62`; el prefix √©s `/26` i la m√†scara `255.255.255.192`. El bloc cont√© 64 adreces totals, 62 hosts assignables i deixa `62 ‚àí 53 = 9` adreces assignables de marge.
-2. Per obtenir quatre blocs es prenen 2 bits del `/24`: `/24 + 2 = /26`. El salt √©s 64.
+1. Calen `50 + 2 + 1 = 53` adreces assignables. Amb 5 bits d'equip, `2^5 - 2 = 30`, que no Ès suficient. Amb 6 bits, `2^6 - 2 = 62`; el prefix Ès `/26` i la m‡scara `255.255.255.192`. El bloc contÈ 64 adreces totals, 62 hosts assignables i deixa `62 - 53 = 9` adreces assignables de marge.
+2. Per obtenir quatre blocs es prenen 2 bits del `/24`: `/24 + 2 = /26`. El salt Ès 64.
 
-| Xarxa | Primer host | √öltim host | Broadcast |
+| Xarxa | Primer host | ⁄ltim host | Broadcast |
 |---|---|---|---|
 | `192.168.10.0/26` | `192.168.10.1` | `192.168.10.62` | `192.168.10.63` |
 | `192.168.10.64/26` | `192.168.10.65` | `192.168.10.126` | `192.168.10.127` |
 | `192.168.10.128/26` | `192.168.10.129` | `192.168.10.190` | `192.168.10.191` |
 | `192.168.10.192/26` | `192.168.10.193` | `192.168.10.254` | `192.168.10.255` |
 
-Els quatre blocs s√≥n consecutius i `4 √ó 64 = 256`, el mateix nombre d'adreces totals que tenia el `/24` original.
+Els quatre blocs sÛn consecutius i `4 ◊ 64 = 256`, el mateix nombre d'adreces totals que tenia el `/24` original.
 
-#### Soluci√≥ de l'activitat 8 ¬∑ Diagnosi amb evid√®ncies
+#### SoluciÛ de l'activitat 8 ∑ Diagnosi amb evidËncies
 
-1. Arribar a `192.168.50.1` aporta evid√®ncia de connectivitat local fins al gateway. Arribar a `1.1.1.1` aporta evid√®ncia que hi ha una ruta IP funcional fins a aquella destinaci√≥. No prova que tots els serveis d'Internet funcionin.
-2. Com que falla el nom despr√©s de funcionar una prova per IP, la primera hip√≤tesi √©s un problema de **resoluci√≥ DNS**: servidor inabastable, adre√ßa DNS incorrecta o resposta inv√†lida.
-3. A Windows es pot executar `nslookup www.upc.edu 192.168.50.2`; a Ubuntu, `resolvectl query www.upc.edu` i `resolvectl status` permeten comprovar la consulta i quin DNS utilitza la interf√≠cie. Tamb√© es pot consultar el servidor expl√≠citament amb `dig @192.168.50.2 www.upc.edu` si l'eina est√† instal¬∑lada.
-4. La m√†scara i la porta d'enlla√ß actuals ja han perm√®s arribar al gateway i a una IP externa. Canviar-les sense una evid√®ncia contr√†ria afegiria una variable nova i podria eliminar connectivitat que ara funciona.
+1. Arribar a `192.168.50.1` aporta evidËncia de connectivitat local fins al gateway. Arribar a `1.1.1.1` aporta evidËncia que hi ha una ruta IP funcional fins a aquella destinaciÛ. No prova que tots els serveis d'Internet funcionin.
+2. Com que falla el nom desprÈs de funcionar una prova per IP, la primera hipÚtesi Ès un problema de **resoluciÛ DNS**: servidor inabastable, adreÁa DNS incorrecta o resposta inv‡lida.
+3. A Windows es pot executar `nslookup www.upc.edu 192.168.50.2`; a Ubuntu, `resolvectl query www.upc.edu` i `resolvectl status` permeten comprovar la consulta i quin DNS utilitza la interfÌcie. TambÈ es pot consultar el servidor explÌcitament amb `dig @192.168.50.2 www.upc.edu` si l'eina est‡ instal∑lada.
+4. La m‡scara i la porta d'enllaÁ actuals ja han permËs arribar al gateway i a una IP externa. Canviar-les sense una evidËncia contr‡ria afegiria una variable nova i podria eliminar connectivitat que ara funciona.
 
-### 10. Autoavaluaci√≥ final
+### 10. AutoavaluaciÛ final
 
 > **Objectiu:** comprovar si pots recuperar i aplicar els conceptes sense consultar la guia.
 >
-> **Resultat esperat:** respons les preguntes amb una justificaci√≥ breu i saps a quin apartat tornar quan dubtes.
+> **Resultat esperat:** respons les preguntes amb una justificaciÛ breu i saps a quin apartat tornar quan dubtes.
 
 Pots explicar, sense mirar els apunts:
 
-- Per qu√® una IP **sense m√†scara** no √©s suficient per deduir la mida de la subxarxa?
-- En qu√® es diferencien **xarxa**, **primera IP assignable**, **√∫ltima IP assignable** i **broadcast**?
-- Per qu√® una porta d'enlla√ß que √©s una adre√ßa de broadcast √©s incorrecta?
-- Quina difer√®ncia hi ha entre la **ruta per defecte** i una xarxa **directament connectada**?
-- Per qu√® `netstat` mostra estats de connexi√≥ en TCP i no en UDP de la mateixa manera?
-- Com poden sortir a Internet diversos PC amb IP privades compartint una IP p√∫blica?
-- Per qu√® una connexi√≥ cap al gateway pot funcionar mentre falla l'acc√©s per nom a un web?
+- Per quË una IP **sense m‡scara** no Ès suficient per deduir la mida de la subxarxa?
+- En quË es diferencien **xarxa**, **primera IP assignable**, **˙ltima IP assignable** i **broadcast**?
+- Per quË una porta d'enllaÁ que Ès una adreÁa de broadcast Ès incorrecta?
+- Quina diferËncia hi ha entre la **ruta per defecte** i una xarxa **directament connectada**?
+- Per quË `netstat` mostra estats de connexiÛ en TCP i no en UDP de la mateixa manera?
+- Com poden sortir a Internet diversos PC amb IP privades compartint una IP p˙blica?
+- Per quË una connexiÛ cap al gateway pot funcionar mentre falla l'accÈs per nom a un web?
 
-Si alguna resposta no √©s clara, torna a la secci√≥ corresponent, construeix un exemple propi i verifica'l amb les eines del sistema o a Packet Tracer.
+Si alguna resposta no Ès clara, torna a la secciÛ corresponent, construeix un exemple propi i verifica'l amb les eines del sistema o a Packet Tracer.
 
 <details>
-<summary><strong>Respostes breus per comprovar l'autoavaluaci√≥</strong></summary>
+<summary><strong>Respostes breus per comprovar l'autoavaluaciÛ</strong></summary>
 
-1. La m√†scara o prefix determina quins bits formen la xarxa i, per tant, els l√≠mits del bloc.
-2. La xarxa √©s el primer valor del bloc; el broadcast, l'√∫ltim; en una LAN IPv4 convencional, els hosts assignables queden entre tots dos.
-3. El broadcast representa tots els hosts del segment i no √©s una adre√ßa assignable a la interf√≠cie del router.
-4. La ruta per defecte s'utilitza quan no hi ha cap ruta m√©s espec√≠fica; una xarxa directament connectada es pot lliurar sense un router intermedi com a seg√ºent salt.
-5. TCP mant√© estat de connexi√≥; UDP no estableix una connexi√≥ equivalent i `netstat` mostra sockets UDP sense `ESTABLISHED`.
-6. PAT/NAPT mant√© associacions d'IP i ports per distingir els fluxos dels diferents equips rere una IP p√∫blica.
-7. El cam√≠ IP fins al gateway pot ser correcte mentre falla el servidor DNS, la seva adre√ßa o la consulta del nom.
+1. La m‡scara o prefix determina quins bits formen la xarxa i, per tant, els lÌmits del bloc.
+2. La xarxa Ès el primer valor del bloc; el broadcast, l'˙ltim; en una LAN IPv4 convencional, els hosts assignables queden entre tots dos.
+3. El broadcast representa tots els hosts del segment i no Ès una adreÁa assignable a la interfÌcie del router.
+4. La ruta per defecte s'utilitza quan no hi ha cap ruta mÈs especÌfica; una xarxa directament connectada es pot lliurar sense un router intermedi com a seg¸ent salt.
+5. TCP mantÈ estat de connexiÛ; UDP no estableix una connexiÛ equivalent i `netstat` mostra sockets UDP sense `ESTABLISHED`.
+6. PAT/NAPT mantÈ associacions d'IP i ports per distingir els fluxos dels diferents equips rere una IP p˙blica.
+7. El camÌ IP fins al gateway pot ser correcte mentre falla el servidor DNS, la seva adreÁa o la consulta del nom.
 
 </details>
 
@@ -690,17 +690,19 @@ Si alguna resposta no √©s clara, torna a la secci√≥ corresponent, construeix un 
 
 ### Fonts del material docent
 
-- Presentaci√≥ **00_XarxesTCP_IP.pdf**, Escola Pia Santa Anna ‚Äì Matar√≥, Carlos Alonso Mart√≠nez. El material original hi indica llic√®ncia **CC BY-NC-ND 4.0**.
-- **02_Guia_docent_TCP_IP_calculs.docx**, guia docent complement√†ria amb correccions, exemples resolts i criteris de diagnosi.
-- Full d'activitats **AA2-RepasXarxes.docx(1).pdf**, UD1 Rep√†s TCP/IP, m√≤dul 0227 Serveis de xarxa, Escola Pia.
+- PresentaciÛ **00_XarxesTCP_IP.pdf**, Escola Pia Santa Anna ñ MatarÛ, Carlos Alonso MartÌnez. El material original hi indica llicËncia **CC BY-NC-ND 4.0**.
+- **02_Guia_docent_TCP_IP_calculs.docx**, guia docent complement‡ria amb correccions, exemples resolts i criteris de diagnosi.
+- Full d'activitats **AA2-RepasXarxes.docx(1).pdf**, UD1 Rep‡s TCP/IP, mÚdul 0227 Serveis de xarxa, Escola Pia.
 
-*Aquest document reorganitza i amplia els continguts per facilitar-ne l'estudi. Les dades que nom√©s tenen una resposta observable a l'ordinador o a Packet Tracer s'han mantingut com a pr√†ctica.*
+*Aquest document reorganitza i amplia els continguts per facilitar-ne l'estudi. Les dades que nomÈs tenen una resposta observable a l'ordinador o a Packet Tracer s'han mantingut com a pr‡ctica.*
 
 
 
+
+---
+
+**NavegaciÛ:** [? InstallaciÛ Zorin OS](./02_Installacio_Zorin_OS.md) ∑ [? Õndex](../README.md#lliÁons-principals) ∑ [Teoria DHCP ?](./04_Teoria_DHCP_Guide.md)
 
 ---
 
-**Navegaci√≥:** [‚Üê Installaci√≥ Zorin OS](./02_Installacio_Zorin_OS.md) ¬∑ [‚Üë √çndex](../README.md#lli√ßons-principals) ¬∑ [Teoria DHCP ‚Üí](./04_Teoria_DHCP_Guide.md)
 
----

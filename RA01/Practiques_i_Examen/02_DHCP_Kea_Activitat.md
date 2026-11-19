@@ -1,128 +1,128 @@
-Ôªø![Portada](../Imatges/00-activitat-dhcp-kea-zorin-portada.png)
+![Portada](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/00-activitat-dhcp-kea-zorin-portada.png)
 
 ---
 
 
-**Navegaci√≥:** [‚Üê Guia DHCP Kea](./01_DHCP_Kea_Guia.md) ¬∑ [‚Üë √çndex](../../README.md#pr√†ctiques-i-examen) ¬∑ [Activitat Avaluaci√≥ ‚Üí](./03_DHCP_Repas_Unsolved.md)
+**NavegaciÛ:** [? Guia DHCP Kea](./01_DHCP_Kea_Guia.md) ∑ [? Õndex](../../README.md#pr‡ctiques-i-examen) ∑ [Activitat AvaluaciÛ ?](./03_DHCP_Repas_Unsolved.md)
 # Activitat guiada de DHCP amb Kea i Zorin
 
-> **MP 0227 ¬∑ Serveis de xarxa ¬∑ 2n SMX ¬∑ RA1**
+> **MP 0227 ∑ Serveis de xarxa ∑ 2n SMX ∑ RA1**
 
-Configurar√†s un servidor DHCPv4 amb Kea a Ubuntu Server i demostrar√†s, des d'un client Zorin, que assigna adreces, comunica les opcions previstes i aplica una reserva. Capturar√†s la negociaci√≥ amb Wireshark i justificar√†s quins missatges s√≥n broadcast o unicast en Ethernet i IPv4.
+Configurar‡s un servidor DHCPv4 amb Kea a Ubuntu Server i demostrar‡s, des d'un client Zorin, que assigna adreces, comunica les opcions previstes i aplica una reserva. Capturar‡s la negociaciÛ amb Wireshark i justificar‡s quins missatges sÛn broadcast o unicast en Ethernet i IPv4.
 
-Aquesta activitat desenvolupa les **p√†gines 29‚Äì33 del PDF UD02_AA2_DHCP_LinuxAmbKea.pdf**, diapositives 28‚Äì32. Per entendre els components i la sintaxi, consulta [Configuraci√≥ de DHCP amb Kea](03_A_DHCP_Kea_Guia.md).
+Aquesta activitat desenvolupa les **p‡gines 29ñ33 del PDF UD02_AA2_DHCP_LinuxAmbKea.pdf**, diapositives 28ñ32. Per entendre els components i la sintaxi, consulta [ConfiguraciÛ de DHCP amb Kea](03_A_DHCP_Kea_Guia.md).
 
-No cal reinstal¬∑lar Ubuntu. Partim de la base funcional de la primera pr√†ctica, amb Netplan, permisos administratius i SSH ja comprovats. El treball nou consisteix a adaptar-ne la xarxa i desplegar-hi el servei.
+No cal reinstal∑lar Ubuntu. Partim de la base funcional de la primera pr‡ctica, amb Netplan, permisos administratius i SSH ja comprovats. El treball nou consisteix a adaptar-ne la xarxa i desplegar-hi el servei.
 
 ## Ruta de treball
 
-| Fase | Apartats | Qu√® aconseguir√†s? |
+| Fase | Apartats | QuË aconseguir‡s? |
 |---|---|---|
-| **[Fase 1. Preparaci√≥](#fase-1)** | 1‚Äì3 | C√≤pies de treball, dades personalitzades i eines instal¬∑lades |
+| **[Fase 1. PreparaciÛ](#fase-1)** | 1ñ3 | CÚpies de treball, dades personalitzades i eines instal∑lades |
 | **[Fase 2. Xarxa del servidor](#fase-2)** | 4 | IP interna correcta i NAT conservat |
-| **[Fase 3. Servei DHCP](#fase-3)** | 5‚Äì7 | Configuraci√≥ v√†lida i DHCPv4 actiu |
-| **[Fase 4. Client i captura](#fase-4)** | 8‚Äì10 | Negociaci√≥ observada i configuraci√≥ comprovada |
-| **[Fase 5. Concessi√≥ i reserva](#fase-5)** | 11‚Äì12 | Assignaci√≥ registrada i reserva `.55` aplicada |
-| **[Fase 6. Tancament](#fase-6)** | 13‚Äì14 | Persist√®ncia, evid√®ncies i conclusions |
+| **[Fase 3. Servei DHCP](#fase-3)** | 5ñ7 | ConfiguraciÛ v‡lida i DHCPv4 actiu |
+| **[Fase 4. Client i captura](#fase-4)** | 8ñ10 | NegociaciÛ observada i configuraciÛ comprovada |
+| **[Fase 5. ConcessiÛ i reserva](#fase-5)** | 11ñ12 | AssignaciÛ registrada i reserva `.55` aplicada |
+| **[Fase 6. Tancament](#fase-6)** | 13ñ14 | PersistËncia, evidËncies i conclusions |
 
 > [!TIP]
-> La primera vegada, segueix els apartats en ordre. Si reprens la feina, consulta l‚Äô**objectiu** i el **resultat esperat** de cada apartat per saber des d‚Äôon continuar.
+> La primera vegada, segueix els apartats en ordre. Si reprens la feina, consulta lí**objectiu** i el **resultat esperat** de cada apartat per saber des díon continuar.
 
-## √çndex
+## Õndex
 
-- **Preparaci√≥:** [Objectius i resultats esperats](#objectius-i-resultats-esperats) ¬∑ [R√∫brica i evid√®ncies](#r√∫brica-criteris-i-evid√®ncies) ¬∑ [Convencions](#convencions-de-la-guia) ¬∑ [Requisits previs](#requisits-previs)
-- **[Fase 1 ‚Äî Preparaci√≥](#fase-1):** [1. Preparar les c√≤pies de treball](#1-preparar-les-c√≤pies-de-treball) ¬∑ [2. Planificar les adreces](#2-planificar-les-adreces) ¬∑ [3. Preparar Zorin i Wireshark](#3-preparar-zorin-i-wireshark)
-- **[Fase 2 ‚Äî Xarxa del servidor](#fase-2):** [4. Adaptar la xarxa del servidor](#4-adaptar-la-xarxa-del-servidor)
-- **[Fase 3 ‚Äî Servei DHCP](#fase-3):** [5. Instal¬∑lar Kea i seleccionar els serveis](#5-installar-kea-i-seleccionar-els-serveis) ¬∑ [6. Configurar DHCPv4](#6-configurar-dhcpv4) ¬∑ [7. Validar i iniciar el servei](#7-validar-i-iniciar-el-servei)
-- **[Fase 4 ‚Äî Client i captura](#fase-4):** [8. Preparar el client en autom√†tic](#8-preparar-el-client-en-autom√†tic) ¬∑ [9. Capturar i interpretar la negociaci√≥](#9-capturar-i-interpretar-la-negociaci√≥) ¬∑ [10. Comprovar la configuraci√≥ del client](#10-comprovar-la-configuraci√≥-del-client)
-- **[Fase 5 ‚Äî Concessi√≥ i reserva](#fase-5):** [11. Consultar les concessions](#11-consultar-les-concessions) ¬∑ [12. Crear i provar la reserva](#12-crear-i-provar-la-reserva)
-- **[Fase 6 ‚Äî Tancament](#fase-6):** [13. Comprovar persist√®ncia i conservar el treball](#13-comprovar-persist√®ncia-i-conservar-el-treball) ¬∑ [14. Documentar i lliurar](#14-documentar-i-lliurar)
-- **Consulta i ajuda:** [Errors freq√ºents durant l'activitat](#errors-freq√ºents-durant-lactivitat) ¬∑ [Fonts i autoria](#fonts-i-autoria)
+- **PreparaciÛ:** [Objectius i resultats esperats](#objectius-i-resultats-esperats) ∑ [R˙brica i evidËncies](#r˙brica-criteris-i-evidËncies) ∑ [Convencions](#convencions-de-la-guia) ∑ [Requisits previs](#requisits-previs)
+- **[Fase 1 ó PreparaciÛ](#fase-1):** [1. Preparar les cÚpies de treball](#1-preparar-les-cÚpies-de-treball) ∑ [2. Planificar les adreces](#2-planificar-les-adreces) ∑ [3. Preparar Zorin i Wireshark](#3-preparar-zorin-i-wireshark)
+- **[Fase 2 ó Xarxa del servidor](#fase-2):** [4. Adaptar la xarxa del servidor](#4-adaptar-la-xarxa-del-servidor)
+- **[Fase 3 ó Servei DHCP](#fase-3):** [5. Instal∑lar Kea i seleccionar els serveis](#5-installar-kea-i-seleccionar-els-serveis) ∑ [6. Configurar DHCPv4](#6-configurar-dhcpv4) ∑ [7. Validar i iniciar el servei](#7-validar-i-iniciar-el-servei)
+- **[Fase 4 ó Client i captura](#fase-4):** [8. Preparar el client en autom‡tic](#8-preparar-el-client-en-autom‡tic) ∑ [9. Capturar i interpretar la negociaciÛ](#9-capturar-i-interpretar-la-negociaciÛ) ∑ [10. Comprovar la configuraciÛ del client](#10-comprovar-la-configuraciÛ-del-client)
+- **[Fase 5 ó ConcessiÛ i reserva](#fase-5):** [11. Consultar les concessions](#11-consultar-les-concessions) ∑ [12. Crear i provar la reserva](#12-crear-i-provar-la-reserva)
+- **[Fase 6 ó Tancament](#fase-6):** [13. Comprovar persistËncia i conservar el treball](#13-comprovar-persistËncia-i-conservar-el-treball) ∑ [14. Documentar i lliurar](#14-documentar-i-lliurar)
+- **Consulta i ajuda:** [Errors freq¸ents durant l'activitat](#errors-freq¸ents-durant-lactivitat) ∑ [Fonts i autoria](#fonts-i-autoria)
 
 ---
 
-## Preparaci√≥
+## PreparaciÛ
 
 ### Objectius i resultats esperats
 
-- [ ] Servidor amb NAT per a les desc√†rregues i una interf√≠cie interna est√†tica.
-- [ ] Kea DHCPv4 configurat exclusivament a la interf√≠cie interna.
+- [ ] Servidor amb NAT per a les desc‡rregues i una interfÌcie interna est‡tica.
+- [ ] Kea DHCPv4 configurat exclusivament a la interfÌcie interna.
 - [ ] DHCPv6 de Kea i DDNS aturats i deshabilitats.
-- [ ] Client Zorin en IPv4 autom√†tic i connectat a la mateixa xarxa interna.
-- [ ] Assignaci√≥ din√†mica dins del pool requerit.
-- [ ] Captura `.pcapng` de la negociaci√≥, amb interpretaci√≥ de les adreces IP i MAC.
-- [ ] Opcions de passarel¬∑la i DNS comprovades al client i/o a l'ACK.
-- [ ] Concessi√≥ localitzada al servidor.
+- [ ] Client Zorin en IPv4 autom‡tic i connectat a la mateixa xarxa interna.
+- [ ] AssignaciÛ din‡mica dins del pool requerit.
+- [ ] Captura `.pcapng` de la negociaciÛ, amb interpretaciÛ de les adreces IP i MAC.
+- [ ] Opcions de passarel∑la i DNS comprovades al client i/o a l'ACK.
+- [ ] ConcessiÛ localitzada al servidor.
 - [ ] Reserva `.55` associada a la MAC real del client i comprovada.
-- [ ] Resultats documentats amb captures pr√≤pies i explicacions.
+- [ ] Resultats documentats amb captures prÚpies i explicacions.
 
-### R√∫brica: criteris i evid√®ncies
+### R˙brica: criteris i evidËncies
 
-Fes servir aquesta taula per comprovar que el lliurament cont√© evid√®ncia de tots els apartats avaluats. Els resultats han de ser els de la teva pr√†ctica, no captures ni valors copiats dels exemples.
+Fes servir aquesta taula per comprovar que el lliurament contÈ evidËncia de tots els apartats avaluats. Els resultats han de ser els de la teva pr‡ctica, no captures ni valors copiats dels exemples.
 
-| Criteri | On preparar-lo | Evid√®ncia que has d'incloure o explicar |
+| Criteri | On preparar-lo | EvidËncia que has d'incloure o explicar |
 |---|---|---|
-| Instal¬∑laci√≥ de Kea i preparaci√≥ dels serveis | [¬ß5](#5-installar-kea-i-seleccionar-els-serveis) | Versi√≥ i unitats identificades; DHCPv4 preparat i DHCPv6/DDNS aturats i deshabilitats. |
-| Xarxa del servidor | [¬ß4](#4-adaptar-la-xarxa-del-servidor) | NAT i interf√≠cie interna diferenciats; IP est√†tica, sense gateway ni DNS manuals a la interf√≠cie interna. |
-| Configuraci√≥ DHCPv4 | [¬ß6](#6-configurar-dhcpv4) | Fitxer validable amb la subxarxa, pool, opcions i interf√≠cie correctes. |
-| Validaci√≥ i servei | [¬ß7](#7-validar-i-iniciar-el-servei) | Resultat de `kea-dhcp4 -t`, servei actiu i registres revisats. |
-| Client Zorin i assignaci√≥ | [¬ß¬ß8 i 10](#8-preparar-el-client-en-autom√†tic) | Client autom√†tic, IP/prefix, gateway, DNS i servidor DHCP observats. |
-| Captura de la negociaci√≥ | [¬ß9](#9-capturar-i-interpretar-la-negociaci√≥) | Fitxer `.pcapng` propi amb missatges relacionats pel client i Transaction ID. |
-| Broadcast i unicast | [¬ß9.2‚Äì9.3](#9-capturar-i-interpretar-la-negociaci√≥) | An√†lisi de les adreces IP i MAC i justificaci√≥ del tipus de destinaci√≥ a cada capa. |
-| Concessions DHCP | [¬ß11](#11-consultar-les-concessions) | Registre del fitxer configurat, interpretat i relacionat amb la IP/MAC del client. |
-| Reserva per MAC | [¬ß12](#12-crear-i-provar-la-reserva) | Reserva `.55`, MAC real i client en autom√†tic; ACK i concessi√≥ despr√©s de renovar. |
-| Mem√≤ria t√®cnica i autonomia | [¬ß14](#14-documentar-i-lliurar) | Explicacions pr√≤pies, decisions justificades, comprovacions i incid√®ncies reals. |
-| Markdown i publicaci√≥ al repositori | [README del repositori](README.md) | Documents i imatges enlla√ßats, llegibles i consultables al GitHub; sense dades sensibles. |
+| Instal∑laciÛ de Kea i preparaciÛ dels serveis | [ß5](#5-installar-kea-i-seleccionar-els-serveis) | VersiÛ i unitats identificades; DHCPv4 preparat i DHCPv6/DDNS aturats i deshabilitats. |
+| Xarxa del servidor | [ß4](#4-adaptar-la-xarxa-del-servidor) | NAT i interfÌcie interna diferenciats; IP est‡tica, sense gateway ni DNS manuals a la interfÌcie interna. |
+| ConfiguraciÛ DHCPv4 | [ß6](#6-configurar-dhcpv4) | Fitxer validable amb la subxarxa, pool, opcions i interfÌcie correctes. |
+| ValidaciÛ i servei | [ß7](#7-validar-i-iniciar-el-servei) | Resultat de `kea-dhcp4 -t`, servei actiu i registres revisats. |
+| Client Zorin i assignaciÛ | [ßß8 i 10](#8-preparar-el-client-en-autom‡tic) | Client autom‡tic, IP/prefix, gateway, DNS i servidor DHCP observats. |
+| Captura de la negociaciÛ | [ß9](#9-capturar-i-interpretar-la-negociaciÛ) | Fitxer `.pcapng` propi amb missatges relacionats pel client i Transaction ID. |
+| Broadcast i unicast | [ß9.2ñ9.3](#9-capturar-i-interpretar-la-negociaciÛ) | An‡lisi de les adreces IP i MAC i justificaciÛ del tipus de destinaciÛ a cada capa. |
+| Concessions DHCP | [ß11](#11-consultar-les-concessions) | Registre del fitxer configurat, interpretat i relacionat amb la IP/MAC del client. |
+| Reserva per MAC | [ß12](#12-crear-i-provar-la-reserva) | Reserva `.55`, MAC real i client en autom‡tic; ACK i concessiÛ desprÈs de renovar. |
+| MemÚria tËcnica i autonomia | [ß14](#14-documentar-i-lliurar) | Explicacions prÚpies, decisions justificades, comprovacions i incidËncies reals. |
+| Markdown i publicaciÛ al repositori | [README del repositori](README.md) | Documents i imatges enllaÁats, llegibles i consultables al GitHub; sense dades sensibles. |
 
 ### Convencions de la guia
 
 #### Convencions i adaptacions de l'enunciat
 
-**`X` representa el teu n√∫mero de llista.** No escriguis la lletra X al YAML, al JSON ni a les ordres que necessiten una IP. En els exemples complets s'utilitza **X = 17**: substitueix el tercer octet per la teva dada.
+**`X` representa el teu n˙mero de llista.** No escriguis la lletra X al YAML, al JSON ni a les ordres que necessiten una IP. En els exemples complets s'utilitza **X = 17**: substitueix el tercer octet per la teva dada.
 
-| Element | PDF i r√∫brica | En aquesta activitat |
+| Element | PDF i r˙brica | En aquesta activitat |
 |---|---|---|
-| Adre√ßament | `192.169.X...` | `192.168.X...`, dins del bloc privat |
-| IP del servidor | `.1` | `.1`, es mant√© |
-| Pool | `.10‚Äì.50` | `.10‚Äì.50`, es mant√© |
-| Passarel¬∑la anunciada | `.254` | `.254`, es mant√© com a dada que cal verificar |
-| DNS anunciat | `8.8.8.8` | Es mant√© |
-| Reserva | `.55` | `.55`, es mant√© |
-| Fitxer de concessions | Dues rutes diferents al PDF | `/var/lib/kea/kea-leases4.csv`, configurat expl√≠citament |
-| Wireshark | Execuci√≥ amb `sudo` | Usuari ordinari amb permisos de captura |
-| Inici de la captura | Canvi de NAT a interna durant la captura | Interf√≠cie interna preparada, captura iniciada abans d'activar el perfil DHCP |
+| AdreÁament | `192.169.X...` | `192.168.X...`, dins del bloc privat |
+| IP del servidor | `.1` | `.1`, es mantÈ |
+| Pool | `.10ñ.50` | `.10ñ.50`, es mantÈ |
+| Passarel∑la anunciada | `.254` | `.254`, es mantÈ com a dada que cal verificar |
+| DNS anunciat | `8.8.8.8` | Es mantÈ |
+| Reserva | `.55` | `.55`, es mantÈ |
+| Fitxer de concessions | Dues rutes diferents al PDF | `/var/lib/kea/kea-leases4.csv`, configurat explÌcitament |
+| Wireshark | ExecuciÛ amb `sudo` | Usuari ordinari amb permisos de captura |
+| Inici de la captura | Canvi de NAT a interna durant la captura | InterfÌcie interna preparada, captura iniciada abans d'activar el perfil DHCP |
 
-El canvi d'adre√ßament √©s una **adaptaci√≥ docent expl√≠cita** respecte del PDF i de la r√∫brica: `192.169.0.0/16` no √©s un rang privat RFC 1918. Per aix√≤ els exemples i les comprovacions d'aquesta activitat utilitzen `192.168.X.0/24`. Mant√©n la mateixa fam√≠lia d'adreces a Netplan, Kea, client i mem√≤ria; no barregis captures dels exemples amb les dades del teu laboratori.
+El canvi d'adreÁament Ès una **adaptaciÛ docent explÌcita** respecte del PDF i de la r˙brica: `192.169.0.0/16` no Ès un rang privat RFC 1918. Per aixÚ els exemples i les comprovacions d'aquesta activitat utilitzen `192.168.X.0/24`. MantÈn la mateixa famÌlia d'adreces a Netplan, Kea, client i memÚria; no barregis captures dels exemples amb les dades del teu laboratori.
 
 > [!IMPORTANT]
-> El PDF no desplega cap encaminador a `.254`. Amb nom√©s Ubuntu Server i Zorin, el client pot rebre correctament aquesta opci√≥ i el DNS, per√≤ **no tenir Internet**. L'objectiu √©s provar DHCP i la comunicaci√≥ local. No configurar√†s encaminament ni NAT dins d'Ubuntu en aquesta activitat.
+> El PDF no desplega cap encaminador a `.254`. Amb nomÈs Ubuntu Server i Zorin, el client pot rebre correctament aquesta opciÛ i el DNS, perÚ **no tenir Internet**. L'objectiu Ès provar DHCP i la comunicaciÛ local. No configurar‡s encaminament ni NAT dins d'Ubuntu en aquesta activitat.
 
 ### Requisits previs
 
 - Disposar de les VM Ubuntu Server i Zorin preparades a la [guia base](00_A_UbuntuServer.md).
-- Consultar la [guia de configuraci√≥ de DHCP amb Kea](03_A_DHCP_Kea_Guia.md) per entendre els components i la sintaxi.
-- Con√®ixer el n√∫mero de llista que utilitzar√†s per personalitzar les adreces.
+- Consultar la [guia de configuraciÛ de DHCP amb Kea](03_A_DHCP_Kea_Guia.md) per entendre els components i la sintaxi.
+- ConËixer el n˙mero de llista que utilitzar‡s per personalitzar les adreces.
 
 ---
 
 <a id="fase-1"></a>
 
-## Fase 1. Preparaci√≥
+## Fase 1. PreparaciÛ
 
-Prepara les c√≤pies de treball, calcula les adreces i instal¬∑la les eines del client.
+Prepara les cÚpies de treball, calcula les adreces i instal∑la les eines del client.
 
-### 1. Preparar les c√≤pies de treball
+### 1. Preparar les cÚpies de treball
 
 > **Objectiu:** treballar sobre una base recuperable.
 >
-> **Resultat esperat:** tens identificades les VM de la pr√†ctica i pots tornar a l'estat anterior.
+> **Resultat esperat:** tens identificades les VM de la pr‡ctica i pots tornar a l'estat anterior.
 
 1. Apaga correctament Ubuntu i Zorin.
-2. Conserva la base original o una instant√†nia pr√®via. Si utilitzes una OVA, importa-la com a VM de treball amb nom diferent i MAC noves.
-3. Anomena les c√≤pies, per exemple, `UbuntuServer_KEA` i `ZorinClient_KEA`.
-4. Mant√©n apagades les bases originals mentre les c√≤pies comparteixin IP amb elles.
-5. Confirma que les dues VM s√≥n al **mateix ordinador f√≠sic**. Una xarxa interna de VirtualBox no uneix autom√†ticament VM de port√†tils diferents.
-6. Revisa espai lliure i mem√≤ria disponible abans d'arrencar les dues m√†quines.
+2. Conserva la base original o una instant‡nia prËvia. Si utilitzes una OVA, importa-la com a VM de treball amb nom diferent i MAC noves.
+3. Anomena les cÚpies, per exemple, `UbuntuServer_KEA` i `ZorinClient_KEA`.
+4. MantÈn apagades les bases originals mentre les cÚpies comparteixin IP amb elles.
+5. Confirma que les dues VM sÛn al **mateix ordinador fÌsic**. Una xarxa interna de VirtualBox no uneix autom‡ticament VM de port‡tils diferents.
+6. Revisa espai lliure i memÚria disponible abans d'arrencar les dues m‡quines.
 
 En Ubuntu:
 
@@ -135,9 +135,9 @@ ip -4 -br addr
 ip route
 ```
 
-El segon resultat ha de ser `root`. La configuraci√≥ inicial esperada de la base t√© NAT i la interf√≠cie interna `192.168.50.10/24`; la canviarem expressament al pas 4.
+El segon resultat ha de ser `root`. La configuraciÛ inicial esperada de la base tÈ NAT i la interfÌcie interna `192.168.50.10/24`; la canviarem expressament al pas 4.
 
-**Si falla:** resol els errors de la base abans d'instal¬∑lar Kea. Una IP duplicada o una interf√≠cie mal identificada no es corregeix editant el pool.
+**Si falla:** resol els errors de la base abans d'instal∑lar Kea. Una IP duplicada o una interfÌcie mal identificada no es corregeix editant el pool.
 
 <!-- CAPTURA 01: VM de treball identificades a VirtualBox, bases apagades i dos adaptadors del servidor. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/01-vm-treball.png -->
 
@@ -147,54 +147,54 @@ El segon resultat ha de ser `root`. La configuraci√≥ inicial esperada de la base
 >
 > **Resultat esperat:** totes les adreces estan calculades abans de configurar-les.
 
-Utilitzarem `/24`, com a l'exemple de configuraci√≥ de la presentaci√≥. Comprova que la xarxa triada no se superposi amb una altra interf√≠cie activa. Si hi ha un conflicte, acorda amb el docent un altre prefix privat i documenta el canvi de manera consistent.
+Utilitzarem `/24`, com a l'exemple de configuraciÛ de la presentaciÛ. Comprova que la xarxa triada no se superposi amb una altra interfÌcie activa. Si hi ha un conflicte, acorda amb el docent un altre prefix privat i documenta el canvi de manera consistent.
 
-| Dada | Patr√≥ de l'activitat | Exemple X = 17 | El teu valor |
+| Dada | PatrÛ de l'activitat | Exemple X = 17 | El teu valor |
 |---|---|---|---|
-| N√∫mero de llista | X | 17 | |
+| N˙mero de llista | X | 17 | |
 | Xarxa interna VirtualBox | `SMX-LAB` | `SMX-LAB` | |
 | Subxarxa | `192.168.X.0/24` | `192.168.17.0/24` | |
 | IP interna del servidor | `192.168.X.1/24` | `192.168.17.1/24` | |
 | Inici del pool | `192.168.X.10` | `192.168.17.10` | |
 | Final del pool | `192.168.X.50` | `192.168.17.50` | |
-| Passarel¬∑la anunciada | `192.168.X.254` | `192.168.17.254` | |
+| Passarel∑la anunciada | `192.168.X.254` | `192.168.17.254` | |
 | DNS anunciat | `8.8.8.8` | `8.8.8.8` | |
 | Reserva del client | `192.168.X.55` | `192.168.17.55` | |
 | Broadcast | `192.168.X.255` | `192.168.17.255` | |
 
-#### C√†lcul que has de justificar
+#### C‡lcul que has de justificar
 
-- `/24` deixa `32 ‚àí 24 = 8` bits de host.
-- `2^8 = 256` adreces totals; en aquesta LAN, `256 ‚àí 2 = 254` assignables.
-- El pool cont√© `50 ‚àí 10 + 1 = 41` adreces: **no 40 ni 39**.
-- `.1`, `.55` i `.254` s√≥n dins de la subxarxa per√≤ fora del pool.
-- `.0` √©s l'adre√ßa de xarxa i `.255` √©s el broadcast.
+- `/24` deixa `32 - 24 = 8` bits de host.
+- `2^8 = 256` adreces totals; en aquesta LAN, `256 - 2 = 254` assignables.
+- El pool contÈ `50 - 10 + 1 = 41` adreces: **no 40 ni 39**.
+- `.1`, `.55` i `.254` sÛn dins de la subxarxa perÚ fora del pool.
+- `.0` Ès l'adreÁa de xarxa i `.255` Ès el broadcast.
 
-Els temporitzadors no estan especificats a l'enunciat final. Per fer la pr√†ctica reprodu√Øble, **adoptem els de l'exemple did√†ctic**: 4000 s de concessi√≥, T1 de 1000 s i T2 de 2000 s.
+Els temporitzadors no estan especificats a l'enunciat final. Per fer la pr‡ctica reproduÔble, **adoptem els de l'exemple did‡ctic**: 4000 s de concessiÛ, T1 de 1000 s i T2 de 2000 s.
 
-**Abans de continuar:** explica per qu√® la reserva `.55` no √©s fora de la subxarxa encara que sigui fora del pool.
+**Abans de continuar:** explica per quË la reserva `.55` no Ès fora de la subxarxa encara que sigui fora del pool.
 
 ### 3. Preparar Zorin i Wireshark
 
-> **Objectiu:** instal¬∑lar les eines abans de retirar la sortida NAT del client.
+> **Objectiu:** instal∑lar les eines abans de retirar la sortida NAT del client.
 >
 > **Resultat esperat:** Wireshark s'obre sense `sudo` i permet capturar.
 
-En **Zorin**, mant√©n temporalment NAT per descarregar paquets:
+En **Zorin**, mantÈn temporalment NAT per descarregar paquets:
 
 ```bash
 sudo apt update
 sudo apt install wireshark
 ```
 
-Si pregunta si els usuaris no administradors poden capturar paquets, selecciona **S√≠** a la VM de pr√†ctiques. Per recuperar l'assistent:
+Si pregunta si els usuaris no administradors poden capturar paquets, selecciona **SÌ** a la VM de pr‡ctiques. Per recuperar l'assistent:
 
 ```bash
 sudo dpkg-reconfigure wireshark-common
 sudo usermod -aG wireshark "$USER"
 ```
 
-Executa aquesta √∫ltima ordre des de la sessi√≥ del teu usuari ordinari, no des d'una shell de root. Tanca la sessi√≥ gr√†fica i torna a entrar perqu√® el grup nou s'apliqui.
+Executa aquesta ˙ltima ordre des de la sessiÛ del teu usuari ordinari, no des d'una shell de root. Tanca la sessiÛ gr‡fica i torna a entrar perquË el grup nou s'apliqui.
 
 ```bash
 id -nG
@@ -202,24 +202,24 @@ dumpcap -D
 wireshark
 ```
 
-Comprova que `wireshark` apareix als grups i que la llista de captura mostra les interf√≠cies locals. Tanca Wireshark fins al pas 9.
+Comprova que `wireshark` apareix als grups i que la llista de captura mostra les interfÌcies locals. Tanca Wireshark fins al pas 9.
 
-**Si no apareixen interf√≠cies:** comprova els permisos i el nou inici de sessi√≥. No confonguis ¬´no poder capturar¬ª amb ¬´no hi ha DHCP¬ª. La GUI no necessita executar-se com a root quan el paquet est√† configurat correctament.
+**Si no apareixen interfÌcies:** comprova els permisos i el nou inici de sessiÛ. No confonguis ´no poder capturarª amb ´no hi ha DHCPª. La GUI no necessita executar-se com a root quan el paquet est‡ configurat correctament.
 
 #### Xarxa final de les dues VM
 
 Apaga les VM abans de canviar adaptadors:
 
-| M√†quina | Adaptador 1 | Adaptador 2 | Durant la prova DHCP |
+| M‡quina | Adaptador 1 | Adaptador 2 | Durant la prova DHCP |
 |---|---|---|---|
-| Ubuntu Server | NAT activat | Interna `SMX-LAB` | Tots dos actius; Kea nom√©s a l'intern |
-| Zorin de la base anterior | NAT desactivat | Interna `SMX-LAB` | Nom√©s la interna activa |
+| Ubuntu Server | NAT activat | Interna `SMX-LAB` | Tots dos actius; Kea nomÈs a l'intern |
+| Zorin de la base anterior | NAT desactivat | Interna `SMX-LAB` | NomÈs la interna activa |
 
-Si Zorin nom√©s tenia un adaptador NAT, pots canviar **aquell adaptador** a xarxa interna `SMX-LAB` en lloc d'afegir-ne un altre. La numeraci√≥ del client no √©s un requisit: importen la xarxa i la MAC correctes.
+Si Zorin nomÈs tenia un adaptador NAT, pots canviar **aquell adaptador** a xarxa interna `SMX-LAB` en lloc d'afegir-ne un altre. La numeraciÛ del client no Ès un requisit: importen la xarxa i la MAC correctes.
 
-Conservem la interf√≠cie interna de la base quan existeix, per√≤ retirem el NAT del client durant la prova perqu√® no amagui els resultats amb una segona ruta, un altre DNS o un altre DHCP.
+Conservem la interfÌcie interna de la base quan existeix, perÚ retirem el NAT del client durant la prova perquË no amagui els resultats amb una segona ruta, un altre DNS o un altre DHCP.
 
-<!-- CAPTURA 02: Wireshark mostra les interf√≠cies locals des de l'usuari ordinari. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/02-wireshark-preparat.png -->
+<!-- CAPTURA 02: Wireshark mostra les interfÌcies locals des de l'usuari ordinari. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/02-wireshark-preparat.png -->
 
 ---
 
@@ -227,7 +227,7 @@ Conservem la interf√≠cie interna de la base quan existeix, per√≤ retirem el NAT 
 
 ## Fase 2. Xarxa del servidor
 
-Adapta la interf√≠cie interna a l'activitat i comprova que el servidor conserva la sortida NAT.
+Adapta la interfÌcie interna a l'activitat i comprova que el servidor conserva la sortida NAT.
 
 ### 4. Adaptar la xarxa del servidor
 
@@ -237,7 +237,7 @@ Adapta la interf√≠cie interna a l'activitat i comprova que el servidor conserva 
 
 1. Arrenca Ubuntu Server.
 2. A VirtualBox, consulta la MAC de cada adaptador.
-3. Relaciona les MAC amb les interf√≠cies d'Ubuntu.
+3. Relaciona les MAC amb les interfÌcies d'Ubuntu.
 4. Localitza el fitxer Netplan real.
 
 ```bash
@@ -249,12 +249,12 @@ sudo netplan get
 
 Completa:
 
-| Adaptador | MAC | Interf√≠cie real | Funci√≥ |
+| Adaptador | MAC | InterfÌcie real | FunciÛ |
 |---|---|---|---|
-| NAT | | | Desc√†rregues |
+| NAT | | | Desc‡rregues |
 | SMX-LAB | | | DHCP del laboratori |
 
-Fes una c√≤pia abans d'editar; utilitza un altre nom si el dest√≠ ja existeix:
+Fes una cÚpia abans d'editar; utilitza un altre nom si el destÌ ja existeix:
 
 ```bash
 sudo cp -a /etc/netplan /root/netplan-abans-kea
@@ -281,7 +281,7 @@ network:
         - 192.168.17.1/24
 ```
 
-Substitueix les interf√≠cies i el 17. Retira la IP interna antiga `.50.10`; no deixis dues configuracions contradict√≤ries en YAML diferents. No afegeixis aqu√≠ la passarel¬∑la `.254` ni el DNS de l'enunciat: aquests s'anunciaran **als clients** des de Kea.
+Substitueix les interfÌcies i el 17. Retira la IP interna antiga `.50.10`; no deixis dues configuracions contradictÚries en YAML diferents. No afegeixis aquÌ la passarel∑la `.254` ni el DNS de l'enunciat: aquests s'anunciaran **als clients** des de Kea.
 
 Desa amb `Ctrl + O`, Enter i `Ctrl + X`. Valida i prova des de la consola de VirtualBox:
 
@@ -290,7 +290,7 @@ sudo netplan generate
 sudo netplan try
 ```
 
-Comprova el resultat des d'una altra consola si cal i confirma dins del termini quan sigui correcte. Despr√©s:
+Comprova el resultat des d'una altra consola si cal i confirma dins del termini quan sigui correcte. DesprÈs:
 
 ```bash
 ip -4 -br addr
@@ -298,9 +298,9 @@ ip route
 getent hosts ubuntu.com
 ```
 
-**Resultat esperat:** una IP autom√†tica al NAT, `192.168.X.1/24` a la interna, una ruta per defecte per NAT i resoluci√≥ de noms al servidor.
+**Resultat esperat:** una IP autom‡tica al NAT, `192.168.X.1/24` a la interna, una ruta per defecte per NAT i resoluciÛ de noms al servidor.
 
-**Si falla:** revisa nom real de fitxer, indentaci√≥, noms d'interf√≠cie i altres YAML. Si perds SSH, continua per la consola. Canviar la IP interna tamb√© canvia la destinaci√≥ que utilitzaves per entrar per SSH.
+**Si falla:** revisa nom real de fitxer, indentaciÛ, noms d'interfÌcie i altres YAML. Si perds SSH, continua per la consola. Canviar la IP interna tambÈ canvia la destinaciÛ que utilitzaves per entrar per SSH.
 
 <!-- CAPTURA 03: YAML final i sortides d'adreces/rutes que permetin relacionar NAT i xarxa interna. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/03-netplan-servidor.png -->
 
@@ -310,13 +310,13 @@ getent hosts ubuntu.com
 
 ## Fase 3. Servei DHCP
 
-Instal¬∑la Kea, configura DHCPv4 i valida el servei abans de provar el client.
+Instal∑la Kea, configura DHCPv4 i valida el servei abans de provar el client.
 
-### 5. Instal¬∑lar Kea i seleccionar els serveis
+### 5. Instal∑lar Kea i seleccionar els serveis
 
-> **Objectiu:** instal¬∑lar els components i deixar preparada l'administraci√≥ amb systemd.
+> **Objectiu:** instal∑lar els components i deixar preparada l'administraciÛ amb systemd.
 >
-> **Resultat esperat:** coneixes la versi√≥ i tens desactivats DHCPv6 i DDNS.
+> **Resultat esperat:** coneixes la versiÛ i tens desactivats DHCPv6 i DDNS.
 
 Al servidor:
 
@@ -327,9 +327,9 @@ kea-dhcp4 -v
 systemctl list-unit-files 'kea*'
 ```
 
-Si apareix l'assistent de `kea-ctrl-agent`, selecciona la contrasenya aleat√≤ria com al PDF. En aquest treball no utilitzarem la seva API.
+Si apareix l'assistent de `kea-ctrl-agent`, selecciona la contrasenya aleatÚria com al PDF. En aquest treball no utilitzarem la seva API.
 
-Atura DHCPv4 mentre prepares la configuraci√≥ i deshabilita els components que no necessitem:
+Atura DHCPv4 mentre prepares la configuraciÛ i deshabilita els components que no necessitem:
 
 ```bash
 sudo systemctl stop kea-dhcp4-server
@@ -349,24 +349,24 @@ Espera `inactive` i `disabled`. Aquestes consultes poden retornar un codi de sor
 
 El PDF parla d'editar un fitxer per desactivar components. En aquest entorn ho fem sobre **les unitats de systemd**. El fitxer DHCPv4 nou tampoc activa actualitzacions DDNS.
 
-**Si surt `Unit not found`:** torna a la llista d'unitats i comprova els paquets. No escriguis `kea-dhcp-ddns` si la unitat instal¬∑lada √©s `kea-dhcp-ddns-server`.
+**Si surt `Unit not found`:** torna a la llista d'unitats i comprova els paquets. No escriguis `kea-dhcp-ddns` si la unitat instal∑lada Ès `kea-dhcp-ddns-server`.
 
-<!-- CAPTURA 04: versi√≥ de Kea i estat inactive/disabled de DHCPv6 i DDNS. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/04-components.png -->
+<!-- CAPTURA 04: versiÛ de Kea i estat inactive/disabled de DHCPv6 i DDNS. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/04-components.png -->
 
 ### 6. Configurar DHCPv4
 
-> **Objectiu:** convertir les dades personalitzades en un fitxer de configuraci√≥.
+> **Objectiu:** convertir les dades personalitzades en un fitxer de configuraciÛ.
 >
-> **Resultat esperat:** el JSON cont√© el teu prefix, el pool `.10‚Äì.50` i les opcions demanades.
+> **Resultat esperat:** el JSON contÈ el teu prefix, el pool `.10ñ.50` i les opcions demanades.
 
-Fes una c√≤pia amb un nom que encara no existeixi:
+Fes una cÚpia amb un nom que encara no existeixi:
 
 ```bash
 sudo cp -a /etc/kea/kea-dhcp4.conf /etc/kea/kea-dhcp4.conf.abans-activitat
 sudo nano /etc/kea/kea-dhcp4.conf
 ```
 
-Substitueix el contingut per aquesta estructura, adaptada al teu n√∫mero i interf√≠cie. **Exemple X = 17:**
+Substitueix el contingut per aquesta estructura, adaptada al teu n˙mero i interfÌcie. **Exemple X = 17:**
 
 ```json
 {
@@ -399,33 +399,33 @@ Substitueix el contingut per aquesta estructura, adaptada al teu n√∫mero i inter
 }
 ```
 
-#### Revisi√≥ abans de desar
+#### RevisiÛ abans de desar
 
-- [ ] `interfaces` cont√© la interf√≠cie interna real, no NAT ni `*`.
-- [ ] `subnet` √©s una adre√ßa de xarxa acabada en `.0/24`.
-- [ ] El tercer octet correspon al teu n√∫mero de llista.
+- [ ] `interfaces` contÈ la interfÌcie interna real, no NAT ni `*`.
+- [ ] `subnet` Ès una adreÁa de xarxa acabada en `.0/24`.
+- [ ] El tercer octet correspon al teu n˙mero de llista.
 - [ ] El pool va de `.10` a `.50`, inclosos.
-- [ ] `.1` no √©s dins del pool.
+- [ ] `.1` no Ès dins del pool.
 - [ ] `routers` anuncia `.254`; no `.1` per costum.
 - [ ] `domain-name-servers` anuncia `8.8.8.8`.
-- [ ] El fitxer de concessions √©s el que consultar√†s al pas 11.
-- [ ] Claus, claud√†tors i cometes estan tancats.
+- [ ] El fitxer de concessions Ès el que consultar‡s al pas 11.
+- [ ] Claus, claud‡tors i cometes estan tancats.
 
-**Comprova que ho entens:** l'adre√ßa `.1` del servidor no apareix com a pool ni com a gateway. Kea selecciona la subxarxa que correspon a la seva interf√≠cie; la IP del servidor ja est√† configurada a Netplan.
+**Comprova que ho entens:** l'adreÁa `.1` del servidor no apareix com a pool ni com a gateway. Kea selecciona la subxarxa que correspon a la seva interfÌcie; la IP del servidor ja est‡ configurada a Netplan.
 
-<!-- CAPTURA 05: fitxer DHCPv4 complet i llegible amb les dades pr√≤pies, sense contrasenyes. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/05-configuracio-kea.png -->
+<!-- CAPTURA 05: fitxer DHCPv4 complet i llegible amb les dades prÚpies, sense contrasenyes. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/05-configuracio-kea.png -->
 
 ### 7. Validar i iniciar el servei
 
-> **Objectiu:** demostrar que Kea accepta la configuraci√≥ i arrenca.
+> **Objectiu:** demostrar que Kea accepta la configuraciÛ i arrenca.
 >
-> **Resultat esperat:** prova correcta, servei actiu i arrencada autom√†tica habilitada.
+> **Resultat esperat:** prova correcta, servei actiu i arrencada autom‡tica habilitada.
 
 ```bash
 sudo kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
 ```
 
-**Atura't si apareix un error.** Llegeix el missatge i la l√≠nia indicada; revisa tamb√© l'element anterior, perqu√® pot faltar una coma.
+**Atura't si apareix un error.** Llegeix el missatge i la lÌnia indicada; revisa tambÈ l'element anterior, perquË pot faltar una coma.
 
 Quan passi:
 
@@ -437,11 +437,11 @@ systemctl is-enabled kea-dhcp4-server
 sudo journalctl -u kea-dhcp4-server -b --no-pager -n 50
 ```
 
-**Resultat esperat:** `active (running)` i `enabled`, sense errors d'inicialitzaci√≥ pendents. Encara falta demostrar que el client rep una concessi√≥.
+**Resultat esperat:** `active (running)` i `enabled`, sense errors d'inicialitzaciÛ pendents. Encara falta demostrar que el client rep una concessiÛ.
 
-**Si la prova √©s correcta per√≤ el servei falla:** els registres poden revelar una interf√≠cie inexistent, un conflicte amb un altre proc√©s o permisos d'escriptura. Comprova `/var/lib/kea` i els permisos del paquet; no apliquis `chmod 777` ni canvi√Øs tots els fitxers a cegues.
+**Si la prova Ès correcta perÚ el servei falla:** els registres poden revelar una interfÌcie inexistent, un conflicte amb un altre procÈs o permisos d'escriptura. Comprova `/var/lib/kea` i els permisos del paquet; no apliquis `chmod 777` ni canviÔs tots els fitxers a cegues.
 
-<!-- CAPTURA 06: validaci√≥ correcta i servei DHCPv4 active/running. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/06-servei-actiu.png -->
+<!-- CAPTURA 06: validaciÛ correcta i servei DHCPv4 active/running. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/06-servei-actiu.png -->
 
 ---
 
@@ -449,16 +449,16 @@ sudo journalctl -u kea-dhcp4-server -b --no-pager -n 50
 
 ## Fase 4. Client i captura
 
-Activa el client autom√†tic, captura la negociaci√≥ i contrasta els valors rebuts.
+Activa el client autom‡tic, captura la negociaciÛ i contrasta els valors rebuts.
 
-### 8. Preparar el client en autom√†tic
+### 8. Preparar el client en autom‡tic
 
-> **Objectiu:** retirar la configuraci√≥ manual de la pr√†ctica anterior i preparar una petici√≥ DHCP observable.
+> **Objectiu:** retirar la configuraciÛ manual de la pr‡ctica anterior i preparar una peticiÛ DHCP observable.
 >
-> **Resultat esperat:** el client nom√©s participa a SMX-LAB durant la captura.
+> **Resultat esperat:** el client nomÈs participa a SMX-LAB durant la captura.
 
-1. Confirma a VirtualBox que Zorin nom√©s t√© activa la connexi√≥ interna de prova.
-2. Arrenca Zorin i identifica interf√≠cie i MAC.
+1. Confirma a VirtualBox que Zorin nomÈs tÈ activa la connexiÛ interna de prova.
+2. Arrenca Zorin i identifica interfÌcie i MAC.
 
 ```bash
 ip -br link
@@ -467,14 +467,14 @@ nmcli device status
 nmcli connection show
 ```
 
-3. Obre **Configuraci√≥ > Xarxa** i identifica la connexi√≥ interna per la MAC.
-4. Desactiva temporalment aquesta connexi√≥.
-5. A IPv4 selecciona **Autom√†tic (DHCP)**.
-6. Retira l'adre√ßa manual `192.168.50.20`, si encara hi √©s, i qualsevol gateway o DNS manual.
-7. Mant√©n autom√†tiques les rutes i els DNS; no activis opcions que ignorin les dades rebudes.
+3. Obre **ConfiguraciÛ > Xarxa** i identifica la connexiÛ interna per la MAC.
+4. Desactiva temporalment aquesta connexiÛ.
+5. A IPv4 selecciona **Autom‡tic (DHCP)**.
+6. Retira l'adreÁa manual `192.168.50.20`, si encara hi Ès, i qualsevol gateway o DNS manual.
+7. MantÈn autom‡tiques les rutes i els DNS; no activis opcions que ignorin les dades rebudes.
 8. Desa el perfil i deixa'l desconnectat fins que comenci la captura.
 
-Els men√∫s varien segons la versi√≥ de Zorin. Si prefereixes crear un perfil espec√≠fic per terminal, identifica abans el perfil anterior de la mateixa interf√≠cie i desactiva'n l'autoconnexi√≥. Exemple amb interf√≠cie interna `enp0s8`:
+Els men˙s varien segons la versiÛ de Zorin. Si prefereixes crear un perfil especÌfic per terminal, identifica abans el perfil anterior de la mateixa interfÌcie i desactiva'n l'autoconnexiÛ. Exemple amb interfÌcie interna `enp0s8`:
 
 ```bash
 sudo nmcli connection modify "NOM_PERFIL_ANTERIOR" connection.autoconnect no
@@ -482,44 +482,44 @@ sudo nmcli connection down "NOM_PERFIL_ANTERIOR"
 sudo nmcli connection add type ethernet ifname enp0s8 con-name "Kea-LAB" ipv4.method auto connection.autoconnect no
 ```
 
-Substitueix `NOM_PERFIL_ANTERIOR` pel nom real. Si ja existeix `Kea-LAB`, revisa'l en lloc de crear c√≤pies amb el mateix nom. Si el perfil anterior ja era inactiu, el missatge que no es pot baixar una connexi√≥ inactiva no √©s una avaria DHCP.
+Substitueix `NOM_PERFIL_ANTERIOR` pel nom real. Si ja existeix `Kea-LAB`, revisa'l en lloc de crear cÚpies amb el mateix nom. Si el perfil anterior ja era inactiu, el missatge que no es pot baixar una connexiÛ inactiva no Ès una avaria DHCP.
 
-**Escull un dels dos recorreguts, gr√†fic o terminal.** No cal executar-los tots dos. No activis encara el perfil nou.
+**Escull un dels dos recorreguts, gr‡fic o terminal.** No cal executar-los tots dos. No activis encara el perfil nou.
 
-![Exemple de perfil de NetworkManager amb IPv4 autom√†tic i DNS i rutes autom√†tics; la imatge no demostra per si sola que el client sigui a SMX-LAB ni que Kea li hagi concedit una IP](../Imatges/07-client-ipv4-automatic.png)
+![Exemple de perfil de NetworkManager amb IPv4 autom‡tic i DNS i rutes autom‡tics; la imatge no demostra per si sola que el client sigui a SMX-LAB ni que Kea li hagi concedit una IP](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/07-client-ipv4-automatic.png)
 
-### 9. Capturar i interpretar la negociaci√≥
+### 9. Capturar i interpretar la negociaciÛ
 
-> **Objectiu:** observar una negociaci√≥ real, no reproduir un dibuix de mem√≤ria.
+> **Objectiu:** observar una negociaciÛ real, no reproduir un dibuix de memÚria.
 >
-> **Resultat esperat:** conserves la captura i justifiques l'adre√ßament de cada missatge.
+> **Resultat esperat:** conserves la captura i justifiques l'adreÁament de cada missatge.
 
 #### 9.1 Iniciar la captura abans de demanar la IP
 
-1. Obre Wireshark des del men√∫ de Zorin o amb `wireshark`, sense `sudo`.
-2. Selecciona la **interf√≠cie Ethernet interna concreta**, identificada al pas 8. Evita `any` per poder analitzar clarament les cap√ßaleres Ethernet i les MAC.
-3. Inicia la captura. En aquest primer intent pots capturar sense filtre i filtrar despr√©s.
-4. Activa la connexi√≥ interna des de la interf√≠cie gr√†fica. Si has creat el perfil de l'exemple:
+1. Obre Wireshark des del men˙ de Zorin o amb `wireshark`, sense `sudo`.
+2. Selecciona la **interfÌcie Ethernet interna concreta**, identificada al pas 8. Evita `any` per poder analitzar clarament les capÁaleres Ethernet i les MAC.
+3. Inicia la captura. En aquest primer intent pots capturar sense filtre i filtrar desprÈs.
+4. Activa la connexiÛ interna des de la interfÌcie gr‡fica. Si has creat el perfil de l'exemple:
 
 ```bash
 sudo nmcli connection up "Kea-LAB"
 ```
 
-5. Espera que obtingui configuraci√≥.
+5. Espera que obtingui configuraciÛ.
 6. Atura la captura i desa-la com a `01-dhcp-dinamic.pcapng`.
-7. Aplica un **filtre de visualitzaci√≥**:
+7. Aplica un **filtre de visualitzaciÛ**:
 
 ```text
 dhcp
 ```
 
-`dhcp` √©s el filtre de visualitzaci√≥ recomanat. `S` no √©s un filtre v√†lid. En versions antigues, Wireshark pot utilitzar `bootp`. No enganxis un filtre de visualitzaci√≥ al camp de filtre de captura; l'equivalent de captura √©s `udp port 67 or udp port 68`.
+`dhcp` Ès el filtre de visualitzaciÛ recomanat. `S` no Ès un filtre v‡lid. En versions antigues, Wireshark pot utilitzar `bootp`. No enganxis un filtre de visualitzaciÛ al camp de filtre de captura; l'equivalent de captura Ès `udp port 67 or udp port 68`.
 
-L'ordre proposat mant√© l'objectiu del PDF ‚Äîcapturar abans de demanar la configuraci√≥‚Äî sense canviar de xarxa una VM en plena captura.
+L'ordre proposat mantÈ l'objectiu del PDF ócapturar abans de demanar la configuraciÛó sense canviar de xarxa una VM en plena captura.
 
-#### 9.1.1 Renovar la connexi√≥ del client
+#### 9.1.1 Renovar la connexiÛ del client
 
-Si cal generar una petici√≥ nova per comprovar canvis de Kea o capturar tr√†nsit, primer identifica la interf√≠cie i el perfil de NetworkManager:
+Si cal generar una peticiÛ nova per comprovar canvis de Kea o capturar tr‡nsit, primer identifica la interfÌcie i el perfil de NetworkManager:
 
 ```bash
 ip -br link
@@ -527,7 +527,7 @@ nmcli device status
 nmcli connection show
 ```
 
-Amb la captura de Wireshark ja en marxa, desconnecta i torna a connectar la interf√≠cie interna identificada, per exemple `enp0s3`:
+Amb la captura de Wireshark ja en marxa, desconnecta i torna a connectar la interfÌcie interna identificada, per exemple `enp0s3`:
 
 ```bash
 sudo nmcli device disconnect enp0s3
@@ -537,26 +537,26 @@ sudo nmcli device connect enp0s3
 Com a alternativa, pots reiniciar el perfil correcte, substituint el nom per un dels que mostra `nmcli connection show`:
 
 ```bash
-sudo nmcli connection down "Conexi√≥n cableada 1"
-sudo nmcli connection up "Conexi√≥n cableada 1"
+sudo nmcli connection down "ConexiÛn cableada 1"
+sudo nmcli connection up "ConexiÛn cableada 1"
 ```
 
-Els noms d'interf√≠cie i de perfil varien; no copi√Øs els exemples sense identificar-los. No cal instal¬∑lar ni executar `dhclient`: NetworkManager ja pot gestionar DHCP. La reconnexi√≥ pot produir una negociaci√≥ inicial o una renovaci√≥ segons l'estat de la concessi√≥ que conserva el client.
+Els noms d'interfÌcie i de perfil varien; no copiÔs els exemples sense identificar-los. No cal instal∑lar ni executar `dhclient`: NetworkManager ja pot gestionar DHCP. La reconnexiÛ pot produir una negociaciÛ inicial o una renovaciÛ segons l'estat de la concessiÛ que conserva el client.
 
 #### 9.2 Identificar els missatges
 
 Busca Discover, Offer, Request i ACK i relaciona'ls pel **Transaction ID** i pel client. En obrir cada paquet, revisa:
 
-- **Ethernet II:** MAC d'origen i destinaci√≥.
-- **IPv4:** adreces d'origen i destinaci√≥.
-- **UDP:** ports d'origen i destinaci√≥.
+- **Ethernet II:** MAC d'origen i destinaciÛ.
+- **IPv4:** adreces d'origen i destinaciÛ.
+- **UDP:** ports d'origen i destinaciÛ.
 - **DHCP:** tipus de missatge, IP proposada, identificador del servidor i opcions.
 
-No confonguis la MAC de destinaci√≥ de la trama Ethernet amb el camp de MAC del client dins de DHCP: en una resposta broadcast pot apar√®ixer la MAC del client al missatge, mentre la trama va a `ff:ff:ff:ff:ff:ff`.
+No confonguis la MAC de destinaciÛ de la trama Ethernet amb el camp de MAC del client dins de DHCP: en una resposta broadcast pot aparËixer la MAC del client al missatge, mentre la trama va a `ff:ff:ff:ff:ff:ff`.
 
 #### 9.3 Completar la taula amb dades observades
 
-| Paquet | Missatge | IP origen ‚Üí dest√≠ | Broadcast/unicast IPv4 | MAC origen ‚Üí dest√≠ | Broadcast/unicast Ethernet | UDP origen ‚Üí dest√≠ |
+| Paquet | Missatge | IP origen ? destÌ | Broadcast/unicast IPv4 | MAC origen ? destÌ | Broadcast/unicast Ethernet | UDP origen ? destÌ |
 |---|---|---|---|---|---|---|
 | | Discover | | | | | |
 | | Offer | | | | | |
@@ -565,34 +565,34 @@ No confonguis la MAC de destinaci√≥ de la trama Ethernet amb el camp de MAC del 
 
 Criteris per classificar:
 
-- Destinaci√≥ MAC `ff:ff:ff:ff:ff:ff`: broadcast Ethernet.
-- Destinaci√≥ IPv4 `255.255.255.255`: broadcast limitat.
-- Destinaci√≥ a una IP individual i a una MAC individual: analitza cada capa com a unicast quan correspongui.
-- `0.0.0.0` com a **origen** no converteix per si mateix el missatge en broadcast: classifiquem per la destinaci√≥.
+- DestinaciÛ MAC `ff:ff:ff:ff:ff:ff`: broadcast Ethernet.
+- DestinaciÛ IPv4 `255.255.255.255`: broadcast limitat.
+- DestinaciÛ a una IP individual i a una MAC individual: analitza cada capa com a unicast quan correspongui.
+- `0.0.0.0` com a **origen** no converteix per si mateix el missatge en broadcast: classifiquem per la destinaciÛ.
 - Offer i ACK poden ser broadcast o unicast segons l'intercanvi. Escriu el que mostra **la teva captura**.
 
 #### 9.4 Si no apareix DORA complet
 
-Una reconnexi√≥ amb una concessi√≥ recordada pot comen√ßar amb Request, i una renovaci√≥ pot mostrar nom√©s Request/ACK. √âs un intercanvi DHCP v√†lid i no indica per si sol cap error; simplement no √©s una captura inicial DORA completa. Conserva i interpreta el que has capturat, sense presentar una renovaci√≥ com si fos DORA.
+Una reconnexiÛ amb una concessiÛ recordada pot comenÁar amb Request, i una renovaciÛ pot mostrar nomÈs Request/ACK. …s un intercanvi DHCP v‡lid i no indica per si sol cap error; simplement no Ès una captura inicial DORA completa. Conserva i interpreta el que has capturat, sense presentar una renovaciÛ com si fos DORA.
 
-1. Comprova que la captura ha comen√ßat abans d'activar la connexi√≥ correcta.
+1. Comprova que la captura ha comenÁat abans d'activar la connexiÛ correcta.
 2. Comprova que no has capturat el NAT.
-3. Desa el primer resultat i explica qu√® mostra; filtra amb `dhcp`, no amb `S`.
-4. Si necessites DORA inicial per completar l'an√†lisi, utilitza un perfil de prova nou sense concessi√≥ pr√≤pia, com `Kea-LAB-Prova2`, mantenint l'anterior inactiu; captura abans d'activar-lo. El comportament dep√®n del gestor i de l'estat recordat, aix√≠ que comprova els paquets resultants.
-5. Si el client continua recuperant una concessi√≥, treballa amb una c√≤pia preparada abans de la primera negociaci√≥ o deixa expirar la concessi√≥ amb el perfil inactiu i repeteix la prova. No esborris la base de concessions del servidor per for√ßar la imatge esperada.
+3. Desa el primer resultat i explica quË mostra; filtra amb `dhcp`, no amb `S`.
+4. Si necessites DORA inicial per completar l'an‡lisi, utilitza un perfil de prova nou sense concessiÛ prÚpia, com `Kea-LAB-Prova2`, mantenint l'anterior inactiu; captura abans d'activar-lo. El comportament depËn del gestor i de l'estat recordat, aixÌ que comprova els paquets resultants.
+5. Si el client continua recuperant una concessiÛ, treballa amb una cÚpia preparada abans de la primera negociaciÛ o deixa expirar la concessiÛ amb el perfil inactiu i repeteix la prova. No esborris la base de concessions del servidor per forÁar la imatge esperada.
 
-Una petici√≥ d'una adre√ßa de la xarxa anterior pot anar seguida d'un NAK i despr√©s d'una descoberta. Conserva i interpreta aquesta seq√º√®ncia si apareix.
+Una peticiÛ d'una adreÁa de la xarxa anterior pot anar seguida d'un NAK i desprÈs d'una descoberta. Conserva i interpreta aquesta seq¸Ëncia si apareix.
 
-![Captura Wireshark amb els missatges DHCP Discover, Offer, Request i ACK del client i el servidor Kea](../Imatges/08-dora.png)
-<!-- CAPTURA 09: detall d'un paquet amb destinaci√≥ MAC i IPv4 desplegades per justificar-ne la classificaci√≥. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/09-broadcast-unicast.png -->
+![Captura Wireshark amb els missatges DHCP Discover, Offer, Request i ACK del client i el servidor Kea](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/08-dora.png)
+<!-- CAPTURA 09: detall d'un paquet amb destinaciÛ MAC i IPv4 desplegades per justificar-ne la classificaciÛ. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/09-broadcast-unicast.png -->
 
-### 10. Comprovar la configuraci√≥ del client
+### 10. Comprovar la configuraciÛ del client
 
 > **Objectiu:** demostrar que les dades rebudes coincideixen amb l'enunciat.
 >
 > **Resultat esperat:** IP dins del pool, prefix /24, gateway .254 i DNS 8.8.8.8.
 
-A Zorin, substitueix el nom de la interf√≠cie:
+A Zorin, substitueix el nom de la interfÌcie:
 
 ```bash
 ip -4 -br addr
@@ -601,44 +601,44 @@ nmcli -f GENERAL,IP4,DHCP4 device show enp0s8
 resolvectl status
 ```
 
-Si `resolvectl` no est√† disponible o el sistema no utilitza systemd-resolved, consulta les dades de NetworkManager i les opcions de l'ACK. La manca d'aquesta eina no prova un error de DHCP.
+Si `resolvectl` no est‡ disponible o el sistema no utilitza systemd-resolved, consulta les dades de NetworkManager i les opcions de l'ACK. La manca d'aquesta eina no prova un error de DHCP.
 
-| Dada | Valor esperat | Valor observat | Conclusi√≥ |
+| Dada | Valor esperat | Valor observat | ConclusiÛ |
 |---|---|---|---|
-| IP | `192.168.X.10‚Äì192.168.X.50` | | |
+| IP | `192.168.X.10ñ192.168.X.50` | | |
 | Prefix | `/24` | | |
-| Passarel¬∑la | `192.168.X.254` | | |
+| Passarel∑la | `192.168.X.254` | | |
 | DNS | `8.8.8.8` | | |
 | Servidor DHCP | `192.168.X.1` | | |
-| Durada concedida | Comprovar l'opci√≥ de lease time a l'ACK | | |
+| Durada concedida | Comprovar l'opciÛ de lease time a l'ACK | | |
 
-**No s'exigeix que la primera IP sigui `.10`**: ha d'estar dins del rang i correspondre a una concessi√≥ v√†lida.
+**No s'exigeix que la primera IP sigui `.10`**: ha d'estar dins del rang i correspondre a una concessiÛ v‡lida.
 
-Prova la comunicaci√≥ local, amb X = 17 a l'exemple:
+Prova la comunicaciÛ local, amb X = 17 a l'exemple:
 
 ```bash
 ping -c 4 192.168.17.1
 ```
 
-Com a comprovaci√≥ addicional de continu√Øtat amb la pr√†ctica anterior:
+Com a comprovaciÛ addicional de continuÔtat amb la pr‡ctica anterior:
 
 ```bash
 ssh NOM_USUARI_SERVIDOR@192.168.17.1
 ```
 
-SSH no √©s una prova del protocol DHCP: √©s una prova que podem utilitzar la configuraci√≥ obtinguda per accedir a un servei local.
+SSH no Ès una prova del protocol DHCP: Ès una prova que podem utilitzar la configuraciÛ obtinguda per accedir a un servei local.
 
-#### Per qu√® pot fallar Internet sense haver fallat DHCP
+#### Per quË pot fallar Internet sense haver fallat DHCP
 
-Al servidor hi ha NAT. **Aix√≤ no proporciona autom√†ticament Internet a Zorin.** El client anuncia una ruta cap a `.254`, per√≤ aquesta pr√†ctica no crea el router `.254`.
+Al servidor hi ha NAT. **AixÚ no proporciona autom‡ticament Internet a Zorin.** El client anuncia una ruta cap a `.254`, perÚ aquesta pr‡ctica no crea el router `.254`.
 
 Distingeix:
 
-1. **Opcions rebudes correctament:** es demostra amb l'ACK i la configuraci√≥ del client.
-2. **Servei DNS accessible:** requereix un cam√≠ fins al DNS.
-3. **Navegaci√≥:** requereix, a m√©s, que funcionin els serveis i la resta del recorregut.
+1. **Opcions rebudes correctament:** es demostra amb l'ACK i la configuraciÛ del client.
+2. **Servei DNS accessible:** requereix un camÌ fins al DNS.
+3. **NavegaciÛ:** requereix, a mÈs, que funcionin els serveis i la resta del recorregut.
 
-No canvi√Øs el gateway a `.1` per intentar navegar: Ubuntu no s'ha configurat com a router i, a m√©s, deixaries de comprovar el valor demanat.
+No canviÔs el gateway a `.1` per intentar navegar: Ubuntu no s'ha configurat com a router i, a mÈs, deixaries de comprovar el valor demanat.
 
 <!-- CAPTURA 10: IP, ruta, dades DHCP i DNS del client, amb prova local cap al servidor. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/10-client-validat.png -->
 
@@ -646,15 +646,15 @@ No canvi√Øs el gateway a `.1` per intentar navegar: Ubuntu no s'ha configurat co
 
 <a id="fase-5"></a>
 
-## Fase 5. Concessi√≥ i reserva
+## Fase 5. ConcessiÛ i reserva
 
-Relaciona el client amb la concessi√≥ i comprova la reserva amb una nova negociaci√≥.
+Relaciona el client amb la concessiÛ i comprova la reserva amb una nova negociaciÛ.
 
 ### 11. Consultar les concessions
 
-> **Objectiu:** relacionar l'adre√ßa del client amb l'estat registrat per Kea.
+> **Objectiu:** relacionar l'adreÁa del client amb l'estat registrat per Kea.
 >
-> **Resultat esperat:** localitzes la concessi√≥ i n'interpretes els camps.
+> **Resultat esperat:** localitzes la concessiÛ i n'interpretes els camps.
 
 Al servidor, comprova el `name` del bloc `lease-database` que has configurat i consulta:
 
@@ -663,27 +663,27 @@ sudo head -n 6 /var/lib/kea/kea-leases4.csv
 sudo tail -n 15 /var/lib/kea/kea-leases4.csv
 ```
 
-Identifica la cap√ßalera abans de llegir les files. Busca l'adre√ßa rebuda pel client i compara la MAC amb la interf√≠cie interna de Zorin.
+Identifica la capÁalera abans de llegir les files. Busca l'adreÁa rebuda pel client i compara la MAC amb la interfÌcie interna de Zorin.
 
 Documenta:
 
-- Adre√ßa assignada.
+- AdreÁa assignada.
 - MAC i/o identificador del client que apareixen al registre.
-- Temps de validesa i expiraci√≥, segons les columnes disponibles.
+- Temps de validesa i expiraciÛ, segons les columnes disponibles.
 - Identificador de subxarxa.
-- Relaci√≥ amb el paquet ACK observat.
+- RelaciÛ amb el paquet ACK observat.
 
-El CSV pot acumular actualitzacions; diverses files no signifiquen necess√†riament diversos clients. No utilitzis el nombre de l√≠nies com a recompte de concessions vigents.
+El CSV pot acumular actualitzacions; diverses files no signifiquen necess‡riament diversos clients. No utilitzis el nombre de lÌnies com a recompte de concessions vigents.
 
-**Si no trobes el fitxer:** comprova la ruta configurada, si s'ha produ√Øt una concessi√≥ i els registres. El PDF cita tamb√© `dhcp4.leases`; no el busquis com a ruta obligat√≤ria si has configurat `kea-leases4.csv`.
+**Si no trobes el fitxer:** comprova la ruta configurada, si s'ha produÔt una concessiÛ i els registres. El PDF cita tambÈ `dhcp4.leases`; no el busquis com a ruta obligatÚria si has configurat `kea-leases4.csv`.
 
-<!-- CAPTURA 11: cap√ßalera del CSV i registre que es relaciona amb el client. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/11-concessio-servidor.png -->
+<!-- CAPTURA 11: capÁalera del CSV i registre que es relaciona amb el client. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/11-concessio-servidor.png -->
 
 ### 12. Crear i provar la reserva
 
 > **Objectiu:** aconseguir que el client rebi `.55` mantenint-se en mode DHCP.
 >
-> **Resultat esperat:** configuraci√≥, ACK i client coincideixen amb la reserva.
+> **Resultat esperat:** configuraciÛ, ACK i client coincideixen amb la reserva.
 
 #### 12.1 Identificar la MAC correcta
 
@@ -693,9 +693,9 @@ A Zorin:
 ip -br link
 ```
 
-Anota la MAC de la interf√≠cie interna i contrasta-la amb VirtualBox i la captura. No utilitzis la MAC del NAT, la de l'amfitri√≥ ni la d'una VM original que has clonat.
+Anota la MAC de la interfÌcie interna i contrasta-la amb VirtualBox i la captura. No utilitzis la MAC del NAT, la de l'amfitriÛ ni la d'una VM original que has clonat.
 
-#### 12.2 Conservar la configuraci√≥ din√†mica
+#### 12.2 Conservar la configuraciÛ din‡mica
 
 Al servidor:
 
@@ -704,11 +704,11 @@ sudo cp -a /etc/kea/kea-dhcp4.conf /etc/kea/kea-dhcp4.conf.dinamic-validat
 sudo nano /etc/kea/kea-dhcp4.conf
 ```
 
-Utilitza un nom nou si la c√≤pia ja existeix.
+Utilitza un nom nou si la cÚpia ja existeix.
 
 #### 12.3 Afegir la reserva dins de la subxarxa
 
-Exemple complet final per a **X = 17**. La MAC `08:00:27:aa:bb:cc` √©s fict√≠cia: substitueix-la per la del teu client.
+Exemple complet final per a **X = 17**. La MAC `08:00:27:aa:bb:cc` Ès fictÌcia: substitueix-la per la del teu client.
 
 ```json
 {
@@ -747,9 +747,9 @@ Exemple complet final per a **X = 17**. La MAC `08:00:27:aa:bb:cc` √©s fict√≠cia
 }
 ```
 
-Observa la coma despr√©s de la llista `option-data`. `reservations` √©s una propietat de la **subxarxa**, al mateix nivell que `pools`; no √©s dins d'un objecte `pool`.
+Observa la coma desprÈs de la llista `option-data`. `reservations` Ès una propietat de la **subxarxa**, al mateix nivell que `pools`; no Ès dins d'un objecte `pool`.
 
-#### 12.4 Validar, reiniciar i tornar a demanar configuraci√≥
+#### 12.4 Validar, reiniciar i tornar a demanar configuraciÛ
 
 Al servidor:
 
@@ -757,7 +757,7 @@ Al servidor:
 sudo kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
 ```
 
-Nom√©s si passa:
+NomÈs si passa:
 
 ```bash
 sudo systemctl restart kea-dhcp4-server
@@ -780,12 +780,12 @@ ip -4 -br addr
 nmcli -f GENERAL,IP4,DHCP4 device show enp0s8
 ```
 
-**Resultat esperat:** `192.168.X.55/24`, gateway `.254` i DNS `8.8.8.8`. El perfil continua amb **IPv4 autom√†tic**. Revisa tamb√© el nou ACK i el CSV del servidor.
+**Resultat esperat:** `192.168.X.55/24`, gateway `.254` i DNS `8.8.8.8`. El perfil continua amb **IPv4 autom‡tic**. Revisa tambÈ el nou ACK i el CSV del servidor.
 
-Si mant√© l'adre√ßa anterior, comprova primer que hi ha hagut un intercanvi nou, que Kea ha carregat la reserva i que la MAC coincideix. Pot apar√®ixer un rebuig de l'adre√ßa anterior abans d'una nova assignaci√≥. No posis `.55` manualment per simular que la reserva funciona.
+Si mantÈ l'adreÁa anterior, comprova primer que hi ha hagut un intercanvi nou, que Kea ha carregat la reserva i que la MAC coincideix. Pot aparËixer un rebuig de l'adreÁa anterior abans d'una nova assignaciÛ. No posis `.55` manualment per simular que la reserva funciona.
 
 <!-- CAPTURA 12: reserva al JSON amb la MAC real i IP .55. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/12-reserva-configurada.png -->
-<!-- CAPTURA 13: client autom√†tic amb .55, ACK corresponent i registre del servidor. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/13-reserva-validada.png -->
+<!-- CAPTURA 13: client autom‡tic amb .55, ACK corresponent i registre del servidor. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/13-reserva-validada.png -->
 
 ---
 
@@ -793,16 +793,16 @@ Si mant√© l'adre√ßa anterior, comprova primer que hi ha hagut un intercanvi nou,
 
 ## Fase 6. Tancament
 
-Comprova la persist√®ncia i prepara el lliurament amb evid√®ncies pr√≤pies.
+Comprova la persistËncia i prepara el lliurament amb evidËncies prÚpies.
 
-### 13. Comprovar persist√®ncia i conservar el treball
+### 13. Comprovar persistËncia i conservar el treball
 
-> **Objectiu:** demostrar que el resultat no dep√®n d'un estat temporal.
+> **Objectiu:** demostrar que el resultat no depËn d'un estat temporal.
 >
-> **Resultat esperat:** despr√©s de reiniciar, el servei continua disponible i el client obt√© la reserva.
+> **Resultat esperat:** desprÈs de reiniciar, el servei continua disponible i el client obtÈ la reserva.
 
 1. Desa configuracions, captures i notes.
-2. Si has creat `Kea-LAB` amb autoconnexi√≥ desactivada, pots habilitar-la ara:
+2. Si has creat `Kea-LAB` amb autoconnexiÛ desactivada, pots habilitar-la ara:
 
 ```bash
 sudo nmcli connection modify "Kea-LAB" connection.autoconnect yes
@@ -817,89 +817,89 @@ systemctl is-active kea-dhcp4-server
 systemctl is-enabled kea-dhcp4-server
 ```
 
-5. Reconnecta el client i repeteix la prova de `.55` i comunicaci√≥ local.
-6. Apaga les VM i conserva una instant√†nia de treball, per exemple `01_KEA_DHCP_VALIDAT`.
+5. Reconnecta el client i repeteix la prova de `.55` i comunicaciÛ local.
+6. Apaga les VM i conserva una instant‡nia de treball, per exemple `01_KEA_DHCP_VALIDAT`.
 
-La instant√†nia √©s una ampliaci√≥ per facilitar les pr√†ctiques seg√ºents. **Aquesta activitat no exigeix tornar a exportar una OVA**, tret que el docent ho indiqui.
+La instant‡nia Ès una ampliaciÛ per facilitar les pr‡ctiques seg¸ents. **Aquesta activitat no exigeix tornar a exportar una OVA**, tret que el docent ho indiqui.
 
 ### 14. Documentar i lliurar
 
-> **Objectiu:** mostrar qu√® has fet, per qu√® i com ho has comprovat.
+> **Objectiu:** mostrar quË has fet, per quË i com ho has comprovat.
 >
-> **Resultat esperat:** una altra persona pot seguir les evid√®ncies i entendre la configuraci√≥.
+> **Resultat esperat:** una altra persona pot seguir les evidËncies i entendre la configuraciÛ.
 
-El PDF demana configurar, capturar i comprovar, per√≤ no concreta un format √∫nic de lliurament. La proposta seg√ºent organitza aquestes evid√®ncies; el canal i el termini seran els indicats pel docent.
+El PDF demana configurar, capturar i comprovar, perÚ no concreta un format ˙nic de lliurament. La proposta seg¸ent organitza aquestes evidËncies; el canal i el termini seran els indicats pel docent.
 
-#### Contingut de la mem√≤ria
+#### Contingut de la memÚria
 
-1. **Identificaci√≥:** nom, grup, n√∫mero de llista i versions utilitzades.
-2. **Topologia:** VM, adaptadors, xarxa interna, MAC i interf√≠cies.
-3. **Pla d'adre√ßament:** taula pr√≤pia i c√†lcul de les 41 adreces del pool.
-4. **Servidor:** Netplan, JSON din√†mic, serveis desactivats i validaci√≥.
-5. **Negociaci√≥:** captura DORA i classificaci√≥ IP/MAC paquet a paquet.
-6. **Client:** comparaci√≥ entre valors esperats i observats.
-7. **Concessions:** registre i relaci√≥ amb el client.
-8. **Reserva:** configuraci√≥ final, client autom√†tic amb `.55` i nova evid√®ncia.
-9. **Incid√®ncies:** s√≠mptoma, hip√≤tesi, prova, canvi i comprovaci√≥ final.
-10. **Conclusi√≥:** qu√® has demostrat i quina connectivitat no s'ha desplegat.
+1. **IdentificaciÛ:** nom, grup, n˙mero de llista i versions utilitzades.
+2. **Topologia:** VM, adaptadors, xarxa interna, MAC i interfÌcies.
+3. **Pla d'adreÁament:** taula prÚpia i c‡lcul de les 41 adreces del pool.
+4. **Servidor:** Netplan, JSON din‡mic, serveis desactivats i validaciÛ.
+5. **NegociaciÛ:** captura DORA i classificaciÛ IP/MAC paquet a paquet.
+6. **Client:** comparaciÛ entre valors esperats i observats.
+7. **Concessions:** registre i relaciÛ amb el client.
+8. **Reserva:** configuraciÛ final, client autom‡tic amb `.55` i nova evidËncia.
+9. **IncidËncies:** sÌmptoma, hipÚtesi, prova, canvi i comprovaciÛ final.
+10. **ConclusiÛ:** quË has demostrat i quina connectivitat no s'ha desplegat.
 
-Si no hi ha hagut cap incid√®ncia, indica-ho; no inventis errors. Explica igualment una comprovaci√≥ que t'hagi perm√®s descartar una causa possible.
+Si no hi ha hagut cap incidËncia, indica-ho; no inventis errors. Explica igualment una comprovaciÛ que t'hagi permËs descartar una causa possible.
 
 #### Fitxers proposats
 
 | Fitxer | Contingut |
 |---|---|
-| `README.md` o mem√≤ria en el format demanat | Explicaci√≥ i evid√®ncies |
-| `configuracions/netplan.yaml` | Configuraci√≥ pr√≤pia de la xarxa del servidor |
+| `README.md` o memÚria en el format demanat | ExplicaciÛ i evidËncies |
+| `configuracions/netplan.yaml` | ConfiguraciÛ prÚpia de la xarxa del servidor |
 | `configuracions/kea-dhcp4-dinamic.conf` | Estat validat abans de la reserva |
-| `configuracions/kea-dhcp4-reserva.conf` | Estat final amb la MAC pr√≤pia |
-| `captures/01-dhcp-dinamic.pcapng` | Negociaci√≥ din√†mica |
+| `configuracions/kea-dhcp4-reserva.conf` | Estat final amb la MAC prÚpia |
+| `captures/01-dhcp-dinamic.pcapng` | NegociaciÛ din‡mica |
 | `captures/02-dhcp-reserva.pcapng` | Intercanvi en aplicar la reserva |
 | `imatges/` | Captures seleccionades i comentades |
 
-Els JSON que lliures s√≥n c√≤pies documentals: no cal deixar dues configuracions actives al servidor. Revisa les captures abans de publicar-les i conserva nom√©s el tr√†nsit del laboratori necessari per a l'activitat. No incloguis contrasenyes, claus privades, la contrasenya de l'API ni discos de VM.
+Els JSON que lliures sÛn cÚpies documentals: no cal deixar dues configuracions actives al servidor. Revisa les captures abans de publicar-les i conserva nomÈs el tr‡nsit del laboratori necessari per a l'activitat. No incloguis contrasenyes, claus privades, la contrasenya de l'API ni discos de VM.
 
-#### Llista final de comprovaci√≥
+#### Llista final de comprovaciÛ
 
-- [ ] He adaptat el tercer octet i he mantingut una √∫nica fam√≠lia d'adreces.
+- [ ] He adaptat el tercer octet i he mantingut una ˙nica famÌlia d'adreces.
 - [ ] He explicat el canvi respecte del rang `192.169` del PDF.
-- [ ] El servidor t√© `.1` est√†tica a la xarxa interna i conserva NAT separat.
+- [ ] El servidor tÈ `.1` est‡tica a la xarxa interna i conserva NAT separat.
 - [ ] El client no utilitza el NAT per amagar el resultat de la prova.
 - [ ] DHCPv6 i DDNS de Kea estan inactius i deshabilitats.
-- [ ] El servei DHCPv4 supera la validaci√≥ i arrenca autom√†ticament.
-- [ ] El client ha rebut una adre√ßa `.10‚Äì.50` abans de la reserva.
+- [ ] El servei DHCPv4 supera la validaciÛ i arrenca autom‡ticament.
+- [ ] El client ha rebut una adreÁa `.10ñ.50` abans de la reserva.
 - [ ] He classificat broadcast/unicast a partir de les destinacions observades.
-- [ ] He contrastat passarel¬∑la i DNS sense confondre'ls amb acc√©s real a Internet.
-- [ ] He relacionat el client amb una concessi√≥ al servidor.
-- [ ] La reserva `.55` funciona amb el client en autom√†tic.
-- [ ] Les captures demostren el meu entorn i tenen una interpretaci√≥.
+- [ ] He contrastat passarel∑la i DNS sense confondre'ls amb accÈs real a Internet.
+- [ ] He relacionat el client amb una concessiÛ al servidor.
+- [ ] La reserva `.55` funciona amb el client en autom‡tic.
+- [ ] Les captures demostren el meu entorn i tenen una interpretaciÛ.
 
 ---
 
 ## Consulta i ajuda
 
-### Errors freq√ºents durant l'activitat
+### Errors freq¸ents durant l'activitat
 
-| S√≠mptoma | Possible causa | Comprovaci√≥ i seg√ºent pas |
+| SÌmptoma | Possible causa | ComprovaciÛ i seg¸ent pas |
 |---|---|---|
-| No hi ha Internet al servidor abans d'instal¬∑lar | NAT, ruta o DNS incorrectes | Consultar `ip route` i `getent hosts`; corregir la base |
-| No arriba cap Discover al servidor | Xarxa interna diferent o client mal connectat | Comparar noms de xarxa i MAC; capturar a la interf√≠cie correcta |
-| Arriba Discover per√≤ no Offer | Kea aturat, interf√≠cie/subxarxa incorrecta, pool o filtre | Llegir registres i contrastar configuraci√≥ |
-| Hi ha Offer de dos servidors | Una altra VM o DHCP inesperat al segment | Identificar l'opci√≥ Server Identifier i revisar la topologia |
-| Wireshark no mostra interf√≠cies | Permisos de captura pendents | Revisar grup i tornar a iniciar sessi√≥ |
-| Nom√©s es veu Request/ACK | Renovaci√≥ o concessi√≥ recordada | √âs v√†lid; explicar que no √©s la negociaci√≥ inicial DORA |
-| El client mant√© la IP manual antiga | Perfil equivocat o dades manuals conservades | Consultar el perfil actiu i passar-lo a autom√†tic |
+| No hi ha Internet al servidor abans d'instal∑lar | NAT, ruta o DNS incorrectes | Consultar `ip route` i `getent hosts`; corregir la base |
+| No arriba cap Discover al servidor | Xarxa interna diferent o client mal connectat | Comparar noms de xarxa i MAC; capturar a la interfÌcie correcta |
+| Arriba Discover perÚ no Offer | Kea aturat, interfÌcie/subxarxa incorrecta, pool o filtre | Llegir registres i contrastar configuraciÛ |
+| Hi ha Offer de dos servidors | Una altra VM o DHCP inesperat al segment | Identificar l'opciÛ Server Identifier i revisar la topologia |
+| Wireshark no mostra interfÌcies | Permisos de captura pendents | Revisar grup i tornar a iniciar sessiÛ |
+| NomÈs es veu Request/ACK | RenovaciÛ o concessiÛ recordada | …s v‡lid; explicar que no Ès la negociaciÛ inicial DORA |
+| El client mantÈ la IP manual antiga | Perfil equivocat o dades manuals conservades | Consultar el perfil actiu i passar-lo a autom‡tic |
 | El client rep una IP `10.0.2.x` | Zorin encara utilitza NAT i el DHCP de VirtualBox | Desactivar NAT durant la prova i comprovar que el client i el servidor comparteixen exactament `SMX-LAB` |
-| `nmcli` no mostra `DHCP4.OPTION` | La versi√≥ de NetworkManager no exposa aquestes opcions | Contrastar IP i rutes, consultar `resolvectl status` si est√† disponible i inspeccionar l'ACK a Wireshark |
-| Kea falla despr√©s d'afegir reserva | Coma, nivell de JSON o MAC incorrectes | Executar `-t`, corregir i reiniciar |
-| El client no obt√© .55 | Reserva no carregada, MAC equivocada o intercanvi incomplet | Contrastar JSON, registre i nova captura |
+| `nmcli` no mostra `DHCP4.OPTION` | La versiÛ de NetworkManager no exposa aquestes opcions | Contrastar IP i rutes, consultar `resolvectl status` si est‡ disponible i inspeccionar l'ACK a Wireshark |
+| Kea falla desprÈs d'afegir reserva | Coma, nivell de JSON o MAC incorrectes | Executar `-t`, corregir i reiniciar |
+| El client no obtÈ .55 | Reserva no carregada, MAC equivocada o intercanvi incomplet | Contrastar JSON, registre i nova captura |
 | No existeix dhcp4.leases | S'ha configurat una altra ruta | Llegir `lease-database.name` |
-| DHCP funciona per√≤ no Internet | No hi ha router funcional a .254 | Documentar la limitaci√≥; no alterar els valors exigits |
+| DHCP funciona perÚ no Internet | No hi ha router funcional a .254 | Documentar la limitaciÛ; no alterar els valors exigits |
 
-#### Seq√º√®ncia breu de comprovaci√≥
+#### Seq¸Ëncia breu de comprovaciÛ
 
-1. A la configuraci√≥ de VirtualBox, comprova que l'adaptador intern del servidor i el del client tenen exactament el mateix nom de xarxa (en aquesta activitat, `SMX-LAB`). Zorin ha de tenir desactivat el NAT durant la prova.
-2. A Zorin, identifica la interf√≠cie i el perfil correctes amb `ip -br link`, `nmcli device status` i `nmcli connection show`. Confirma l'adre√ßa amb `ip -4 addr show NOM_INTERFICIE` i les rutes amb `ip route`.
+1. A la configuraciÛ de VirtualBox, comprova que l'adaptador intern del servidor i el del client tenen exactament el mateix nom de xarxa (en aquesta activitat, `SMX-LAB`). Zorin ha de tenir desactivat el NAT durant la prova.
+2. A Zorin, identifica la interfÌcie i el perfil correctes amb `ip -br link`, `nmcli device status` i `nmcli connection show`. Confirma l'adreÁa amb `ip -4 addr show NOM_INTERFICIE` i les rutes amb `ip route`.
 3. A Ubuntu Server, valida el fitxer i l'estat del servei:
 
    ```bash
@@ -907,8 +907,8 @@ Els JSON que lliures s√≥n c√≤pies documentals: no cal deixar dues configuracions
    sudo systemctl status kea-dhcp4-server --no-pager
    ```
 
-   Per consultar el port UDP 67, `sudo ss -lunp | grep ':67'` pot aportar informaci√≥, per√≤ Kea pot utilitzar sockets de baix nivell; no facis servir aquesta sortida com a √∫nica prova que escolta.
-4. Inicia Wireshark a la interf√≠cie interna amb el filtre de visualitzaci√≥ `dhcp` i, despr√©s, renova la connexi√≥ des de Zorin seguint el ¬ß9.1.1. Comprova que l'identificador del servidor de l'ACK √©s el de Kea, no el del NAT.
+   Per consultar el port UDP 67, `sudo ss -lunp | grep ':67'` pot aportar informaciÛ, perÚ Kea pot utilitzar sockets de baix nivell; no facis servir aquesta sortida com a ˙nica prova que escolta.
+4. Inicia Wireshark a la interfÌcie interna amb el filtre de visualitzaciÛ `dhcp` i, desprÈs, renova la connexiÛ des de Zorin seguint el ß9.1.1. Comprova que l'identificador del servidor de l'ACK Ès el de Kea, no el del NAT.
 5. Al servidor, consulta el final del fitxer de concessions configurat a `lease-database.name`:
 
    ```bash
@@ -921,34 +921,35 @@ Els JSON que lliures s√≥n c√≤pies documentals: no cal deixar dues configuracions
    ping -c 4 192.168.X.1
    ```
 
-   Substitueix `X` pel n√∫mero de llista. No tenir Internet √©s esperable en aquesta topologia: no hi ha cap encaminador real a `.254`, i el NAT del servidor no comparteix Internet autom√†ticament amb Zorin.
+   Substitueix `X` pel n˙mero de llista. No tenir Internet Ès esperable en aquesta topologia: no hi ha cap encaminador real a `.254`, i el NAT del servidor no comparteix Internet autom‡ticament amb Zorin.
 
-**Resultat verificat en una prova de laboratori diferent:** Kea a `192.168.50.10` va concedir `192.168.50.100` al client amb MAC `08:00:27:1d:ef:ca`, i la concessi√≥ es va trobar a `kea-leases4.csv`. √âs una evid√®ncia que Kea va concedir aquella adre√ßa en aquella configuraci√≥; **no copi√Øs aquests valors com si fossin els de la r√∫brica**, que en aquesta activitat demana servidor `.1` i pool `.10‚Äì.50`.
+**Resultat verificat en una prova de laboratori diferent:** Kea a `192.168.50.10` va concedir `192.168.50.100` al client amb MAC `08:00:27:1d:ef:ca`, i la concessiÛ es va trobar a `kea-leases4.csv`. …s una evidËncia que Kea va concedir aquella adreÁa en aquella configuraciÛ; **no copiÔs aquests valors com si fossin els de la r˙brica**, que en aquesta activitat demana servidor `.1` i pool `.10ñ.50`.
 
-Una resposta DHCP amb el servidor `10.0.2.2` √©s un indici clar que el client est√† parlant amb el DHCP de la xarxa NAT de VirtualBox, no amb Kea. Aquesta captura √©s un exemple d'aquesta situaci√≥: mostra un Request/ACK, per√≤ no demostra que Kea hagi concedit l'adre√ßa. Revisa que el client i el servidor estiguin connectats a la mateixa xarxa interna `SMX-LAB` i captura a la interf√≠cie interna del client.
+Una resposta DHCP amb el servidor `10.0.2.2` Ès un indici clar que el client est‡ parlant amb el DHCP de la xarxa NAT de VirtualBox, no amb Kea. Aquesta captura Ès un exemple d'aquesta situaciÛ: mostra un Request/ACK, perÚ no demostra que Kea hagi concedit l'adreÁa. Revisa que el client i el servidor estiguin connectats a la mateixa xarxa interna `SMX-LAB` i captura a la interfÌcie interna del client.
 
-![Exemple d'una captura DHCP incorrecta per a l'activitat: l'ACK prov√© de 10.0.2.2, la xarxa NAT de VirtualBox, no de Kea](../Imatges/extra-dhcp-nat-no-kea.png)
+![Exemple d'una captura DHCP incorrecta per a l'activitat: l'ACK provÈ de 10.0.2.2, la xarxa NAT de VirtualBox, no de Kea](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/extra-dhcp-nat-no-kea.png)
 
-**M√®tode:** observa ‚Üí formula una hip√≤tesi ‚Üí comprova ‚Üí canvia una sola cosa ‚Üí repeteix la prova. Si sospites d'un tallafoc, inspecciona les regles i el tr√†nsit abans de desactivar-lo; no deixis tots els filtres oberts com a soluci√≥ permanent.
+**MËtode:** observa ? formula una hipÚtesi ? comprova ? canvia una sola cosa ? repeteix la prova. Si sospites d'un tallafoc, inspecciona les regles i el tr‡nsit abans de desactivar-lo; no deixis tots els filtres oberts com a soluciÛ permanent.
 
 ### Fonts i autoria
 
-Activitat basada en les p√†gines 29‚Äì33 de **UD2 AA2 DHCP Linux amb Kea**, Carlos Alonso Mart√≠nez, v20250808. El PDF indica **CC BY-NC-ND 4.0**. Aquest document complementari desplega el procediment amb explicacions, punts de control i adaptacions docents expl√≠cites; no modifica el PDF de refer√®ncia.
+Activitat basada en les p‡gines 29ñ33 de **UD2 AA2 DHCP Linux amb Kea**, Carlos Alonso MartÌnez, v20250808. El PDF indica **CC BY-NC-ND 4.0**. Aquest document complementari desplega el procediment amb explicacions, punts de control i adaptacions docents explÌcites; no modifica el PDF de referËncia.
 
-- [Ubuntu Server ‚Äî Instal¬∑laci√≥ de Kea](https://ubuntu.com/server/docs/how-to/networking/install-isc-kea/)
-- [ISC Kea 2.4.1 ‚Äî Servidor DHCPv4](https://kea.readthedocs.io/en/kea-2.4.1/arm/dhcp4-srv.html)
-- [Wireshark ‚Äî Permisos de captura](https://wiki.wireshark.org/CaptureSetup/CapturePrivileges)
-- [NetworkManager ‚Äî nmcli](https://networkmanager.dev/docs/api/latest/nmcli.html)
-- [RFC 1918 ‚Äî Xarxes privades](https://www.rfc-editor.org/rfc/rfc1918)
+- [Ubuntu Server ó Instal∑laciÛ de Kea](https://ubuntu.com/server/docs/how-to/networking/install-isc-kea/)
+- [ISC Kea 2.4.1 ó Servidor DHCPv4](https://kea.readthedocs.io/en/kea-2.4.1/arm/dhcp4-srv.html)
+- [Wireshark ó Permisos de captura](https://wiki.wireshark.org/CaptureSetup/CapturePrivileges)
+- [NetworkManager ó nmcli](https://networkmanager.dev/docs/api/latest/nmcli.html)
+- [RFC 1918 ó Xarxes privades](https://www.rfc-editor.org/rfc/rfc1918)
 
-Les sortides i captures s'han d'obtenir a les VM de l'alumnat. Els exemples no s√≥n evid√®ncies d'una execuci√≥ real de la seva pr√†ctica.
-
-
+Les sortides i captures s'han d'obtenir a les VM de l'alumnat. Els exemples no sÛn evidËncies d'una execuciÛ real de la seva pr‡ctica.
 
 
+
+
+
+---
+
+**NavegaciÛ:** [? Guia DHCP Kea](./01_DHCP_Kea_Guia.md) ∑ [? Õndex](../../README.md#pr‡ctiques-i-examen) ∑ [Activitat AvaluaciÛ ?](./03_DHCP_Repas_Unsolved.md)
 
 ---
 
-**Navegaci√≥:** [‚Üê Guia DHCP Kea](./01_DHCP_Kea_Guia.md) ¬∑ [‚Üë √çndex](../../README.md#pr√†ctiques-i-examen) ¬∑ [Activitat Avaluaci√≥ ‚Üí](./03_DHCP_Repas_Unsolved.md)
-
----

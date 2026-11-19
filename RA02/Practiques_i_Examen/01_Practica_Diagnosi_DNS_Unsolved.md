@@ -1,58 +1,58 @@
-Ôªø![Portada: projecte de consultoria DNS](source/08_Consultoria_DNS/00-portada-laboratori-dns.png)
+![Portada: projecte de consultoria DNS](../Imatges/Practiques_i_Examen/01_Practica_Diagnosi_DNS/00-portada-laboratori-dns.png)
 
 ---
 
 
-**Navegaci√≥:** [‚Üê Solucions DNS](./02_DNS_Repas_Solved.md) ¬∑ [‚Üë √çndex](../../README.md#pr√†ctiques-i-examen) ¬∑ [Control DNS ‚Üí](./02_Control_01_DNS_Solucionari.md)
-# Projecte de Consultoria DNS ‚Äì *TechCloud Solutions* (Unsolved)
+**NavegaciÛ:** [? Solucions DNS](./02_DNS_Repas_Solved.md) ∑ [? Õndex](../../README.md#pr‡ctiques-i-examen) ∑ [Control DNS ?](./02_Control_01_DNS_Solucionari.md)
+# Projecte de Consultoria DNS ñ *TechCloud Solutions* (Unsolved)
 
 ## 1. Context professional (estudi de cas)
 
-Heu estat contractats com a t√®cnics en pr√†ctiques a l'empresa de consultoria i serveis IT **TechCloud Solutions**. El vostre tutor d'empresa us assigna el vostre primer projecte per a un client real: l'empresa **Innovaci√≥ Tecnol√≤gica del Maresme S.L.**
+Heu estat contractats com a tËcnics en pr‡ctiques a l'empresa de consultoria i serveis IT **TechCloud Solutions**. El vostre tutor d'empresa us assigna el vostre primer projecte per a un client real: l'empresa **InnovaciÛ TecnolÚgica del Maresme S.L.**
 
-Aquest client est√† experimentant problemes de connectivitat, lentitud en la resoluci√≥ de dominis i dubtes sobre la configuraci√≥ dels seus servidors de noms. Com a part de l'acord de consultoria, el vostre equip ha de realitzar dues tasques principals:
+Aquest client est‡ experimentant problemes de connectivitat, lentitud en la resoluciÛ de dominis i dubtes sobre la configuraciÛ dels seus servidors de noms. Com a part de l'acord de consultoria, el vostre equip ha de realitzar dues tasques principals:
 
-1. **Formar el personal del client:** Crear un recurs educatiu per explicar-los com funciona el protocol DNS a nivell te√≤ric.
-2. **Diagnosi i auditoria de la xarxa:** Executar una auditoria amb eines CLI en un entorn controlat per analitzar registres, temps de resposta i resoluci√≥ local.
+1. **Formar el personal del client:** Crear un recurs educatiu per explicar-los com funciona el protocol DNS a nivell teÚric.
+2. **Diagnosi i auditoria de la xarxa:** Executar una auditoria amb eines CLI en un entorn controlat per analitzar registres, temps de resposta i resoluciÛ local.
 
-## 2. Fase te√≤rica: creaci√≥ del mapa conceptual
+## 2. Fase teÚrica: creaciÛ del mapa conceptual
 
-Per assegurar la m√†xima qualitat abans de presentar-ho al client, els directors t√®cnics de TechCloud Solutions us demanen que us prepareu un mapa conceptual i una presentaci√≥ dels conceptes clau seg√ºents.
+Per assegurar la m‡xima qualitat abans de presentar-ho al client, els directors tËcnics de TechCloud Solutions us demanen que us prepareu un mapa conceptual i una presentaciÛ dels conceptes clau seg¸ents.
 
 ### Conceptes a dominar
 
-- **Qu√® √©s un DNS:** objectius amb exemples gr√†fics.
+- **QuË Ès un DNS:** objectius amb exemples gr‡fics.
 - Com contractar un **nom de domini**.
 - **Elements i serveis d'un DNS**.
-- **Jerarquia i estructura:** organitzaci√≥ en arbre del DNS.
-- **Proc√©s de resoluci√≥:** difer√®ncia entre consultes iteratives i recursives. Rol dels *Root Servers* i servidors autoritatius.
-- **Tipus de zones:** zona directa vs. zona inversa. Zona prim√†ria vs. zona secund√†ria.
-- **Resoluci√≥ local:** mecanismes de resoluci√≥ sense servidor centralitzat entre equips de la mateixa xarxa local (protocol **mDNS**).
+- **Jerarquia i estructura:** organitzaciÛ en arbre del DNS.
+- **ProcÈs de resoluciÛ:** diferËncia entre consultes iteratives i recursives. Rol dels *Root Servers* i servidors autoritatius.
+- **Tipus de zones:** zona directa vs. zona inversa. Zona prim‡ria vs. zona secund‡ria.
+- **ResoluciÛ local:** mecanismes de resoluciÛ sense servidor centralitzat entre equips de la mateixa xarxa local (protocol **mDNS**).
 
-### Entregable de la fase te√≤rica
+### Entregable de la fase teÚrica
 
-> **P√≠ndola formativa (v√≠deo):** Graveu una p√≠ndola individual i formativa en format v√≠deo, amb una durada d'entre **5‚Äì10 minuts**, on s'expliquin de forma clara, breu i visual tots els conceptes anteriors, adre√ßats al personal t√®cnic del client, i el mapa conceptual.
+> **PÌndola formativa (vÌdeo):** Graveu una pÌndola individual i formativa en format vÌdeo, amb una durada d'entre **5ñ10 minuts**, on s'expliquin de forma clara, breu i visual tots els conceptes anteriors, adreÁats al personal tËcnic del client, i el mapa conceptual.
 
-## 3. Fase pr√†ctica: diagnosi de noms (auditoria amb CLI)
+## 3. Fase pr‡ctica: diagnosi de noms (auditoria amb CLI)
 
 ### Requisits de l'entorn de treball
 
-- **Sistema operatiu:** m√†quina virtual amb **Zorin OS** (o distribuci√≥ Linux equivalent).
-- **Configuraci√≥ de xarxa:**
-  - **Interf√≠cie 1 (`eth0`/`enp0s3`):** mode **NAT** (per tenir sortida a Internet).
-  - **Interf√≠cie 2 (`eth1`/`enp0s8`):** mode **Adaptador pont (Bridged)** amb la IP est√†tica i els par√†metres assignats pel vostre responsable t√®cnic.
+- **Sistema operatiu:** m‡quina virtual amb **Zorin OS** (o distribuciÛ Linux equivalent).
+- **ConfiguraciÛ de xarxa:**
+  - **InterfÌcie 1 (`eth0`/`enp0s3`):** mode **NAT** (per tenir sortida a Internet).
+  - **InterfÌcie 2 (`eth1`/`enp0s8`):** mode **Adaptador pont (Bridged)** amb la IP est‡tica i els par‡metres assignats pel vostre responsable tËcnic.
 
-### Part A. Diagnosi avan√ßada amb `dig` (Linux/macOS)
+### Part A. Diagnosi avanÁada amb `dig` (Linux/macOS)
 
-Executeu les comandes indicades a la consola de Linux i analitzeu els resultats obtinguts. Per mantenir les consultes relacionades, utilitzeu `tecnocampus.cat` per als registres A, NS i SOA. A la consulta inversa, substitu√Øu el marcador per una de les adreces IP que us hagi retornat la primera comanda.
+Executeu les comandes indicades a la consola de Linux i analitzeu els resultats obtinguts. Per mantenir les consultes relacionades, utilitzeu `tecnocampus.cat` per als registres A, NS i SOA. A la consulta inversa, substituÔu el marcador per una de les adreces IP que us hagi retornat la primera comanda.
 
-#### Comanda 1: consulta b√†sica de registre A
+#### Comanda 1: consulta b‡sica de registre A
 
 ```bash
 dig tecnocampus.cat A
 ```
 
-- **An√†lisi requerida:** Identifiqueu la IP de resposta, el valor del TTL i l'adre√ßa del servidor DNS que ha respost a la consulta.
+- **An‡lisi requerida:** Identifiqueu la IP de resposta, el valor del TTL i l'adreÁa del servidor DNS que ha respost a la consulta.
 
 #### Comanda 2: consulta de servidors de noms (NS)
 
@@ -60,7 +60,7 @@ dig tecnocampus.cat A
 dig tecnocampus.cat NS
 ```
 
-- **An√†lisi requerida:** Quins s√≥n els servidors de noms (*Name Servers*) autoritatius per a aquest domini?
+- **An‡lisi requerida:** Quins sÛn els servidors de noms (*Name Servers*) autoritatius per a aquest domini?
 
 #### Comanda 3: consulta detallada SOA
 
@@ -68,78 +68,79 @@ dig tecnocampus.cat NS
 dig tecnocampus.cat SOA
 ```
 
-- **An√†lisi requerida:** Quina √©s la informaci√≥ del correu de l'administrador (`rname`) i quin √©s el n√∫mero de s√®rie (`serial`) del domini?
+- **An‡lisi requerida:** Quina Ès la informaciÛ del correu de l'administrador (`rname`) i quin Ès el n˙mero de sËrie (`serial`) del domini?
 
-#### Comanda 4: consulta de resoluci√≥ inversa
+#### Comanda 4: consulta de resoluciÛ inversa
 
 ```bash
 dig -x <IP_obtinguda_a_la_comanda_1>
 ```
 
-- **An√†lisi requerida:** Quina informaci√≥ sobre els registres `PTR` s'obt√© i a quin nom de domini correspon aquesta IP?
+- **An‡lisi requerida:** Quina informaciÛ sobre els registres `PTR` s'obtÈ i a quin nom de domini correspon aquesta IP?
 
-### Part B. Comprovaci√≥ de resoluci√≥ amb `nslookup` (mode interactiu amb Windows o Linux)
+### Part B. ComprovaciÛ de resoluciÛ amb `nslookup` (mode interactiu amb Windows o Linux)
 
-Exploreu l'√∫s de l'eina `nslookup` en mode interactiu executant la comanda `nslookup` sense arguments des de la terminal fins a veure el prompt (`>`).
+Exploreu l'˙s de l'eina `nslookup` en mode interactiu executant la comanda `nslookup` sense arguments des de la terminal fins a veure el prompt (`>`).
 
 **Comandes clau del mode interactiu:**
 
 - `set type=TIPO`: Defineix el tipus de registre a consultar (`A`, `AAAA`, `MX`, `NS`, `SOA`, `TXT` o `ALL`).
-- `server IP_o_NOM`: Canvia el servidor DNS al qual es realitzar√† la consulta.
+- `server IP_o_NOM`: Canvia el servidor DNS al qual es realitzar‡ la consulta.
 - `exit`: Surt del mode interactiu.
 
-#### Comanda 5: consulta b√†sica no autoritativa
+#### Comanda 5: consulta b‡sica no autoritativa
 
 1. Dins del prompt de `nslookup`, configureu: `set type=A`.
 2. Escriviu el domini de consulta: `tecnocampus.cat`.
 
-- **An√†lisi requerida:** Quina resposta dona la consola? Per qu√® indica textualment que la resposta √©s **no autoritativa** (*Non-authoritative answer*)?
+- **An‡lisi requerida:** Quina resposta dona la consola? Per quË indica textualment que la resposta Ès **no autoritativa** (*Non-authoritative answer*)?
 
 #### Comanda 6: consultes autoritatives directes
 
 1. Canvieu el servidor de consultes escrivint `server IP`, on la IP sigui la del primer servidor de noms autoritatiu obtingut a la comanda 2 per al domini `tecnocampus.cat` (per exemple, `server a9-66.akam.net` o la seva IP corresponent).
-2. A continuaci√≥, configureu `set type=A` i consulteu de nou el domini `tecnocampus.cat`.
+2. A continuaciÛ, configureu `set type=A` i consulteu de nou el domini `tecnocampus.cat`.
 
-- **An√†lisi requerida:** Quines difer√®ncies s'observen en la resposta obtinguda respecte a la comanda 5? Comproveu si l'indicador "no autoritatiu" ha desaparegut.
+- **An‡lisi requerida:** Quines diferËncies s'observen en la resposta obtinguda respecte a la comanda 5? Comproveu si l'indicador "no autoritatiu" ha desaparegut.
 
 ### Part C. Resolucions locals i protocol mDNS
 
-Comproveu el funcionament de la resoluci√≥ local sense servidor DNS dedicat (√∫til per a xarxes locals petites):
+Comproveu el funcionament de la resoluciÛ local sense servidor DNS dedicat (˙til per a xarxes locals petites):
 
-1. Verifiqueu el nom d'equip (*hostname*) de la vostra m√†quina Zorin OS.
-2. Des d'un altre equip de la mateixa xarxa local (o xarxa bridged), executeu la resoluci√≥ local mitjan√ßant el domini `.local`:
-
-```
+1. Verifiqueu el nom d'equip (*hostname*) de la vostra m‡quina Zorin OS.
+2. Des d'un altre equip de la mateixa xarxa local (o xarxa bridged), executeu la resoluciÛ local mitjanÁant el domini `.local`:
 
 ```
 
-- **An√†lisi requerida:** Descriviu com funciona el protocol **mDNS** (*Multicast DNS*), quin port utilitza (UDP 5353) i quin avantatge aporta en entorns on no es disposa d'un servidor DNS configurat.
+```
+
+- **An‡lisi requerida:** Descriviu com funciona el protocol **mDNS** (*Multicast DNS*), quin port utilitza (UDP 5353) i quin avantatge aporta en entorns on no es disposa d'un servidor DNS configurat.
 
 ## 4. Lliurables del projecte
 
 Pugeu a la plataforma d'aprenentatge (Moodle) una carpeta o un arxiu comprimit amb el nom `Cognoms_Nom_Practica_DNS_Comandes.zip` que contingui:
 
-1. **Enlla√ß al v√≠deo (fase te√≤rica):** document amb l'enlla√ß (YouTube, Vimeo o Google Drive) a la p√≠ndola formativa (10‚Äì15 minuts).
+1. **EnllaÁ al vÌdeo (fase teÚrica):** document amb l'enllaÁ (YouTube, Vimeo o Google Drive) a la pÌndola formativa (10ñ15 minuts).
 2. **Document `guia.md`**, que inclogui:
-   - Captures de pantalla clares de l'execuci√≥ de les **6 comandes** (4 de `dig` + 2 de `nslookup`) i de les proves de **mDNS**.
-   - Respostes detallades a tots els punts d'an√†lisi de la pr√†ctica.
-   - Configuraci√≥ de les dues interf√≠cies de xarxa de l'equip Zorin OS (`ip a` / `ifconfig`).
+   - Captures de pantalla clares de l'execuciÛ de les **6 comandes** (4 de `dig` + 2 de `nslookup`) i de les proves de **mDNS**.
+   - Respostes detallades a tots els punts d'an‡lisi de la pr‡ctica.
+   - ConfiguraciÛ de les dues interfÌcies de xarxa de l'equip Zorin OS (`ip a` / `ifconfig`).
 
-## 5. Criteris d'avaluaci√≥ i qualificaci√≥
+## 5. Criteris d'avaluaciÛ i qualificaciÛ
 
-L'avaluaci√≥ d'aquesta activitat de consultoria es realitzar√† sobre un total de **10 punts**, distribuint la qualificaci√≥ segons els blocs de treball seg√ºents:
+L'avaluaciÛ d'aquesta activitat de consultoria es realitzar‡ sobre un total de **10 punts**, distribuint la qualificaciÛ segons els blocs de treball seg¸ents:
 
-- **P√≠ndola formativa en v√≠deo (30% ‚Äì 3 punts):** Avaluaci√≥ de la claredat expositiva, el rigor t√®cnic en l'explicaci√≥ dels conceptes de la fase te√≤rica (jerarquia, registres, zones, TTL, SOA i mDNS), l'adequaci√≥ del llenguatge al client i el compliment de la durada establerta (entre 10 i 15 minuts).
-- **Auditoria de diagnosi amb CLI (40% ‚Äì 4 punts):** Execuci√≥ correcta de les 4 comandes amb l'eina `dig` i les 2 proves en mode interactiu amb `nslookup`. Es valorar√† la capacitat d'analitzar les respostes obtingudes, la identificaci√≥ correcta dels servidors autoritatius, els registres i la justificaci√≥ t√®cnica de les respostes no autoritatives.
-- **Proves de resoluci√≥ local mDNS (20% ‚Äì 2 punts):** Demostraci√≥ pr√†ctica de la resoluci√≥ de noms en xarxa local sense servidor centralitzat i explicaci√≥ te√≤rica del funcionament del protocol mDNS i el seu port de treball.
-- **Format, documentaci√≥ i presentaci√≥ (10% ‚Äì 1 punt):** Qualitat de la guia lliurada en Markdown (`guia.md`), amb estructura clara, t√≠tols i format coherents; inclusi√≥ de les captures requerides, configuraci√≥ correcta de xarxa i eines, i redacci√≥ formal. Per demostrar les compet√®ncies digitals i aportar tra√ßabilitat, incloeu-hi un apartat de fonts i eines consultades: si feu servir IA, indiqueu quina eina heu utilitzat i afegiu l'enlla√ß a la conversa o al resultat (si es pot compartir) i a les fonts verificables; si no feu servir IA, afegiu els enlla√ßos a les fonts consultades.
-
-
+- **PÌndola formativa en vÌdeo (30% ñ 3 punts):** AvaluaciÛ de la claredat expositiva, el rigor tËcnic en l'explicaciÛ dels conceptes de la fase teÚrica (jerarquia, registres, zones, TTL, SOA i mDNS), l'adequaciÛ del llenguatge al client i el compliment de la durada establerta (entre 10 i 15 minuts).
+- **Auditoria de diagnosi amb CLI (40% ñ 4 punts):** ExecuciÛ correcta de les 4 comandes amb l'eina `dig` i les 2 proves en mode interactiu amb `nslookup`. Es valorar‡ la capacitat d'analitzar les respostes obtingudes, la identificaciÛ correcta dels servidors autoritatius, els registres i la justificaciÛ tËcnica de les respostes no autoritatives.
+- **Proves de resoluciÛ local mDNS (20% ñ 2 punts):** DemostraciÛ pr‡ctica de la resoluciÛ de noms en xarxa local sense servidor centralitzat i explicaciÛ teÚrica del funcionament del protocol mDNS i el seu port de treball.
+- **Format, documentaciÛ i presentaciÛ (10% ñ 1 punt):** Qualitat de la guia lliurada en Markdown (`guia.md`), amb estructura clara, tÌtols i format coherents; inclusiÛ de les captures requerides, configuraciÛ correcta de xarxa i eines, i redacciÛ formal. Per demostrar les competËncies digitals i aportar traÁabilitat, incloeu-hi un apartat de fonts i eines consultades: si feu servir IA, indiqueu quina eina heu utilitzat i afegiu l'enllaÁ a la conversa o al resultat (si es pot compartir) i a les fonts verificables; si no feu servir IA, afegiu els enllaÁos a les fonts consultades.
 
 
+
+
+
+---
+
+**NavegaciÛ:** [? Solucions DNS](./02_DNS_Repas_Solved.md) ∑ [? Õndex](../../README.md#pr‡ctiques-i-examen) ∑ [Control DNS ?](./02_Control_01_DNS_Solucionari.md)
 
 ---
 
-**Navegaci√≥:** [‚Üê Solucions DNS](./02_DNS_Repas_Solved.md) ¬∑ [‚Üë √çndex](../../README.md#pr√†ctiques-i-examen) ¬∑ [Control DNS ‚Üí](./02_Control_01_DNS_Solucionari.md)
-
----

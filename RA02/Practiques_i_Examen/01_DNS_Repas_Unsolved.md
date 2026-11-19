@@ -1,14 +1,15 @@
-ï»¿
-
----
-
-**NavegaciÃ³:** [â† Comandes DNS](../02_Comandes_DNS.md) Â· [â†‘ Ãndex](../../README.md#prÃ ctiques-i-examen) Â· [Solucions DNS â†’](./02_DNS_Repas_Solved.md)
-
----
 
 
 ---
 
-**NavegaciÃ³:** [â† Comandes DNS](../02_Comandes_DNS.md) Â· [â†‘ Ãndex](../../README.md#prÃ ctiques-i-examen) Â· [Solucions DNS â†’](./02_DNS_Repas_Solved.md)
+**Navegació:** [? Comandes DNS](../02_Comandes_DNS.md) · [? Índex](../../README.md#pràctiques-i-examen) · [Solucions DNS ?](./02_DNS_Repas_Solved.md)
 
 ---
+
+
+---
+
+**Navegació:** [? Comandes DNS](../02_Comandes_DNS.md) · [? Índex](../../README.md#pràctiques-i-examen) · [Solucions DNS ?](./02_DNS_Repas_Solved.md)
+
+---
+
