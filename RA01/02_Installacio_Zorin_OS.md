@@ -1,5 +1,9 @@
 ﻿![Portada](./Imatges/00-instalacio-zorin-os-portada.png)
 
+---
+
+
+**Navegació:** [← Ubuntu Server](./01_Ubuntu_Server.md) · [↑ Índex](../README.md#lliçons-principals) · [Repàs TCP/IP →](./03_Repas_TCP_IP_Guide_Activity.md)
 # Instal·lació de Zorin OS en una màquina virtual
 
 > **MP 0227 · Serveis de xarxa · 2n SMX**
@@ -673,3 +677,11 @@ Segueix aquest ordre: **observa el símptoma, recull dades, formula una hipòtes
 
 > Consulta sempre les instruccions de la versió instal·lada. Els noms i l'ordre d'algunes pantalles poden variar entre versions de Zorin OS i VirtualBox.
 
+
+
+
+---
+
+**Navegació:** [← Ubuntu Server](./01_Ubuntu_Server.md) · [↑ Índex](../README.md#lliçons-principals) · [Repàs TCP/IP →](./03_Repas_TCP_IP_Guide_Activity.md)
+
+---

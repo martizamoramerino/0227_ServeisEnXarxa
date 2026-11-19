@@ -1,5 +1,9 @@
 ﻿![Portada](./Imatges/00-servei-dhcp-portada.png)
 
+---
+
+
+**Navegació:** [← Repàs TCP/IP](./03_Repas_TCP_IP_Guide_Activity.md) · [↑ Índex](../README.md#lliçons-principals) · [Guia de Repàs RA01 →](./05_RA01_Guia_Repas.md)
 # Introducció al servei DHCP
 
 > **MP 0227 · Serveis de xarxa · 2n SMX**
@@ -510,3 +514,11 @@ Fonts tècniques per ampliar i comprovar els matisos del protocol:
 - [Documentació de Netplan — configuració YAML](https://netplan.readthedocs.io/en/latest/netplan-yaml/): `dhcp4` i configuració d'enllaç local.
 - [Cisco — DHCP snooping en switches Catalyst](https://www.cisco.com/c/en/us/support/docs/ip/dynamic-host-configuration-protocol-dhcp-dhcpv6/217055-operate-and-troubleshoot-dhcp-snooping.html): ports de confiança, filtratge i comprovacions.
 
+
+
+
+---
+
+**Navegació:** [← Repàs TCP/IP](./03_Repas_TCP_IP_Guide_Activity.md) · [↑ Índex](../README.md#lliçons-principals) · [Guia de Repàs RA01 →](./05_RA01_Guia_Repas.md)
+
+---

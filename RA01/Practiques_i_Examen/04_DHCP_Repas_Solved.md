@@ -332,3 +332,11 @@ Cada criteri es valora en quatre nivells. Es poden assignar valors intermedis qu
 **Total: 10 punts.**
 
 
+
+
+
+---
+
+**Navegació:** [← Activitat Avaluació](./03_DHCP_Repas_Unsolved.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Control DHCP →](./05_Control_DHCP_Solucionari.md)
+
+---

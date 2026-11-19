@@ -1,5 +1,9 @@
 ﻿![Portada](../Imatges/00-avaluacio-kea-dhcp-portada.png)
 
+---
+
+
+**Navegació:** [← Activitat Kea](./02_DHCP_Kea_Activitat.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Solucions →](./04_DHCP_Repas_Solved.md)
 # Activitat d'avaluació: desplegament, configuració i anàlisi de Kea DHCP
 
 ## Objectiu
@@ -141,3 +145,11 @@ Al mapa han d'aparèixer obligatòriament els conceptes i les relacions següent
 3. **Evidències pràctiques:** totes les configuracions i comandes han d'incloure captures de pantalla reals de la terminal on s'apreciï clarament el nom d'usuari o el *prompt*.
 4. **Mapa conceptual:** cal integrar la imatge o l'esquema gràfic al mateix PDF.
 
+
+
+
+---
+
+**Navegació:** [← Activitat Kea](./02_DHCP_Kea_Activitat.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Solucions →](./04_DHCP_Repas_Solved.md)
+
+---

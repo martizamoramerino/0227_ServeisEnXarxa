@@ -1,5 +1,9 @@
 ﻿![Flux Pràctica](./Imatges/00-portada-guia-repas.png)
 
+---
+
+
+**Navegació:** [← Teoria DHCP](./04_Teoria_DHCP_Guide.md) · [↑ Índex](../README.md#lliçons-principals) · [Guia DHCP Kea →](./Practiques_i_Examen/01_DHCP_Kea_Guia.md)
 # RA01 · Guia de repàs del servei DHCP
 
 Guia de síntesi per estudiar els conceptes principals treballats fins ara i repassar les comprovacions i ordres utilitzades a les pràctiques. La base teòrica són les lliçons [01 · Repàs de xarxes TCP/IP](01_Repas_TCP_IP_Guide_Activity.md) i [02 · Introducció al servei DHCP](02_Teoria_DHCP_Guide.md). La part aplicada recull procediments de les guies de [configuració de Kea](03_A_DHCP_Kea_Guia.md) i [l'activitat pràctica amb Kea i Zorin](03_B_DHCP_Kea_Activitat.md).
@@ -509,3 +513,11 @@ Esquema general de tota la guia, en un sol cop d'ull:
 - [04 · Enunciat de l'activitat d'avaluació de Kea DHCP](04_DHCP_RepasUnsolved.md)
 - [04 · Guia resolta de l'activitat de Kea DHCP](04_DHCP_Repas_Solved.md)
 
+
+
+
+---
+
+**Navegació:** [← Teoria DHCP](./04_Teoria_DHCP_Guide.md) · [↑ Índex](../README.md#lliçons-principals) · [Guia DHCP Kea →](./Practiques_i_Examen/01_DHCP_Kea_Guia.md)
+
+---

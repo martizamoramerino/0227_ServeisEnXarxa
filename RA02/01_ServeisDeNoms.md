@@ -1,5 +1,9 @@
 ﻿![Portada: resolucio DNS i jerarquia de servidors](source/07_ServeisDeNoms/00-portada-dns.png)
 
+---
+
+
+**Navegació:** [← Guia Repàs RA01](../RA01/05_RA01_Guia_Repas.md) · [↑ Índex](../README.md#lliçons-principals) · [Comandes DNS →](./02_Comandes_DNS.md)
 # Serveis de noms: introducció al DNS
 
 > **MP 0227 · Serveis de xarxa · 2n SMX · RA2**
@@ -1235,3 +1239,11 @@ Les referències següents permeten ampliar els conceptes i consultar els estàn
 
 La mateixa manera de treballar continua en DNS: **entendre la configuració, comprovar el resultat i justificar cada canvi**.
 
+
+
+
+---
+
+**Navegació:** [← Guia Repàs RA01](../RA01/05_RA01_Guia_Repas.md) · [↑ Índex](../README.md#lliçons-principals) · [Comandes DNS →](./02_Comandes_DNS.md)
+
+---

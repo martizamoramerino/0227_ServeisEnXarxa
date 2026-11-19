@@ -1,5 +1,9 @@
 ﻿![Portada](../Imatges/00-activitat-dhcp-kea-zorin-portada.png)
 
+---
+
+
+**Navegació:** [← Guia DHCP Kea](./01_DHCP_Kea_Guia.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Activitat Avaluació →](./03_DHCP_Repas_Unsolved.md)
 # Activitat guiada de DHCP amb Kea i Zorin
 
 > **MP 0227 · Serveis de xarxa · 2n SMX · RA1**
@@ -940,3 +944,11 @@ Activitat basada en les pàgines 29–33 de **UD2 AA2 DHCP Linux amb Kea**, Carl
 Les sortides i captures s'han d'obtenir a les VM de l'alumnat. Els exemples no són evidències d'una execució real de la seva pràctica.
 
 
+
+
+
+---
+
+**Navegació:** [← Guia DHCP Kea](./01_DHCP_Kea_Guia.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Activitat Avaluació →](./03_DHCP_Repas_Unsolved.md)
+
+---

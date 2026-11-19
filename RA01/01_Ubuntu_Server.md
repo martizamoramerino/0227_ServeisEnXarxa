@@ -1,5 +1,9 @@
 ﻿![Portada](./Imatges/00-ubuntu-server-24-04-portada.png)
 
+---
+
+
+**Navegació:** [↑ Índex](../README.md#lliçons-principals) · [Installació Zorin OS →](./02_Installacio_Zorin_OS.md)
 # Ubuntu Server 24.04 LTS base per a Serveis en Xarxa
 
 > **MP07 · Serveis de xarxa · 2n SMX**
@@ -2179,3 +2183,11 @@ Aquesta guia adapta el procediment d'instal·lació i configuració bàsica d'Ub
 
 En qualsevol adaptació o lliurament cal conservar la referència a l'autoria i la llicència del material original, i diferenciar les ampliacions pròpies de les instruccions de partida.
 
+
+
+
+---
+
+**Navegació:** [↑ Índex](../README.md#lliçons-principals) · [Installació Zorin OS →](./02_Installacio_Zorin_OS.md)
+
+---

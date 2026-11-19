@@ -1,5 +1,9 @@
 ﻿![Portada](../Imatges/00-configuracio-dhcp-kea-portada.png)
 
+---
+
+
+**Navegació:** [← Guia de Repàs RA01](../05_RA01_Guia_Repas.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Activitat Kea →](./02_DHCP_Kea_Activitat.md)
 # Configuració de DHCP amb Kea a Ubuntu Server
 
 > **MP 0227 · Serveis de xarxa · 2n SMX · RA1**
@@ -611,3 +615,11 @@ Material de partida: **Carlos Alonso Martínez**, *UD2 AA2 DHCP Linux amb Kea*, 
 Consulta `kea-dhcp4 -v` i utilitza el manual de la versió instal·lada si difereix de la família 2.4. Les comprovacions aquí descrites s'han de repetir a les VM reals.
 
 
+
+
+
+---
+
+**Navegació:** [← Guia de Repàs RA01](../05_RA01_Guia_Repas.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Activitat Kea →](./02_DHCP_Kea_Activitat.md)
+
+---

@@ -1,4 +1,8 @@
 ﻿![Solucionari Examen](../Imatges/00-portada-solucionari-dhcp.png)
+---
+
+
+**Navegació:** [← Solucions Activitat](./04_DHCP_Repas_Solved.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Control Recuperació →](./06_Control_DHCP_Recuperacio_Solucionari.md)
 # RA01 · Solucionari del control de DHCP
 
 Aquest document recull els enunciats del control de la RA1 sobre DHCP i Kea, amb respostes raonades. Les adreces i les ordres s'interpreten d'acord amb les dades de cada pregunta.
@@ -197,3 +201,11 @@ Analitza les dues situacions i argumenta quina és la causa probable de cada fal
 - **Acció correctiva:** corregir a Kea l'opció `routers` perquè anunciï `192.168.10.1`, validar la configuració, aplicar-la reiniciant el servei i renovar la concessió del client. Després, comprovar que la ruta per defecte apunta al router correcte i tornar a provar la connectivitat.
 
 
+
+
+
+---
+
+**Navegació:** [← Solucions Activitat](./04_DHCP_Repas_Solved.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Control Recuperació →](./06_Control_DHCP_Recuperacio_Solucionari.md)
+
+---

@@ -1,5 +1,9 @@
 ﻿![Portada](./Imatges/00-repas-xarxes-tcp-ip-portada.png)
 
+---
+
+
+**Navegació:** [← Installació Zorin OS](./02_Installacio_Zorin_OS.md) · [↑ Índex](../README.md#lliçons-principals) · [Teoria DHCP →](./04_Teoria_DHCP_Guide.md)
 # Repàs de xarxes TCP/IP
 
 > **MP 0227 · Serveis de xarxa · 2n SMX**
@@ -692,3 +696,11 @@ Si alguna resposta no és clara, torna a la secció corresponent, construeix un 
 
 *Aquest document reorganitza i amplia els continguts per facilitar-ne l'estudi. Les dades que només tenen una resposta observable a l'ordinador o a Packet Tracer s'han mantingut com a pràctica.*
 
+
+
+
+---
+
+**Navegació:** [← Installació Zorin OS](./02_Installacio_Zorin_OS.md) · [↑ Índex](../README.md#lliçons-principals) · [Teoria DHCP →](./04_Teoria_DHCP_Guide.md)
+
+---

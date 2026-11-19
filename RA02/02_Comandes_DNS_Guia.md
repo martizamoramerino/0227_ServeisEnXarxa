@@ -669,3 +669,4 @@ Respon les preguntes següents sense consultar la guia. Comprova les teves respo
 
 > **Nota:** Aquesta guia acompanya els conceptes teòrics de [Serveis de noms: introducció al DNS](07_ServeisDeNoms.md) i prepara per a la pràctica de [Consultoria DNS](08_Practica_Diagnosi_DNS_Unsolved.md).
 
+

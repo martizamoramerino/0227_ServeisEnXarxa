@@ -1,5 +1,9 @@
 ﻿![Portada: projecte de consultoria DNS](source/08_Consultoria_DNS/00-portada-laboratori-dns.png)
 
+---
+
+
+**Navegació:** [← Solucions DNS](./02_DNS_Repas_Solved.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Control DNS →](./02_Control_01_DNS_Solucionari.md)
 # Projecte de Consultoria DNS – *TechCloud Solutions* (Unsolved)
 
 ## 1. Context professional (estudi de cas)
@@ -131,3 +135,11 @@ L'avaluació d'aquesta activitat de consultoria es realitzarà sobre un total de
 - **Format, documentació i presentació (10% – 1 punt):** Qualitat de la guia lliurada en Markdown (`guia.md`), amb estructura clara, títols i format coherents; inclusió de les captures requerides, configuració correcta de xarxa i eines, i redacció formal. Per demostrar les competències digitals i aportar traçabilitat, incloeu-hi un apartat de fonts i eines consultades: si feu servir IA, indiqueu quina eina heu utilitzat i afegiu l'enllaç a la conversa o al resultat (si es pot compartir) i a les fonts verificables; si no feu servir IA, afegiu els enllaços a les fonts consultades.
 
 
+
+
+
+---
+
+**Navegació:** [← Solucions DNS](./02_DNS_Repas_Solved.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Control DNS →](./02_Control_01_DNS_Solucionari.md)
+
+---
