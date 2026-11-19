@@ -1,4 +1,4 @@
-﻿![Portada](./Imatges/00-configuracio-dhcp-kea-portada.png)
+﻿![Portada](../Imatges/00-configuracio-dhcp-kea-portada.png)
 
 # Configuració de DHCP amb Kea a Ubuntu Server
 
@@ -131,9 +131,9 @@ ip route
 
 Confirma `try` només després de comprovar el resultat. La reversió no substitueix la còpia ni la consola de recuperació.
 
-![Interfícies, IP i rutes del servidor: enp0s3 (NAT) i enp0s8 (xarxa interna)](./Imatges/01-ip-interficies.png)
+![Interfícies, IP i rutes del servidor: enp0s3 (NAT) i enp0s8 (xarxa interna)](../Imatges/01-ip-interficies.png)
 
-![Aplicació de la configuració amb netplan generate i netplan try](./Imatges/02-netplan-try.png)
+![Aplicació de la configuració amb netplan generate i netplan try](../Imatges/02-netplan-try.png)
 
 <!-- IMATGE 01 — PROMPT: Crea un diagrama vectorial original de topologia amb Ubuntu Server, NAT i SMX-LAB; etiqueta MAC, interfície i funció. Mostra Zorin com a client de la xarxa interna. Mantén separats visualment els adaptadors i deixa clar quin segment connecta cada interfície. No imitis una captura de VirtualBox. Fitxer suggerit: source/03_A_DHCP_Kea_Guide/01-topologia.png -->
 
@@ -165,11 +165,11 @@ systemctl list-unit-files 'kea*'
 
 `apt update` actualitza el catàleg; `apt upgrade` actualitza paquets. En aquesta primera execució els separem per poder interpretar el resultat. La presentació combina ordres amb `&&` i `-y`; `&&` condiciona la segona a l'èxit de la primera, i `-y` accepta confirmacions automàticament.
 
-![Execució d'apt update i apt upgrade](./Imatges/03-apt-update-upgrade.png)
+![Execució d'apt update i apt upgrade](../Imatges/03-apt-update-upgrade.png)
 
-![Instal·lació del paquet kea i dels paquets addicionals](./Imatges/04-apt-install-kea.png)
+![Instal·lació del paquet kea i dels paquets addicionals](../Imatges/04-apt-install-kea.png)
 
-![Versió de Kea i unitats systemd instal·lades](./Imatges/06-versio-i-unitats.png)
+![Versió de Kea i unitats systemd instal·lades](../Imatges/06-versio-i-unitats.png)
 
 Kea és la implementació de DHCP que treballarem. No barregis aquesta configuració amb tutorials d'`isc-dhcp-server`: tenen fitxers i sintaxi diferents.
 
@@ -181,7 +181,7 @@ La instal·lació del conjunt `kea` pot preguntar com configurar l'autenticació
 sudo dpkg-reconfigure kea-ctrl-agent
 ```
 
-![Assistent de configuració de kea-ctrl-agent](./Imatges/05-kea-ctrl-agent-opcions.png)
+![Assistent de configuració de kea-ctrl-agent](../Imatges/05-kea-ctrl-agent-opcions.png)
 
 Aquesta ordre permet recuperar l'assistent si el paquet està instal·lat. La contrasenya de l'API no és la del teu usuari, ni una contrasenya que necessitin els clients per obtenir DHCP. Aquí administrarem Kea amb fitxers i `systemctl`; no necessitem publicar l'API.
 
@@ -210,7 +210,7 @@ sudo systemctl disable --now kea-dhcp-ddns-server
 sudo systemctl disable --now kea-ctrl-agent
 ```
 
-![Desactivació dels serveis de Kea que no s'utilitzen](./Imatges/07-desactivar-serveis.png)
+![Desactivació dels serveis de Kea que no s'utilitzen](../Imatges/07-desactivar-serveis.png)
 
 Desactivar DHCPv6 de Kea **no desactiva IPv6 de tot Ubuntu**. Desactivar DDNS tampoc impedeix anunciar un DNS amb l'opció `domain-name-servers`.
 
@@ -224,7 +224,7 @@ Desactivar DHCPv6 de Kea **no desactiva IPv6 de tot Ubuntu**. Desactivar DDNS ta
 
 `active` i `enabled` no són sinònims. Un servei pot estar funcionant però no arrencar automàticament després d'un reinici.
 
-![Estat de kea-dhcp4-server amb la configuració per defecte: avís "no interface configured"](./Imatges/08-estat-config-per-defecte.png)
+![Estat de kea-dhcp4-server amb la configuració per defecte: avís "no interface configured"](../Imatges/08-estat-config-per-defecte.png)
 
 ---
 
@@ -374,7 +374,7 @@ Aquest exemple conserva el servidor de la base a `192.168.50.10/24`. Utilitza un
 | `routers` | Passarel·la anunciada al client |
 | `domain-name-servers` | Servidors DNS anunciats |
 
-![Configuració pròpia de DHCPv4 escrita a nano](./Imatges/10-config-propia-nano.png)
+![Configuració pròpia de DHCPv4 escrita a nano](../Imatges/10-config-propia-nano.png)
 
 La subxarxa conté 256 adreces, habitualment 254 hosts; el pool té `149 − 100 + 1 = 50` adreces. El servidor `.10` queda fora del pool. No restem dues adreces al pool perquè xarxa i broadcast ja en són fora.
 
@@ -463,7 +463,7 @@ La ruta absoluta evita dependre del directori des d'on executes l'ordre. La vali
 
 **Tres nivells de comprovació:** fitxer acceptat → procés funcionant → client configurat amb les dades correctes. Cal arribar al tercer.
 
-![Reinici, activació i estat active (running) de kea-dhcp4-server](./Imatges/11-estat-servei-actiu.png)
+![Reinici, activació i estat active (running) de kea-dhcp4-server](../Imatges/11-estat-servei-actiu.png)
 
 ### 10. Comprovar el client
 
@@ -555,7 +555,7 @@ Diagnostica a partir d'evidències i comprova que pots justificar les decisions.
 
 **Exemple real:** el registre mostra l'error `got unexpected keyword "renew-time"` (clau mal escrita; la correcta és `renew-timer`). Un cop corregit, el servei arrenca i escolta a `enp0s8`.
 
-![Registres de journalctl: error de configuració i posterior arrencada correcta](./Imatges/12-error-renew-time-journal.png)
+![Registres de journalctl: error de configuració i posterior arrencada correcta](../Imatges/12-error-renew-time-journal.png)
 
 Si revises ports, `sudo ss -lunp` aporta informació, però Kea pot utilitzar sockets de baix nivell: no utilitzis aquesta única sortida per decidir si atén clients. La captura a la interfície interna i els registres són les comprovacions decisives.
 
@@ -609,4 +609,5 @@ Material de partida: **Carlos Alonso Martínez**, *UD2 AA2 DHCP Linux amb Kea*, 
 - [RFC 1918 — Adreçament privat](https://www.rfc-editor.org/rfc/rfc1918)
 
 Consulta `kea-dhcp4 -v` i utilitza el manual de la versió instal·lada si difereix de la família 2.4. Les comprovacions aquí descrites s'han de repetir a les VM reals.
+
 

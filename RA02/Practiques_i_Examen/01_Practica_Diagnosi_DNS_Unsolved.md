@@ -130,3 +130,4 @@ L'avaluació d'aquesta activitat de consultoria es realitzarà sobre un total de
 - **Proves de resolució local mDNS (20% – 2 punts):** Demostració pràctica de la resolució de noms en xarxa local sense servidor centralitzat i explicació teòrica del funcionament del protocol mDNS i el seu port de treball.
 - **Format, documentació i presentació (10% – 1 punt):** Qualitat de la guia lliurada en Markdown (`guia.md`), amb estructura clara, títols i format coherents; inclusió de les captures requerides, configuració correcta de xarxa i eines, i redacció formal. Per demostrar les competències digitals i aportar traçabilitat, incloeu-hi un apartat de fonts i eines consultades: si feu servir IA, indiqueu quina eina heu utilitzat i afegiu l'enllaç a la conversa o al resultat (si es pot compartir) i a les fonts verificables; si no feu servir IA, afegiu els enllaços a les fonts consultades.
 
+

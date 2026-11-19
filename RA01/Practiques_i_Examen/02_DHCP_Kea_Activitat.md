@@ -1,4 +1,4 @@
-﻿![Portada](./Imatges/00-activitat-dhcp-kea-zorin-portada.png)
+﻿![Portada](../Imatges/00-activitat-dhcp-kea-zorin-portada.png)
 
 # Activitat guiada de DHCP amb Kea i Zorin
 
@@ -482,7 +482,7 @@ Substitueix `NOM_PERFIL_ANTERIOR` pel nom real. Si ja existeix `Kea-LAB`, revisa
 
 **Escull un dels dos recorreguts, gràfic o terminal.** No cal executar-los tots dos. No activis encara el perfil nou.
 
-![Exemple de perfil de NetworkManager amb IPv4 automàtic i DNS i rutes automàtics; la imatge no demostra per si sola que el client sigui a SMX-LAB ni que Kea li hagi concedit una IP](./Imatges/07-client-ipv4-automatic.png)
+![Exemple de perfil de NetworkManager amb IPv4 automàtic i DNS i rutes automàtics; la imatge no demostra per si sola que el client sigui a SMX-LAB ni que Kea li hagi concedit una IP](../Imatges/07-client-ipv4-automatic.png)
 
 ### 9. Capturar i interpretar la negociació
 
@@ -579,7 +579,7 @@ Una reconnexió amb una concessió recordada pot començar amb Request, i una re
 
 Una petició d'una adreça de la xarxa anterior pot anar seguida d'un NAK i després d'una descoberta. Conserva i interpreta aquesta seqüència si apareix.
 
-![Captura Wireshark amb els missatges DHCP Discover, Offer, Request i ACK del client i el servidor Kea](./Imatges/08-dora.png)
+![Captura Wireshark amb els missatges DHCP Discover, Offer, Request i ACK del client i el servidor Kea](../Imatges/08-dora.png)
 <!-- CAPTURA 09: detall d'un paquet amb destinació MAC i IPv4 desplegades per justificar-ne la classificació. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/09-broadcast-unicast.png -->
 
 ### 10. Comprovar la configuració del client
@@ -923,7 +923,7 @@ Els JSON que lliures són còpies documentals: no cal deixar dues configuracions
 
 Una resposta DHCP amb el servidor `10.0.2.2` és un indici clar que el client està parlant amb el DHCP de la xarxa NAT de VirtualBox, no amb Kea. Aquesta captura és un exemple d'aquesta situació: mostra un Request/ACK, però no demostra que Kea hagi concedit l'adreça. Revisa que el client i el servidor estiguin connectats a la mateixa xarxa interna `SMX-LAB` i captura a la interfície interna del client.
 
-![Exemple d'una captura DHCP incorrecta per a l'activitat: l'ACK prové de 10.0.2.2, la xarxa NAT de VirtualBox, no de Kea](./Imatges/extra-dhcp-nat-no-kea.png)
+![Exemple d'una captura DHCP incorrecta per a l'activitat: l'ACK prové de 10.0.2.2, la xarxa NAT de VirtualBox, no de Kea](../Imatges/extra-dhcp-nat-no-kea.png)
 
 **Mètode:** observa → formula una hipòtesi → comprova → canvia una sola cosa → repeteix la prova. Si sospites d'un tallafoc, inspecciona les regles i el trànsit abans de desactivar-lo; no deixis tots els filtres oberts com a solució permanent.
 
@@ -938,4 +938,5 @@ Activitat basada en les pàgines 29–33 de **UD2 AA2 DHCP Linux amb Kea**, Carl
 - [RFC 1918 — Xarxes privades](https://www.rfc-editor.org/rfc/rfc1918)
 
 Les sortides i captures s'han d'obtenir a les VM de l'alumnat. Els exemples no són evidències d'una execució real de la seva pràctica.
+
 

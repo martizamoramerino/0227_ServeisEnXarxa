@@ -1,4 +1,4 @@
-﻿![Portada](./Imatges/00-avaluacio-kea-dhcp-portada.png)
+﻿![Portada](../Imatges/00-avaluacio-kea-dhcp-portada.png)
 
 # Activitat d'avaluació: desplegament, configuració i anàlisi de Kea DHCP
 
@@ -15,7 +15,7 @@ Com a tècnic/a de sistemes, cal redactar la documentació teòrica, preparar el
 <!-- IMATGE 01 — ESCENARI DE LA XARXA
 Prompt per generar la imatge: Crea una il·lustració vectorial didàctica, clara i horitzontal, d'una petita xarxa d'oficina connectada a un switch: un servidor etiquetat «Kea DHCP4», dos ordinadors clients i una impressora. Representa que tots són al mateix segment i posa només l'etiqueta «192.168.x.0/24». Fes servir icones simples, fons clar i textos breus en català. No dibuixis adreces IP concretes, missatges DORA, configuracions ni resultats; no imitis una captura real de terminal o d'una aplicació. Fitxer suggerit: source/04_DHCP_Repas/01-escenari-xarxa.png
 -->
-![Escenari Xarxa](./Imatges/01-escenari-xarxa.png)
+![Escenari Xarxa](../Imatges/01-escenari-xarxa.png)
 
 ## Bloc 1. Fonaments del protocol i anàlisi de tràfic
 
@@ -24,7 +24,7 @@ Prompt per generar la imatge: Crea una il·lustració vectorial didàctica, clar
 <!-- IMATGE 02 — CICLE DORA
 Prompt per generar la imatge: Dissenya un esquema de seqüència en dues columnes, «Client DHCP» i «Servidor DHCP», amb quatre fletxes numerades i etiquetades, en aquest ordre: Discover, Offer, Request i Acknowledge. Utilitza un estil infogràfic sobri, llegible i en català. Deixa espai al costat de cada fletxa perquè l'alumne hi pugui anotar si és broadcast o unicast. No indiquis aquesta classificació, no hi afegeixis ports ni expliquis la funció dels missatges. Fitxer suggerit: source/04_DHCP_Repas/02-cicle-dora.png
 -->
-![Cicle Dora](./Imatges/02-cicle-dora.png)
+![Cicle Dora](../Imatges/02-cicle-dora.png)
 
 - Descriu la funció dels quatre missatges del cicle DHCP:
   - `Discover`
@@ -38,7 +38,7 @@ Prompt per generar la imatge: Dissenya un esquema de seqüència en dues columne
 <!-- IMATGE 03 — ANATOMIA D'UNA CAPTURA DHCP
 Prompt per generar la imatge: Crea un esquema didàctic original d'una vista de captura de xarxa, amb una llista de paquets DHCP i un panell de detall ampliat. Mostra espais buits o marcadors neutres per a «UDP origen», «UDP destinació», «identificador del client» i «opcions DHCP», perquè l'alumne els completi. No omplis els camps amb valors, números d'opció ni respostes. Ha de quedar clar que és un dibuix explicatiu i no una captura autèntica de Wireshark. Fitxer suggerit: source/04_DHCP_Repas/03-anatomia-captura-dhcp.png
 -->
-![Anatomia Captura](./Imatges/03-anatomia-captura-dhcp.png)
+![Anatomia Captura](../Imatges/03-anatomia-captura-dhcp.png)
 
 - Especifica els ports UDP de font i de destinació utilitzats pel client i pel servidor DHCP.
 - Quin camp de la capçalera DHCP s'utilitza per identificar unívocament la targeta de xarxa (*NIC*) del client?
@@ -89,14 +89,14 @@ Afegeix la secció de reserves (`reservations`) dins de la configuració de la s
 <!-- IMATGE 04 — RESERVA D'ADREÇA
 Prompt per generar la imatge: Genera una infografia simple que relacioni una impressora de xarxa amb tres camps buits: «hw-address», «IP reservada» i «hostname». Uneix-los visualment amb una línia o targeta de reserva per mostrar que pertanyen a un mateix dispositiu. No escriguis cap MAC, adreça IP ni nom d'equip concret i no incloguis sintaxi JSON. Estil vectorial, fons clar i etiquetes en català. Fitxer suggerit: source/04_DHCP_Repas/04-esquema-reserva.png
 -->
-![Esquema Reserva](./Imatges/04-esquema-reserva.png)
+![Esquema Reserva](../Imatges/04-esquema-reserva.png)
 
 ## Bloc 4. Comprovació, diagnòstic i resolució d'incidències
 
 <!-- IMATGE 05 — RECORREGUT DE DIAGNOSI
 Prompt per generar la imatge: Dibuixa un flux visual de diagnosi DHCP amb tres àrees connectades: «Servidor», «Registres i cessions» i «Client». Deixa espais buits sota cada àrea perquè l'alumne hi anoti les ordres i comprovacions que investigarà. Inclou icones genèriques de servidor, fitxer de registre i ordinador; no escriguis ordres, rutes, resultats ni solucions. No imitis una captura real de terminal. Fitxer suggerit: source/04_DHCP_Repas/05-flux-diagnosi.png
 -->
-![Flux Diagnosi](./Imatges/05-flux-diagnosi.png)
+![Flux Diagnosi](../Imatges/05-flux-diagnosi.png)
 
 ### 4.1 Comprovacions al servidor
 
@@ -116,7 +116,7 @@ Dibuixa o esquematitza un mapa conceptual que connecti visualment tots els compo
 <!-- IMATGE 06 — PLANTILLA BUIDA PER AL MAPA CONCEPTUAL
 Prompt per generar la imatge: Crea una plantilla gràfica buida per elaborar un mapa conceptual sobre un servei de xarxa. Situa al centre un espai gran sense text i al voltant diversos nodes buits de formes variades, amb connectors fins i sense fletxes ni etiquetes. Deixa prou espai per escriure a mà o afegir-hi conceptes i relacions. No escriguis DHCP, Kea, ports, fases, ordres ni cap altre concepte de l'activitat: la plantilla no ha de contenir respostes. Estil net, apte per imprimir en A4 horitzontal. Fitxer suggerit: source/04_DHCP_Repas/06-plantilla-mapa-conceptual.png
 -->
-![Plantilla Mapa](./Imatges/06-plantilla-mapa-conceptual.png)
+![Plantilla Mapa](../Imatges/06-plantilla-mapa-conceptual.png)
 Al mapa han d'aparèixer obligatòriament els conceptes i les relacions següents, **sense incloure'n la definició o l'explicació**:
 
 - **Nivell de transport i protocols:** ports UDP (`67` i `68`), broadcast i unicast.
@@ -140,3 +140,4 @@ Al mapa han d'aparèixer obligatòriament els conceptes i les relacions següent
 2. **Redacció pròpia (cap d'IA):** queda prohibit copiar respostes generades directament per eines d'IA. Cal argumentar les respostes tècniques amb paraules pròpies.
 3. **Evidències pràctiques:** totes les configuracions i comandes han d'incloure captures de pantalla reals de la terminal on s'apreciï clarament el nom d'usuari o el *prompt*.
 4. **Mapa conceptual:** cal integrar la imatge o l'esquema gràfic al mateix PDF.
+

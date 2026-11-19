@@ -331,3 +331,4 @@ Cada criteri es valora en quatre nivells. Es poden assignar valors intermedis qu
 
 **Total: 10 punts.**
 
+
