@@ -37,22 +37,22 @@ Configuració automàtica de xarxa amb DHCP i el servidor Kea.
 
 | Portada | Lliçó | Descripció | Temps |
 |---------|-------|-----------|-------|
-| ![Portada](RA01/Imatges/01_Ubuntu_Server/00-ubuntu-server-24-04-portada.png) | **[01 · Ubuntu Server 24.04 LTS](RA01/01_Ubuntu_Server.md)** | Prepara la VM servidora: instal·lació, configuració bàsica, SSH i xarxa amb Netplan. | 90 min |
-| ![Portada](RA01/Imatges/02_Installacio_Zorin_OS/00-instalacio-zorin-os-portada.png) | **[02 · Installació de Zorin OS](RA01/02_Installacio_Zorin_OS.md)** | Prepara una VM independent amb Zorin OS Core com a client gràfic de les pràctiques. | 60 min |
-| ![Portada](RA01/Imatges/03_Repas_TCP_IP/00-repas-xarxes-tcp-ip-portada.png) | **[03 · Repàs de xarxes TCP/IP](RA01/03_Repas_TCP_IP_Guide_Activity.md)** | Repassa les capes, l'adreçament IP, el càlcul de subxarxes, l'encaminament, els ports i NAT. | 45 min |
-| ![Portada](RA01/Imatges/04_Teoria_DHCP/00-servei-dhcp-portada.png) | **[04 · Introducció al servei DHCP](RA01/04_Teoria_DHCP_Guide.md)** | Entén la configuració automàtica: DORA, concessions, pools, reserves, relay i diagnosi. | 60 min |
-| ![Portada](RA01/Imatges/05_RA01_Guia_Repas/00-portada-guia-repas.png) | **[05 · Guia de repàs RA01](RA01/05_RA01_Guia_Repas.md)** | Síntesi dels fonaments de TCP/IP i DHCP, amb repàs de comandes i procés de Kea. | 30 min |
+| <img src="RA01/Imatges/01_Ubuntu_Server/00-ubuntu-server-24-04-portada.png" width="280" alt="Portada"/> | **[01 · Ubuntu Server 24.04 LTS](RA01/01_Ubuntu_Server.md)** | Prepara la VM servidora: instal·lació, configuració bàsica, SSH i xarxa amb Netplan. | 90 min |
+| <img src="RA01/Imatges/02_Installacio_Zorin_OS/00-instalacio-zorin-os-portada.png" width="280" alt="Portada"/> | **[02 · Installació de Zorin OS](RA01/02_Installacio_Zorin_OS.md)** | Prepara una VM independent amb Zorin OS Core com a client gràfic de les pràctiques. | 60 min |
+| <img src="RA01/Imatges/03_Repas_TCP_IP/00-repas-xarxes-tcp-ip-portada.png" width="280" alt="Portada"/> | **[03 · Repàs de xarxes TCP/IP](RA01/03_Repas_TCP_IP_Guide_Activity.md)** | Repassa les capes, l'adreçament IP, el càlcul de subxarxes, l'encaminament, els ports i NAT. | 45 min |
+| <img src="RA01/Imatges/04_Teoria_DHCP/00-servei-dhcp-portada.png" width="280" alt="Portada"/> | **[04 · Introducció al servei DHCP](RA01/04_Teoria_DHCP_Guide.md)** | Entén la configuració automàtica: DORA, concessions, pools, reserves, relay i diagnosi. | 60 min |
+| <img src="RA01/Imatges/05_RA01_Guia_Repas/00-portada-guia-repas.png" width="280" alt="Portada"/> | **[05 · Guia de repàs RA01](RA01/05_RA01_Guia_Repas.md)** | Síntesi dels fonaments de TCP/IP i DHCP, amb repàs de comandes i procés de Kea. | 30 min |
 
 ### Pràctiques i Examen
 
 | Portada | Activitat | Descripció | Tipus |
 |---------|-----------|-----------|-------|
-| ![Portada](RA01/Imatges/Practiques_i_Examen/01_DHCP_Kea_Guia/00-configuracio-dhcp-kea-portada.png) | **[Practiques › 01 · Configuració de DHCP amb Kea](RA01/Practiques_i_Examen/01_DHCP_Kea_Guia.md)** | Relaciona la teoria amb la configuració d'un servidor DHCPv4 a Ubuntu: interfícies, serveis, JSON, pools, opcions. | 📖 Guia |
-| ![Portada](RA01/Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/00-activitat-dhcp-kea-zorin-portada.png) | **[Practiques › 02 · Activitat guiada de DHCP i Zorin](RA01/Practiques_i_Examen/02_DHCP_Kea_Activitat.md)** | Desplega Kea i comprova l'assignació des de Zorin. Captura i interpreta la negociació amb Wireshark. | 💻 Pràctica |
-| ![Portada](RA01/Imatges/Practiques_i_Examen/03_DHCP_Repas_Unsolved/00-avaluacio-kea-dhcp-portada.png) | **[Practiques › 03 · Activitat d'avaluació (Enunciat)](RA01/Practiques_i_Examen/03_DHCP_Repas_Unsolved.md)** | Enunciat de l'activitat d'avaluació sobre DORA, configuració Kea, reserves i diagnosi. | 📋 Enunciat |
-| ![Portada](RA01/Imatges/Practiques_i_Examen/04_DHCP_Repas_Solved/00-avaluacio-kea-dhcp-portada.png) | **[Practiques › 04 · Solucions i model d'evidències](RA01/Practiques_i_Examen/04_DHCP_Repas_Solved.md)** | Guia resolta amb respostes tècniques, esquema Mermaid i sugerències per a evidències. | ✅ Solucionari |
-| ![Portada](RA01/Imatges/Practiques_i_Examen/05_Control_DHCP_Solucionari/00-portada-solucionari-dhcp.png) | **[Practiques › 05 · Control de DHCP (Solucionari)](RA01/Practiques_i_Examen/05_Control_DHCP_Solucionari.md)** | Enunciats i respostes raonades del control sobre DHCP, DORA, Kea i diagnosi. | 📝 Control |
-| ![Portada](RA01/Imatges/Practiques_i_Examen/06_Control_DHCP_Recuperacio/00-portada-solucionari-dhcp.png) | **[Practiques › 06 · Control de recuperació (Solucionari)](RA01/Practiques_i_Examen/06_Control_DHCP_Recuperacio_Solucionari.md)** | Enunciats i respostes del control de recuperació de DHCP i Kea. | 📝 Control |
+| <img src="RA01/Imatges/Practiques_i_Examen/01_DHCP_Kea_Guia/00-configuracio-dhcp-kea-portada.png" width="280" alt="Portada"/> | **[Practiques › 01 · Configuració de DHCP amb Kea](RA01/Practiques_i_Examen/01_DHCP_Kea_Guia.md)** | Relaciona la teoria amb la configuració d'un servidor DHCPv4 a Ubuntu: interfícies, serveis, JSON, pools, opcions. | 📖 Guia |
+| <img src="RA01/Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/00-activitat-dhcp-kea-zorin-portada.png" width="280" alt="Portada"/> | **[Practiques › 02 · Activitat guiada de DHCP i Zorin](RA01/Practiques_i_Examen/02_DHCP_Kea_Activitat.md)** | Desplega Kea i comprova l'assignació des de Zorin. Captura i interpreta la negociació amb Wireshark. | 💻 Pràctica |
+| <img src="RA01/Imatges/Practiques_i_Examen/03_DHCP_Repas_Unsolved/00-avaluacio-kea-dhcp-portada.png" width="280" alt="Portada"/> | **[Practiques › 03 · Activitat d'avaluació (Enunciat)](RA01/Practiques_i_Examen/03_DHCP_Repas_Unsolved.md)** | Enunciat de l'activitat d'avaluació sobre DORA, configuració Kea, reserves i diagnosi. | 📋 Enunciat |
+| <img src="RA01/Imatges/Practiques_i_Examen/04_DHCP_Repas_Solved/00-avaluacio-kea-dhcp-portada.png" width="280" alt="Portada"/> | **[Practiques › 04 · Solucions i model d'evidències](RA01/Practiques_i_Examen/04_DHCP_Repas_Solved.md)** | Guia resolta amb respostes tècniques, esquema Mermaid i sugerències per a evidències. | ✅ Solucionari |
+| <img src="RA01/Imatges/Practiques_i_Examen/05_Control_DHCP_Solucionari/00-portada-solucionari-dhcp.png" width="280" alt="Portada"/> | **[Practiques › 05 · Control de DHCP (Solucionari)](RA01/Practiques_i_Examen/05_Control_DHCP_Solucionari.md)** | Enunciats i respostes raonades del control sobre DHCP, DORA, Kea i diagnosi. | 📝 Control |
+| <img src="RA01/Imatges/Practiques_i_Examen/06_Control_DHCP_Recuperacio/00-portada-solucionari-dhcp.png" width="280" alt="Portada"/> | **[Practiques › 06 · Control de recuperació (Solucionari)](RA01/Practiques_i_Examen/06_Control_DHCP_Recuperacio_Solucionari.md)** | Enunciats i respostes del control de recuperació de DHCP i Kea. | 📝 Control |
 
 ---
 
@@ -64,15 +64,15 @@ Resolució de noms i gestió de zones DNS.
 
 | Portada | Lliçó | Descripció | Temps |
 |---------|-------|-----------|-------|
-| ![Portada](RA02/Imatges/01_ServeisDeNoms/00-portada-dns.png) | **[01 · Serveis de noms: introducció al DNS](RA02/01_ServeisDeNoms.md)** | Guia de DNS des de l'espai de noms i les consultes fins a configuració del client, zones i registres. | 90 min |
-| ![Portada](RA02/Imatges/02_Comandes_DNS/00-comandes-dns-portada.png) | **[02 · Comandes bàsiques de diagnosi DNS](RA02/02_Comandes_DNS.md)** | Guia d'estudi de `dig`, `nslookup` i `host`, amb exemples i diagnosi. | 45 min |
+| <img src="RA02/Imatges/01_ServeisDeNoms/00-portada-dns.png" width="280" alt="Portada"/> | **[01 · Serveis de noms: introducció al DNS](RA02/01_ServeisDeNoms.md)** | Guia de DNS des de l'espai de noms i les consultes fins a configuració del client, zones i registres. | 90 min |
+| <img src="RA02/Imatges/02_Comandes_DNS/00-comandes-dns-portada.png" width="280" alt="Portada"/> | **[02 · Comandes bàsiques de diagnosi DNS](RA02/02_Comandes_DNS.md)** | Guia d'estudi de `dig`, `nslookup` i `host`, amb exemples i diagnosi. | 45 min |
 
 ### Pràctiques i Examen
 
 | Portada | Activitat | Descripció | Tipus |
 |---------|-----------|-----------|-------|
-| ![Portada](RA02/Imatges/Practiques_i_Examen/01_Practica_Diagnosi_DNS/00-portada-laboratori-dns.png) | **[Practiques › 01 · Projecte de consultoria DNS](RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md)** | Enunciat per a l'alumnat, sense respostes ni orientacions. Auditoria DNS amb eines CLI. | 💻 Pràctica |
-| ![Portada](RA02/Imatges/Practiques_i_Examen/02_Control_DNS/00-portada-solucionari-dns.png) | **[Practiques › 02 · Control de DNS (Solucionari)](RA02/Practiques_i_Examen/02_Control_01_DNS_Solucionari.md)** | Enunciats i respostes raonades del control, amb criteris d'avaluació i obsevacions docents. | 📝 Control |
+| <img src="RA02/Imatges/Practiques_i_Examen/01_Practica_Diagnosi_DNS/00-portada-laboratori-dns.png" width="280" alt="Portada"/> | **[Practiques › 01 · Projecte de consultoria DNS](RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md)** | Enunciat per a l'alumnat, sense respostes ni orientacions. Auditoria DNS amb eines CLI. | 💻 Pràctica |
+| <img src="RA02/Imatges/Practiques_i_Examen/02_Control_DNS/00-portada-solucionari-dns.png" width="280" alt="Portada"/> | **[Practiques › 02 · Control de DNS (Solucionari)](RA02/Practiques_i_Examen/02_Control_01_DNS_Solucionari.md)** | Enunciats i respostes raonades del control, amb criteris d'avaluació i obsevacions docents. | 📝 Control |
 
 ---
 
