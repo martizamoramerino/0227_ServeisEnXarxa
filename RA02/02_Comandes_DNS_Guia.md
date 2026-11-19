@@ -1,3 +1,4 @@
+<!-- IMATGE 00 — PROMPT: Crea una portada horitzontal original per a una guia de diagnosi DNS de 2n SMX. Inclou el títol «09 · Comandes bàsiques de diagnosi DNS» i el subtítol «dig · nslookup · host». Representa una consulta que viatja d'un ordinador amb terminal cap a un resolutor i un servidor DNS, amb fletxes clares i icones de xarxa. Utilitza una paleta blau fosc i cian coherent amb les altres portades del repositori, tipografia gran i llegible i composició neta. Textos en català, sense sortides de terminal falses ni captures de pantalla. Desa-la com a source/09_Comandes_Bàsiques/00-comandes-dns-portada.png. -->
 ![Portada: comandes bàsiques de diagnosi DNS](source/09_Comandes_Bàsiques/00-comandes-dns-portada.png)
 
 # Comandes bàsiques de diagnosi DNS
@@ -9,6 +10,12 @@ Guia d'estudi i consulta de les comandes essencials per diagnosticar la resoluci
 Ara que coneixem la teoria del DNS i els servidors autoritatius, és moment de practicar les comandes que utilitzen els professionals per validar la configuració, auditar zones i solucionar problemes de resolució. Aquestes eines permeten consultar registres, navegar per la jerarquia i comprovar els temps de resposta.
 
 L'activitat que cal executar i documentar es troba a la guia d'auditoria de DNS: [Projecte de Consultoria DNS](08_Practica_Diagnosi_DNS_Unsolved.md). Els valors de demostració d'aquesta guia no substitueixen els de l'activitat.
+
+## Xuleta ràpida
+
+La imatge següent resumeix les comandes més habituals de `dig`, `nslookup` i `host`, juntament amb algunes pistes per interpretar-ne les respostes. Fes-la servir com a referència ràpida; els apartats següents expliquen les ordres amb més detall.
+
+![Xuleta ràpida de comandes DNS: dig, nslookup, host i interpretació de respostes](source/09_Comandes_Bàsiques/01-xuleta-rapida-dns.png)
 
 ## Ruta de treball
 
@@ -31,7 +38,7 @@ L'activitat que cal executar i documentar es troba a la guia d'auditoria de DNS:
 - **[Fase 3 — Consultes amb `nslookup`](#fase-3):** [8. Mode interactiu](#8-nslookup-mode-interactiu) · [9. Comandes útils](#9-comandes-del-mode-interactiu) · [10. Canviar servidor](#10-canviar-el-servidor-de-consulta) · [11. Casos d'ús](#11-casos-dús-amb-nslookup)
 - **[Fase 4 — Verificació ràpida amb `host`](#fase-4):** [12. Sintaxi i ús](#12-sintaxi-de-host) · [13. Comparació amb altres eines](#13-comparació-dig-vs-nslookup-vs-host)
 - **[Fase 5 — Consolidació](#fase-5):** [14. Diagnosi de problemes](#14-diagnosi-de-problemes-reals) · [15. Autoavaluació](#15-autoavaluació-final)
-- **Consulta i ajuda:** [Fonts i documentació](#fonts-i-documentació)
+- **Consulta i ajuda:** [Xuleta ràpida](#xuleta-rapida) · [Fonts i documentació](#fonts-i-documentació)
 
 ---
 
