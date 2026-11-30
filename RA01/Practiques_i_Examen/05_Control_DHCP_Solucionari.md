@@ -2,86 +2,86 @@
 ---
 
 
-**NavegaciÛ:** [? Solucions Activitat](./04_DHCP_Repas_Solved.md) ∑ [? Õndex](../../README.md#pr‡ctiques-i-examen) ∑ [Control RecuperaciÛ ?](./06_Control_DHCP_Recuperacio_Solucionari.md)
-# RA01 ∑ Solucionari del control de DHCP
+**Navegaci√≥:** [‚Üê Solucionari de l'activitat](./04_DHCP_Repas_Solved.md) ¬∑ [‚Üë √çndex](../../README.md#pr√†ctiques-i-examen) ¬∑ [Control de recuperaci√≥ ‚Üí](./06_Control_DHCP_Recuperacio_Solucionari.md)
+# RA01 ¬∑ Solucionari del control de DHCP
 
 Aquest document recull els enunciats del control de la RA1 sobre DHCP i Kea, amb respostes raonades. Les adreces i les ordres s'interpreten d'acord amb les dades de cada pregunta.
 
-## 1. FunciÛ de DHCP i avantatges
+## 1. Funci√≥ de DHCP i avantatges
 
 ### Enunciat
 
-Explica la funciÛ principal d'un servidor DHCP i dos avantatges respecte a la configuraciÛ IP manual en una xarxa amb mÈs de 100 ordinadors. QuË passaria si haguÈssim de canviar la porta d'enllaÁ en els dos escenaris?
+Explica la funci√≥ principal d'un servidor DHCP i dos avantatges respecte a la configuraci√≥ IP manual en una xarxa amb m√©s de 100 ordinadors. Qu√® passaria si hagu√©ssim de canviar la porta d'enlla√ß en els dos escenaris?
 
 ### Resposta
 
-Un servidor DHCP assigna autom‡ticament als clients la configuraciÛ de xarxa, com ara l'adreÁa IP, la m‡scara, la porta d'enllaÁ i els servidors DNS, durant un perÌode de concessiÛ.
+Un servidor DHCP assigna autom√†ticament als clients la configuraci√≥ de xarxa, com ara l'adre√ßa IP, la m√†scara, la porta d'enlla√ß i els servidors DNS, durant un per√≠ode de concessi√≥.
 
-Dos avantatges respecte a configurar cada ordinador manualment sÛn:
+Dos avantatges respecte a configurar cada ordinador manualment s√≥n:
 
-1. **AdministraciÛ centralitzada:** l'administrador configura les opcions en un ˙nic servidor i no ha de repetir els canvis a cada ordinador.
-2. **Menys errors i conflictes:** es redueix el risc d'introduir una m‡scara, una porta d'enllaÁ o una IP incorrecta, o d'assignar la mateixa IP a dos equips.
+1. **Administraci√≥ centralitzada:** l'administrador configura les opcions en un √∫nic servidor i no ha de repetir els canvis a cada ordinador.
+2. **Menys errors i conflictes:** es redueix el risc d'introduir una m√†scara, una porta d'enlla√ß o una IP incorrecta, o d'assignar la mateixa IP a dos equips.
 
-Si es canvia la porta d'enllaÁ, amb configuraciÛ manual cal modificar-la en mÈs de 100 ordinadors, un per un. Amb DHCP n'hi ha prou amb canviar l'opciÛ de router al servidor. Els clients rebran el valor nou quan renovin la concessiÛ; fins aleshores, alguns poden continuar utilitzant la porta d'enllaÁ antiga. En un canvi planificat, es pot forÁar la renovaciÛ dels clients o preparar-la amb antelaciÛ.
+Si es canvia la porta d'enlla√ß, amb configuraci√≥ manual cal modificar-la en m√©s de 100 ordinadors, un per un. Amb DHCP n'hi ha prou amb canviar l'opci√≥ de router al servidor. Els clients rebran el valor nou quan renovin la concessi√≥; fins aleshores, alguns poden continuar utilitzant la porta d'enlla√ß antiga. En un canvi planificat, es pot for√ßar la renovaci√≥ dels clients o preparar-la amb antelaci√≥.
 
-## 2. Tipus d'assignaciÛ DHCP i reserves
+## 2. Tipus d'assignaci√≥ DHCP i reserves
 
 ### Enunciat
 
-Descriu breument els tres tipus d'assignaciÛ DHCP: din‡mica, autom‡tica o permanent, i mitjanÁant reserva. Quines dades necessitaria l'administrador per configurar una reserva i en quin tipus d'equip seria ˙til?
+Descriu breument els tres tipus d'assignaci√≥ DHCP: din√†mica, autom√†tica o permanent, i mitjan√ßant reserva. Quines dades necessitaria l'administrador per configurar una reserva i en quin tipus d'equip seria √∫til?
 
 ### Resposta
 
-- **Din‡mica:** el servidor tria una IP disponible d'un pool i la concedeix per un temps limitat. El client la pot renovar i, mÈs endavant, l'adreÁa es pot assignar a un altre equip.
-- **Autom‡tica o permanent:** el servidor selecciona una adreÁa disponible i la mantÈ associada al client de manera permanent o indefinida, segons la implementaciÛ.
-- **Reserva:** l'administrador associa una IP concreta a la identificaciÛ d'un client. El client continua obtenint la configuraciÛ per DHCP, perÚ rep habitualment la mateixa IP.
+- **Din√†mica:** el servidor tria una IP disponible d'un pool i la concedeix per un temps limitat. El client la pot renovar i, m√©s endavant, l'adre√ßa es pot assignar a un altre equip.
+- **Autom√†tica o permanent:** el servidor selecciona una adre√ßa disponible i la mant√© associada al client de manera permanent o indefinida, segons la implementaci√≥.
+- **Reserva:** l'administrador associa una IP concreta a la identificaci√≥ d'un client. El client continua obtenint la configuraci√≥ per DHCP, per√≤ rep habitualment la mateixa IP.
 
-Per crear una reserva cal conËixer la MAC (o l'identificador de client) i la IP que es vol reservar; tambÈ es pot indicar un nom d'equip. …s ˙til per a dispositius que necessiten una adreÁa estable, com ara una impressora, un servidor o un equip de xarxa.
+Per crear una reserva cal con√®ixer la MAC (o l'identificador de client) i la IP que es vol reservar; tamb√© es pot indicar un nom d'equip. √âs √∫til per a dispositius que necessiten una adre√ßa estable, com ara una impressora, un servidor o un equip de xarxa.
 
-## 3. ProcÈs DORA
+## 3. Proc√©s DORA
 
 ### Enunciat
 
-Esquematitza el procÈs DORA durant una assignaciÛ inicial d'IP. Indica els quatre missatges, qui els envia i quina funciÛ tÈ cadascun. Explica tambÈ per quË el DHCPREQUEST inicial es transmet per broadcast.
+Esquematitza el proc√©s DORA durant una assignaci√≥ inicial d'IP. Indica els quatre missatges, qui els envia i quina funci√≥ t√© cadascun. Explica tamb√© per qu√® el DHCPREQUEST inicial es transmet per broadcast.
 
 a. Qui l'envia (client o servidor).  
-b. Si s'envia en mode broadcast o unicast (i per quË en el cas del REQUEST).  
-c. La funciÛ principal del missatge.
+b. Si s'envia en mode broadcast o unicast (i per qu√® en el cas del REQUEST).  
+c. La funci√≥ principal del missatge.
 
 ### Resposta
 
-| Ordre | Missatge | Emissor ? receptor | Enviament habitual en l'assignaciÛ inicial | FunciÛ |
+| Ordre | Missatge | Emissor ‚Üí receptor | Enviament habitual en l'assignaci√≥ inicial | Funci√≥ |
 |---|---|---|---|---|
-| 1 | `DHCPDISCOVER` | Client ? servidors DHCP | Broadcast | El client encara no tÈ una IP configurada ni coneix el servidor; busca servidors disponibles. |
-| 2 | `DHCPOFFER` | Servidor ? client | Broadcast o unicast, segons l'estat i les indicacions del client | El servidor proposa una IP i les opcions de xarxa. |
-| 3 | `DHCPREQUEST` | Client ? servidors DHCP | Broadcast | El client demana formalment l'oferta seleccionada. |
-| 4 | `DHCPACK` | Servidor seleccionat ? client | Broadcast o unicast, segons l'estat i les indicacions del client | El servidor confirma la concessiÛ i la configuraciÛ. |
+| 1 | `DHCPDISCOVER` | Client ‚Üí servidors DHCP | Broadcast | El client encara no t√© una IP configurada ni coneix el servidor; busca servidors disponibles. |
+| 2 | `DHCPOFFER` | Servidor ‚Üí client | Broadcast o unicast, segons l'estat i les indicacions del client | El servidor proposa una IP i les opcions de xarxa. |
+| 3 | `DHCPREQUEST` | Client ‚Üí servidors DHCP | Broadcast | El client demana formalment l'oferta seleccionada. |
+| 4 | `DHCPACK` | Servidor seleccionat ‚Üí client | Broadcast o unicast, segons l'estat i les indicacions del client | El servidor confirma la concessi√≥ i la configuraci√≥. |
 
-El `DHCPREQUEST` inicial es difon per broadcast perquË tots els servidors que hagin ofert una adreÁa s‡piguen quina oferta ha triat el client. El servidor seleccionat continua el procÈs; els altres poden retirar les seves ofertes i retornar les adreces als pools. En DHCP, el client utilitza el port UDP 68 i el servidor el port UDP 67.
+El `DHCPREQUEST` inicial es difon per broadcast perqu√® tots els servidors que hagin ofert una adre√ßa s√†piguen quina oferta ha triat el client. El servidor seleccionat continua el proc√©s; els altres poden retirar les seves ofertes i retornar les adreces als pools. En DHCP, el client utilitza el port UDP 68 i el servidor el port UDP 67.
 
-## 4. AdreÁa 169.254.88.12
+## 4. Adre√ßa 169.254.88.12
 
 ### Enunciat
 
-Un ordinador configurat per obtenir la IP autom‡ticament rep l'adreÁa `169.254.88.12`.
+Un ordinador configurat per obtenir la IP autom√†ticament rep l'adre√ßa `169.254.88.12`.
 
-a. QuË ens indica aquesta adreÁa sobre la configuraciÛ de xarxa?  
+a. Qu√® ens indica aquesta adre√ßa sobre la configuraci√≥ de xarxa?  
 b. Pot accedir a Internet? Podria comunicar-se amb algun altre ordinador de la xarxa local? Justifica breument la resposta.
 
 ### Resposta
 
-…s una adreÁa IPv4 d'enllaÁ local (APIPA), del rang `169.254.0.0/16`. Normalment indica que el client no ha rebut resposta d'un servidor DHCP i s'ha autoconfigurat amb una adreÁa local.
+√âs una adre√ßa IPv4 d'enlla√ß local (APIPA), del rang `169.254.0.0/16`. Normalment indica que el client no ha rebut resposta d'un servidor DHCP i s'ha autoconfigurat amb una adre√ßa local.
 
-En condicions normals no pot accedir a Internet: les adreces d'enllaÁ local no s'encaminen i no hi ha una porta d'enllaÁ v‡lida obtinguda per DHCP. Pot comunicar-se amb un altre equip del mateix segment local si aquest tambÈ tÈ una adreÁa compatible i hi ha connectivitat a nivell d'enllaÁ; no podr‡ comunicar-se aixÌ amb equips d'altres subxarxes.
+En condicions normals no pot accedir a Internet: les adreces d'enlla√ß local no s'encaminen i no hi ha una porta d'enlla√ß v√†lida obtinguda per DHCP. Pot comunicar-se amb un altre equip del mateix segment local si aquest tamb√© t√© una adre√ßa compatible i hi ha connectivitat a nivell d'enlla√ß; no podr√† comunicar-se aix√≠ amb equips d'altres subxarxes.
 
 ## 5. Comprovacions del servidor i del client
 
 ### Enunciat
 
-En una pr‡ctica hem configurat un servidor DHCP amb Kea a Ubuntu Server i un client Zorin OS que ha d'obtenir autom‡ticament la seva configuraciÛ IP.
+En una pr√†ctica hem configurat un servidor DHCP amb Kea a Ubuntu Server i un client Zorin OS que ha d'obtenir autom√†ticament la seva configuraci√≥ IP.
 
-a. Quina comprovaciÛ faries a Ubuntu Server per verificar que el servei DHCP est‡ actiu i funcionant?  
-b. Quina comprovaciÛ faries a Zorin OS per verificar que ha rebut correctament una configuraciÛ IP per DHCP? Quina informaciÛ esperaries trobar?
+a. Quina comprovaci√≥ faries a Ubuntu Server per verificar que el servei DHCP est√† actiu i funcionant?  
+b. Quina comprovaci√≥ faries a Zorin OS per verificar que ha rebut correctament una configuraci√≥ IP per DHCP? Quina informaci√≥ esperaries trobar?
 
 ### Resposta
 
@@ -92,13 +92,13 @@ sudo systemctl status kea-dhcp4-server
 sudo journalctl -u kea-dhcp4-server -n 50 --no-pager
 ```
 
-El servei hauria d'estar actiu sense errors rellevants. Als registres buscaria l'inici correcte de Kea i les peticions/respostes DHCP del client. Si cal validar la sintaxi del fitxer de configuraciÛ:
+El servei hauria d'estar actiu sense errors rellevants. Als registres buscaria l'inici correcte de Kea i les peticions/respostes DHCP del client. Si cal validar la sintaxi del fitxer de configuraci√≥:
 
 ```bash
 sudo kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
 ```
 
-**b. A Zorin OS**, consultaria la configuraciÛ de la interfÌcie i les rutes:
+**b. A Zorin OS**, consultaria la configuraci√≥ de la interf√≠cie i les rutes:
 
 ```bash
 ip -4 addr
@@ -106,13 +106,13 @@ ip route
 nmcli device show
 ```
 
-Esperaria trobar una IP de la subxarxa i del pool configurats, el prefix o la m‡scara correctes, la porta d'enllaÁ anunciada i els servidors DNS previstos. La ruta per defecte hauria d'apuntar a la porta d'enllaÁ correcta.
+Esperaria trobar una IP de la subxarxa i del pool configurats, el prefix o la m√†scara correctes, la porta d'enlla√ß anunciada i els servidors DNS previstos. La ruta per defecte hauria d'apuntar a la porta d'enlla√ß correcta.
 
-## 6. InterpretaciÛ de la configuraciÛ de Kea
+## 6. Interpretaci√≥ de la configuraci√≥ de Kea
 
 ### Enunciat
 
-A continuaciÛ es mostra un fragment del fitxer de configuraciÛ del servidor Kea DHCP (`kea-dhcp4.conf`):
+A continuaci√≥ es mostra un fragment del fitxer de configuraci√≥ del servidor Kea DHCP (`kea-dhcp4.conf`):
 
 ```json
 {
@@ -152,53 +152,53 @@ A continuaciÛ es mostra un fragment del fitxer de configuraciÛ del servidor Kea 
 }
 ```
 
-Respon les preguntes seg¸ents a partir de la configuraciÛ:
+Respon les preguntes seg√ºents a partir de la configuraci√≥:
 
-a. Quin Ès el rang d'adreces IP din‡miques que s'assignaran als clients?  
-b. Quina porta d'enllaÁ i quins servidors DNS rebran els equips de la xarxa?  
-c. Si connectem un equip amb la MAC `00:11:22:33:44:55`, quina adreÁa IP obtindr‡ i per quË?  
-d. Identifica els valors `renew-timer` i `valid-lifetime`. Explica quË representa cadascun i converteix-los a minuts o hores.  
-e. La IP reservada `192.168.10.10` es troba fora del rang din‡mic. Per quË pot ser una bona decisiÛ organitzar les adreces d'aquesta manera?
+a. Quin √©s el rang d'adreces IP din√†miques que s'assignaran als clients?  
+b. Quina porta d'enlla√ß i quins servidors DNS rebran els equips de la xarxa?  
+c. Si connectem un equip amb la MAC `00:11:22:33:44:55`, quina adre√ßa IP obtindr√† i per qu√®?  
+d. Identifica els valors `renew-timer` i `valid-lifetime`. Explica qu√® representa cadascun i converteix-los a minuts o hores.  
+e. La IP reservada `192.168.10.10` es troba fora del rang din√†mic. Per qu√® pot ser una bona decisi√≥ organitzar les adreces d'aquesta manera?
 
 ### Resposta
 
-**a.** El pool din‡mic va de `192.168.10.50` a `192.168.10.150`, incloses totes dues adreces. SÛn 101 adreces possibles.
+**a.** El pool din√†mic va de `192.168.10.50` a `192.168.10.150`, incloses totes dues adreces. S√≥n 101 adreces possibles.
 
-**b.** La porta d'enllaÁ Ès `192.168.10.1`. Els servidors DNS sÛn `8.8.8.8` i `1.1.1.1`.
+**b.** La porta d'enlla√ß √©s `192.168.10.1`. Els servidors DNS s√≥n `8.8.8.8` i `1.1.1.1`.
 
-**c.** Rebr‡ `192.168.10.10`, perquË la MAC coincideix amb la reserva definida. La reserva Ès fora del pool din‡mic, perÚ pertany a la subxarxa `192.168.10.0/24`.
+**c.** Rebr√† `192.168.10.10`, perqu√® la MAC coincideix amb la reserva definida. La reserva √©s fora del pool din√†mic, per√≤ pertany a la subxarxa `192.168.10.0/24`.
 
 **d.**
 
-- `renew-timer: 1000`: el client intentar‡ renovar la concessiÛ al cap de 1.000 segons, Ès a dir, **16 minuts i 40 segons**.
-- `valid-lifetime: 3600`: la concessiÛ Ès v‡lida durant 3.600 segons, Ès a dir, **1 hora**. Si no es renova, en arribar al venciment el client ha de deixar d'utilitzar aquella IP.
+- `renew-timer: 1000`: el client intentar√† renovar la concessi√≥ al cap de 1.000 segons, √©s a dir, **16 minuts i 40 segons**.
+- `valid-lifetime: 3600`: la concessi√≥ √©s v√†lida durant 3.600 segons, √©s a dir, **1 hora**. Si no es renova, en arribar al venciment el client ha de deixar d'utilitzar aquella IP.
 
-**e.** Deixar les adreces reservades fora del pool din‡mic facilita separar els equips amb IP estable dels clients que reben una IP variable. AixÌ s'evita que el pool assigni din‡micament una adreÁa que es vol mantenir fixa per a un dispositiu i es redueix el risc de conflictes.
+**e.** Deixar les adreces reservades fora del pool din√†mic facilita separar els equips amb IP estable dels clients que reben una IP variable. Aix√≠ s'evita que el pool assigni din√†micament una adre√ßa que es vol mantenir fixa per a un dispositiu i es redueix el risc de conflictes.
 
 ## 7. Diagnosi de dos casos
 
 ### Enunciat
 
-Analitza els dos casos i, per a cadascun, identifica el problema de configuraciÛ, proposa una possible causa i indica una comprovaciÛ tËcnica que faries per verificar-la. Finalment, explica quina acciÛ aplicaries per recuperar la connectivitat.
+Analitza els dos casos i, per a cadascun, identifica el problema de configuraci√≥, proposa una possible causa i indica una comprovaci√≥ t√®cnica que faries per verificar-la. Finalment, explica quina acci√≥ aplicaries per recuperar la connectivitat.
 
-- **Cas A:** l'ordinador 01 tÈ l'adreÁa IP `169.254.88.12` amb m‡scara `255.255.0.0` i no pot accedir a cap recurs de la xarxa ni a Internet.
-- **Cas B:** l'ordinador 02 tÈ l'adreÁa IP `192.168.10.75`, perÚ quan intenta navegar a Internet la connexiÛ falla. En revisar la configuraciÛ de xarxa, s'observa que la seva porta d'enllaÁ Ès `192.168.10.250`, quan la IP real del router Ès `192.168.10.1`.
+- **Cas A:** l'ordinador 01 t√© l'adre√ßa IP `169.254.88.12` amb m√†scara `255.255.0.0` i no pot accedir a cap recurs de la xarxa ni a Internet.
+- **Cas B:** l'ordinador 02 t√© l'adre√ßa IP `192.168.10.75`, per√≤ quan intenta navegar a Internet la connexi√≥ falla. En revisar la configuraci√≥ de xarxa, s'observa que la seva porta d'enlla√ß √©s `192.168.10.250`, quan la IP real del router √©s `192.168.10.1`.
 
-Analitza les dues situacions i argumenta quina Ès la causa probable de cada fallada i quina acciÛ concreta s'ha de dur a terme per resoldre-ho.
+Analitza les dues situacions i argumenta quina √©s la causa probable de cada fallada i quina acci√≥ concreta s'ha de dur a terme per resoldre-ho.
 
 ### Resposta
 
 **Cas A**
 
-- **Problema i causa probable:** `169.254.88.12/16` Ès una adreÁa APIPA. El client no ha rebut una concessiÛ DHCP; una causa possible Ès que Kea estigui aturat o que no escolti a la interfÌcie de la xarxa interna. TambÈ es podria haver esgotat el pool o haver-hi un problema de connexiÛ entre client i servidor.
-- **ComprovaciÛ:** a l'Ubuntu Server, revisar `sudo systemctl status kea-dhcp4-server` i `sudo journalctl -u kea-dhcp4-server -n 50 --no-pager`; al client, verificar la interfÌcie i la IP amb `ip -4 addr`. Cal confirmar que servidor i client sÛn al mateix segment i que el pool tÈ adreces disponibles.
-- **AcciÛ correctiva:** corregir la interfÌcie, la configuraciÛ o la disponibilitat del servei/pool segons el problema trobat, iniciar o reiniciar Kea si correspon i renovar la concessiÛ del client. Quan DHCP funcioni, el client hauria d'obtenir una IP de `192.168.10.0/24` i les opcions de xarxa correctes.
+- **Problema i causa probable:** `169.254.88.12/16` √©s una adre√ßa APIPA. El client no ha rebut una concessi√≥ DHCP; una causa possible √©s que Kea estigui aturat o que no escolti a la interf√≠cie de la xarxa interna. Tamb√© es podria haver esgotat el pool o haver-hi un problema de connexi√≥ entre client i servidor.
+- **Comprovaci√≥:** a l'Ubuntu Server, revisar `sudo systemctl status kea-dhcp4-server` i `sudo journalctl -u kea-dhcp4-server -n 50 --no-pager`; al client, verificar la interf√≠cie i la IP amb `ip -4 addr`. Cal confirmar que servidor i client s√≥n al mateix segment i que el pool t√© adreces disponibles.
+- **Acci√≥ correctiva:** corregir la interf√≠cie, la configuraci√≥ o la disponibilitat del servei/pool segons el problema trobat, iniciar o reiniciar Kea si correspon i renovar la concessi√≥ del client. Quan DHCP funcioni, el client hauria d'obtenir una IP de `192.168.10.0/24` i les opcions de xarxa correctes.
 
 **Cas B**
 
-- **Problema i causa probable:** la IP `192.168.10.75` Ès coherent amb la subxarxa, perÚ la porta d'enllaÁ anunciada (`192.168.10.250`) no coincideix amb la IP real del router (`192.168.10.1`). Per tant, el tr‡nsit destinat a Internet s'envia a una adreÁa incorrecta.
-- **ComprovaciÛ:** consultar la ruta per defecte amb `ip route` i comprovar la configuraciÛ rebuda amb `nmcli device show`. Es pot provar la connectivitat amb `ping 192.168.10.1` i comparar-la amb la porta d'enllaÁ configurada.
-- **AcciÛ correctiva:** corregir a Kea l'opciÛ `routers` perquË anunciÔ `192.168.10.1`, validar la configuraciÛ, aplicar-la reiniciant el servei i renovar la concessiÛ del client. DesprÈs, comprovar que la ruta per defecte apunta al router correcte i tornar a provar la connectivitat.
+- **Problema i causa probable:** la IP `192.168.10.75` √©s coherent amb la subxarxa, per√≤ la porta d'enlla√ß anunciada (`192.168.10.250`) no coincideix amb la IP real del router (`192.168.10.1`). Per tant, el tr√†nsit destinat a Internet s'envia a una adre√ßa incorrecta.
+- **Comprovaci√≥:** consultar la ruta per defecte amb `ip route` i comprovar la configuraci√≥ rebuda amb `nmcli device show`. Es pot provar la connectivitat amb `ping 192.168.10.1` i comparar-la amb la porta d'enlla√ß configurada.
+- **Acci√≥ correctiva:** corregir a Kea l'opci√≥ `routers` perqu√® anunci√Ø `192.168.10.1`, validar la configuraci√≥, aplicar-la reiniciant el servei i renovar la concessi√≥ del client. Despr√©s, comprovar que la ruta per defecte apunta al router correcte i tornar a provar la connectivitat.
 
 
 
@@ -206,7 +206,7 @@ Analitza les dues situacions i argumenta quina Ès la causa probable de cada fall
 
 ---
 
-**NavegaciÛ:** [? Solucions Activitat](./04_DHCP_Repas_Solved.md) ∑ [? Õndex](../../README.md#pr‡ctiques-i-examen) ∑ [Control RecuperaciÛ ?](./06_Control_DHCP_Recuperacio_Solucionari.md)
+**Navegaci√≥:** [‚Üê Solucionari de l'activitat](./04_DHCP_Repas_Solved.md) ¬∑ [‚Üë √çndex](../../README.md#pr√†ctiques-i-examen) ¬∑ [Control de recuperaci√≥ ‚Üí](./06_Control_DHCP_Recuperacio_Solucionari.md)
 
 ---
 

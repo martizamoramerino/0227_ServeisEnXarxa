@@ -3,76 +3,76 @@
 ---
 
 
-**NavegaciÛ:** [? Guia Rep‡s RA01](../RA01/05_RA01_Guia_Repas.md) ∑ [? Õndex](../README.md#lliÁons-principals) ∑ [Comandes DNS ?](./02_Comandes_DNS.md)
-# Serveis de noms: introducciÛ al DNS
+**Navegaci√≥:** [‚Üê Guia de rep√†s RA01](../RA01/05_RA01_Guia_Repas.md) ¬∑ [‚Üë √çndex](../README.md#lli√ßons-principals) ¬∑ [Comandes DNS ‚Üí](./02_Comandes_DNS.md)
+# Serveis de noms: introducci√≥ al DNS
 
-> **MP 0227 ∑ Serveis de xarxa ∑ 2n SMX ∑ RA2**
+> **MP 0227 ¬∑ Serveis de xarxa ¬∑ 2n SMX ¬∑ RA2**
 
-Guia d'estudi i consulta sobre DNS, organitzada en set fases. Relaciona els conceptes amb les comprovacions i els entorns de treball del mÚdul.
+Guia d'estudi i consulta sobre DNS, organitzada en set fases. Relaciona els conceptes amb les comprovacions i els entorns de treball del m√≤dul.
 
-Fins ara hem treballat com un equip obtÈ la seva configuraciÛ IP mitjanÁant DHCP. Ara veurem com pot trobar un servei a partir d'un **nom**, com `www.example.com`, i quË podem investigar quan la connexiÛ per IP funciona perÚ la resoluciÛ del nom falla.
+Fins ara hem treballat com un equip obt√© la seva configuraci√≥ IP mitjan√ßant DHCP. Ara veurem com pot trobar un servei a partir d'un **nom**, com `www.example.com`, i qu√® podem investigar quan la connexi√≥ per IP funciona per√≤ la resoluci√≥ del nom falla.
 
 ## Itinerari de treball
 
-La guia avanÁa des dels conceptes b‡sics fins a la resoluciÛ local. Pots seguir les fases en ordre o anar directament a l'apartat que necessitis consultar.
+La guia avan√ßa des dels conceptes b√†sics fins a la resoluci√≥ local. Pots seguir les fases en ordre o anar directament a l'apartat que necessitis consultar.
 
-| Fase | Continguts | En acabar podr‡s... |
+| Fase | Continguts | En acabar podr√†s... |
 |---|---|---|
-| **[1. Servei i espai de noms](#fase-1)** ∑ 1ñ5 | DNS, IANA i ICANN, jerarquia, TLD, dominis i zones. | Interpretar noms i explicar com s'organitzen i deleguen. |
-| **[2. Consultes i servidors arrel](#fase-2)** ∑ 6ñ9 | Consultes recursives i iteratives, resolutors, delegacions i arrel. | Reconstruir el recorregut d'una consulta i distingir els rols. |
-| **[3. Client DNS](#fase-3)** ∑ 10ñ14 | ConfiguraciÛ, resoluciÛ, memÚria cau i fitxer hosts. | Comprovar quina font resol un nom i diagnosticar diferËncies entre equips. |
-| **[4. Servidors, zones i registres](#fase-4)** ∑ 15ñ25 | Funcions DNS, ports, zones, transferËncies, registres, reenviadors i resoluciÛ inversa. | Interpretar una zona i explicar com es distribueixen i consulten les dades. |
-| **[5. DNS din‡mic i seguretat](#fase-5)** ∑ 26ñ34 | DDNS, amenaces, mesures de protecciÛ i DNSSEC. | Distingir actualitzaciÛ de noms, manipulaciÛ de dades i validaciÛ. |
-| **[6. Consultes xifrades](#fase-6)** ∑ 35ñ38 | DoT, DoH i DoQ. | Comparar transports xifrats i explicar quË protegeix cadascun. |
-| **[7. ResoluciÛ local](#fase-7)** ∑ 39ñ41 | ResoluciÛ local, mecanismes de Windows i mDNS. | Diferenciar mDNS de DNS convencional i de DHCP. |
-| **[ConsolidaciÛ](#consolidacio)** | Activitats, solucionari i autoavaluaciÛ. | Aplicar els conceptes i justificar un diagnÚstic. |
-| **[Fonts de consulta](#fonts)** | Est‡ndards i documentaciÛ tËcnica. | Ampliar els conceptes amb referËncies fiables. |
+| **[1. Servei i espai de noms](#fase-1)** ¬∑ 1‚Äì5 | DNS, IANA i ICANN, jerarquia, TLD, dominis i zones. | Interpretar noms i explicar com s'organitzen i deleguen. |
+| **[2. Consultes i servidors arrel](#fase-2)** ¬∑ 6‚Äì9 | Consultes recursives i iteratives, resolutors, delegacions i arrel. | Reconstruir el recorregut d'una consulta i distingir els rols. |
+| **[3. Client DNS](#fase-3)** ¬∑ 10‚Äì14 | Configuraci√≥, resoluci√≥, mem√≤ria cau i fitxer hosts. | Comprovar quina font resol un nom i diagnosticar difer√®ncies entre equips. |
+| **[4. Servidors, zones i registres](#fase-4)** ¬∑ 15‚Äì25 | Funcions DNS, ports, zones, transfer√®ncies, registres, reenviadors i resoluci√≥ inversa. | Interpretar una zona i explicar com es distribueixen i consulten les dades. |
+| **[5. DNS din√†mic i seguretat](#fase-5)** ¬∑ 26‚Äì34 | DDNS, amenaces, mesures de protecci√≥ i DNSSEC. | Distingir actualitzaci√≥ de noms, manipulaci√≥ de dades i validaci√≥. |
+| **[6. Consultes xifrades](#fase-6)** ¬∑ 35‚Äì38 | DoT, DoH i DoQ. | Comparar transports xifrats i explicar qu√® protegeix cadascun. |
+| **[7. Resoluci√≥ local](#fase-7)** ¬∑ 39‚Äì41 | Resoluci√≥ local, mecanismes de Windows i mDNS. | Diferenciar mDNS de DNS convencional i de DHCP. |
+| **[Consolidaci√≥](#consolidacio)** | Activitats, solucionari i autoavaluaci√≥. | Aplicar els conceptes i justificar un diagn√≤stic. |
+| **[Fonts de consulta](#fonts)** | Est√†ndards i documentaci√≥ t√®cnica. | Ampliar els conceptes amb refer√®ncies fiables. |
 
 > [!TIP]
-> Segueix les fases en ordre o utilitza l'Ìndex per consultar un tema concret. Revisa l'**objectiu** i el **resultat esperat** de cada apartat i comprova si pots explicar-los amb un exemple propi.
+> Segueix les fases en ordre o utilitza l'√≠ndex per consultar un tema concret. Revisa l'**objectiu** i el **resultat esperat** de cada apartat i comprova si pots explicar-los amb un exemple propi.
 
-## Õndex
+## √çndex
 
-- **PreparaciÛ:** [Objectius](#objectius) ∑ [Convencions i exemples](#convencions)
-- **[Fase 1](#fase-1):** [1. Servei DNS](#s01) ∑ [2. IANA i ICANN](#s02) ∑ [3. Espai de noms](#s03) ∑ [4. TLD](#s04) ∑ [5. Domini i zona](#s05)
-- **[Fase 2](#fase-2):** [6. Consultes](#s06) ∑ [7. Recursiva](#s07) ∑ [8. Iterativa](#s08) ∑ [9. Servidors arrel](#s09)
-- **[Fase 3](#fase-3):** [10. Client](#s10) ∑ [11. ConfiguraciÛ](#s11) ∑ [12. Dos DNS](#s12) ∑ [13. Ordre i cau](#s13) ∑ [14. Hosts](#s14)
-- **[Fase 4](#fase-4):** [15. Servidor](#s15) ∑ [16. Ports](#s16) ∑ [17. Zones](#s17) ∑ [18. Funcionament](#s18) ∑ [19. TransferËncies](#s19) ∑ [20. Registres](#s20) ∑ [21. SOA](#s21) ∑ [22. Reenviadors](#s22) ∑ [23. Inversa](#s23) ∑ [24. Programari](#s24) ∑ [25. DNS p˙blics](#s25)
-- **[Fase 5](#fase-5):** [26. DDNS](#s26) ∑ [27. Atacs](#s27) ∑ [28. Hijacking](#s28) ∑ [29. Spoofing](#s29) ∑ [30. Poisoning](#s30) ∑ [31. AmplificaciÛ](#s31) ∑ [32. Contramesures](#s32) ∑ [33. Necessitat de DNSSEC](#s33) ∑ [34. Funcionament de DNSSEC](#s34)
-- **[Fase 6](#fase-6):** [35. Xifrar les consultes](#s35) ∑ [36. DoT](#s36) ∑ [37. DoH](#s37) ∑ [38. DoQ](#s38)
-- **[Fase 7](#fase-7):** [39. ResoluciÛ local](#s39) ∑ [40. Windows](#s40) ∑ [41. mDNS](#s41)
-- **ConsolidaciÛ:** [Activitats](#activitats) ∑ [Solucionari raonat](#solucionari) ∑ [AutoavaluaciÛ](#autoavaluacio) ∑ [Fonts de consulta](#fonts)
+- **Preparaci√≥:** [Objectius](#objectius) ¬∑ [Convencions i exemples](#convencions)
+- **[Fase 1](#fase-1):** [1. Servei DNS](#s01) ¬∑ [2. IANA i ICANN](#s02) ¬∑ [3. Espai de noms](#s03) ¬∑ [4. TLD](#s04) ¬∑ [5. Domini i zona](#s05)
+- **[Fase 2](#fase-2):** [6. Consultes](#s06) ¬∑ [7. Recursiva](#s07) ¬∑ [8. Iterativa](#s08) ¬∑ [9. Servidors arrel](#s09)
+- **[Fase 3](#fase-3):** [10. Client](#s10) ¬∑ [11. Configuraci√≥](#s11) ¬∑ [12. Dos DNS](#s12) ¬∑ [13. Ordre i cau](#s13) ¬∑ [14. Hosts](#s14)
+- **[Fase 4](#fase-4):** [15. Servidor](#s15) ¬∑ [16. Ports](#s16) ¬∑ [17. Zones](#s17) ¬∑ [18. Funcionament](#s18) ¬∑ [19. Transfer√®ncies](#s19) ¬∑ [20. Registres](#s20) ¬∑ [21. SOA](#s21) ¬∑ [22. Reenviadors](#s22) ¬∑ [23. Inversa](#s23) ¬∑ [24. Programari](#s24) ¬∑ [25. DNS p√∫blics](#s25)
+- **[Fase 5](#fase-5):** [26. DDNS](#s26) ¬∑ [27. Atacs](#s27) ¬∑ [28. Hijacking](#s28) ¬∑ [29. Spoofing](#s29) ¬∑ [30. Poisoning](#s30) ¬∑ [31. Amplificaci√≥](#s31) ¬∑ [32. Contramesures](#s32) ¬∑ [33. Necessitat de DNSSEC](#s33) ¬∑ [34. Funcionament de DNSSEC](#s34)
+- **[Fase 6](#fase-6):** [35. Xifrar les consultes](#s35) ¬∑ [36. DoT](#s36) ¬∑ [37. DoH](#s37) ¬∑ [38. DoQ](#s38)
+- **[Fase 7](#fase-7):** [39. Resoluci√≥ local](#s39) ¬∑ [40. Windows](#s40) ¬∑ [41. mDNS](#s41)
+- **Consolidaci√≥:** [Activitats](#activitats) ¬∑ [Solucionari raonat](#solucionari) ¬∑ [Autoavaluaci√≥](#autoavaluacio) ¬∑ [Fonts de consulta](#fonts)
 
 ---
 
-## PreparaciÛ
+## Preparaci√≥
 
 <a id="objectius"></a>
 
 ### Objectius i resultats esperats
 
-En acabar haur‡s de poder:
+En acabar haur√†s de poder:
 
-1. Explicar quË fa DNS i relacionar-lo amb DHCP, la configuraciÛ IP i l'accÈs a un servei.
-2. Interpretar un FQDN i diferenciar domini, zona i delegaciÛ.
-3. Reconstruir una resoluciÛ amb client, resolutor, arrel, TLD i servidor autoritatiu.
-4. Comprovar quin DNS utilitza una interfÌcie i distingir una resposta negativa d'una falta de resposta.
-5. Interpretar els registres principals, els temps del SOA i la relaciÛ entre primari i secundari.
-6. Justificar l'˙s d'un reenviador, de la resoluciÛ inversa i de DDNS.
-7. Distingir manipulaciÛ de dades, indisponibilitat, validaciÛ amb DNSSEC i xifrat del transport.
-8. ReconËixer mDNS i evitar confondre'l amb DNS convencional o amb DHCP.
+1. Explicar qu√® fa DNS i relacionar-lo amb DHCP, la configuraci√≥ IP i l'acc√©s a un servei.
+2. Interpretar un FQDN i diferenciar domini, zona i delegaci√≥.
+3. Reconstruir una resoluci√≥ amb client, resolutor, arrel, TLD i servidor autoritatiu.
+4. Comprovar quin DNS utilitza una interf√≠cie i distingir una resposta negativa d'una falta de resposta.
+5. Interpretar els registres principals, els temps del SOA i la relaci√≥ entre primari i secundari.
+6. Justificar l'√∫s d'un reenviador, de la resoluci√≥ inversa i de DDNS.
+7. Distingir manipulaci√≥ de dades, indisponibilitat, validaci√≥ amb DNSSEC i xifrat del transport.
+8. Recon√®ixer mDNS i evitar confondre'l amb DNS convencional o amb DHCP.
 
 <a id="convencions"></a>
 
 ### Convencions de la guia
 
-- Els comentaris HTML `IMATGE ... ó PROMPT` descriuen els esquemes que cal preparar. Es veuen al codi Markdown i queden ocults en la vista de lectura. **Encara no sÛn imatges generades.** Quan existeixi cada fitxer, es podr‡ inserir amb una ruta relativa dins de `./Imatges/01_ServeisDeNoms/`.
-- Els esquemes han de ser originals. Les captures de terminals, configuracions o aplicacions han de ser evidËncies reals; no s'han de fabricar amb un generador d'imatges.
-- Els dominis `centre.test` i els seus subdominis sÛn exemples d'un laboratori privat. **No es resolen a Internet per defecte.** `example.com` i `example.org` s'utilitzen com a dominis d'exemple; les seves respostes p˙bliques s'han d'observar, no memoritzar.
-- Les IP `192.168.50.x` sÛn propostes de laboratori; `192.0.2.x`, `198.51.100.x` i `2001:db8::/32` s'utilitzen en exemples documentals. No impliquen que aquests serveis ja estiguin configurats a les VM.
+- Els comentaris HTML `IMATGE ... ‚Äî PROMPT` descriuen els esquemes que cal preparar. Es veuen al codi Markdown i queden ocults en la vista de lectura. **Encara no s√≥n imatges generades.** Quan existeixi cada fitxer, es podr√† inserir amb una ruta relativa dins de `./Imatges/01_ServeisDeNoms/`.
+- Els esquemes han de ser originals. Les captures de terminals, configuracions o aplicacions han de ser evid√®ncies reals; no s'han de fabricar amb un generador d'imatges.
+- Els dominis `centre.test` i els seus subdominis s√≥n exemples d'un laboratori privat. **No es resolen a Internet per defecte.** `example.com` i `example.org` s'utilitzen com a dominis d'exemple; les seves respostes p√∫bliques s'han d'observar, no memoritzar.
+- Les IP `192.168.50.x` s√≥n propostes de laboratori; `192.0.2.x`, `198.51.100.x` i `2001:db8::/32` s'utilitzen en exemples documentals. No impliquen que aquests serveis ja estiguin configurats a les VM.
 
 > [!IMPORTANT]
-> A la pr‡ctica anterior, Kea podia anunciar un DNS sense que Ubuntu tinguÈs instal∑lat un servidor DNS. TambÈ podia anunciar un gateway sense que hi haguÈs un encaminador funcional. Abans de provar noms p˙blics, comprova que la m‡quina disposa del camÌ de xarxa necessari. Una xarxa interna `SMX-LAB` aÔllada no tÈ sortida a Internet autom‡ticament.
+> A la pr√†ctica anterior, Kea podia anunciar un DNS sense que Ubuntu tingu√©s instal¬∑lat un servidor DNS. Tamb√© podia anunciar un gateway sense que hi hagu√©s un encaminador funcional. Abans de provar noms p√∫blics, comprova que la m√†quina disposa del cam√≠ de xarxa necessari. Una xarxa interna `SMX-LAB` a√Øllada no t√© sortida a Internet autom√†ticament.
 
 ---
 
@@ -82,29 +82,29 @@ En acabar haur‡s de poder:
 
 <a id="s01"></a>
 
-### 1. QuË Ès el servei DNS?
+### 1. Qu√® √©s el servei DNS?
 
 
-> **Objectiu:** relacionar noms, adreces i accÈs a serveis.
+> **Objectiu:** relacionar noms, adreces i acc√©s a serveis.
 >
-> **Resultat esperat:** expliques quË resol DNS i quË cal comprovar desprÈs d'obtenir una resposta.
+> **Resultat esperat:** expliques qu√® resol DNS i qu√® cal comprovar despr√©s d'obtenir una resposta.
 
-**DNS** (*Domain Name System*, sistema de noms de domini) permet consultar informaciÛ associada a un nom. Una de les seves funcions mÈs conegudes Ès obtenir les adreces IP associades a un servidor. La base cl‡ssica del protocol es descriu als RFC 1034 i 1035.
+**DNS** (*Domain Name System*, sistema de noms de domini) permet consultar informaci√≥ associada a un nom. Una de les seves funcions m√©s conegudes √©s obtenir les adreces IP associades a un servidor. La base cl√†ssica del protocol es descriu als RFC 1034 i 1035.
 
-Quan una aplicaciÛ vol contactar amb `www.example.com`, necessita saber a quina adreÁa dirigir-se. El sistema de resoluciÛ consulta la informaciÛ corresponent i retorna la resposta a l'aplicaciÛ. DesprÈs, aquesta inicia la comunicaciÛ amb el servei de destinaciÛ.
+Quan una aplicaci√≥ vol contactar amb `www.example.com`, necessita saber a quina adre√ßa dirigir-se. El sistema de resoluci√≥ consulta la informaci√≥ corresponent i retorna la resposta a l'aplicaci√≥. Despr√©s, aquesta inicia la comunicaci√≥ amb el servei de destinaci√≥.
 
-**DNS no transporta la p‡gina web.** La consulta del nom i la connexiÛ al servidor web sÛn intercanvis diferents. Tampoc hi ha una correspondËncia obligatÚria d'un nom amb una ˙nica IP: un nom pot tenir diverses adreces, i una mateixa IP pot servir diversos noms.
+**DNS no transporta la p√†gina web.** La consulta del nom i la connexi√≥ al servidor web s√≥n intercanvis diferents. Tampoc hi ha una correspond√®ncia obligat√≤ria d'un nom amb una √∫nica IP: un nom pot tenir diverses adreces, i una mateixa IP pot servir diversos noms.
 
-| Component | FunciÛ que hem de distingir |
+| Component | Funci√≥ que hem de distingir |
 |---|---|
 | DHCP | Pot proporcionar al client la IP, el prefix, el gateway i les adreces dels DNS. |
 | DNS | Respon consultes sobre noms i registres. |
 | Encaminament | Permet que els paquets arribin a altres xarxes. |
-| Servei web | AtÈn la peticiÛ HTTP o HTTPS quan el client hi connecta. |
+| Servei web | At√©n la petici√≥ HTTP o HTTPS quan el client hi connecta. |
 
-En una URL com `https://www.example.com/apunts`, el nom que es resol Ès `www.example.com`. `https` identifica l'esquema de comunicaciÛ i `/apunts` Ès el camÌ del recurs; no formen part del nom DNS.
+En una URL com `https://www.example.com/apunts`, el nom que es resol √©s `www.example.com`. `https` identifica l'esquema de comunicaci√≥ i `/apunts` √©s el cam√≠ del recurs; no formen part del nom DNS.
 
-> **Pregunta de control:** si resols correctament un nom, ja has demostrat que el servidor web funciona? Quina comprovaciÛ et falta?
+> **Pregunta de control:** si resols correctament un nom, ja has demostrat que el servidor web funciona? Quina comprovaci√≥ et falta?
 
 ![Relacio entre DHCP, DNS i acces a un servei web](./Imatges/01_ServeisDeNoms/01-dns-dhcp-i-servei-web.png)
 
@@ -113,30 +113,30 @@ En una URL com `https://www.example.com/apunts`, el nom que es resol Ès `www.exa
 ### 2. Qui coordina el sistema? IANA i ICANN
 
 
-> **Objectiu:** distingir coordinaciÛ global i servei de resoluciÛ.
+> **Objectiu:** distingir coordinaci√≥ global i servei de resoluci√≥.
 >
-> **Resultat esperat:** situes IANA i ICANN sense presentar-les com un ˙nic DNS mundial.
+> **Resultat esperat:** situes IANA i ICANN sense presentar-les com un √∫nic DNS mundial.
 
-PerquË un nom tingui un significat coherent a Internet, cal coordinar l'arrel del sistema i les delegacions. **IANA** mantÈ registres d'identificadors ˙nics, com els relacionats amb l'arrel DNS, els recursos numËrics i par‡metres de protocols. Les funcions IANA les presta **PTI**, una entitat afiliada a **ICANN**.
+Perqu√® un nom tingui un significat coherent a Internet, cal coordinar l'arrel del sistema i les delegacions. **IANA** mant√© registres d'identificadors √∫nics, com els relacionats amb l'arrel DNS, els recursos num√®rics i par√†metres de protocols. Les funcions IANA les presta **PTI**, una entitat afiliada a **ICANN**.
 
-**ICANN** participa en la coordinaciÛ del sistema de noms i de les polÌtiques relacionades. AixÚ no significa que emmagatzemi totes les adreces de totes les webs ni que els ordinadors li enviÔn cada consulta.
+**ICANN** participa en la coordinaci√≥ del sistema de noms i de les pol√≠tiques relacionades. Aix√≤ no significa que emmagatzemi totes les adreces de totes les webs ni que els ordinadors li envi√Øn cada consulta.
 
-IANA mantÈ registres relacionats amb **noms de domini**, **recursos numËrics** i **assignacions de protocols**. En aquest tema ens interessa sobretot com es coordinen els dominis de primer nivell i com podem consultar-ne les delegacions.
+IANA mant√© registres relacionats amb **noms de domini**, **recursos num√®rics** i **assignacions de protocols**. En aquest tema ens interessa sobretot com es coordinen els dominis de primer nivell i com podem consultar-ne les delegacions.
 
-**Consulta:** [IANA: funcions i organitzaciÛ](https://www.iana.org/about).
+**Consulta:** [IANA: funcions i organitzaci√≥](https://www.iana.org/about).
 
 <a id="s03"></a>
 
 ### 3. Espai de noms i FQDN
 
 
-> **Objectiu:** llegir un nom complet dins d'una estructura jer‡rquica.
+> **Objectiu:** llegir un nom complet dins d'una estructura jer√†rquica.
 >
 > **Resultat esperat:** identifiques les etiquetes, l'arrel i els diferents nivells d'un FQDN.
 
-L'espai de noms DNS Ès **jer‡rquic i distribuÔt**. Els noms s'organitzen com un arbre i la responsabilitat es reparteix entre servidors. AixÚ permet administrar parts diferents del sistema i evitar dependre d'una ˙nica base central amb totes les dades.
+L'espai de noms DNS √©s **jer√†rquic i distribu√Øt**. Els noms s'organitzen com un arbre i la responsabilitat es reparteix entre servidors. Aix√≤ permet administrar parts diferents del sistema i evitar dependre d'una √∫nica base central amb totes les dades.
 
-Un **FQDN** (*Fully Qualified Domain Name*) Ès un nom complet que especifica el recorregut fins a l'arrel. Per exemple:
+Un **FQDN** (*Fully Qualified Domain Name*) √©s un nom complet que especifica el recorregut fins a l'arrel. Per exemple:
 
 | Part de `www.example.org.` | Significat |
 |---|---|
@@ -145,9 +145,9 @@ Un **FQDN** (*Fully Qualified Domain Name*) Ès un nom complet que especifica el 
 | `example` | Etiqueta del domini dins de `.org`. |
 | `www` | Etiqueta situada dins d'`example.org`. Pot identificar un servei o un host. |
 
-Els punts separen **etiquetes**. Per entendre la jerarquia, llegim de dreta a esquerra: arrel, `org`, `example`, `www`. A la navegaciÛ quotidiana sovint s'omet el punt final, perÚ en un fitxer de zona pot ser essencial per distingir un nom absolut d'un nom relatiu.
+Els punts separen **etiquetes**. Per entendre la jerarquia, llegim de dreta a esquerra: arrel, `org`, `example`, `www`. A la navegaci√≥ quotidiana sovint s'omet el punt final, per√≤ en un fitxer de zona pot ser essencial per distingir un nom absolut d'un nom relatiu.
 
-`www` no Ès obligatori i no forma part de tots els dominis. Tampoc podem deduir la IP d'un equip pel significat del seu nom.
+`www` no √©s obligatori i no forma part de tots els dominis. Tampoc podem deduir la IP d'un equip pel significat del seu nom.
 
 ![Arbre jerarquic DNS i estructura de FQDN](./Imatges/01_ServeisDeNoms/02-arbre-dns-fqdn.png)
 
@@ -156,45 +156,45 @@ Els punts separen **etiquetes**. Per entendre la jerarquia, llegim de dreta a es
 ### 4. Dominis de primer nivell: TLD
 
 
-> **Objectiu:** reconËixer un TLD i consultar-ne el tipus i la delegaciÛ.
+> **Objectiu:** recon√®ixer un TLD i consultar-ne el tipus i la delegaci√≥.
 >
-> **Resultat esperat:** diferencies TLD territorials i genËrics i saps on verificar-ne la informaciÛ.
+> **Resultat esperat:** diferencies TLD territorials i gen√®rics i saps on verificar-ne la informaci√≥.
 
-Un **TLD** (*Top-Level Domain*) Ès el nivell immediatament inferior a l'arrel. Alguns estan associats a paÔsos o territoris; d'altres sÛn genËrics i poden tenir finalitats o condicions de registre diferents.
+Un **TLD** (*Top-Level Domain*) √©s el nivell immediatament inferior a l'arrel. Alguns estan associats a pa√Øsos o territoris; d'altres s√≥n gen√®rics i poden tenir finalitats o condicions de registre diferents.
 
 | Grup | Exemples | Idea principal |
 |---|---|---|
-| Territorials, **ccTLD** | `.es`, `.uk`, `.fr` | Associats a un paÌs o territori. |
-| GenËrics, **gTLD** | `.com`, `.org`, `.tech` | No corresponen a un codi territorial. |
-| GenËrics amb comunitat o finalitat especÌfica | `.cat`, `.museum` | Poden establir requisits vinculats a la comunitat o al seu ˙s. |
+| Territorials, **ccTLD** | `.es`, `.uk`, `.fr` | Associats a un pa√≠s o territori. |
+| Gen√®rics, **gTLD** | `.com`, `.org`, `.tech` | No corresponen a un codi territorial. |
+| Gen√®rics amb comunitat o finalitat espec√≠fica | `.cat`, `.museum` | Poden establir requisits vinculats a la comunitat o al seu √∫s. |
 
-Les categories ´especialitzatsª i ´patrocinatsª serveixen per parlar de finalitats i models de gestiÛ, perÚ **no s'han de considerar quatre grups sempre excloents**. En particular, `.tech` Ès un TLD genËric; el nom d'un TLD no permet deduir si Ès patrocinat. La base d'IANA Ès la referËncia per comprovar la classificaciÛ i l'entitat gestora.
+Les categories ¬´especialitzats¬ª i ¬´patrocinats¬ª serveixen per parlar de finalitats i models de gesti√≥, per√≤ **no s'han de considerar quatre grups sempre excloents**. En particular, `.tech` √©s un TLD gen√®ric; el nom d'un TLD no permet deduir si √©s patrocinat. La base d'IANA √©s la refer√®ncia per comprovar la classificaci√≥ i l'entitat gestora.
 
-L'oferta de TLD ha crescut amb els programes d'ampliaciÛ. Les xifres i els gestors poden canviar; per aixÚ treballarem amb la [base de dades de la zona arrel d'IANA](https://www.iana.org/domains/root/db/), i no amb un recompte memoritzat.
+L'oferta de TLD ha crescut amb els programes d'ampliaci√≥. Les xifres i els gestors poden canviar; per aix√≤ treballarem amb la [base de dades de la zona arrel d'IANA](https://www.iana.org/domains/root/db/), i no amb un recompte memoritzat.
 
-**ComprovaciÛ breu:** localitza `.cat` i `.tech` a IANA. Identifica el tipus, el gestor i els servidors de noms publicats. No confonguis aquests servidors amb el DNS configurat al teu ordinador.
+**Comprovaci√≥ breu:** localitza `.cat` i `.tech` a IANA. Identifica el tipus, el gestor i els servidors de noms publicats. No confonguis aquests servidors amb el DNS configurat al teu ordinador.
 
 <a id="s05"></a>
 
-### 5. Domini, zona i delegaciÛ
+### 5. Domini, zona i delegaci√≥
 
 
 > **Objectiu:** separar l'estructura dels noms de la responsabilitat administrativa.
 >
-> **Resultat esperat:** expliques per quË un domini pot estar repartit en diverses zones.
+> **Resultat esperat:** expliques per qu√® un domini pot estar repartit en diverses zones.
 
-Un **domini** Ès una branca de l'espai de noms: inclou el nom que la inicia i els noms que pengen d'aquell punt. Una **zona** Ès la part d'aquest espai que s'administra com una unitat i sobre la qual uns servidors tenen autoritat.
+Un **domini** √©s una branca de l'espai de noms: inclou el nom que la inicia i els noms que pengen d'aquell punt. Una **zona** √©s la part d'aquest espai que s'administra com una unitat i sobre la qual uns servidors tenen autoritat.
 
-La informaciÛ d'una zona es pot guardar en un **fitxer de zona**, perÚ tambÈ en una base de dades o en altres sistemes. Per tant, zona i fitxer no sÛn exactament el mateix concepte.
+La informaci√≥ d'una zona es pot guardar en un **fitxer de zona**, per√≤ tamb√© en una base de dades o en altres sistemes. Per tant, zona i fitxer no s√≥n exactament el mateix concepte.
 
 Imagina un laboratori amb el domini `centre.test`:
 
-- La zona `centre.test` contÈ `www.centre.test` i `mail.centre.test`.
+- La zona `centre.test` cont√© `www.centre.test` i `mail.centre.test`.
 - Es delega `alumnat.centre.test` a uns altres servidors.
-- `alumnat.centre.test` continua dins del domini `centre.test`, perÚ els registres que administra el subdomini pertanyen a una **zona diferent**.
-- La zona pare conserva la informaciÛ de delegaciÛ que permet trobar els servidors de la zona filla.
+- `alumnat.centre.test` continua dins del domini `centre.test`, per√≤ els registres que administra el subdomini pertanyen a una **zona diferent**.
+- La zona pare conserva la informaci√≥ de delegaci√≥ que permet trobar els servidors de la zona filla.
 
-La delegaciÛ es publica amb registres **NS**, que estudiarem mÈs endavant. Crear un nom amb mÈs punts no crea autom‡ticament una zona nova: cal que hi hagi una delegaciÛ o una configuraciÛ de zona diferenciada.
+La delegaci√≥ es publica amb registres **NS**, que estudiarem m√©s endavant. Crear un nom amb m√©s punts no crea autom√†ticament una zona nova: cal que hi hagi una delegaci√≥ o una configuraci√≥ de zona diferenciada.
 
 Pots consultar el registre oficial de [`.cat` a IANA](https://www.iana.org/domains/root/db/cat.html) per identificar-ne el gestor i les delegacions publicades.
 
@@ -208,18 +208,18 @@ Pots consultar el registre oficial de [`.cat` a IANA](https://www.iana.org/domai
 
 <a id="s06"></a>
 
-### 6. QuË es pregunta en una consulta DNS?
+### 6. Qu√® es pregunta en una consulta DNS?
 
 
-> **Objectiu:** identificar quË demana una consulta i qui n'ha de completar la resoluciÛ.
+> **Objectiu:** identificar qu√® demana una consulta i qui n'ha de completar la resoluci√≥.
 >
 > **Resultat esperat:** separes el nom consultat del tipus de registre i del mode de consulta.
 
-Una consulta demana informaciÛ sobre un **nom** i un **tipus de registre**. Per exemple, podem demanar l'IPv4 de `www.example.com` amb una consulta de tipus `A`, o la seva IPv6 amb una consulta `AAAA`.
+Una consulta demana informaci√≥ sobre un **nom** i un **tipus de registre**. Per exemple, podem demanar l'IPv4 de `www.example.com` amb una consulta de tipus `A`, o la seva IPv6 amb una consulta `AAAA`.
 
-La distinciÛ entre consulta **recursiva** i **iterativa** indica quin treball s'espera de qui rep la peticiÛ. Un client pot demanar una resposta final a un resolutor, mentre aquest resolutor fa diverses consultes per trobar-la.
+La distinci√≥ entre consulta **recursiva** i **iterativa** indica quin treball s'espera de qui rep la petici√≥. Un client pot demanar una resposta final a un resolutor, mentre aquest resolutor fa diverses consultes per trobar-la.
 
-Si la informaciÛ ja Ès a la memÚria cau i continua vigent, no cal repetir tot el recorregut des de l'arrel. La jerarquia explica com es localitza la informaciÛ quan Ès necessari; no obliga a consultar tots els nivells en cada peticiÛ.
+Si la informaci√≥ ja √©s a la mem√≤ria cau i continua vigent, no cal repetir tot el recorregut des de l'arrel. La jerarquia explica com es localitza la informaci√≥ quan √©s necessari; no obliga a consultar tots els nivells en cada petici√≥.
 
 <a id="s07"></a>
 
@@ -228,49 +228,49 @@ Si la informaciÛ ja Ès a la memÚria cau i continua vigent, no cal repetir tot el
 ### 7. Consulta recursiva
 
 
-> **Objectiu:** entendre quË delega un client en el seu resolutor.
+> **Objectiu:** entendre qu√® delega un client en el seu resolutor.
 >
 > **Resultat esperat:** expliques qui fa les consultes addicionals i interpretes el tipus de resposta final.
 
-En una consulta recursiva, el client demana al servidor que **completi la resoluciÛ**, si ofereix aquest servei. El client no ha d'anar preguntant personalment a l'arrel, al TLD i al servidor autoritatiu.
+En una consulta recursiva, el client demana al servidor que **completi la resoluci√≥**, si ofereix aquest servei. El client no ha d'anar preguntant personalment a l'arrel, al TLD i al servidor autoritatiu.
 
-El resolutor pot respondre amb dades que ja coneix, consultar altres servidors o utilitzar un reenviador. El resultat no Ès sempre una IP:
+El resolutor pot respondre amb dades que ja coneix, consultar altres servidors o utilitzar un reenviador. El resultat no √©s sempre una IP:
 
-| Resultat | InterpretaciÛ |
+| Resultat | Interpretaci√≥ |
 |---|---|
-| Resposta amb registres | S'ha obtingut informaciÛ del tipus consultat. |
+| Resposta amb registres | S'ha obtingut informaci√≥ del tipus consultat. |
 | `NXDOMAIN` | El nom consultat no existeix segons la resposta DNS. |
-| `NOERROR` sense dades del tipus demanat | El nom pot existir, perÚ no tenir aquell tipus de registre; sovint s'anomena **NODATA**. |
-| `SERVFAIL` | El servidor no ha pogut completar la resoluciÛ. |
+| `NOERROR` sense dades del tipus demanat | El nom pot existir, per√≤ no tenir aquell tipus de registre; sovint s'anomena **NODATA**. |
+| `SERVFAIL` | El servidor no ha pogut completar la resoluci√≥. |
 | Temps d'espera esgotat | No ha arribat resposta dins del temps previst. |
 
-**Una resposta negativa i una falta de resposta sÛn situacions diferents.** Rebre `NXDOMAIN` no significa que el servidor estigui apagat.
+**Una resposta negativa i una falta de resposta s√≥n situacions diferents.** Rebre `NXDOMAIN` no significa que el servidor estigui apagat.
 
 <a id="s08"></a>
 
-### 8. Consulta iterativa i recorregut de resoluciÛ
+### 8. Consulta iterativa i recorregut de resoluci√≥
 
 
 > **Objectiu:** reconstruir la cerca d'una resposta seguint les delegacions.
 >
 > **Resultat esperat:** identifiques quins servidors orienten la cerca i quin servidor proporciona la dada autoritativa.
 
-En una consulta iterativa, un servidor pot contestar amb la informaciÛ que tÈ o amb una **referËncia a uns altres servidors**. Qui est‡ fent la resoluciÛ continua la cerca a partir d'aquesta referËncia.
+En una consulta iterativa, un servidor pot contestar amb la informaci√≥ que t√© o amb una **refer√®ncia a uns altres servidors**. Qui est√† fent la resoluci√≥ continua la cerca a partir d'aquesta refer√®ncia.
 
-Suposem una consulta sobre `www.example.com` i un resolutor sense informaciÛ ˙til a la memÚria cau:
+Suposem una consulta sobre `www.example.com` i un resolutor sense informaci√≥ √∫til a la mem√≤ria cau:
 
-| Pas | ComunicaciÛ | Resposta o acciÛ |
+| Pas | Comunicaci√≥ | Resposta o acci√≥ |
 |---:|---|---|
-| 1 | Client ? resolutor | El client demana que li resolguin el nom. |
-| 2 | Resolutor ? servidor arrel | Rep una referËncia als servidors de `.com`. |
-| 3 | Resolutor ? servidor del TLD `.com` | Rep una referËncia als servidors autoritatius d'`example.com`. |
-| 4 | Resolutor ? autoritatiu d'`example.com` | ObtÈ la resposta sobre el nom consultat o la indicaciÛ corresponent. |
-| 5 | Resolutor ? client | Retorna el resultat i pot conservar-lo a la memÚria cau durant el TTL. |
+| 1 | Client ‚Üí resolutor | El client demana que li resolguin el nom. |
+| 2 | Resolutor ‚Üí servidor arrel | Rep una refer√®ncia als servidors de `.com`. |
+| 3 | Resolutor ‚Üí servidor del TLD `.com` | Rep una refer√®ncia als servidors autoritatius d'`example.com`. |
+| 4 | Resolutor ‚Üí autoritatiu d'`example.com` | Obt√© la resposta sobre el nom consultat o la indicaci√≥ corresponent. |
+| 5 | Resolutor ‚Üí client | Retorna el resultat i pot conservar-lo a la mem√≤ria cau durant el TTL. |
 
-El resolutor contacta amb els diferents nivells. **El servidor arrel no va a buscar la p‡gina ni pregunta a tots els servidors en nom del client.**
+El resolutor contacta amb els diferents nivells. **El servidor arrel no va a buscar la p√†gina ni pregunta a tots els servidors en nom del client.**
 
 > [!NOTE]
-> No hi ha una regla exacta de ´tantes consultes com punts tÈ el nomª. El nombre real depËn de la memÚria cau, les delegacions, els ‡lies, les respostes i la configuraciÛ. Alguns resolutors tambÈ minimitzen el nom que mostren a cada nivell. L'esquema anterior descriu el recorregut conceptual.
+> No hi ha una regla exacta de ¬´tantes consultes com punts t√© el nom¬ª. El nombre real dep√®n de la mem√≤ria cau, les delegacions, els √†lies, les respostes i la configuraci√≥. Alguns resolutors tamb√© minimitzen el nom que mostren a cada nivell. L'esquema anterior descriu el recorregut conceptual.
 
 <!-- <!-- Missing image: 04-recursiva-iterativa.png --> [IMATGE NO CREADA - PENDENT DE GENERAR] -->
 
@@ -281,15 +281,15 @@ El resolutor contacta amb els diferents nivells. **El servidor arrel no va a bus
 
 > **Objectiu:** situar l'arrel i interpretar correctament el nombre de servidors.
 >
-> **Resultat esperat:** distingeixes una identitat lÚgica d'una inst‡ncia fÌsica del sistema arrel.
+> **Resultat esperat:** distingeixes una identitat l√≤gica d'una inst√†ncia f√≠sica del sistema arrel.
 
-Els servidors arrel sÛn **autoritatius per a la zona arrel**. Publiquen informaciÛ de delegaciÛ dels TLD i permeten que els resolutors localitzin el nivell seg¸ent de la jerarquia.
+Els servidors arrel s√≥n **autoritatius per a la zona arrel**. Publiquen informaci√≥ de delegaci√≥ dels TLD i permeten que els resolutors localitzin el nivell seg√ºent de la jerarquia.
 
-Hi ha **13 identitats lÚgiques**, amb noms d'`a.root-servers.net` a `m.root-servers.net`. AixÚ **no equival a tretze ordinadors fÌsics**: el servei es distribueix en moltes inst‡ncies i ubicacions, principalment mitjanÁant **anycast**. Amb anycast, diverses inst‡ncies poden anunciar una mateixa adreÁa i l'encaminament condueix la consulta cap a una d'elles.
+Hi ha **13 identitats l√≤giques**, amb noms d'`a.root-servers.net` a `m.root-servers.net`. Aix√≤ **no equival a tretze ordinadors f√≠sics**: el servei es distribueix en moltes inst√†ncies i ubicacions, principalment mitjan√ßant **anycast**. Amb anycast, diverses inst√†ncies poden anunciar una mateixa adre√ßa i l'encaminament condueix la consulta cap a una d'elles.
 
-Els noms dels servidors arrel segueixen el format `lletra.root-servers.net`. El web informatiu del conjunt Ès [root-servers.org](https://root-servers.org/).
+Els noms dels servidors arrel segueixen el format `lletra.root-servers.net`. El web informatiu del conjunt √©s [root-servers.org](https://root-servers.org/).
 
-No cal memoritzar totes les seves IP ni el nombre d'inst‡ncies, que canvia. Cal entendre que els resolutors disposen d'informaciÛ inicial per localitzar l'arrel i que la memÚria cau evita haver-hi de comenÁar cada vegada.
+No cal memoritzar totes les seves IP ni el nombre d'inst√†ncies, que canvia. Cal entendre que els resolutors disposen d'informaci√≥ inicial per localitzar l'arrel i que la mem√≤ria cau evita haver-hi de comen√ßar cada vegada.
 
 <!-- <!-- Missing image: 05-arrel-identitats-anycast.png --> [IMATGE NO CREADA - PENDENT DE GENERAR] -->
 
@@ -304,26 +304,26 @@ No cal memoritzar totes les seves IP ni el nombre d'inst‡ncies, que canvia. Cal 
 ### 10. El client DNS: el resolutor
 
 
-> **Objectiu:** identificar la peÁa que relaciona una aplicaciÛ amb el servei de resoluciÛ.
+> **Objectiu:** identificar la pe√ßa que relaciona una aplicaci√≥ amb el servei de resoluci√≥.
 >
 > **Resultat esperat:** diferencies el resolutor del sistema i el resolutor recursiu de xarxa.
 
-Quan una aplicaciÛ necessita resoldre un nom, acostuma a utilitzar les funcions de resoluciÛ del sistema operatiu. Aquest component client es pot anomenar **resolutor local** o *stub resolver*: prepara la peticiÛ, interpreta el resultat i el retorna a l'aplicaciÛ.
+Quan una aplicaci√≥ necessita resoldre un nom, acostuma a utilitzar les funcions de resoluci√≥ del sistema operatiu. Aquest component client es pot anomenar **resolutor local** o *stub resolver*: prepara la petici√≥, interpreta el resultat i el retorna a l'aplicaci√≥.
 
-El **resolutor recursiu** Ès el servei que completa la resoluciÛ per al client. Pot ser al router, en un servidor de l'organitzaciÛ o en un proveÔdor extern. El mot *resolver* apareix en tots dos contextos; cal identificar de quina funciÛ estem parlant.
+El **resolutor recursiu** √©s el servei que completa la resoluci√≥ per al client. Pot ser al router, en un servidor de l'organitzaci√≥ o en un prove√Ødor extern. El mot *resolver* apareix en tots dos contextos; cal identificar de quina funci√≥ estem parlant.
 
-Algunes aplicacions, especialment els navegadors, poden utilitzar una cau prÚpia o un servei DNS configurat dins de l'aplicaciÛ. Per diagnosticar-les, tambÈ s'ha de comprovar aquesta configuraciÛ.
+Algunes aplicacions, especialment els navegadors, poden utilitzar una cau pr√≤pia o un servei DNS configurat dins de l'aplicaci√≥. Per diagnosticar-les, tamb√© s'ha de comprovar aquesta configuraci√≥.
 
 <a id="s11"></a>
 
-### 11. ConfiguraciÛ del client
+### 11. Configuraci√≥ del client
 
 
-> **Objectiu:** localitzar els DNS efectius de la interfÌcie utilitzada.
+> **Objectiu:** localitzar els DNS efectius de la interf√≠cie utilitzada.
 >
-> **Resultat esperat:** pots identificar l'origen de la configuraciÛ i verificar una consulta.
+> **Resultat esperat:** pots identificar l'origen de la configuraci√≥ i verificar una consulta.
 
-Un client pot obtenir els DNS **autom‡ticament**, per exemple amb DHCPv4, o tenir-los configurats manualment. Tenir IP autom‡tica no obliga a tenir DNS autom‡tic: sÛn par‡metres que s'han de comprovar separadament.
+Un client pot obtenir els DNS **autom√†ticament**, per exemple amb DHCPv4, o tenir-los configurats manualment. Tenir IP autom√†tica no obliga a tenir DNS autom√†tic: s√≥n par√†metres que s'han de comprovar separadament.
 
 #### Windows
 
@@ -332,7 +332,7 @@ ipconfig /all
 nslookup www.example.com
 ```
 
-Identifica l'adaptador correcte i els camps de servidors DNS. A `nslookup`, observa quin servidor s'ha consultat i quin resultat ha retornat. El nom del servidor pot aparËixer com a desconegut si no es pot resoldre el seu nom invers; aixÚ no demostra per si sol que falli la consulta.
+Identifica l'adaptador correcte i els camps de servidors DNS. A `nslookup`, observa quin servidor s'ha consultat i quin resultat ha retornat. El nom del servidor pot apar√®ixer com a desconegut si no es pot resoldre el seu nom invers; aix√≤ no demostra per si sol que falli la consulta.
 
 #### Ubuntu Server i Zorin
 
@@ -342,62 +342,62 @@ ip route
 resolvectl status
 ```
 
-En Zorin amb NetworkManager, tambÈ pots consultar:
+En Zorin amb NetworkManager, tamb√© pots consultar:
 
 ```bash
 nmcli device show
 ```
 
-Busca els DNS associats a la interfÌcie activa. Si el sistema utilitza `systemd-resolved`, un valor com `127.0.0.53` representa el **resolutor local de l'equip**; consulta `resolvectl status` per identificar els servidors als quals reenvia les peticions.
+Busca els DNS associats a la interf√≠cie activa. Si el sistema utilitza `systemd-resolved`, un valor com `127.0.0.53` representa el **resolutor local de l'equip**; consulta `resolvectl status` per identificar els servidors als quals reenvia les peticions.
 
-Si `resolvectl` no existeix o el servei no s'utilitza, consulta les dades de NetworkManager i la configuraciÛ real del sistema. No canviÔs el gestor de xarxa nomÈs per reproduir una captura.
+Si `resolvectl` no existeix o el servei no s'utilitza, consulta les dades de NetworkManager i la configuraci√≥ real del sistema. No canvi√Øs el gestor de xarxa nom√©s per reproduir una captura.
 
-**Procediment:** identifica interfÌcie ? llegeix DNS ? comprova rutes i accessibilitat ? consulta un nom ? interpreta la resposta. Un `ping` que no respon no prova, tot sol, que el servei DNS sigui inaccessible.
+**Procediment:** identifica interf√≠cie ‚Üí llegeix DNS ‚Üí comprova rutes i accessibilitat ‚Üí consulta un nom ‚Üí interpreta la resposta. Un `ping` que no respon no prova, tot sol, que el servei DNS sigui inaccessible.
 
-<!-- CAPTURA RECOMANADA ó CLIENT DNS: prepara una captura real de Windows amb ipconfig /all o de Zorin amb nmcli device show i, si est‡ disponible, resolvectl status. Ressalta la interfÌcie activa i els DNS efectius; diferencia el stub local d'un DNS de xarxa. Acompanya-la d'una consulta i de la interpretaciÛ del resultat. No generis una terminal fictÌcia. Fitxer suggerit: ./Imatges/01_ServeisDeNoms/c01-client-dns.png. -->
+<!-- CAPTURA RECOMANADA ‚Äî CLIENT DNS: prepara una captura real de Windows amb ipconfig /all o de Zorin amb nmcli device show i, si est√† disponible, resolvectl status. Ressalta la interf√≠cie activa i els DNS efectius; diferencia el stub local d'un DNS de xarxa. Acompanya-la d'una consulta i de la interpretaci√≥ del resultat. No generis una terminal fict√≠cia. Fitxer suggerit: ./Imatges/01_ServeisDeNoms/c01-client-dns.png. -->
 
 <a id="s12"></a>
 
-### 12. Per quË configurem dos servidors DNS?
+### 12. Per qu√® configurem dos servidors DNS?
 
 
-> **Objectiu:** entendre la redund‡ncia i les limitacions d'una llista de DNS.
+> **Objectiu:** entendre la redund√†ncia i les limitacions d'una llista de DNS.
 >
-> **Resultat esperat:** expliques quan Ès ˙til un segon DNS i per quË no sempre es consulta desprÈs d'un resultat negatiu.
+> **Resultat esperat:** expliques quan √©s √∫til un segon DNS i per qu√® no sempre es consulta despr√©s d'un resultat negatiu.
 
-Disposar de mÈs d'un DNS pot permetre continuar resolent noms quan un servidor deixa de respondre. La selecciÛ, els temps d'espera i els reintents depenen del sistema, del gestor de xarxa i de l'aplicaciÛ.
+Disposar de m√©s d'un DNS pot permetre continuar resolent noms quan un servidor deixa de respondre. La selecci√≥, els temps d'espera i els reintents depenen del sistema, del gestor de xarxa i de l'aplicaci√≥.
 
-La pauta de ´tres intents i desprÈs el segon durant tota la sessiÛª **no Ès una regla universal de DNS**. Hi pot haver polÌtiques de canvi o consultes per diverses interfÌcies.
+La pauta de ¬´tres intents i despr√©s el segon durant tota la sessi¬ª **no √©s una regla universal de DNS**. Hi pot haver pol√≠tiques de canvi o consultes per diverses interf√≠cies.
 
-**Una resposta `NXDOMAIN` Ès una resposta v‡lida**, no una falta de resposta. Per aixÚ el client no ha de passar necess‡riament a un altre DNS per intentar obtenir un resultat diferent.
+**Una resposta `NXDOMAIN` √©s una resposta v√†lida**, no una falta de resposta. Per aix√≤ el client no ha de passar necess√†riament a un altre DNS per intentar obtenir un resultat diferent.
 
-Exemple: el DNS intern coneix `moodle.centre.test`, perÚ un DNS p˙blic no. Configurar el p˙blic com a alternatiu no garanteix la continuÔtat dels noms interns. Els DNS que han de donar redund‡ncia han d'oferir una visiÛ coherent dels noms que necessita l'organitzaciÛ.
+Exemple: el DNS intern coneix `moodle.centre.test`, per√≤ un DNS p√∫blic no. Configurar el p√∫blic com a alternatiu no garanteix la continu√Øtat dels noms interns. Els DNS que han de donar redund√†ncia han d'oferir una visi√≥ coherent dels noms que necessita l'organitzaci√≥.
 
-**No confonguis** ´primer i segon DNS configurats al clientª amb ´servidor primari i secundari d'una zonaª. SÛn conceptes diferents.
+**No confonguis** ¬´primer i segon DNS configurats al client¬ª amb ¬´servidor primari i secundari d'una zona¬ª. S√≥n conceptes diferents.
 
 <a id="s13"></a>
 
-### 13. Ordre de consulta i memÚria cau
+### 13. Ordre de consulta i mem√≤ria cau
 
 
-> **Objectiu:** explicar per quË una consulta no sempre produeix tr‡nsit DNS nou.
+> **Objectiu:** explicar per qu√® una consulta no sempre produeix tr√†nsit DNS nou.
 >
-> **Resultat esperat:** relaciones una resposta guardada amb el TTL i identifiques altres fonts de resoluciÛ.
+> **Resultat esperat:** relaciones una resposta guardada amb el TTL i identifiques altres fonts de resoluci√≥.
 
-La **memÚria cau** conserva temporalment resultats que es poden reutilitzar. El **TTL** (*Time To Live*) d'un registre limita durant quant temps es pot reutilitzar aquella cÚpia sense tornar-la a obtenir. No Ès el mateix camp que el TTL d'un paquet IP.
+La **mem√≤ria cau** conserva temporalment resultats que es poden reutilitzar. El **TTL** (*Time To Live*) d'un registre limita durant quant temps es pot reutilitzar aquella c√≤pia sense tornar-la a obtenir. No √©s el mateix camp que el TTL d'un paquet IP.
 
-Si una resposta s'ha obtingut a les 10.00 amb TTL de 300 segons, en el cas simplificat es pot reutilitzar fins a les 10.05. Les consultes fetes entremig no reinicien autom‡ticament aquests cinc minuts.
+Si una resposta s'ha obtingut a les 10.00 amb TTL de 300 segons, en el cas simplificat es pot reutilitzar fins a les 10.05. Les consultes fetes entremig no reinicien autom√†ticament aquests cinc minuts.
 
-Com a model d'estudi, considera aquests punts de resoluciÛ:
+Com a model d'estudi, considera aquests punts de resoluci√≥:
 
-1. InformaciÛ que ja coneix l'aplicaciÛ o el sistema.
+1. Informaci√≥ que ja coneix l'aplicaci√≥ o el sistema.
 2. Entrades locals, com les del fitxer `hosts`.
-3. MemÚries cau de resoluciÛ.
+3. Mem√≤ries cau de resoluci√≥.
 4. Consulta als serveis configurats, si encara cal obtenir la resposta.
 
-**L'ordre exacte depËn del sistema i de l'aplicaciÛ.** A Linux pot intervenir `/etc/nsswitch.conf`; un navegador pot mantenir una cau prÚpia. Les respostes negatives tambÈ es poden guardar temporalment.
+**L'ordre exacte dep√®n del sistema i de l'aplicaci√≥.** A Linux pot intervenir `/etc/nsswitch.conf`; un navegador pot mantenir una cau pr√≤pia. Les respostes negatives tamb√© es poden guardar temporalment.
 
-> **Pregunta de control:** desprÈs de canviar una IP al DNS, tots els clients han d'utilitzar immediatament el valor nou? Quines cÚpies vigents poden continuar tenint?
+> **Pregunta de control:** despr√©s de canviar una IP al DNS, tots els clients han d'utilitzar immediatament el valor nou? Quines c√≤pies vigents poden continuar tenint?
 
 <!-- <!-- Missing image: 06-resolucio-local-cache-ttl.png --> [IMATGE NO CREADA - PENDENT DE GENERAR] -->
 
@@ -406,30 +406,30 @@ Com a model d'estudi, considera aquests punts de resoluciÛ:
 ### 14. El fitxer hosts
 
 
-> **Objectiu:** interpretar una associaciÛ local entre adreÁa i nom.
+> **Objectiu:** interpretar una associaci√≥ local entre adre√ßa i nom.
 >
-> **Resultat esperat:** expliques per quË dos equips poden resoldre el mateix nom de manera diferent.
+> **Resultat esperat:** expliques per qu√® dos equips poden resoldre el mateix nom de manera diferent.
 
-El fitxer **hosts** permet declarar associacions locals entre IP i noms. …s una eina anterior al sistema DNS distribuÔt i continua sent ˙til per a proves controlades i per a la resoluciÛ local del mateix equip.
+El fitxer **hosts** permet declarar associacions locals entre IP i noms. √âs una eina anterior al sistema DNS distribu√Øt i continua sent √∫til per a proves controlades i per a la resoluci√≥ local del mateix equip.
 
 | Sistema | Ruta habitual |
 |---|---|
 | Linux | `/etc/hosts` |
 | Windows | `C:\Windows\System32\drivers\etc\hosts` |
 
-Exemple did‡ctic d'una lÌnia:
+Exemple did√†ctic d'una l√≠nia:
 
 ```text
 192.168.50.20    web.centre.test    web
 ```
 
-El format comenÁa per la IP i continua amb un o mÈs noms. No s'hi escriu `https://` ni un camÌ com `/apunts`. Aquesta entrada nomÈs afecta l'equip on est‡ desada; no crea un registre al DNS ni configura els altres clients.
+El format comen√ßa per la IP i continua amb un o m√©s noms. No s'hi escriu `https://` ni un cam√≠ com `/apunts`. Aquesta entrada nom√©s afecta l'equip on est√† desada; no crea un registre al DNS ni configura els altres clients.
 
-L'entrada queda persistent al fitxer fins que es modifica o s'elimina. La manera com el sistema la carrega o la guarda en memÚria depËn de la implementaciÛ: no l'hem d'equiparar a un registre DNS p˙blic amb un TTL rebut per la xarxa.
+L'entrada queda persistent al fitxer fins que es modifica o s'elimina. La manera com el sistema la carrega o la guarda en mem√≤ria dep√®n de la implementaci√≥: no l'hem d'equiparar a un registre DNS p√∫blic amb un TTL rebut per la xarxa.
 
-En Linux, `getent hosts NOM` permet observar la resoluciÛ que ofereixen les fonts del sistema. Eines com `dig` i `nslookup` fan consultes DNS i **no sÛn una prova general de l'efecte del fitxer hosts**. Aquesta diferËncia Ès ˙til quan una aplicaciÛ i una consulta DNS donen resultats diferents.
+En Linux, `getent hosts NOM` permet observar la resoluci√≥ que ofereixen les fonts del sistema. Eines com `dig` i `nslookup` fan consultes DNS i **no s√≥n una prova general de l'efecte del fitxer hosts**. Aquesta difer√®ncia √©s √∫til quan una aplicaci√≥ i una consulta DNS donen resultats diferents.
 
-> **Pensa-hi:** si nomÈs el teu ordinador envia un nom a una IP antiga, comprovaries primer el DNS de tota l'escola o les dades locals del teu equip? Justifica-ho.
+> **Pensa-hi:** si nom√©s el teu ordinador envia un nom a una IP antiga, comprovaries primer el DNS de tota l'escola o les dades locals del teu equip? Justifica-ho.
 
 ---
 
@@ -442,21 +442,21 @@ En Linux, `getent hosts NOM` permet observar la resoluciÛ que ofereixen les font
 ### 15. Quines funcions pot fer un servidor de noms?
 
 
-> **Objectiu:** separar autoritat, recursiÛ i memÚria cau.
+> **Objectiu:** separar autoritat, recursi√≥ i mem√≤ria cau.
 >
-> **Resultat esperat:** expliques per quË respondre una consulta no converteix un servidor en autoritatiu del nom.
+> **Resultat esperat:** expliques per qu√® respondre una consulta no converteix un servidor en autoritatiu del nom.
 
-Un servidor DNS rep peticions i les respon segons les dades que administra, la informaciÛ disponible i les funcions que tÈ habilitades.
+Un servidor DNS rep peticions i les respon segons les dades que administra, la informaci√≥ disponible i les funcions que t√© habilitades.
 
-| FunciÛ | D'on obtÈ la resposta? | Exemple |
+| Funci√≥ | D'on obt√© la resposta? | Exemple |
 |---|---|---|
-| **Autoritativa** | De les dades de les zones de les quals Ès responsable. | Respon pels registres de `centre.test`. |
-| **Recursiva** | Completa la resoluciÛ consultant altres servidors o reenviadors. | Resol noms d'Internet per als clients de l'aula. |
-| **Cau** | Reutilitza dades obtingudes anteriorment mentre sÛn vigents. | Evita repetir una cerca externa recent. |
+| **Autoritativa** | De les dades de les zones de les quals √©s responsable. | Respon pels registres de `centre.test`. |
+| **Recursiva** | Completa la resoluci√≥ consultant altres servidors o reenviadors. | Resol noms d'Internet per als clients de l'aula. |
+| **Cau** | Reutilitza dades obtingudes anteriorment mentre s√≥n vigents. | Evita repetir una cerca externa recent. |
 
-Un mateix programari pot combinar funcions, perÚ no tots els servidors ofereixen recursiÛ. Un autoritatiu p˙blic pot contestar sobre la seva zona i rebutjar que un desconegut li demani resoldre qualsevol altre domini.
+Un mateix programari pot combinar funcions, per√≤ no tots els servidors ofereixen recursi√≥. Un autoritatiu p√∫blic pot contestar sobre la seva zona i rebutjar que un desconegut li demani resoldre qualsevol altre domini.
 
-**Tant un primari com un secundari poden donar respostes autoritatives de la seva zona.** En canvi, un resolutor que retorna una dada guardada a la memÚria cau no adquireix autoritat sobre aquella zona.
+**Tant un primari com un secundari poden donar respostes autoritatives de la seva zona.** En canvi, un resolutor que retorna una dada guardada a la mem√≤ria cau no adquireix autoritat sobre aquella zona.
 
 <a id="s16"></a>
 
@@ -465,20 +465,20 @@ Un mateix programari pot combinar funcions, perÚ no tots els servidors ofereixen
 
 > **Objectiu:** relacionar el servei DNS amb el transport i els ports.
 >
-> **Resultat esperat:** interpretes una consulta i justifiques per quË cal preveure UDP i TCP.
+> **Resultat esperat:** interpretes una consulta i justifiques per qu√® cal preveure UDP i TCP.
 
-DNS convencional utilitza el **port de servidor 53, tant en UDP com en TCP**. Una consulta habitual pot comenÁar per UDP, perÚ TCP tambÈ forma part del funcionament normal del protocol.
+DNS convencional utilitza el **port de servidor 53, tant en UDP com en TCP**. Una consulta habitual pot comen√ßar per UDP, per√≤ TCP tamb√© forma part del funcionament normal del protocol.
 
-| Intercanvi habitual | Port d'origen | Port de destinaciÛ |
+| Intercanvi habitual | Port d'origen | Port de destinaci√≥ |
 |---|---|---|
-| Client ? DNS | Port temporal del client | UDP 53 o TCP 53 |
-| DNS ? client | UDP 53 o TCP 53 | El port utilitzat pel client |
+| Client ‚Üí DNS | Port temporal del client | UDP 53 o TCP 53 |
+| DNS ‚Üí client | UDP 53 o TCP 53 | El port utilitzat pel client |
 
-A diferËncia del client DHCPv4, que treballa amb UDP 68, el client DNS no necessita un ˙nic port d'origen fix per a totes les consultes.
+A difer√®ncia del client DHCPv4, que treballa amb UDP 68, el client DNS no necessita un √∫nic port d'origen fix per a totes les consultes.
 
-El DNS original sense extensions limitava els missatges UDP a **512 bytes**. Amb **EDNS(0)** es poden anunciar mides mÈs grans. Per tant, ´mÈs de 512 bytes sempre implica TCPª Ès una simplificaciÛ histÚrica, no una regla general actual. Si una resposta queda truncada, el client pot repetir la consulta amb TCP; tambÈ es pot consultar directament amb TCP. Les transferËncies completes de zona, AXFR, utilitzen TCP.
+El DNS original sense extensions limitava els missatges UDP a **512 bytes**. Amb **EDNS(0)** es poden anunciar mides m√©s grans. Per tant, ¬´m√©s de 512 bytes sempre implica TCP¬ª √©s una simplificaci√≥ hist√≤rica, no una regla general actual. Si una resposta queda truncada, el client pot repetir la consulta amb TCP; tamb√© es pot consultar directament amb TCP. Les transfer√®ncies completes de zona, AXFR, utilitzen TCP.
 
-**AplicaciÛ pr‡ctica:** permetre nomÈs UDP 53 pot fer que algunes consultes funcionin i d'altres fallin. Cal interpretar la prova i els registres abans de donar el servei per comprovat.
+**Aplicaci√≥ pr√†ctica:** permetre nom√©s UDP 53 pot fer que algunes consultes funcionin i d'altres fallin. Cal interpretar la prova i els registres abans de donar el servei per comprovat.
 
 ![DNS sobre UDP i TCP al port 53](./Imatges/01_ServeisDeNoms/07-dns-udp-tcp-53.png)
 
@@ -487,61 +487,61 @@ El DNS original sense extensions limitava els missatges UDP a **512 bytes**. Amb
 ### 17. Tipus de zones
 
 
-> **Objectiu:** distingir una zona editable, una cÚpia i una referËncia als seus servidors.
+> **Objectiu:** distingir una zona editable, una c√≤pia i una refer√®ncia als seus servidors.
 >
-> **Resultat esperat:** identifiques quina informaciÛ es mantÈ en cada tipus de zona.
+> **Resultat esperat:** identifiques quina informaci√≥ es mant√© en cada tipus de zona.
 
-| Tipus | QuË contÈ? | Com es mantÈ? |
+| Tipus | Qu√® cont√©? | Com es mant√©? |
 |---|---|---|
-| **Prim‡ria** | Les dades administrades de la zona. | Els canvis es fan a la font autoritzada segons el model de desplegament. |
-| **Secund‡ria** | Una cÚpia de la zona, que tambÈ permet donar respostes autoritatives. | Es sincronitza mitjanÁant transferËncies; habitualment no s'edita directament. |
-| **Stub** | InformaciÛ per localitzar els autoritatius: SOA, NS i adreces de suport necess‡ries. | MantÈ la informaciÛ de referËncia, sense copiar tots els registres de la zona. |
+| **Prim√†ria** | Les dades administrades de la zona. | Els canvis es fan a la font autoritzada segons el model de desplegament. |
+| **Secund√†ria** | Una c√≤pia de la zona, que tamb√© permet donar respostes autoritatives. | Es sincronitza mitjan√ßant transfer√®ncies; habitualment no s'edita directament. |
+| **Stub** | Informaci√≥ per localitzar els autoritatius: SOA, NS i adreces de suport necess√†ries. | Mant√© la informaci√≥ de refer√®ncia, sense copiar tots els registres de la zona. |
 
-Una zona *stub* **no contÈ nomÈs el SOA ni resol tota la zona com una secund‡ria**. La seva utilitat Ès facilitar la localitzaciÛ dels autoritatius d'una altra zona. MÈs endavant tambÈ diferenciarem aquesta opciÛ d'un reenviador condicional.
+Una zona *stub* **no cont√© nom√©s el SOA ni resol tota la zona com una secund√†ria**. La seva utilitat √©s facilitar la localitzaci√≥ dels autoritatius d'una altra zona. M√©s endavant tamb√© diferenciarem aquesta opci√≥ d'un reenviador condicional.
 
-El vocabulari primari/secundari descriu aquÌ les zones. Alguns entorns, com els integrats amb Active Directory, utilitzen altres models d'emmagatzematge i actualitzaciÛ; els treballarem quan calgui.
+El vocabulari primari/secundari descriu aqu√≠ les zones. Alguns entorns, com els integrats amb Active Directory, utilitzen altres models d'emmagatzematge i actualitzaci√≥; els treballarem quan calgui.
 
 <a id="s18"></a>
 
-### 18. Com decideix un servidor quË ha de fer?
+### 18. Com decideix un servidor qu√® ha de fer?
 
 
-> **Objectiu:** seguir la lÚgica de resoluciÛ d'un servidor.
+> **Objectiu:** seguir la l√≤gica de resoluci√≥ d'un servidor.
 >
 > **Resultat esperat:** relaciones zones locals, cau, reenviadors i cerca iterativa.
 
-El servidor comprova si disposa de la resposta dins de les seves dades autoritatives o de la memÚria cau i aplica les polÌtiques configurades. Per estudiar el recorregut, diferencia aquestes decisions:
+El servidor comprova si disposa de la resposta dins de les seves dades autoritatives o de la mem√≤ria cau i aplica les pol√≠tiques configurades. Per estudiar el recorregut, diferencia aquestes decisions:
 
-1. **…s autoritatiu de la zona consultada?** Respon segons aquella zona, inclosa una resposta negativa quan correspongui.
-2. **Disposa d'una resposta vigent a la memÚria cau?** Pot reutilitzar-la segons les regles de resoluciÛ.
-3. **Hi ha una regla especÌfica per a aquell domini?** Pot usar un reenviador condicional o informaciÛ de localitzaciÛ.
-4. **Ha de resoldre un nom extern?** Pot enviar-lo a un reenviador general o seguir les delegacions des de l'arrel, si est‡ configurat per fer-ho.
+1. **√âs autoritatiu de la zona consultada?** Respon segons aquella zona, inclosa una resposta negativa quan correspongui.
+2. **Disposa d'una resposta vigent a la mem√≤ria cau?** Pot reutilitzar-la segons les regles de resoluci√≥.
+3. **Hi ha una regla espec√≠fica per a aquell domini?** Pot usar un reenviador condicional o informaci√≥ de localitzaci√≥.
+4. **Ha de resoldre un nom extern?** Pot enviar-lo a un reenviador general o seguir les delegacions des de l'arrel, si est√† configurat per fer-ho.
 
-…s una explicaciÛ conceptual: el detall del procÈs i l'ordre de les comprovacions depenen del programari. Una zona *stub* ajuda a trobar autoritatius; no equival a tenir la resposta de tots els seus noms.
+√âs una explicaci√≥ conceptual: el detall del proc√©s i l'ordre de les comprovacions depenen del programari. Una zona *stub* ajuda a trobar autoritatius; no equival a tenir la resposta de tots els seus noms.
 
-**Exemple de diagnosi:** si el DNS Ès autoritatiu de `centre.test` i contesta que `web.centre.test` no existeix, reenviar aquell mateix nom a un DNS p˙blic no Ès la soluciÛ. Cal comprovar el nom i les dades de la zona interna.
+**Exemple de diagnosi:** si el DNS √©s autoritatiu de `centre.test` i contesta que `web.centre.test` no existeix, reenviar aquell mateix nom a un DNS p√∫blic no √©s la soluci√≥. Cal comprovar el nom i les dades de la zona interna.
 
 ![Decisions d'un servidor DNS segons la consulta](./Imatges/01_ServeisDeNoms/08-decisions-servidor-dns.png)
 
 <a id="s19"></a>
 
-### 19. SincronitzaciÛ entre primari i secundari
+### 19. Sincronitzaci√≥ entre primari i secundari
 
 
-> **Objectiu:** entendre com es mantÈ coherent una cÚpia de zona.
+> **Objectiu:** entendre com es mant√© coherent una c√≤pia de zona.
 >
-> **Resultat esperat:** relaciones versiÛ, refresc, permisos i transferËncia.
+> **Resultat esperat:** relaciones versi√≥, refresc, permisos i transfer√®ncia.
 
-El servidor secundari necessita saber si la cÚpia que tÈ continua sent vigent. Per aixÚ consulta la informaciÛ del **SOA** de la zona i compara el **serial**, que n'identifica la versiÛ.
+El servidor secundari necessita saber si la c√≤pia que t√© continua sent vigent. Per aix√≤ consulta la informaci√≥ del **SOA** de la zona i compara el **serial**, que n'identifica la versi√≥.
 
 1. Es modifica la zona al primari i s'actualitza el serial.
-2. El secundari comprova si hi ha una versiÛ nova, d'acord amb els temps configurats. TambÈ pot rebre una notificaciÛ de canvi.
-3. Si correspon, obtÈ una transferËncia completa (**AXFR**) o incremental (**IXFR**), quan est‡ disponible.
-4. Continua donant respostes autoritatives amb la cÚpia sincronitzada.
+2. El secundari comprova si hi ha una versi√≥ nova, d'acord amb els temps configurats. Tamb√© pot rebre una notificaci√≥ de canvi.
+3. Si correspon, obt√© una transfer√®ncia completa (**AXFR**) o incremental (**IXFR**), quan est√† disponible.
+4. Continua donant respostes autoritatives amb la c√≤pia sincronitzada.
 
-El primari ha d'autoritzar les transferËncies als secundaris previstos. **Poder fer consultes DNS no implica tenir permÌs per copiar tota una zona.**
+El primari ha d'autoritzar les transfer√®ncies als secundaris previstos. **Poder fer consultes DNS no implica tenir perm√≠s per copiar tota una zona.**
 
-Si el primari falla, el secundari pot continuar responent amb la seva cÚpia durant el perÌode admËs. Si no es pot actualitzar abans del temps d'expiraciÛ, no pot considerar aquella cÚpia autoritativa indefinidament.
+Si el primari falla, el secundari pot continuar responent amb la seva c√≤pia durant el per√≠ode adm√®s. Si no es pot actualitzar abans del temps d'expiraci√≥, no pot considerar aquella c√≤pia autoritativa indefinidament.
 
 <!-- <!-- Missing image: 09-primari-secundari-transferencia.png --> [IMATGE NO CREADA - PENDENT DE GENERAR] -->
 
@@ -550,29 +550,29 @@ Si el primari falla, el secundari pot continuar responent amb la seva cÚpia dura
 ### 20. Registres DNS principals
 
 
-> **Objectiu:** interpretar quË expressa cada tipus de registre.
+> **Objectiu:** interpretar qu√® expressa cada tipus de registre.
 >
-> **Resultat esperat:** esculls el registre adequat per a una adreÁa, un ‡lies, un servidor o un servei.
+> **Resultat esperat:** esculls el registre adequat per a una adre√ßa, un √†lies, un servidor o un servei.
 
-Una zona contÈ **registres de recursos** o *resource records* (RR). Cada tipus descriu una relaciÛ concreta.
+Una zona cont√© **registres de recursos** o *resource records* (RR). Cada tipus descriu una relaci√≥ concreta.
 
-| Tipus | FunciÛ | Exemple did‡ctic |
+| Tipus | Funci√≥ | Exemple did√†ctic |
 |---|---|---|
-| **SOA** | Descriu la zona i par‡metres de manteniment. | VersiÛ, responsable i temps que veurem a l'apartat seg¸ent. |
+| **SOA** | Descriu la zona i par√†metres de manteniment. | Versi√≥, responsable i temps que veurem a l'apartat seg√ºent. |
 | **NS** | Identifica servidors autoritatius d'una zona. | `centre.test. NS ns1.centre.test.` |
 | **A** | Associa un nom amb una IPv4. | `web.centre.test. A 192.168.50.20` |
 | **AAAA** | Associa un nom amb una IPv6. | `web.centre.test. AAAA 2001:db8::20` |
-| **CNAME** | Declara un nom com a ‡lies d'un altre nom. | `www.centre.test. CNAME web.centre.test.` |
-| **MX** | Indica un servidor que rep correu per a un domini i la seva preferËncia. | `centre.test. MX 10 mail.centre.test.` |
-| **SRV** | Localitza un servei amb prioritat, pes, port i nom de destinaciÛ. | `_ldap._tcp.centre.test. SRV 0 5 389 ns1.centre.test.` |
+| **CNAME** | Declara un nom com a √†lies d'un altre nom. | `www.centre.test. CNAME web.centre.test.` |
+| **MX** | Indica un servidor que rep correu per a un domini i la seva prefer√®ncia. | `centre.test. MX 10 mail.centre.test.` |
+| **SRV** | Localitza un servei amb prioritat, pes, port i nom de destinaci√≥. | `_ldap._tcp.centre.test. SRV 0 5 389 ns1.centre.test.` |
 
-Els tipus de registre correctes sÛn **AAAA** i **SRV**.
+Els tipus de registre correctes s√≥n **AAAA** i **SRV**.
 
-Un CNAME apunta a **un nom**, no directament a una IP ni a una URL. Un MX tambÈ apunta a un nom de servidor; una preferËncia numËrica menor tÈ prioritat davant d'una de mÈs gran. Els NS identifiquen autoritatius de zona, no la llista de resolutors que DHCP entrega als clients.
+Un CNAME apunta a **un nom**, no directament a una IP ni a una URL. Un MX tamb√© apunta a un nom de servidor; una prefer√®ncia num√®rica menor t√© prioritat davant d'una de m√©s gran. Els NS identifiquen autoritatius de zona, no la llista de resolutors que DHCP entrega als clients.
 
-La taula mostra relacions simplificades. El fitxer de zona complet tambÈ inclou classe, TTL o directives, que podrem observar en un exemple.
+La taula mostra relacions simplificades. El fitxer de zona complet tamb√© inclou classe, TTL o directives, que podrem observar en un exemple.
 
-<!-- IMATGE 10 ó ESSENCIAL ó PROMPT: Crea un mapa de registres amb tres relacions principals sobre el laboratori centre.test: ´www.centre.test ? CNAME ? web.centre.test ? A ? 192.168.50.20ª; ´web.centre.test ? AAAA ? 2001:db8::20ª; ´centre.test ? MX 10 ? mail.centre.test ? A ? 192.168.50.30ª. En una banda separada, mostra ´NS: servidors autoritatiusª, ´SOA: par‡metres de zonaª i ´SRV: servei, prioritat, pes, port i destÌª. No assignis una IP directament al camp de destinaciÛ d'un CNAME o MX. Escriu correctament AAAA i SRV. Textos en catal‡. Fitxer suggerit: ./Imatges/01_ServeisDeNoms/10-relacions-registres-dns.png. -->
+<!-- IMATGE 10 ‚Äî ESSENCIAL ‚Äî PROMPT: Crea un mapa de registres amb tres relacions principals sobre el laboratori centre.test: ¬´www.centre.test ‚Üí CNAME ‚Üí web.centre.test ‚Üí A ‚Üí 192.168.50.20¬ª; ¬´web.centre.test ‚Üí AAAA ‚Üí 2001:db8::20¬ª; ¬´centre.test ‚Üí MX 10 ‚Üí mail.centre.test ‚Üí A ‚Üí 192.168.50.30¬ª. En una banda separada, mostra ¬´NS: servidors autoritatius¬ª, ¬´SOA: par√†metres de zona¬ª i ¬´SRV: servei, prioritat, pes, port i dest√≠¬ª. No assignis una IP directament al camp de destinaci√≥ d'un CNAME o MX. Escriu correctament AAAA i SRV. Textos en catal√†. Fitxer suggerit: ./Imatges/01_ServeisDeNoms/10-relacions-registres-dns.png. -->
 
 <a id="s21"></a>
 
@@ -581,11 +581,11 @@ La taula mostra relacions simplificades. El fitxer de zona complet tambÈ inclou 
 
 > **Objectiu:** interpretar les dades administratives i temporals d'una zona.
 >
-> **Resultat esperat:** distingeixes el TTL d'un registre dels temps de sincronitzaciÛ dels secundaris.
+> **Resultat esperat:** distingeixes el TTL d'un registre dels temps de sincronitzaci√≥ dels secundaris.
 
-**SOA** significa *Start of Authority*. Inclou el servidor primari indicat per a la zona, el contacte administratiu i els valors que intervenen en el manteniment de les cÚpies.
+**SOA** significa *Start of Authority*. Inclou el servidor primari indicat per a la zona, el contacte administratiu i els valors que intervenen en el manteniment de les c√≤pies.
 
-Aquest Ès un **exemple did‡ctic complet de zona directa**, no un fitxer que h‡gim de desplegar ara. Les IP nomÈs descriuen l'escenari proposat:
+Aquest √©s un **exemple did√†ctic complet de zona directa**, no un fitxer que h√†gim de desplegar ara. Les IP nom√©s descriuen l'escenari proposat:
 
 ```dns
 $ORIGIN centre.test.
@@ -610,22 +610,22 @@ mail    IN A     192.168.50.30
 _ldap._tcp IN SRV 0 5 389 ns1.centre.test.
 ```
 
-| Element | InterpretaciÛ en aquest exemple |
+| Element | Interpretaci√≥ en aquest exemple |
 |---|---|
 | `$ORIGIN centre.test.` | Base dels noms relatius; `web` representa `web.centre.test.`. |
-| `@` | Representa el nom de la zona, aquÌ `centre.test.`. |
-| `$TTL 3600` | TTL per defecte dels registres sense un TTL explÌcit: una hora. |
+| `@` | Representa el nom de la zona, aqu√≠ `centre.test.`. |
+| `$TTL 3600` | TTL per defecte dels registres sense un TTL expl√≠cit: una hora. |
 | `ns1.centre.test.` | Nom del servidor primari indicat al SOA. |
-| `admin.centre.test.` | RepresentaciÛ del contacte `admin@centre.test`. |
-| `serial` | VersiÛ de la zona. El format de data Ès una convenciÛ ˙til, no una obligaciÛ. |
-| `refresh` | Interval perquË el secundari comprovi si hi ha una versiÛ nova. |
-| `retry` | Temps abans de reintentar una comprovaciÛ que ha fallat. |
-| `expire` | LÌmit de vigËncia de la cÚpia autoritativa sense refrescar-la. |
+| `admin.centre.test.` | Representaci√≥ del contacte `admin@centre.test`. |
+| `serial` | Versi√≥ de la zona. El format de data √©s una convenci√≥ √∫til, no una obligaci√≥. |
+| `refresh` | Interval perqu√® el secundari comprovi si hi ha una versi√≥ nova. |
+| `retry` | Temps abans de reintentar una comprovaci√≥ que ha fallat. |
+| `expire` | L√≠mit de vig√®ncia de la c√≤pia autoritativa sense refrescar-la. |
 | `minimum` | Participa en el TTL de la **cau negativa**, juntament amb el TTL del mateix SOA. |
 
-**No confonguis** el `minimum` del SOA amb el TTL general de tots els registres. En aquest exemple, el TTL per defecte Ès 3600, mentre que el temps de cau negativa queda limitat a 300 segons. El SOA no fa que tots els registres positius durin cinc minuts.
+**No confonguis** el `minimum` del SOA amb el TTL general de tots els registres. En aquest exemple, el TTL per defecte √©s 3600, mentre que el temps de cau negativa queda limitat a 300 segons. El SOA no fa que tots els registres positius durin cinc minuts.
 
-> **ComprovaciÛ:** si canvies la IP de `web` i no augmentes el serial, quin problema pot tenir el secundari? I per quË augmentar-lo no elimina de cop les cÚpies que ja tenen els clients a la memÚria cau?
+> **Comprovaci√≥:** si canvies la IP de `web` i no augmentes el serial, quin problema pot tenir el secundari? I per qu√® augmentar-lo no elimina de cop les c√≤pies que ja tenen els clients a la mem√≤ria cau?
 
 <!-- <!-- Missing image: 11-soa-ttl-i-sincronitzacio.png --> [IMATGE NO CREADA - PENDENT DE GENERAR] -->
 
@@ -634,48 +634,48 @@ _ldap._tcp IN SRV 0 5 389 ns1.centre.test.
 ### 22. Reenviadors generals i condicionals
 
 
-> **Objectiu:** identificar a qui delega un servidor la resoluciÛ externa.
+> **Objectiu:** identificar a qui delega un servidor la resoluci√≥ externa.
 >
-> **Resultat esperat:** esculls entre una regla general i una regla especÌfica per a un domini.
+> **Resultat esperat:** esculls entre una regla general i una regla espec√≠fica per a un domini.
 
-Un **reenviador** (*forwarder*) Ès un DNS al qual un altre servidor tramet consultes perquË en completi la resoluciÛ.
+Un **reenviador** (*forwarder*) √©s un DNS al qual un altre servidor tramet consultes perqu√® en completi la resoluci√≥.
 
 | Tipus | Quan s'utilitza? | Exemple |
 |---|---|---|
-| **General o incondicional** | Per a les consultes que s'hi han d'enviar segons la configuraciÛ general. | El DNS de l'aula reenvia les consultes externes a un resolutor de l'organitzaciÛ. |
+| **General o incondicional** | Per a les consultes que s'hi han d'enviar segons la configuraci√≥ general. | El DNS de l'aula reenvia les consultes externes a un resolutor de l'organitzaci√≥. |
 | **Condicional** | Per a un domini concret o la seva branca. | Les consultes de `seu2.centre.test` s'envien al DNS de la segona seu. |
 
-L'˙s d'un reenviador pot centralitzar la resoluciÛ i aprofitar la seva cau. No elimina tota la feina DNS: el reenviador pot haver de fer la resoluciÛ iterativa. Si falla, el comportament depËn de la polÌtica configurada; alguns desplegaments permeten una cerca alternativa i d'altres exigeixen usar nomÈs els reenviadors.
+L'√∫s d'un reenviador pot centralitzar la resoluci√≥ i aprofitar la seva cau. No elimina tota la feina DNS: el reenviador pot haver de fer la resoluci√≥ iterativa. Si falla, el comportament dep√®n de la pol√≠tica configurada; alguns desplegaments permeten una cerca alternativa i d'altres exigeixen usar nom√©s els reenviadors.
 
-Una **zona stub** mantÈ informaciÛ sobre quins servidors sÛn autoritatius. Un **reenviador condicional** Ès una regla que indica on s'han d'enviar determinades consultes. Poden perseguir necessitats semblants, perÚ no sÛn el mateix mecanisme.
+Una **zona stub** mant√© informaci√≥ sobre quins servidors s√≥n autoritatius. Un **reenviador condicional** √©s una regla que indica on s'han d'enviar determinades consultes. Poden perseguir necessitats semblants, per√≤ no s√≥n el mateix mecanisme.
 
 <!-- <!-- Missing image: 12-reenviadors-condicionals.png --> [IMATGE NO CREADA - PENDENT DE GENERAR] -->
 
 <a id="s23"></a>
 
-### 23. ResoluciÛ inversa: de la IP al nom
+### 23. Resoluci√≥ inversa: de la IP al nom
 
 
 > **Objectiu:** diferenciar la consulta directa de la inversa.
 >
 > **Resultat esperat:** relaciones un registre PTR amb la zona inversa que l'administra.
 
-La resoluciÛ directa pregunta per informaciÛ d'un **nom**, com la seva IP. La resoluciÛ inversa pregunta pel **nom associat a una adreÁa** i utilitza registres **PTR**.
+La resoluci√≥ directa pregunta per informaci√≥ d'un **nom**, com la seva IP. La resoluci√≥ inversa pregunta pel **nom associat a una adre√ßa** i utilitza registres **PTR**.
 
-En IPv4 es fa servir l'espai `in-addr.arpa`. Els octets de l'adreÁa s'escriuen en ordre invers per construir el nom consultat:
+En IPv4 es fa servir l'espai `in-addr.arpa`. Els octets de l'adre√ßa s'escriuen en ordre invers per construir el nom consultat:
 
 | Element | Exemple del laboratori |
 |---|---|
-| Consulta directa | `web.centre.test. A` ? `192.168.50.20` |
+| Consulta directa | `web.centre.test. A` ‚Üí `192.168.50.20` |
 | Nom consultat en la inversa | `20.50.168.192.in-addr.arpa.` |
 | Registre invers | `20.50.168.192.in-addr.arpa. PTR web.centre.test.` |
 | Zona inversa habitual per al `/24` | `50.168.192.in-addr.arpa.` |
 
-En IPv6 s'utilitza **`ip6.arpa`**, amb una representaciÛ diferent. Crear un registre A o AAAA **no crea autom‡ticament el PTR**: cal administrar les dues dades o disposar d'un sistema que les actualitzi de manera coordinada.
+En IPv6 s'utilitza **`ip6.arpa`**, amb una representaci√≥ diferent. Crear un registre A o AAAA **no crea autom√†ticament el PTR**: cal administrar les dues dades o disposar d'un sistema que les actualitzi de manera coordinada.
 
-La inversa Ès ˙til per llegir registres, identificar equips i aplicar algunes polÌtiques de serveis. En correu es poden comprovar PTR, coherËncia directa/inversa i altres dades, perÚ **un PTR no autentica per si sol una identitat ni est‡ obligat a coincidir amb el MX del domini**.
+La inversa √©s √∫til per llegir registres, identificar equips i aplicar algunes pol√≠tiques de serveis. En correu es poden comprovar PTR, coher√®ncia directa/inversa i altres dades, per√≤ **un PTR no autentica per si sol una identitat ni est√† obligat a coincidir amb el MX del domini**.
 
-Administrar un domini tampoc dona autom‡ticament control sobre la inversa d'una IP p˙blica: habitualment cal gestionar-la amb qui administra aquell bloc d'adreces.
+Administrar un domini tampoc dona autom√†ticament control sobre la inversa d'una IP p√∫blica: habitualment cal gestionar-la amb qui administra aquell bloc d'adreces.
 
 <!-- <!-- Missing image: 13-directa-inversa-ptr.png --> [IMATGE NO CREADA - PENDENT DE GENERAR] -->
 
@@ -690,151 +690,151 @@ Administrar un domini tampoc dona autom‡ticament control sobre la inversa d'una 
 
 El servei es pot desplegar amb programaris diferents:
 
-- **DNS Server de Windows Server:** rol de servidor DNS, amb integraciÛ amb altres serveis de l'entorn Windows.
-- **BIND 9:** programari molt utilitzat per administrar zones i proporcionar funcions DNS segons la configuraciÛ.
+- **DNS Server de Windows Server:** rol de servidor DNS, amb integraci√≥ amb altres serveis de l'entorn Windows.
+- **BIND 9:** programari molt utilitzat per administrar zones i proporcionar funcions DNS segons la configuraci√≥.
 - **PowerDNS:** disposa de components diferenciats per a funcions autoritatives i recursives.
-- **MyDNS:** abans de triar qualsevol producte cal comprovar-ne documentaciÛ, manteniment i compatibilitat.
+- **MyDNS:** abans de triar qualsevol producte cal comprovar-ne documentaci√≥, manteniment i compatibilitat.
 
-Per al nostre entorn, relacionarem els conceptes amb **Ubuntu Server i el client Zorin**. La instal∑laciÛ i la configuraciÛ del servidor tindran el seu procediment pr‡ctic. Aquesta lliÁÛ prepara el criteri per entendre'l.
+Per al nostre entorn, relacionarem els conceptes amb **Ubuntu Server i el client Zorin**. La instal¬∑laci√≥ i la configuraci√≥ del servidor tindran el seu procediment pr√†ctic. Aquesta lli√ß√≥ prepara el criteri per entendre'l.
 
 <a id="s25"></a>
 
 ### 25. Servidors DNS a Internet
 
 
-> **Objectiu:** situar els resolutors dels operadors i els serveis p˙blics.
+> **Objectiu:** situar els resolutors dels operadors i els serveis p√∫blics.
 >
-> **Resultat esperat:** expliques quan pot ser ˙til un DNS extern i per quË pot desconËixer els noms interns.
+> **Resultat esperat:** expliques quan pot ser √∫til un DNS extern i per qu√® pot descon√®ixer els noms interns.
 
-Els proveÔdors d'accÈs a Internet ofereixen resolutors per als seus clients. TambÈ hi ha serveis p˙blics com **Google Public DNS**, **Cloudflare** i **OpenDNS**, aquest ˙ltim relacionat amb Cisco i amb opcions de filtratge segons el servei.
+Els prove√Ødors d'acc√©s a Internet ofereixen resolutors per als seus clients. Tamb√© hi ha serveis p√∫blics com **Google Public DNS**, **Cloudflare** i **OpenDNS**, aquest √∫ltim relacionat amb Cisco i amb opcions de filtratge segons el servei.
 
-Un resolutor p˙blic pot atendre consultes d'Internet o actuar com a reenviador d'un DNS local. Tanmateix, no coneix autom‡ticament les zones privades de l'organitzaciÛ.
+Un resolutor p√∫blic pot atendre consultes d'Internet o actuar com a reenviador d'un DNS local. Tanmateix, no coneix autom√†ticament les zones privades de l'organitzaci√≥.
 
-| SituaciÛ | Criteri |
+| Situaci√≥ | Criteri |
 |---|---|
-| Client que necessita noms interns i externs | Ha d'utilitzar una resoluciÛ que conegui els noms interns i pugui completar els externs. |
-| DNS local que necessita resoldre Internet | Pot fer recursiÛ o utilitzar un reenviador segons la polÌtica de xarxa. |
-| ComparaciÛ amb un DNS p˙blic | Pot ajudar a contrastar una resposta p˙blica, si la xarxa permet aquella consulta. |
+| Client que necessita noms interns i externs | Ha d'utilitzar una resoluci√≥ que conegui els noms interns i pugui completar els externs. |
+| DNS local que necessita resoldre Internet | Pot fer recursi√≥ o utilitzar un reenviador segons la pol√≠tica de xarxa. |
+| Comparaci√≥ amb un DNS p√∫blic | Pot ajudar a contrastar una resposta p√∫blica, si la xarxa permet aquella consulta. |
 
-**Canviar el DNS no arregla una ruta incorrecta ni un servei web aturat.** Tampoc una IP p˙blica coneguda garanteix que sigui accessible des del laboratori. Abans de canviar la configuraciÛ del client, recull les dades i comprova quË est‡ fallant.
+**Canviar el DNS no arregla una ruta incorrecta ni un servei web aturat.** Tampoc una IP p√∫blica coneguda garanteix que sigui accessible des del laboratori. Abans de canviar la configuraci√≥ del client, recull les dades i comprova qu√® est√† fallant.
 
 ---
 
 <a id="fase-5"></a>
 
-## Fase 5. DNS din‡mic i seguretat
+## Fase 5. DNS din√†mic i seguretat
 
 <a id="s26"></a>
 
-### 26. DNS din‡mic: DDNS
+### 26. DNS din√†mic: DDNS
 
 
-> **Objectiu:** relacionar un nom estable amb una adreÁa que pot canviar.
+> **Objectiu:** relacionar un nom estable amb una adre√ßa que pot canviar.
 >
-> **Resultat esperat:** expliques quË actualitza DDNS i quines altres condicions necessita un servei accessible.
+> **Resultat esperat:** expliques qu√® actualitza DDNS i quines altres condicions necessita un servei accessible.
 
-Si volem accedir des d'Internet a un servei de la nostra xarxa, el nom ha de resoldre cap a una adreÁa adequada. En un escenari IPv4 domËstic habitual, aquesta Ès la IP p˙blica del router. Si l'operador la canvia, un registre que conservi la IP anterior deixa de dirigir les connexions correctament.
+Si volem accedir des d'Internet a un servei de la nostra xarxa, el nom ha de resoldre cap a una adre√ßa adequada. En un escenari IPv4 dom√®stic habitual, aquesta √©s la IP p√∫blica del router. Si l'operador la canvia, un registre que conservi la IP anterior deixa de dirigir les connexions correctament.
 
-**DDNS** (*Dynamic DNS*) permet actualitzar registres quan canvia l'adreÁa:
+**DDNS** (*Dynamic DNS*) permet actualitzar registres quan canvia l'adre√ßa:
 
 1. El router o un programa client detecta la nova IP.
-2. S'autentica davant del servei d'actualitzaciÛ.
+2. S'autentica davant del servei d'actualitzaci√≥.
 3. El servei modifica el registre del nom.
-4. Les consultes noves poden obtenir la IP actualitzada; les cÚpies antigues poden continuar vigents fins que caduquin.
+4. Les consultes noves poden obtenir la IP actualitzada; les c√≤pies antigues poden continuar vigents fins que caduquin.
 
-**No-IP** i **DynDNS** sÛn exemples de serveis DDNS. Poden permetre utilitzar un subdomini del proveÔdor o un domini propi segons el producte. Les prestacions i els plans comercials s'han de consultar al proveÔdor.
+**No-IP** i **DynDNS** s√≥n exemples de serveis DDNS. Poden permetre utilitzar un subdomini del prove√Ødor o un domini propi segons el producte. Les prestacions i els plans comercials s'han de consultar al prove√Ødor.
 
 > [!IMPORTANT]
-> DDNS actualitza la relaciÛ nomñadreÁa. Per arribar al servei tambÈ cal que aquest funcioni, que la xarxa permeti el tr‡nsit i, quan correspongui, que hi hagi les regles de NAT o tallafoc adequades. **DDNS no elimina el CG-NAT de l'operador ni crea una IP p˙blica accessible.**
+> DDNS actualitza la relaci√≥ nom‚Äìadre√ßa. Per arribar al servei tamb√© cal que aquest funcioni, que la xarxa permeti el tr√†nsit i, quan correspongui, que hi hagi les regles de NAT o tallafoc adequades. **DDNS no elimina el CG-NAT de l'operador ni crea una IP p√∫blica accessible.**
 
-El terme DDNS tambÈ es fa servir per a les actualitzacions din‡miques de zones dins d'una organitzaciÛ, per exemple coordinades amb DHCP. AquÌ ens centrem en el nom que ha de seguir els canvis de la IP p˙blica.
+El terme DDNS tamb√© es fa servir per a les actualitzacions din√†miques de zones dins d'una organitzaci√≥, per exemple coordinades amb DHCP. Aqu√≠ ens centrem en el nom que ha de seguir els canvis de la IP p√∫blica.
 
 ![Actualitzacio DNS dinamica despres d'un canvi d'adreca IP](./Imatges/01_ServeisDeNoms/14-ddns-canvi-ip.png)
 
 <a id="s27"></a>
 
-### 27. Per quË DNS Ès un objectiu d'atacs?
+### 27. Per qu√® DNS √©s un objectiu d'atacs?
 
 
-> **Objectiu:** relacionar el servei amb els riscos de manipulaciÛ i indisponibilitat.
+> **Objectiu:** relacionar el servei amb els riscos de manipulaci√≥ i indisponibilitat.
 >
-> **Resultat esperat:** diferencies una resoluciÛ alterada d'un servei saturat.
+> **Resultat esperat:** diferencies una resoluci√≥ alterada d'un servei saturat.
 
-Moltes aplicacions depenen de DNS. Si la resoluciÛ s'altera, un client pot rebre dades incorrectes; si deixa de funcionar, molts serveis poden semblar inaccessibles encara que els seus servidors continuÔn actius.
+Moltes aplicacions depenen de DNS. Si la resoluci√≥ s'altera, un client pot rebre dades incorrectes; si deixa de funcionar, molts serveis poden semblar inaccessibles encara que els seus servidors continu√Øn actius.
 
-**Hijacking**, **spoofing**, **poisoning** i **amplificaciÛ** sÛn termes relacionats, perÚ descriuen aspectes diferents d'un atac. No tots busquen redirigir l'usuari: l'amplificaciÛ pot perseguir la saturaciÛ d'una vÌctima.
+**Hijacking**, **spoofing**, **poisoning** i **amplificaci√≥** s√≥n termes relacionats, per√≤ descriuen aspectes diferents d'un atac. No tots busquen redirigir l'usuari: l'amplificaci√≥ pot perseguir la saturaci√≥ d'una v√≠ctima.
 
-Una IP inesperada, per si sola, tampoc demostra un atac: pot correspondre a un canvi legÌtim, a serveis distribuÔts, a la memÚria cau o a un error de configuraciÛ. Cal contrastar evidËncies.
+Una IP inesperada, per si sola, tampoc demostra un atac: pot correspondre a un canvi leg√≠tim, a serveis distribu√Øts, a la mem√≤ria cau o a un error de configuraci√≥. Cal contrastar evid√®ncies.
 
 <a id="s28"></a>
 
-### 28. DNS hijacking: segrest de la resoluciÛ
+### 28. DNS hijacking: segrest de la resoluci√≥
 
 
-> **Objectiu:** identificar en quin punt s'ha pres el control de la resoluciÛ.
+> **Objectiu:** identificar en quin punt s'ha pres el control de la resoluci√≥.
 >
-> **Resultat esperat:** relaciones l'abast de la incidËncia amb el component compromËs.
+> **Resultat esperat:** relaciones l'abast de la incid√®ncia amb el component comprom√®s.
 
-En un **segrest de DNS**, alg˙ modifica o controla una part de la resoluciÛ per dirigir les consultes o les respostes cap a un resultat no autoritzat.
+En un **segrest de DNS**, alg√∫ modifica o controla una part de la resoluci√≥ per dirigir les consultes o les respostes cap a un resultat no autoritzat.
 
 | Punt afectat | Possible efecte |
 |---|---|
-| Equip client | Canvi del DNS configurat, del fitxer hosts o del comportament de resoluciÛ. |
-| Router o configuraciÛ de xarxa | Molts clients reben el DNS alterat, per exemple a travÈs de DHCP. |
-| Servidor o gestiÛ del domini | Es modifiquen dades de zona, delegacions o respostes. |
+| Equip client | Canvi del DNS configurat, del fitxer hosts o del comportament de resoluci√≥. |
+| Router o configuraci√≥ de xarxa | Molts clients reben el DNS alterat, per exemple a trav√©s de DHCP. |
+| Servidor o gesti√≥ del domini | Es modifiquen dades de zona, delegacions o respostes. |
 
-**Diagnosi:** compara equips afectats i no afectats, la configuraciÛ efectiva, l'origen de les respostes i els canvis recents. Si nomÈs falla un equip, la hipÚtesi inicial Ès diferent de la d'una incidËncia que afecta tota l'aula.
+**Diagnosi:** compara equips afectats i no afectats, la configuraci√≥ efectiva, l'origen de les respostes i els canvis recents. Si nom√©s falla un equip, la hip√≤tesi inicial √©s diferent de la d'una incid√®ncia que afecta tota l'aula.
 
-Una redirecciÛ DNS no garanteix que un atacant pugui superar la validaciÛ d'un certificat HTTPS correcte. Si apareix un avÌs de certificat, forma part de l'evidËncia que cal investigar.
+Una redirecci√≥ DNS no garanteix que un atacant pugui superar la validaci√≥ d'un certificat HTTPS correcte. Si apareix un av√≠s de certificat, forma part de l'evid√®ncia que cal investigar.
 
 <a id="s29"></a>
 
-### 29. DNS spoofing: falsificaciÛ o suplantaciÛ
+### 29. DNS spoofing: falsificaci√≥ o suplantaci√≥
 
 
-> **Objectiu:** reconËixer una resposta o un servei que es presenta com a legÌtim.
+> **Objectiu:** recon√®ixer una resposta o un servei que es presenta com a leg√≠tim.
 >
-> **Resultat esperat:** expliques la relaciÛ entre suplantaciÛ i informaciÛ DNS falsa.
+> **Resultat esperat:** expliques la relaci√≥ entre suplantaci√≥ i informaci√≥ DNS falsa.
 
-**DNS spoofing** consisteix a presentar informaciÛ DNS falsificada com si fos legÌtima; tambÈ es pot parlar de falsificaciÛ de respostes.
+**DNS spoofing** consisteix a presentar informaci√≥ DNS falsificada com si fos leg√≠tima; tamb√© es pot parlar de falsificaci√≥ de respostes.
 
-L'efecte que es busca Ès que el client accepti una dada incorrecta, com una IP controlada per l'atacant. Si aquesta dada acaba guardada a la memÚria cau, el problema tambÈ es pot descriure com a **cache poisoning**, que veurem tot seguit.
+L'efecte que es busca √©s que el client accepti una dada incorrecta, com una IP controlada per l'atacant. Si aquesta dada acaba guardada a la mem√≤ria cau, el problema tamb√© es pot descriure com a **cache poisoning**, que veurem tot seguit.
 
-Les categories es poden solapar: *hijacking* posa l'accent en el control o la redirecciÛ; *spoofing*, en la falsificaciÛ o suplantaciÛ. Per diagnosticar, concreta **quË ha canviat i quina evidËncia ho demostra**.
+Les categories es poden solapar: *hijacking* posa l'accent en el control o la redirecci√≥; *spoofing*, en la falsificaci√≥ o suplantaci√≥. Per diagnosticar, concreta **qu√® ha canviat i quina evid√®ncia ho demostra**.
 
 <!-- <!-- Missing image: 15-hijacking-spoofing.png --> [IMATGE NO CREADA - PENDENT DE GENERAR] -->
 
 <a id="s30"></a>
 
-### 30. DNS poisoning: enverinament de la memÚria cau
+### 30. DNS poisoning: enverinament de la mem√≤ria cau
 
 
 > **Objectiu:** entendre l'efecte de conservar una dada falsa en un resolutor.
 >
-> **Resultat esperat:** expliques per quË una alteraciÛ pot afectar diverses consultes posteriors.
+> **Resultat esperat:** expliques per qu√® una alteraci√≥ pot afectar diverses consultes posteriors.
 
-L'**enverinament de la memÚria cau** es produeix quan s'hi introdueix informaciÛ DNS falsa que es reutilitza com si fos correcta. El problema pot persistir durant la vigËncia de les dades guardades i afectar diversos clients del mateix resolutor.
+L'**enverinament de la mem√≤ria cau** es produeix quan s'hi introdueix informaci√≥ DNS falsa que es reutilitza com si fos correcta. El problema pot persistir durant la vig√®ncia de les dades guardades i afectar diversos clients del mateix resolutor.
 
-No cal que l'atacant hagi modificat el fitxer de zona del domini legÌtim. La dada falsa pot ser a la memÚria cau d'un intermediari, mentre l'autoritatiu conserva la informaciÛ correcta.
+No cal que l'atacant hagi modificat el fitxer de zona del domini leg√≠tim. La dada falsa pot ser a la mem√≤ria cau d'un intermediari, mentre l'autoritatiu conserva la informaci√≥ correcta.
 
-**Criteri de diagnosi:** contrastar respostes amb fonts adequades, comprovar la memÚria cau i revisar configuraciÛ i registres. Buidar una cau pot eliminar una cÚpia incorrecta, perÚ no resol la causa si el mecanisme que introdueix les dades falses continua actiu.
+**Criteri de diagnosi:** contrastar respostes amb fonts adequades, comprovar la mem√≤ria cau i revisar configuraci√≥ i registres. Buidar una cau pot eliminar una c√≤pia incorrecta, per√≤ no resol la causa si el mecanisme que introdueix les dades falses continua actiu.
 
 <!-- <!-- Missing image: 16-poisoning-cache.png --> [IMATGE NO CREADA - PENDENT DE GENERAR] -->
 
 <a id="s31"></a>
 
-### 31. AmplificaciÛ DNS
+### 31. Amplificaci√≥ DNS
 
 
-> **Objectiu:** entendre la reflexiÛ i l'amplificaciÛ en un atac de saturaciÛ.
+> **Objectiu:** entendre la reflexi√≥ i l'amplificaci√≥ en un atac de saturaci√≥.
 >
-> **Resultat esperat:** identifiques el DNS utilitzat com a intermediari i la vÌctima que rep les respostes.
+> **Resultat esperat:** identifiques el DNS utilitzat com a intermediari i la v√≠ctima que rep les respostes.
 
-En un atac de **reflexiÛ i amplificaciÛ DNS**, es poden enviar peticions UDP amb l'adreÁa d'origen falsificada de la vÌctima. Els servidors que les atenen envien les respostes a aquella vÌctima. Si les respostes sÛn mÈs grans que les peticions, augmenta el tr‡nsit que se li dirigeix.
+En un atac de **reflexi√≥ i amplificaci√≥ DNS**, es poden enviar peticions UDP amb l'adre√ßa d'origen falsificada de la v√≠ctima. Els servidors que les atenen envien les respostes a aquella v√≠ctima. Si les respostes s√≥n m√©s grans que les peticions, augmenta el tr√†nsit que se li dirigeix.
 
-La vÌctima **no ha de ser necess‡riament un servidor DNS**. El DNS es pot estar utilitzant com a reflector per saturar un altre equip o la seva connexiÛ.
+La v√≠ctima **no ha de ser necess√†riament un servidor DNS**. El DNS es pot estar utilitzant com a reflector per saturar un altre equip o la seva connexi√≥.
 
-AixÚ explica per quË Ès perillÛs oferir recursiÛ indiscriminada a qualsevol origen i per quË sÛn importants els controls de tr‡nsit i les mesures que impedeixen falsificar adreces d'origen. AquÌ treballem la comprensiÛ del mecanisme i la seva prevenciÛ.
+Aix√≤ explica per qu√® √©s perill√≥s oferir recursi√≥ indiscriminada a qualsevol origen i per qu√® s√≥n importants els controls de tr√†nsit i les mesures que impedeixen falsificar adreces d'origen. Aqu√≠ treballem la comprensi√≥ del mecanisme i la seva prevenci√≥.
 
 ![Atac d'amplificacio DNS i resposta reflectida](./Imatges/01_ServeisDeNoms/17-reflexio-amplificacio-dns.png)
 
@@ -845,59 +845,59 @@ AixÚ explica per quË Ès perillÛs oferir recursiÛ indiscriminada a qualsevol orig
 
 > **Objectiu:** relacionar cada mesura amb el problema que ajuda a prevenir.
 >
-> **Resultat esperat:** proposes una comprovaciÛ concreta i una mesura adequada al paper del servidor.
+> **Resultat esperat:** proposes una comprovaci√≥ concreta i una mesura adequada al paper del servidor.
 
-| Mesura | QuË ajuda a protegir o comprovar? |
+| Mesura | Qu√® ajuda a protegir o comprovar? |
 |---|---|
 | Administrar correctament router, DHCP i equips | Evita canvis no autoritzats dels DNS que utilitzen els clients. |
-| Revisar DNS efectius i destinaciÛ de les consultes | Detecta desviacions respecte de la configuraciÛ esperada. |
-| Actualitzar el programari i protegir l'administraciÛ | Redueix riscos de vulnerabilitats i de canvis indeguts. |
-| Limitar la recursiÛ als clients previstos | Evita oferir un resolutor obert sense control. |
-| Restringir transferËncies i actualitzacions de zona | Separa consultar dades de copiar-les o modificar-les. |
-| Revisar registres i patrons de tr‡nsit | Ajuda a detectar errors, anomalies i saturaciÛ. |
+| Revisar DNS efectius i destinaci√≥ de les consultes | Detecta desviacions respecte de la configuraci√≥ esperada. |
+| Actualitzar el programari i protegir l'administraci√≥ | Redueix riscos de vulnerabilitats i de canvis indeguts. |
+| Limitar la recursi√≥ als clients previstos | Evita oferir un resolutor obert sense control. |
+| Restringir transfer√®ncies i actualitzacions de zona | Separa consultar dades de copiar-les o modificar-les. |
+| Revisar registres i patrons de tr√†nsit | Ajuda a detectar errors, anomalies i saturaci√≥. |
 
-**La polÌtica depËn de la funciÛ.** Un autoritatiu p˙blic ha de poder respondre consultes p˙bliques sobre les seves zones; aixÚ no exigeix oferir recursiÛ p˙blica. No s'ha de bloquejar qualsevol consulta externa sense considerar quin servei ha de donar el servidor.
+**La pol√≠tica dep√®n de la funci√≥.** Un autoritatiu p√∫blic ha de poder respondre consultes p√∫bliques sobre les seves zones; aix√≤ no exigeix oferir recursi√≥ p√∫blica. No s'ha de bloquejar qualsevol consulta externa sense considerar quin servei ha de donar el servidor.
 
-Com en DHCP: observa el sÌmptoma ? recull dades ? formula una hipÚtesi ? comprova-la ? aplica un canvi justificat ? repeteix la prova. Canviar tots els DNS, reiniciar-ho tot i buidar totes les caus alhora dificulta identificar l'origen de la incidËncia.
+Com en DHCP: observa el s√≠mptoma ‚Üí recull dades ‚Üí formula una hip√≤tesi ‚Üí comprova-la ‚Üí aplica un canvi justificat ‚Üí repeteix la prova. Canviar tots els DNS, reiniciar-ho tot i buidar totes les caus alhora dificulta identificar l'origen de la incid√®ncia.
 
 <a id="s33"></a>
 
-### 33. Per quË necessitem DNSSEC?
+### 33. Per qu√® necessitem DNSSEC?
 
 
-> **Objectiu:** identificar el problema de confianÁa en les dades DNS.
+> **Objectiu:** identificar el problema de confian√ßa en les dades DNS.
 >
-> **Resultat esperat:** expliques per quË rebre una resposta no demostra, per si sol, que les dades siguin autËntiques.
+> **Resultat esperat:** expliques per qu√® rebre una resposta no demostra, per si sol, que les dades siguin aut√®ntiques.
 
-El DNS convencional no incorpora per si sol una garantia criptogr‡fica de l'origen de totes les dades. Els atacs d'enverinament mostren el risc d'acceptar informaciÛ falsificada.
+El DNS convencional no incorpora per si sol una garantia criptogr√†fica de l'origen de totes les dades. Els atacs d'enverinament mostren el risc d'acceptar informaci√≥ falsificada.
 
-El cas de **Dan Kaminsky de 2008** va posar en relleu debilitats que facilitaven enverinar la memÚria cau de resolutors. Aquest risc est‡ documentat a la [nota VU#800113 de CERT/CC](https://www.kb.cert.org/vuls/id/800113/). Alterar la informaciÛ que conserva un resolutor **no equival a modificar la zona arrel legÌtima d'Internet**.
+El cas de **Dan Kaminsky de 2008** va posar en relleu debilitats que facilitaven enverinar la mem√≤ria cau de resolutors. Aquest risc est√† documentat a la [nota VU#800113 de CERT/CC](https://www.kb.cert.org/vuls/id/800113/). Alterar la informaci√≥ que conserva un resolutor **no equival a modificar la zona arrel leg√≠tima d'Internet**.
 
-**DNSSEC** (*Domain Name System Security Extensions*) incorpora mecanismes per verificar l'autenticitat i la integritat de dades DNS signades. El seu desenvolupament Ès anterior a aquell cas; no s'ha d'interpretar que el protocol va nÈixer el 2008.
+**DNSSEC** (*Domain Name System Security Extensions*) incorpora mecanismes per verificar l'autenticitat i la integritat de dades DNS signades. El seu desenvolupament √©s anterior a aquell cas; no s'ha d'interpretar que el protocol va n√©ixer el 2008.
 
 <a id="s34"></a>
 
 ### 34. Com funciona DNSSEC?
 
 
-> **Objectiu:** separar validaciÛ de dades i xifrat de la comunicaciÛ.
+> **Objectiu:** separar validaci√≥ de dades i xifrat de la comunicaci√≥.
 >
-> **Resultat esperat:** expliques quË es pot validar i quË no protegeix DNSSEC.
+> **Resultat esperat:** expliques qu√® es pot validar i qu√® no protegeix DNSSEC.
 
-En una zona signada, les dades es publiquen amb **signatures digitals**. Un resolutor validador les comprova utilitzant claus i una cadena de confianÁa que pot arribar des de l'arrel fins a la zona consultada.
+En una zona signada, les dades es publiquen amb **signatures digitals**. Un resolutor validador les comprova utilitzant claus i una cadena de confian√ßa que pot arribar des de l'arrel fins a la zona consultada.
 
-Per a aquesta introducciÛ, cal entendre tres idees:
+Per a aquesta introducci√≥, cal entendre tres idees:
 
-1. Les signatures permeten detectar modificacions no v‡lides de les dades signades.
-2. La cadena de confianÁa relaciona les claus d'una zona amb les de la seva zona pare.
-3. Si les dades que haurien de validar no superen la validaciÛ, el resolutor no les tracta com una resposta autenticada correcta; el client pot rebre un error de resoluciÛ.
+1. Les signatures permeten detectar modificacions no v√†lides de les dades signades.
+2. La cadena de confian√ßa relaciona les claus d'una zona amb les de la seva zona pare.
+3. Si les dades que haurien de validar no superen la validaci√≥, el resolutor no les tracta com una resposta autenticada correcta; el client pot rebre un error de resoluci√≥.
 
-En ampliacions trobar‡s registres com **DNSKEY**, **DS** i **RRSIG**. Ara interessa entendre la funciÛ, no memoritzar el detall criptogr‡fic.
+En ampliacions trobar√†s registres com **DNSKEY**, **DS** i **RRSIG**. Ara interessa entendre la funci√≥, no memoritzar el detall criptogr√†fic.
 
 > [!IMPORTANT]
-> **DNSSEC no xifra les consultes.** Protegeix l'autenticitat i la integritat de les dades signades; la confidencialitat del transport Ès un altre problema. Tampoc garanteix que un web sigui segur ni converteix qualsevol domini sense signar en un atac.
+> **DNSSEC no xifra les consultes.** Protegeix l'autenticitat i la integritat de les dades signades; la confidencialitat del transport √©s un altre problema. Tampoc garanteix que un web sigui segur ni converteix qualsevol domini sense signar en un atac.
 
-**Pregunta de control:** una consulta podria viatjar sense xifrar i, tot i aixÌ, rebre dades validades amb DNSSEC? Justifica la resposta abans de continuar.
+**Pregunta de control:** una consulta podria viatjar sense xifrar i, tot i aix√≠, rebre dades validades amb DNSSEC? Justifica la resposta abans de continuar.
 
 ![Validacio de signatures DNSSEC](./Imatges/01_ServeisDeNoms/18-dnssec-signatures.png)
 
@@ -909,56 +909,56 @@ En ampliacions trobar‡s registres com **DNSKEY**, **DS** i **RRSIG**. Ara intere
 
 <a id="s35"></a>
 
-### 35. Per quË xifrar les consultes DNS?
+### 35. Per qu√® xifrar les consultes DNS?
 
 
-> **Objectiu:** identificar quË pot observar alg˙ que tÈ accÈs al camÌ de xarxa.
+> **Objectiu:** identificar qu√® pot observar alg√∫ que t√© acc√©s al cam√≠ de xarxa.
 >
-> **Resultat esperat:** distingeixes confidencialitat del transport i confianÁa en les dades.
+> **Resultat esperat:** distingeixes confidencialitat del transport i confian√ßa en les dades.
 
-Les consultes DNS convencionals poden viatjar **sense xifrat**, tant si utilitzen UDP com TCP. Alg˙ situat al camÌ de xarxa podria observar els noms consultats o intentar interferir-hi.
+Les consultes DNS convencionals poden viatjar **sense xifrat**, tant si utilitzen UDP com TCP. Alg√∫ situat al cam√≠ de xarxa podria observar els noms consultats o intentar interferir-hi.
 
-**DoT, DoH i DoQ** protegeixen la comunicaciÛ DNS entre els extrems que utilitzen aquell transport. No significa que s'estigui xifrant tot el tr‡nsit de l'equip ni que tota la cadena posterior entre servidors utilitzi el mateix mecanisme.
+**DoT, DoH i DoQ** protegeixen la comunicaci√≥ DNS entre els extrems que utilitzen aquell transport. No significa que s'estigui xifrant tot el tr√†nsit de l'equip ni que tota la cadena posterior entre servidors utilitzi el mateix mecanisme.
 
-El proveÔdor del resolutor continua sent una part de confianÁa: rep les consultes que ha de resoldre. A mÈs, el transport xifrat no substitueix la validaciÛ de les dades amb DNSSEC; sÛn proteccions complement‡ries.
+El prove√Ødor del resolutor continua sent una part de confian√ßa: rep les consultes que ha de resoldre. A m√©s, el transport xifrat no substitueix la validaci√≥ de les dades amb DNSSEC; s√≥n proteccions complement√†ries.
 
 <a id="s36"></a>
 
 ### 36. DNS over TLS: DoT
 
 
-> **Objectiu:** relacionar DoT amb TLS i amb la configuraciÛ del client.
+> **Objectiu:** relacionar DoT amb TLS i amb la configuraci√≥ del client.
 >
-> **Resultat esperat:** identifiques el port habitual i diferencies un nom de proveÔdor d'una IP DNS convencional.
+> **Resultat esperat:** identifiques el port habitual i diferencies un nom de prove√Ødor d'una IP DNS convencional.
 
-**DoT**, definit al **RFC 7858**, transporta DNS mitjanÁant **TLS sobre TCP**, habitualment al **port 853**. El client i el servidor han de donar suport al mecanisme i a la validaciÛ corresponent del servidor.
+**DoT**, definit al **RFC 7858**, transporta DNS mitjan√ßant **TLS sobre TCP**, habitualment al **port 853**. El client i el servidor han de donar suport al mecanisme i a la validaci√≥ corresponent del servidor.
 
-Android ofereix l'opciÛ **DNS privat**. En la configuraciÛ explÌcita per nom de proveÔdor, s'introdueix un **nom de servidor**, com `dns.google`, no simplement una IP de resolutor convencional. La ruta dels men˙s depËn de la versiÛ i del fabricant.
+Android ofereix l'opci√≥ **DNS privat**. En la configuraci√≥ expl√≠cita per nom de prove√Ødor, s'introdueix un **nom de servidor**, com `dns.google`, no simplement una IP de resolutor convencional. La ruta dels men√∫s dep√®n de la versi√≥ i del fabricant.
 
-Escriure la IP d'un DNS a la configuraciÛ IPv4 ordin‡ria **no activa autom‡ticament DoT**. Igualment, si una xarxa bloqueja el transport necessari, cal comprovar-ho abans de concloure que el nom consultat no existeix.
+Escriure la IP d'un DNS a la configuraci√≥ IPv4 ordin√†ria **no activa autom√†ticament DoT**. Igualment, si una xarxa bloqueja el transport necessari, cal comprovar-ho abans de concloure que el nom consultat no existeix.
 
-**ReferËncia:** [Google Public DNS: configuraciÛ, inclÚs Android](https://developers.google.com/speed/public-dns/docs/using).
+**Refer√®ncia:** [Google Public DNS: configuraci√≥, incl√≤s Android](https://developers.google.com/speed/public-dns/docs/using).
 
-<!-- CAPTURA RECOMANADA ó DoT: incorpora una captura prÚpia i actual del men˙ DNS privat d'un dispositiu de proves. Mostra el camp de nom del proveÔdor i explica quË representa. Evita dades personals, noms de Wi-Fi i informaciÛ de comptes. La captura il∑lustra la configuraciÛ; cal una comprovaciÛ adequada del transport per demostrar que s'ha utilitzat. No generis una interfÌcie falsa amb IA. Fitxer suggerit: ./Imatges/01_ServeisDeNoms/c02-dot-client.png. -->
+<!-- CAPTURA RECOMANADA ‚Äî DoT: incorpora una captura pr√≤pia i actual del men√∫ DNS privat d'un dispositiu de proves. Mostra el camp de nom del prove√Ødor i explica qu√® representa. Evita dades personals, noms de Wi-Fi i informaci√≥ de comptes. La captura il¬∑lustra la configuraci√≥; cal una comprovaci√≥ adequada del transport per demostrar que s'ha utilitzat. No generis una interf√≠cie falsa amb IA. Fitxer suggerit: ./Imatges/01_ServeisDeNoms/c02-dot-client.png. -->
 
 <a id="s37"></a>
 
 ### 37. DNS over HTTPS: DoH
 
 
-> **Objectiu:** entendre quË canvia quan una aplicaciÛ resol noms per HTTPS.
+> **Objectiu:** entendre qu√® canvia quan una aplicaci√≥ resol noms per HTTPS.
 >
-> **Resultat esperat:** expliques per quË el DNS del navegador pot diferir del DNS del sistema.
+> **Resultat esperat:** expliques per qu√® el DNS del navegador pot diferir del DNS del sistema.
 
-**DoH**, descrit al **RFC 8484**, envia consultes i respostes DNS mitjanÁant **HTTPS**, habitualment al **port 443**. Segons la versiÛ d'HTTP, el transport inferior pot ser TCP o QUIC sobre UDP.
+**DoH**, descrit al **RFC 8484**, envia consultes i respostes DNS mitjan√ßant **HTTPS**, habitualment al **port 443**. Segons la versi√≥ d'HTTP, el transport inferior pot ser TCP o QUIC sobre UDP.
 
-Un navegador amb DoH propi pot enviar les consultes a un proveÔdor diferent del configurat a la interfÌcie del sistema. AixÚ pot explicar que `nslookup` i el navegador tinguin comportaments diferents, especialment amb noms interns o polÌtiques de filtratge.
+Un navegador amb DoH propi pot enviar les consultes a un prove√Ødor diferent del configurat a la interf√≠cie del sistema. Aix√≤ pot explicar que `nslookup` i el navegador tinguin comportaments diferents, especialment amb noms interns o pol√≠tiques de filtratge.
 
-La compatibilitat i la configuraciÛ depenen de la versiÛ del sistema, del navegador i de les polÌtiques de l'organitzaciÛ. No hem de considerar qualsevol versiÛ de Windows o qualsevol navegador com una configuraciÛ idËntica a la captura.
+La compatibilitat i la configuraci√≥ depenen de la versi√≥ del sistema, del navegador i de les pol√≠tiques de l'organitzaci√≥. No hem de considerar qualsevol versi√≥ de Windows o qualsevol navegador com una configuraci√≥ id√®ntica a la captura.
 
-Les pantalles de comprovaciÛ de seguretat poden ajudar a observar el comportament d'aquell navegador. **Un resultat positiu no prova que totes les aplicacions de l'equip utilitzin DoH**, ni valida per si sol tota la configuraciÛ de DNSSEC.
+Les pantalles de comprovaci√≥ de seguretat poden ajudar a observar el comportament d'aquell navegador. **Un resultat positiu no prova que totes les aplicacions de l'equip utilitzin DoH**, ni valida per si sol tota la configuraci√≥ de DNSSEC.
 
-L'˙s de DoH pot millorar la privacitat del transport, perÚ no garanteix ser sempre mÈs r‡pid: el temps de resposta depËn del camÌ, del proveÔdor, de les connexions i de la memÚria cau.
+L'√∫s de DoH pot millorar la privacitat del transport, per√≤ no garanteix ser sempre m√©s r√†pid: el temps de resposta dep√®n del cam√≠, del prove√Ødor, de les connexions i de la mem√≤ria cau.
 
 <a id="s38"></a>
 
@@ -969,19 +969,19 @@ L'˙s de DoH pot millorar la privacitat del transport, perÚ no garanteix ser semp
 >
 > **Resultat esperat:** diferencies DoQ de DoH sobre HTTP/3 i identifiques els ports habituals.
 
-**QUIC** Ès un protocol de transport sobre **UDP** amb mecanismes de fiabilitat i seguretat. No consisteix a introduir TCP dins d'UDP. HTTP/3 fa servir QUIC, perÚ no totes les aplicacions de QUIC utilitzen HTTP.
+**QUIC** √©s un protocol de transport sobre **UDP** amb mecanismes de fiabilitat i seguretat. No consisteix a introduir TCP dins d'UDP. HTTP/3 fa servir QUIC, per√≤ no totes les aplicacions de QUIC utilitzen HTTP.
 
 **DoQ**, definit al **RFC 9250**, transporta DNS directament sobre connexions QUIC dedicades. Utilitza habitualment **UDP 853**. En canvi, **DoH sobre HTTP/3** continua sent DNS sobre HTTPS i habitualment utilitza **UDP 443**.
 
-| Mecanisme | Com transporta les consultes? | Port habitual del servidor | QuË protegeix? |
+| Mecanisme | Com transporta les consultes? | Port habitual del servidor | Qu√® protegeix? |
 |---|---|---|---|
-| DNS convencional | UDP o TCP | 53 | El protocol b‡sic no xifra el transport. |
+| DNS convencional | UDP o TCP | 53 | El protocol b√†sic no xifra el transport. |
 | **DoT** | TLS sobre TCP | TCP 853 | Transport DNS entre els extrems DoT. |
-| **DoH** | HTTPS sobre HTTP/2 o HTTP/3, entre altres possibilitats | TCP 443 o UDP 443, segons el transport | Intercanvi DNS dins de la connexiÛ HTTPS. |
+| **DoH** | HTTPS sobre HTTP/2 o HTTP/3, entre altres possibilitats | TCP 443 o UDP 443, segons el transport | Intercanvi DNS dins de la connexi√≥ HTTPS. |
 | **DoQ** | QUIC sobre UDP | UDP 853 | Transport DNS entre els extrems DoQ. |
-| **DNSSEC** | Signatures i validaciÛ de dades DNS | No tÈ un port exclusiu propi | Autenticitat i integritat de dades signades; no confidencialitat. |
+| **DNSSEC** | Signatures i validaci√≥ de dades DNS | No t√© un port exclusiu propi | Autenticitat i integritat de dades signades; no confidencialitat. |
 
-QUIC pot aportar avantatges en determinades condicions, perÚ **no hi ha una garantia universal que DoQ sigui mÈs r‡pid que DoH**. En aquesta lliÁÛ cal retenir la relaciÛ entre mecanisme, transport i protecciÛ.
+QUIC pot aportar avantatges en determinades condicions, per√≤ **no hi ha una garantia universal que DoQ sigui m√©s r√†pid que DoH**. En aquesta lli√ß√≥ cal retenir la relaci√≥ entre mecanisme, transport i protecci√≥.
 
 ![Comparacio de DNSSEC, DoT, DoH i DoQ](./Imatges/01_ServeisDeNoms/19-dnssec-dot-doh-doq.png)
 
@@ -989,35 +989,35 @@ QUIC pot aportar avantatges en determinades condicions, perÚ **no hi ha una gara
 
 <a id="fase-7"></a>
 
-## Fase 7. ResoluciÛ de noms local
+## Fase 7. Resoluci√≥ de noms local
 
 <a id="s39"></a>
 
 ### 39. Resoldre noms sense un servidor central
 
 
-> **Objectiu:** reconËixer necessitats de resoluciÛ dins d'un mateix enllaÁ local.
+> **Objectiu:** recon√®ixer necessitats de resoluci√≥ dins d'un mateix enlla√ß local.
 >
 > **Resultat esperat:** expliques com es poden trobar equips locals sense una zona DNS centralitzada.
 
-En una xarxa petita pot ser ˙til trobar una impressora o un ordinador pel nom sense administrar un servidor DNS central. Hi ha mecanismes de resoluciÛ local en quË els mateixos equips participen en les consultes i les respostes.
+En una xarxa petita pot ser √∫til trobar una impressora o un ordinador pel nom sense administrar un servidor DNS central. Hi ha mecanismes de resoluci√≥ local en qu√® els mateixos equips participen en les consultes i les respostes.
 
-**Broadcast** s'adreÁa a tots els equips del domini de difusiÛ; **multicast**, a un grup de destinataris. Que una consulta utilitzi multicast no vol dir que es publiqui a Internet ni que qualsevol router l'hagi de reenviar.
+**Broadcast** s'adre√ßa a tots els equips del domini de difusi√≥; **multicast**, a un grup de destinataris. Que una consulta utilitzi multicast no vol dir que es publiqui a Internet ni que qualsevol router l'hagi de reenviar.
 
-Aquests mecanismes poden facilitar l'˙s d'una xarxa local, perÚ tenen un abast i un model de confianÁa diferents dels d'un DNS corporatiu administrat.
+Aquests mecanismes poden facilitar l'√∫s d'una xarxa local, per√≤ tenen un abast i un model de confian√ßa diferents dels d'un DNS corporatiu administrat.
 
 <a id="s40"></a>
 
-### 40. ResoluciÛ local en entorns Windows
+### 40. Resoluci√≥ local en entorns Windows
 
 
 > **Objectiu:** situar els mecanismes que poden coexistir en un equip.
 >
-> **Resultat esperat:** expliques per quË resoldre un nom local no demostra que s'hagi consultat DNS convencional.
+> **Resultat esperat:** expliques per qu√® resoldre un nom local no demostra que s'hagi consultat DNS convencional.
 
-En entorns Windows poden coexistir mecanismes histÚrics com la resoluciÛ de noms **NetBIOS**, **LLMNR** i **mDNS**.
+En entorns Windows poden coexistir mecanismes hist√≤rics com la resoluci√≥ de noms **NetBIOS**, **LLMNR** i **mDNS**.
 
-No sÛn tres noms per al mateix protocol. La disponibilitat i la preferËncia depenen de la versiÛ del sistema, dels serveis i de les polÌtiques configurades. No s'ha de donar per fet que tots estan actius o que totes les aplicacions segueixen el mateix recorregut.
+No s√≥n tres noms per al mateix protocol. La disponibilitat i la prefer√®ncia depenen de la versi√≥ del sistema, dels serveis i de les pol√≠tiques configurades. No s'ha de donar per fet que tots estan actius o que totes les aplicacions segueixen el mateix recorregut.
 
 Quan un nom curt funciona en un equip i falla en un altre, comprova si els dos utilitzen el mateix mecanisme. El fet que `IMPRESSORA` es resolgui no implica que existeixi un registre DNS autoritatiu amb aquell nom.
 
@@ -1028,31 +1028,31 @@ Quan un nom curt funciona en un equip i falla en un altre, comprova si els dos u
 
 > **Objectiu:** identificar una consulta mDNS i el seu abast.
 >
-> **Resultat esperat:** distingeixes `.local`, DNS convencional i el tr‡nsit DHCP treballat anteriorment.
+> **Resultat esperat:** distingeixes `.local`, DNS convencional i el tr√†nsit DHCP treballat anteriorment.
 
-**mDNS** (*Multicast DNS*), descrit al **RFC 6762**, permet fer resoluciÛ de noms en un mateix enllaÁ local sense un servidor DNS convencional central. Els equips que ofereixen aquesta funciÛ poden respondre sobre els seus noms, com `impressora.local`.
+**mDNS** (*Multicast DNS*), descrit al **RFC 6762**, permet fer resoluci√≥ de noms en un mateix enlla√ß local sense un servidor DNS convencional central. Els equips que ofereixen aquesta funci√≥ poden respondre sobre els seus noms, com `impressora.local`.
 
 | Element | mDNS |
 |---|---|
 | Transport i port habitual | **UDP 5353** |
 | Grup multicast IPv4 | `224.0.0.251` |
-| Grup multicast IPv6 d'enllaÁ local | `ff02::fb` |
-| Noms d'˙s especial | Noms sota **`.local`** |
-| Abast habitual | Mateix enllaÁ local; no travessa routers de manera ordin‡ria. |
+| Grup multicast IPv6 d'enlla√ß local | `ff02::fb` |
+| Noms d'√∫s especial | Noms sota **`.local`** |
+| Abast habitual | Mateix enlla√ß local; no travessa routers de manera ordin√†ria. |
 
-El sufix **`.local` tÈ un ˙s especial per a mDNS**. Per a les zones DNS de prova d'aquesta guia utilitzem `.test`, que ens evita aquesta confusiÛ. Una organitzaciÛ real ha de planificar el seu espai de noms amb criteri propi.
+El sufix **`.local` t√© un √∫s especial per a mDNS**. Per a les zones DNS de prova d'aquesta guia utilitzem `.test`, que ens evita aquesta confusi√≥. Una organitzaci√≥ real ha de planificar el seu espai de noms amb criteri propi.
 
-El funcionament requereix suport i configuraciÛ adequats als equips, com els serveis corresponents a Linux. No podem assumir que, nomÈs per posar un hostname, qualsevol sistema comenÁar‡ a respondre per mDNS.
+El funcionament requereix suport i configuraci√≥ adequats als equips, com els serveis corresponents a Linux. No podem assumir que, nom√©s per posar un hostname, qualsevol sistema comen√ßar√† a respondre per mDNS.
 
-**RelaciÛ amb les pr‡ctiques anteriors:** veure paquets mDNS a Wireshark no demostra que Kea hagi concedit una IP. Identifica sempre quin protocol est‡s observant:
+**Relaci√≥ amb les pr√†ctiques anteriors:** veure paquets mDNS a Wireshark no demostra que Kea hagi concedit una IP. Identifica sempre quin protocol est√†s observant:
 
-| Servei | Ports habituals | QuË busquem a la captura? |
+| Servei | Ports habituals | Qu√® busquem a la captura? |
 |---|---|---|
-| DHCPv4 | UDP 67 i 68 | NegociaciÛ i opcions d'una concessiÛ. |
+| DHCPv4 | UDP 67 i 68 | Negociaci√≥ i opcions d'una concessi√≥. |
 | DNS convencional | UDP o TCP 53 | Nom consultat, tipus de registre i resposta. |
-| mDNS | UDP 5353 | Consultes i anuncis de resoluciÛ local. |
+| mDNS | UDP 5353 | Consultes i anuncis de resoluci√≥ local. |
 
-> **Pregunta de control:** podries veure una impressora per `impressora.local` mentre falla la resoluciÛ d'un domini d'Internet? Explica quines peces sÛn diferents.
+> **Pregunta de control:** podries veure una impressora per `impressora.local` mentre falla la resoluci√≥ d'un domini d'Internet? Explica quines peces s√≥n diferents.
 
 ![Resolucio mDNS en una xarxa local](./Imatges/01_ServeisDeNoms/20-mdns-xarxa-local.png)
 
@@ -1060,27 +1060,27 @@ El funcionament requereix suport i configuraciÛ adequats als equips, com els ser
 
 <a id="consolidacio"></a>
 
-## ConsolidaciÛ de la lliÁÛ
+## Consolidaci√≥ de la lli√ß√≥
 
-Les activitats de consolidaciÛ segueixen el recorregut de la guia: fonaments, consultes, client, zones, DNS din‡mic, seguretat i resoluciÛ local.
+Les activitats de consolidaci√≥ segueixen el recorregut de la guia: fonaments, consultes, client, zones, DNS din√†mic, seguretat i resoluci√≥ local.
 
 <a id="activitats"></a>
 
-### Activitats d'an‡lisi i diagnosi
+### Activitats d'an√†lisi i diagnosi
 
 > **Objectiu:** aplicar els conceptes a situacions concretes.
 >
-> **Resultat esperat:** justifiques cada resposta amb una dada, una relaciÛ o una prova adequada.
+> **Resultat esperat:** justifiques cada resposta amb una dada, una relaci√≥ o una prova adequada.
 
-Respon primer amb les teves paraules. En una situaciÛ de diagnosi, escriu **quË observes ? quina hipÚtesi proposes ? quina prova faries ? quË et permetria concloure**. Les activitats sÛn de consolidaciÛ; el docent indicar‡ si s'han de lliurar.
+Respon primer amb les teves paraules. En una situaci√≥ de diagnosi, escriu **qu√® observes ‚Üí quina hip√≤tesi proposes ‚Üí quina prova faries ‚Üí qu√® et permetria concloure**. Les activitats s√≥n de consolidaci√≥; el docent indicar√† si s'han de lliurar.
 
 #### Activitat 1. DHCP, DNS i servei web
 
-Un client ha obtingut una IP, un prefix, un gateway i dos DNS mitjanÁant DHCP. No pot obrir un web pel seu nom.
+Un client ha obtingut una IP, un prefix, un gateway i dos DNS mitjan√ßant DHCP. No pot obrir un web pel seu nom.
 
-1. QuË demostra la concessiÛ DHCP i quË falta comprovar?
+1. Qu√® demostra la concessi√≥ DHCP i qu√® falta comprovar?
 2. En una URL com `https://www.example.com/apunts`, quina part es consulta al DNS?
-3. Si obtens una resposta DNS correcta, quina altra peÁa pot continuar fallant?
+3. Si obtens una resposta DNS correcta, quina altra pe√ßa pot continuar fallant?
 
 #### Activitat 2. Llegeix el nom i identifica la zona
 
@@ -1092,116 +1092,116 @@ En el laboratori existeix el domini `centre.test` i s'ha delegat `alumnat.centre
 
 #### Activitat 3. Segueix la consulta
 
-Un client demana `www.example.com` al resolutor de la seva xarxa. Aquest no tÈ informaciÛ ˙til a la memÚria cau i ha de seguir les delegacions p˙bliques.
+Un client demana `www.example.com` al resolutor de la seva xarxa. Aquest no t√© informaci√≥ √∫til a la mem√≤ria cau i ha de seguir les delegacions p√∫bliques.
 
 1. Ordena els participants: TLD, client, autoritatiu, resolutor i arrel.
 2. Qui fa les consultes a arrel, TLD i autoritatiu?
-3. QuË canvia si el resolutor ja conserva una resposta vigent?
+3. Qu√® canvia si el resolutor ja conserva una resposta vigent?
 
 #### Activitat 4. Dos clients, dues respostes
 
-Dos equips haurien de resoldre el mateix nom intern. A l'equip A funciona i a l'equip B falla. A mÈs, en B el navegador i `nslookup` donen resultats diferents.
+Dos equips haurien de resoldre el mateix nom intern. A l'equip A funciona i a l'equip B falla. A m√©s, en B el navegador i `nslookup` donen resultats diferents.
 
 1. Indica tres dades locals que compararies abans de canviar el servidor.
-2. Explica com podrien intervenir `hosts`, la memÚria cau o el DNS propi del navegador.
-3. Si un DNS contesta `NXDOMAIN`, Ès correcte concloure que est‡ apagat? El segon DNS ha de donar necess‡riament una altra resposta?
+2. Explica com podrien intervenir `hosts`, la mem√≤ria cau o el DNS propi del navegador.
+3. Si un DNS contesta `NXDOMAIN`, √©s correcte concloure que est√† apagat? El segon DNS ha de donar necess√†riament una altra resposta?
 
 #### Activitat 5. Registres i temps de zona
 
 Consulta l'exemple de l'apartat 21.
 
-1. Quina relaciÛ hi ha entre `www.centre.test`, `web.centre.test` i `192.168.50.20`?
-2. Quin servidor s'indica per rebre correu del domini? El valor del MX Ès directament una IP?
-3. Identifica serial, refresc, reintent, expiraciÛ i TTL per defecte. Quins valors tenen a veure amb el secundari i quin amb la memÚria cau?
-4. Si crees el registre A d'una m‡quina, queda resolta autom‡ticament la consulta inversa?
+1. Quina relaci√≥ hi ha entre `www.centre.test`, `web.centre.test` i `192.168.50.20`?
+2. Quin servidor s'indica per rebre correu del domini? El valor del MX √©s directament una IP?
+3. Identifica serial, refresc, reintent, expiraci√≥ i TTL per defecte. Quins valors tenen a veure amb el secundari i quin amb la mem√≤ria cau?
+4. Si crees el registre A d'una m√†quina, queda resolta autom√†ticament la consulta inversa?
 
 #### Activitat 6. El nom DDNS encara apunta a la IP antiga
 
-Un router ha comunicat correctament al proveÔdor DDNS la seva IP p˙blica nova. Alguns clients ja obtenen el valor nou i d'altres encara obtenen l'anterior.
+Un router ha comunicat correctament al prove√Ødor DDNS la seva IP p√∫blica nova. Alguns clients ja obtenen el valor nou i d'altres encara obtenen l'anterior.
 
-1. Proposa una explicaciÛ compatible amb aquestes observacions.
-2. QuË compararies per distingir una actualitzaciÛ fallida d'una cÚpia encara vigent?
-3. Si el servei d'accÈs passa a estar darrere de CG-NAT, DDNS ho resol per si sol?
+1. Proposa una explicaci√≥ compatible amb aquestes observacions.
+2. Qu√® compararies per distingir una actualitzaci√≥ fallida d'una c√≤pia encara vigent?
+3. Si el servei d'acc√©s passa a estar darrere de CG-NAT, DDNS ho resol per si sol?
 
-#### Activitat 7. QuË protegeix cada mecanisme?
+#### Activitat 7. Qu√® protegeix cada mecanisme?
 
-1. Explica la diferËncia entre segrest de resoluciÛ, falsificaciÛ i enverinament de cau.
-2. Relaciona **DNSSEC**, **DoT**, **DoH** i **DoQ** amb la protecciÛ que proporcionen.
-3. Corregeix aquestes afirmacions: ´DNSSEC amaga el nom consultatª i ´DoQ i DoH sobre HTTP/3 sÛn exactament el mateix protocolª.
+1. Explica la difer√®ncia entre segrest de resoluci√≥, falsificaci√≥ i enverinament de cau.
+2. Relaciona **DNSSEC**, **DoT**, **DoH** i **DoQ** amb la protecci√≥ que proporcionen.
+3. Corregeix aquestes afirmacions: ¬´DNSSEC amaga el nom consultat¬ª i ¬´DoQ i DoH sobre HTTP/3 s√≥n exactament el mateix protocol¬ª.
 
 #### Activitat 8. Captura local
 
-A Wireshark observes una consulta sobre `impressora.local` destinada a `224.0.0.251`, UDP 5353. L'equip encara no ha pogut resoldre un nom p˙blic.
+A Wireshark observes una consulta sobre `impressora.local` destinada a `224.0.0.251`, UDP 5353. L'equip encara no ha pogut resoldre un nom p√∫blic.
 
-1. Quin mecanisme est‡s observant i quin abast tÈ?
-2. Aquesta captura demostra que funciona Kea? QuË hauries de veure per verificar DHCPv4?
+1. Quin mecanisme est√†s observant i quin abast t√©?
+2. Aquesta captura demostra que funciona Kea? Qu√® hauries de veure per verificar DHCPv4?
 3. Podria funcionar aquest nom local mentre falla el DNS convencional? Quines dues comprovacions separaries?
 
 <a id="solucionari"></a>
 
 ### Solucionari raonat
 
-Consulta'l desprÈs d'haver escrit les teves respostes. En els casos de diagnosi hi pot haver mÈs d'una hipÚtesi v‡lida: compara si est‡ sostinguda per les dades i si la prova proposada permet distingir causes.
+Consulta'l despr√©s d'haver escrit les teves respostes. En els casos de diagnosi hi pot haver m√©s d'una hip√≤tesi v√†lida: compara si est√† sostinguda per les dades i si la prova proposada permet distingir causes.
 
 <details>
 <summary><strong>Mostra les orientacions i les respostes</strong></summary>
 
 #### Activitat 1
 
-La concessiÛ prova que un servidor DHCP ha proporcionat par‡metres, perÚ cal contrastar-los amb la xarxa real i comprovar la resoluciÛ i el servei. Es consulta `www.example.com`; l'esquema `https` i el camÌ `/apunts` corresponen a l'accÈs al recurs. Una resposta DNS correcta no prova la disponibilitat del web, del seu port o del camÌ de connexiÛ.
+La concessi√≥ prova que un servidor DHCP ha proporcionat par√†metres, per√≤ cal contrastar-los amb la xarxa real i comprovar la resoluci√≥ i el servei. Es consulta `www.example.com`; l'esquema `https` i el cam√≠ `/apunts` corresponen a l'acc√©s al recurs. Una resposta DNS correcta no prova la disponibilitat del web, del seu port o del cam√≠ de connexi√≥.
 
 #### Activitat 2
 
-El punt final representa l'arrel; desprÈs hi ha `test`, `centre`, `alumnat` i `pc01`, en ordre de jerarquia. …s un arbre de laboratori, no una delegaciÛ p˙blica de `.test`. El nom continua dins del domini `centre.test`, perÚ les dades de `pc01` sÛn responsabilitat dels autoritatius de la zona `alumnat.centre.test`. La zona pare publica els NS de delegaciÛ i, quan cal, adreces de suport per localitzar-los.
+El punt final representa l'arrel; despr√©s hi ha `test`, `centre`, `alumnat` i `pc01`, en ordre de jerarquia. √âs un arbre de laboratori, no una delegaci√≥ p√∫blica de `.test`. El nom continua dins del domini `centre.test`, per√≤ les dades de `pc01` s√≥n responsabilitat dels autoritatius de la zona `alumnat.centre.test`. La zona pare publica els NS de delegaci√≥ i, quan cal, adreces de suport per localitzar-los.
 
 #### Activitat 3
 
-El client consulta el resolutor. El resolutor pregunta a l'arrel, als servidors del TLD i a l'autoritatiu seguint les referËncies, i retorna el resultat al client. Si ja tÈ la resposta vigent a la memÚria cau, pot evitar aquest recorregut. No Ès el client qui ha d'anar contactant amb tots els nivells ni l'arrel qui fa tota la cerca.
+El client consulta el resolutor. El resolutor pregunta a l'arrel, als servidors del TLD i a l'autoritatiu seguint les refer√®ncies, i retorna el resultat al client. Si ja t√© la resposta vigent a la mem√≤ria cau, pot evitar aquest recorregut. No √©s el client qui ha d'anar contactant amb tots els nivells ni l'arrel qui fa tota la cerca.
 
 #### Activitat 4
 
-Compararia interfÌcie i perfil actius, DNS efectius, entrades hosts i caus; tambÈ la configuraciÛ DoH del navegador. Una entrada hosts pot afectar aplicacions del sistema sense canviar la resposta que dona un DNS a `nslookup`. El navegador pot usar una altra cau o un altre resolutor. `NXDOMAIN` Ès una resposta negativa sobre el nom, no una absËncia de servidor. Un alternatiu no es consulta obligatÚriament ni garanteix resoldre noms interns.
+Compararia interf√≠cie i perfil actius, DNS efectius, entrades hosts i caus; tamb√© la configuraci√≥ DoH del navegador. Una entrada hosts pot afectar aplicacions del sistema sense canviar la resposta que dona un DNS a `nslookup`. El navegador pot usar una altra cau o un altre resolutor. `NXDOMAIN` √©s una resposta negativa sobre el nom, no una abs√®ncia de servidor. Un alternatiu no es consulta obligat√≤riament ni garanteix resoldre noms interns.
 
 #### Activitat 5
 
-`www` Ès un CNAME de `web.centre.test`, que tÈ un A amb `192.168.50.20`. El MX indica `mail.centre.test` amb preferËncia 10; el seu registre A proporciona l'adreÁa. El serial Ès `2026102701`, refresh 3600 s, retry 600 s i expire 604800 s. Aquests tres temps intervenen en el manteniment de la cÚpia secund‡ria. `$TTL 3600` fixa el TTL per defecte i `minimum 300` participa en la memÚria cau negativa. La resoluciÛ inversa necessita el PTR corresponent i la zona inversa adequada.
+`www` √©s un CNAME de `web.centre.test`, que t√© un A amb `192.168.50.20`. El MX indica `mail.centre.test` amb prefer√®ncia 10; el seu registre A proporciona l'adre√ßa. El serial √©s `2026102701`, refresh 3600 s, retry 600 s i expire 604800 s. Aquests tres temps intervenen en el manteniment de la c√≤pia secund√†ria. `$TTL 3600` fixa el TTL per defecte i `minimum 300` participa en la mem√≤ria cau negativa. La resoluci√≥ inversa necessita el PTR corresponent i la zona inversa adequada.
 
 #### Activitat 6
 
-…s compatible amb cÚpies antigues encara vigents a diferents caus. Compara el valor publicat pel servei autoritatiu amb el retornat pels resolutors utilitzats i el TTL restant de les cÚpies. TambÈ comprova que es consulta el nom i el tipus de registre correctes. DDNS no elimina CG-NAT: tenir el nom actualitzat i poder rebre connexions entrants sÛn condicions diferents.
+√âs compatible amb c√≤pies antigues encara vigents a diferents caus. Compara el valor publicat pel servei autoritatiu amb el retornat pels resolutors utilitzats i el TTL restant de les c√≤pies. Tamb√© comprova que es consulta el nom i el tipus de registre correctes. DDNS no elimina CG-NAT: tenir el nom actualitzat i poder rebre connexions entrants s√≥n condicions diferents.
 
 #### Activitat 7
 
-El segrest implica controlar o redirigir alguna part de la resoluciÛ; la falsificaciÛ presenta informaciÛ com si fos legÌtima; l'enverinament introdueix dades falses a la memÚria cau. Es poden combinar. DNSSEC valida autenticitat i integritat de dades signades; DoT, DoH i DoQ xifren el transport entre els extrems que els utilitzen. DoQ transporta DNS directament sobre QUIC, habitualment UDP 853; DoH sobre HTTP/3 utilitza HTTPS sobre QUIC, habitualment UDP 443.
+El segrest implica controlar o redirigir alguna part de la resoluci√≥; la falsificaci√≥ presenta informaci√≥ com si fos leg√≠tima; l'enverinament introdueix dades falses a la mem√≤ria cau. Es poden combinar. DNSSEC valida autenticitat i integritat de dades signades; DoT, DoH i DoQ xifren el transport entre els extrems que els utilitzen. DoQ transporta DNS directament sobre QUIC, habitualment UDP 853; DoH sobre HTTP/3 utilitza HTTPS sobre QUIC, habitualment UDP 443.
 
 #### Activitat 8
 
-…s mDNS, de resoluciÛ a l'enllaÁ local. No demostra una concessiÛ DHCP. Per comprovar Kea cal identificar l'intercanvi DHCPv4, el servidor legÌtim, les opcions confirmades i la configuraciÛ efectiva del client. Poden funcionar les consultes mDNS mentre fallen el DNS convencional o el camÌ cap al resolutor extern. Separaria la prova de resoluciÛ local de la consulta al DNS configurat i de la connectivitat necess‡ria per arribar-hi.
+√âs mDNS, de resoluci√≥ a l'enlla√ß local. No demostra una concessi√≥ DHCP. Per comprovar Kea cal identificar l'intercanvi DHCPv4, el servidor leg√≠tim, les opcions confirmades i la configuraci√≥ efectiva del client. Poden funcionar les consultes mDNS mentre fallen el DNS convencional o el cam√≠ cap al resolutor extern. Separaria la prova de resoluci√≥ local de la consulta al DNS configurat i de la connectivitat necess√†ria per arribar-hi.
 
 </details>
 
 <a id="autoavaluacio"></a>
 
-### AutoavaluaciÛ final
+### Autoavaluaci√≥ final
 
-Comprova que pots explicar, sense llegir la definiciÛ:
+Comprova que pots explicar, sense llegir la definici√≥:
 
-- [ ] QuË fa DNS desprÈs que un client hagi obtingut configuraciÛ amb DHCP.
-- [ ] Quina part d'una URL Ès un nom DNS i quË representa el punt final d'un FQDN.
-- [ ] Per quË domini, zona i fitxer de zona sÛn conceptes diferents.
-- [ ] Qui fa la resoluciÛ recursiva i qui segueix les delegacions.
-- [ ] Per quË 13 identitats arrel no significa 13 m‡quines fÌsiques.
+- [ ] Qu√® fa DNS despr√©s que un client hagi obtingut configuraci√≥ amb DHCP.
+- [ ] Quina part d'una URL √©s un nom DNS i qu√® representa el punt final d'un FQDN.
+- [ ] Per qu√® domini, zona i fitxer de zona s√≥n conceptes diferents.
+- [ ] Qui fa la resoluci√≥ recursiva i qui segueix les delegacions.
+- [ ] Per qu√® 13 identitats arrel no significa 13 m√†quines f√≠siques.
 - [ ] Com identificar el DNS efectiu i distingir resposta negativa, error i falta de resposta.
-- [ ] QuË poden canviar el fitxer hosts, la memÚria cau i el DNS del navegador.
-- [ ] Per quË primari/secundari de zona no equival a primer/segon DNS del client.
-- [ ] QuË expressen A, AAAA, CNAME, NS, MX, SRV, SOA i PTR.
-- [ ] Quina diferËncia hi ha entre TTL, refresc, reintent i expiraciÛ.
-- [ ] QuË aporta un reenviador i quË s'ha d'administrar a la resoluciÛ inversa.
-- [ ] QuË actualitza DDNS i quins problemes de connectivitat queden fora d'aquesta funciÛ.
-- [ ] QuË valida DNSSEC i quË xifren DoT, DoH i DoQ.
-- [ ] Per quË mDNS no demostra que hagin funcionat DNS convencional o DHCP.
+- [ ] Qu√® poden canviar el fitxer hosts, la mem√≤ria cau i el DNS del navegador.
+- [ ] Per qu√® primari/secundari de zona no equival a primer/segon DNS del client.
+- [ ] Qu√® expressen A, AAAA, CNAME, NS, MX, SRV, SOA i PTR.
+- [ ] Quina difer√®ncia hi ha entre TTL, refresc, reintent i expiraci√≥.
+- [ ] Qu√® aporta un reenviador i qu√® s'ha d'administrar a la resoluci√≥ inversa.
+- [ ] Qu√® actualitza DDNS i quins problemes de connectivitat queden fora d'aquesta funci√≥.
+- [ ] Qu√® valida DNSSEC i qu√® xifren DoT, DoH i DoQ.
+- [ ] Per qu√® mDNS no demostra que hagin funcionat DNS convencional o DHCP.
 
-Si un punt no Ès clar, torna a l'apartat corresponent, construeix un exemple i indica quina observaciÛ permetria comprovar-lo. En una pr‡ctica, conserva **valor esperat, valor observat, hipÚtesi i prova**.
+Si un punt no √©s clar, torna a l'apartat corresponent, construeix un exemple i indica quina observaci√≥ permetria comprovar-lo. En una pr√†ctica, conserva **valor esperat, valor observat, hip√≤tesi i prova**.
 
 ---
 
@@ -1209,42 +1209,42 @@ Si un punt no Ès clar, torna a l'apartat corresponent, construeix un exemple i i
 
 ## Fonts de consulta
 
-Les referËncies seg¸ents permeten ampliar els conceptes i consultar els est‡ndards i la documentaciÛ tËcnica vigents.
+Les refer√®ncies seg√ºents permeten ampliar els conceptes i consultar els est√†ndards i la documentaci√≥ t√®cnica vigents.
 
-| Tema | ReferËncia |
+| Tema | Refer√®ncia |
 |---|---|
 | Fonaments i estructura DNS | [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034.html) i [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035.html). |
-| Terminologia de dominis, zones i resoluciÛ | [RFC 9499: DNS Terminology](https://www.rfc-editor.org/rfc/rfc9499.html). |
-| CoordinaciÛ i TLD | [IANA](https://www.iana.org/about), [registre de la zona arrel](https://www.iana.org/domains/root/db/), [`.cat`](https://www.iana.org/domains/root/db/cat.html) i [`.tech`](https://www.iana.org/domains/root/db/tech.html). |
+| Terminologia de dominis, zones i resoluci√≥ | [RFC 9499: DNS Terminology](https://www.rfc-editor.org/rfc/rfc9499.html). |
+| Coordinaci√≥ i TLD | [IANA](https://www.iana.org/about), [registre de la zona arrel](https://www.iana.org/domains/root/db/), [`.cat`](https://www.iana.org/domains/root/db/cat.html) i [`.tech`](https://www.iana.org/domains/root/db/tech.html). |
 | Sistema de servidors arrel | [Root Server Technical Operations Association](https://root-servers.org/). |
 | UDP, extensions i TCP | [RFC 6891: EDNS(0)](https://www.rfc-editor.org/rfc/rfc6891.html) i [RFC 7766: DNS sobre TCP](https://www.rfc-editor.org/rfc/rfc7766.html). |
 | SOA i cau negativa | [RFC 2308: Negative Caching](https://www.rfc-editor.org/rfc/rfc2308.html). |
-| Tipus i transferËncies de zones | [Microsoft Learn: zones DNS](https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types). |
-| ResoluciÛ local a Linux | [systemd-resolved](https://www.freedesktop.org/software/systemd/man/latest/systemd-resolved.service.html). |
-| DNS p˙blic i configuraciÛ de clients | [Google Public DNS](https://developers.google.com/speed/public-dns/docs/using). |
-| DNS din‡mic | [No-IP: concepte de DDNS](https://www.noip.com/remoteaccess) i [Dyn: actualitzacions din‡miques](https://help.dyn.com/managing-dynamic-updates.html). |
+| Tipus i transfer√®ncies de zones | [Microsoft Learn: zones DNS](https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types). |
+| Resoluci√≥ local a Linux | [systemd-resolved](https://www.freedesktop.org/software/systemd/man/latest/systemd-resolved.service.html). |
+| DNS p√∫blic i configuraci√≥ de clients | [Google Public DNS](https://developers.google.com/speed/public-dns/docs/using). |
+| DNS din√†mic | [No-IP: concepte de DDNS](https://www.noip.com/remoteaccess) i [Dyn: actualitzacions din√†miques](https://help.dyn.com/managing-dynamic-updates.html). |
 | Cas de seguretat de 2008 | [CERT/CC VU#800113](https://www.kb.cert.org/vuls/id/800113/). |
-| DNSSEC | [RFC 4033: introducciÛ i requisits](https://www.rfc-editor.org/rfc/rfc4033.html). |
+| DNSSEC | [RFC 4033: introducci√≥ i requisits](https://www.rfc-editor.org/rfc/rfc4033.html). |
 | DoT | [RFC 7858: DNS sobre TLS](https://www.rfc-editor.org/rfc/rfc7858.html). |
 | DoH | [RFC 8484: DNS sobre HTTPS](https://www.rfc-editor.org/rfc/rfc8484.html). |
 | DoQ | [RFC 9250: DNS sobre connexions QUIC dedicades](https://www.rfc-editor.org/rfc/rfc9250.html). |
 | mDNS | [RFC 6762: Multicast DNS](https://www.rfc-editor.org/rfc/rfc6762.html). |
 
-### RelaciÛ amb les lliÁons anteriors
+### Relaci√≥ amb les lli√ßons anteriors
 
-- **01 ∑ Rep‡s TCP/IP:** adreÁament, rutes, ports i comprovacions de connectivitat.
-- **02 ∑ Teoria de DHCP:** opcions de xarxa i diferËncia entre anunciar un DNS i oferir el servei.
-- **03 A i 03 B ∑ Kea i Zorin:** identificaciÛ d'interfÌcies, valors efectius i evidËncies del client.
-- **05 ∑ Guia de rep‡s de RA1:** diagnosi ordenada i justificaciÛ de les conclusions.
+- **01 ¬∑ Rep√†s TCP/IP:** adre√ßament, rutes, ports i comprovacions de connectivitat.
+- **02 ¬∑ Teoria de DHCP:** opcions de xarxa i difer√®ncia entre anunciar un DNS i oferir el servei.
+- **03 A i 03 B ¬∑ Kea i Zorin:** identificaci√≥ d'interf√≠cies, valors efectius i evid√®ncies del client.
+- **05 ¬∑ Guia de rep√†s de RA1:** diagnosi ordenada i justificaci√≥ de les conclusions.
 
-La mateixa manera de treballar continua en DNS: **entendre la configuraciÛ, comprovar el resultat i justificar cada canvi**.
+La mateixa manera de treballar continua en DNS: **entendre la configuraci√≥, comprovar el resultat i justificar cada canvi**.
 
 
 
 
 ---
 
-**NavegaciÛ:** [? Guia Rep‡s RA01](../RA01/05_RA01_Guia_Repas.md) ∑ [? Õndex](../README.md#lliÁons-principals) ∑ [Comandes DNS ?](./02_Comandes_DNS.md)
+**Navegaci√≥:** [‚Üê Guia de rep√†s RA01](../RA01/05_RA01_Guia_Repas.md) ¬∑ [‚Üë √çndex](../README.md#lli√ßons-principals) ¬∑ [Comandes DNS ‚Üí](./02_Comandes_DNS.md)
 
 ---
 

@@ -1,35 +1,35 @@
-![Flux Pr‡ctica](./Imatges/05_RA01_Guia_Repas/00-portada-guia-repas.png)
+![Flux Pr√†ctica](./Imatges/05_RA01_Guia_Repas/00-portada-guia-repas.png)
 
 ---
 
 
-**NavegaciÛ:** [? Teoria DHCP](./04_Teoria_DHCP_Guide.md) ∑ [? Õndex](../README.md#lliÁons-principals) ∑ [Guia DHCP Kea ?](./Practiques_i_Examen/01_DHCP_Kea_Guia.md)
-# RA01 ∑ Guia de rep‡s del servei DHCP
+**Navegaci√≥:** [‚Üê Teoria DHCP](./04_Teoria_DHCP_Guide.md) ¬∑ [‚Üë √çndex](../README.md#lli√ßons-principals) ¬∑ [Guia DHCP Kea ‚Üí](./Practiques_i_Examen/01_DHCP_Kea_Guia.md)
+# RA01 ¬∑ Guia de rep√†s del servei DHCP
 
-Guia de sÌntesi per estudiar els conceptes principals treballats fins ara i repassar les comprovacions i ordres utilitzades a les pr‡ctiques. La base teÚrica sÛn les lliÁons [01 ∑ Rep‡s de xarxes TCP/IP](01_Repas_TCP_IP_Guide_Activity.md) i [02 ∑ IntroducciÛ al servei DHCP](02_Teoria_DHCP_Guide.md). La part aplicada recull procediments de les guies de [configuraciÛ de Kea](03_A_DHCP_Kea_Guia.md) i [l'activitat pr‡ctica amb Kea i Zorin](03_B_DHCP_Kea_Activitat.md).
+Guia de s√≠ntesi per estudiar els conceptes principals treballats fins ara i repassar les comprovacions i ordres utilitzades a les pr√†ctiques. La base te√≤rica s√≥n les guies [03 ¬∑ Rep√†s de xarxes TCP/IP](03_Repas_TCP_IP_Guide_Activity.md) i [04 ¬∑ Introducci√≥ al servei DHCP](04_Teoria_DHCP_Guide.md). La part aplicada recull procediments de les guies de [configuraci√≥ de Kea](Practiques_i_Examen/01_DHCP_Kea_Guia.md) i [l'activitat pr√†ctica amb Kea i Zorin](Practiques_i_Examen/02_DHCP_Kea_Activitat.md).
 
 > [!IMPORTANT]
-> Les adreces IP dels exemples sÛn did‡ctiques. A la pr‡ctica, identifica les interfÌcies reals i substitueix els valors per la xarxa que t'hagi assignat el docent. No barregis la IP de la interfÌcie NAT amb la de la xarxa interna.
+> Les adreces IP dels exemples s√≥n did√†ctiques. A la pr√†ctica, identifica les interf√≠cies reals i substitueix els valors per la xarxa que t'hagi assignat el docent. No barregis la IP de la interf√≠cie NAT amb la de la xarxa interna.
 
 > [!TIP]
-> En qualsevol resposta, **justifica el per quË**: saber quË passa i no saber explicar-ne la causa no Ès suficient.
+> En qualsevol resposta, **justifica el perqu√®**: saber qu√® passa i no saber explicar-ne la causa no √©s suficient.
 
-## Õndex
+## √çndex
 
 1. [Fonaments de xarxes TCP/IP](#1-fonaments-de-xarxes-tcpip)
 2. [Teoria de DHCP](#2-teoria-de-dhcp)
-3. [Procediment pr‡ctic i ordres Bash](#3-procediment-pr‡ctic-i-ordres-bash)
-4. [DiagnÚstic de problemes habituals](#4-diagnÚstic-de-problemes-habituals)
-5. [Preguntes d'autoavaluaciÛ](#5-preguntes-dautoavaluaciÛ)
+3. [Procediment pr√†ctic i ordres Bash](#3-procediment-pr√†ctic-i-ordres-bash)
+4. [Diagn√≤stic de problemes habituals](#4-diagn√≤stic-de-problemes-habituals)
+5. [Preguntes d'autoavaluaci√≥](#5-preguntes-dautoavaluaci√≥)
 6. [Resum visual](#6-resum-visual)
 
 ## Com aprofitar aquesta guia
 
-1. Estudia primer els conceptes de xarxes i adreÁament.
-2. Assegura't que pots calcular una subxarxa i justificar els seus lÌmits.
-3. Repassa DHCP: DORA, concessions, tipus d'assignaciÛ, relay i seguretat.
-4. Utilitza l'apartat pr‡ctic com a recordatori d'ordres: abans d'executar-ne una, explica quË vols comprovar.
-5. Tapa les definicions i respon les preguntes d'autoavaluaciÛ del final.
+1. Estudia primer els conceptes de xarxes i adre√ßament.
+2. Assegura't que pots calcular una subxarxa i justificar els seus l√≠mits.
+3. Repassa DHCP: DORA, concessions, tipus d'assignaci√≥, relay i seguretat.
+4. Utilitza l'apartat pr√†ctic com a recordatori d'ordres: abans d'executar-ne una, explica qu√® vols comprovar.
+5. Tapa les definicions i respon les preguntes d'autoavaluaci√≥ del final.
 
 ---
 
@@ -37,47 +37,47 @@ Guia de sÌntesi per estudiar els conceptes principals treballats fins ara i repa
 
 ### 1.1 Capes i identificadors
 
-TCP/IP agrupa les funcions de comunicaciÛ en capes. Cada capa resol una part diferent del trajecte:
+TCP/IP agrupa les funcions de comunicaci√≥ en capes. Cada capa resol una part diferent del trajecte:
 
-| Capa o funciÛ | Exemples | Pregunta que resol |
+| Capa o funci√≥ | Exemples | Pregunta que resol |
 |---|---|---|
-| AplicaciÛ | HTTP(S), DNS | Quin servei o quina informaciÛ necessitem? |
-| Transport | TCP, UDP | A quin procÈs o servei es lliuren les dades? |
-| Internet | IPv4, IPv6, ICMP | A quina adreÁa IP s'envia el paquet i com s'encamina? |
-| AccÈs a la xarxa | Ethernet, Wi-Fi | Com es transmet una trama dins de l'enllaÁ local? |
+| Aplicaci√≥ | HTTP(S), DNS | Quin servei o quina informaci√≥ necessitem? |
+| Transport | TCP, UDP | A quin proc√©s o servei es lliuren les dades? |
+| Internet | IPv4, IPv6, ICMP | A quina adre√ßa IP s'envia el paquet i com s'encamina? |
+| Acc√©s a la xarxa | Ethernet, Wi-Fi | Com es transmet una trama dins de l'enlla√ß local? |
 
 No confonguis aquests identificadors:
 
-- **MAC:** identifica una interfÌcie a l'enllaÁ local. S'utilitza en les trames Ethernet; no Ès l'adreÁa que permet encaminar paquets entre xarxes.
-- **IP:** identifica l'adreÁament lÚgic de la interfÌcie dins d'una xarxa IP i permet encaminar paquets.
-- **Port:** identifica el servei o procÈs de transport. Per exemple, HTTPS acostuma a utilitzar el port de destinaciÛ 443.
+- **MAC:** identifica una interf√≠cie a l'enlla√ß local. S'utilitza en les trames Ethernet; no √©s l'adre√ßa que permet encaminar paquets entre xarxes.
+- **IP:** identifica l'adre√ßament l√≤gic de la interf√≠cie dins d'una xarxa IP i permet encaminar paquets.
+- **Port:** identifica el servei o proc√©s de transport. Per exemple, HTTPS acostuma a utilitzar el port de destinaci√≥ 443.
 
-En un trajecte, la IP identifica el destÌ de xarxa, el port identifica el servei i la MAC permet lliurar la trama al seg¸ent dispositiu de l'enllaÁ local. Els ports van de `0` a `65535`.
+En un trajecte, la IP identifica el dest√≠ de xarxa, el port identifica el servei i la MAC permet lliurar la trama al seg√ºent dispositiu de l'enlla√ß local. Els ports van de `0` a `65535`.
 
-<!-- IMATGE 01 ó PROMPT: Crea una infografia vectorial original, horitzontal i llegible sobre l'encapsulament TCP/IP. Mostra un missatge que baixa per les capes d'aplicaciÛ, transport, Internet i accÈs a la xarxa a l'emissor, i puja per les capes al receptor. Etiqueta HTTP/DNS, TCP/UDP i ports, IP, Ethernet/Wi-Fi i MAC; indica que MAC Ès d'enllaÁ local i que IP s'utilitza per encaminar entre xarxes. Textos en catal‡, sense imitar captures reals. Fitxer suggerit: source/05_RA01_Repas/01-pila-tcp-ip.png -->
+<!-- IMATGE 01 ‚Äî PROMPT: Crea una infografia vectorial original, horitzontal i llegible sobre l'encapsulament TCP/IP. Mostra un missatge que baixa per les capes d'aplicaci√≥, transport, Internet i acc√©s a la xarxa a l'emissor, i puja per les capes al receptor. Etiqueta HTTP/DNS, TCP/UDP i ports, IP, Ethernet/Wi-Fi i MAC; indica que MAC √©s d'enlla√ß local i que IP s'utilitza per encaminar entre xarxes. Textos en catal√†, sense imitar captures reals. Fitxer suggerit: source/05_RA01_Repas/01-pila-tcp-ip.png -->
 ![Piles TCP i IP](./Imatges/05_RA01_Guia_Repas/01-pila-tcp-ip.png)
 
-### 1.2 AdreÁament IPv4 i IPv6
+### 1.2 Adre√ßament IPv4 i IPv6
 
-- **IPv4** tÈ 32 bits, representats en quatre octets decimals entre 0 i 255, per exemple `192.168.10.20`.
-- **IPv6** tÈ 128 bits i s'escriu en grups hexadecimals separats per dos punts. IPv6 no utilitza broadcast.
-- Una adreÁa IP, tota sola, **no indica la mida de la xarxa**: cal conËixer la m‡scara o el prefix CIDR.
+- **IPv4** t√© 32 bits, representats en quatre octets decimals entre 0 i 255, per exemple `192.168.10.20`.
+- **IPv6** t√© 128 bits i s'escriu en grups hexadecimals separats per dos punts. IPv6 no utilitza broadcast.
+- Una adre√ßa IP, tota sola, **no indica la mida de la xarxa**: cal con√®ixer la m√†scara o el prefix CIDR.
 
-Rangs privats IPv4 que cal reconËixer:
+Rangs privats IPv4 que cal recon√®ixer:
 
 | Rang privat | Interval |
 |---|---|
-| `10.0.0.0/8` | `10.0.0.0` ñ `10.255.255.255` |
-| `172.16.0.0/12` | `172.16.0.0` ñ `172.31.255.255` |
-| `192.168.0.0/16` | `192.168.0.0` ñ `192.168.255.255` |
+| `10.0.0.0/8` | `10.0.0.0` ‚Äì `10.255.255.255` |
+| `172.16.0.0/12` | `172.16.0.0` ‚Äì `172.31.255.255` |
+| `192.168.0.0/16` | `192.168.0.0` ‚Äì `192.168.255.255` |
 
-Per tant, no tot el rang `172.x.x.x` Ès privat. `127.0.0.1` Ès una adreÁa de bucle local (*loopback*). Les classes A, B i C sÛn una classificaciÛ histÚrica: la mida real d'una xarxa actual la determina el prefix configurat, no la classe aparent de la IP.
+Per tant, no tot el rang `172.x.x.x` √©s privat. `127.0.0.1` √©s una adre√ßa de bucle local (*loopback*). Les classes A, B i C s√≥n una classificaci√≥ hist√≤rica: la mida real d'una xarxa actual la determina el prefix configurat, no la classe aparent de la IP.
 
-### 1.3 M‡scara, prefix i c‡lcul de subxarxes
+### 1.3 M√†scara, prefix i c√†lcul de subxarxes
 
-La m‡scara separa els bits de xarxa (bits `1`) dels bits d'equip (bits `0`). El prefix indica quants bits corresponen a la xarxa:
+La m√†scara separa els bits de xarxa (bits `1`) dels bits d'equip (bits `0`). El prefix indica quants bits corresponen a la xarxa:
 
-| Prefix | M‡scara | Bits d'equip | Adreces totals |
+| Prefix | M√†scara | Bits d'equip | Adreces totals |
 |---:|---|---:|---:|
 | `/24` | `255.255.255.0` | 8 | 256 |
 | `/26` | `255.255.255.192` | 6 | 64 |
@@ -86,166 +86,166 @@ La m‡scara separa els bits de xarxa (bits `1`) dels bits d'equip (bits `0`). El 
 En els exercicis IPv4 convencionals:
 
 - **Adreces totals:** `2^h`, on `h = 32 - prefix`.
-- **Adreces de host habitualment assignables:** `2^h - 2` (no es compten l'adreÁa de xarxa ni el broadcast).
-- **AdreÁa de xarxa:** resultat de l'operaciÛ AND entre IP i m‡scara; els bits d'equip sÛn zero.
+- **Adreces de host habitualment assignables:** `2^h - 2` (no es compten l'adre√ßa de xarxa ni el broadcast).
+- **Adre√ßa de xarxa:** resultat de l'operaci√≥ AND entre IP i m√†scara; els bits d'equip s√≥n zero.
 - **Broadcast:** mateixa part de xarxa i tots els bits d'equip a u.
-- **Primer i ˙ltim host:** xarxa + 1 i broadcast - 1.
+- **Primer i √∫ltim host:** xarxa + 1 i broadcast - 1.
 
-**MËtode dels blocs:** identifica l'octet on la m‡scara no Ès `255` ni `0`; calcula `256 - valor de la m‡scara` per obtenir la mida del bloc. Busca el m˙ltiple immediatament inferior o igual a l'octet de la IP. Aquest lÌmit inicia la xarxa; el final del bloc determina el broadcast.
+**M√®tode dels blocs:** identifica l'octet on la m√†scara no √©s `255` ni `0`; calcula `256 - valor de la m√†scara` per obtenir la mida del bloc. Busca el m√∫ltiple immediatament inferior o igual a l'octet de la IP. Aquest l√≠mit inicia la xarxa; el final del bloc determina el broadcast.
 
-**Exemple:** `10.254.96.104/22` tÈ m‡scara `255.255.252.0`. Al tercer octet, la mida del bloc Ès `256 - 252 = 4`; el 96 inicia el bloc `96ñ99`. Per tant:
+**Exemple:** `10.254.96.104/22` t√© m√†scara `255.255.252.0`. Al tercer octet, la mida del bloc √©s `256 - 252 = 4`; el 96 inicia el bloc `96‚Äì99`. Per tant:
 
 | Xarxa | Hosts assignables | Broadcast |
 |---|---|---|
-| `10.254.96.0/22` | `10.254.96.1` ñ `10.254.99.254` | `10.254.99.255` |
+| `10.254.96.0/22` | `10.254.96.1` ‚Äì `10.254.99.254` | `10.254.99.255` |
 
-Si et donen un nombre de dispositius, compta totes les interfÌcies que necessiten IP i tria el nombre mÌnim de bits `h` que compleix `2^h - 2 = dispositius`.
+Si et donen un nombre de dispositius, compta totes les interf√≠cies que necessiten IP i tria el nombre m√≠nim de bits `h` que compleix `2^h - 2 = dispositius`.
 
-<!-- IMATGE 02 ó PROMPT: Genera una infografia did‡ctica original per calcular una xarxa IPv4 /22. Mostra IP 10.254.96.104, m‡scara 255.255.252.0, c‡lcul de bloc 256 - 252 = 4 al tercer octet, xarxa 10.254.96.0 i broadcast 10.254.99.255. Marca tambÈ el rang assignable 10.254.96.1ñ10.254.99.254. Comprova amb cura tots els valors; utilitza una recta de blocs clara, textos en catal‡ i estil vectorial. Fitxer suggerit: source/05_RA01_Repas/02-calcul-subxarxa.png -->
-![C‡cul Xarxa](./Imatges/05_RA01_Guia_Repas/02-calcul-subxarxa.png)
+<!-- IMATGE 02 ‚Äî PROMPT: Genera una infografia did√†ctica original per calcular una xarxa IPv4 /22. Mostra IP 10.254.96.104, m√†scara 255.255.252.0, c√†lcul de bloc 256 - 252 = 4 al tercer octet, xarxa 10.254.96.0 i broadcast 10.254.99.255. Marca tamb√© el rang assignable 10.254.96.1‚Äì10.254.99.254. Comprova amb cura tots els valors; utilitza una recta de blocs clara, textos en catal√† i estil vectorial. Fitxer suggerit: source/05_RA01_Repas/02-calcul-subxarxa.png -->
+![C√†cul Xarxa](./Imatges/05_RA01_Guia_Repas/02-calcul-subxarxa.png)
 
-### 1.4 IP, m‡scara, porta d'enllaÁ i DNS
+### 1.4 IP, m√†scara, porta d'enlla√ß i DNS
 
-| Dada | FunciÛ |
+| Dada | Funci√≥ |
 |---|---|
-| IP | AdreÁa assignada a la interfÌcie. |
-| M‡scara o prefix | Determina quines destinacions sÛn a la mateixa subxarxa. |
-| Porta d'enllaÁ (*gateway*) | Router al qual s'envia el tr‡nsit destinat a altres xarxes. Habitualment Ès dins de la mateixa subxarxa que el client. |
-| DNS | Servei que resol noms de domini a adreces IP; no Ès necess‡riament el gateway. |
+| IP | Adre√ßa assignada a la interf√≠cie. |
+| M√†scara o prefix | Determina quines destinacions s√≥n a la mateixa subxarxa. |
+| Porta d'enlla√ß (*gateway*) | Router al qual s'envia el tr√†nsit destinat a altres xarxes. Habitualment √©s dins de la mateixa subxarxa que el client. |
+| DNS | Servei que resol noms de domini a adreces IP; no √©s necess√†riament el gateway. |
 
-Per diagnosticar, comprova en ordre: **enllaÁ ? IP i prefix ? veÌ/gateway ? rutes ? connectivitat per IP ? DNS ? port i servei**. Una prova correcta de `ping` al gateway no demostra que Internet o DNS funcionin. Si una IP externa respon perÚ el nom no es resol, investiga DNS.
+Per diagnosticar, comprova en ordre: **enlla√ß ‚Üí IP i prefix ‚Üí ve√≠/gateway ‚Üí rutes ‚Üí connectivitat per IP ‚Üí DNS ‚Üí port i servei**. Una prova correcta de `ping` al gateway no demostra que Internet o DNS funcionin. Si una IP externa respon per√≤ el nom no es resol, investiga DNS.
 
 ### 1.5 Encaminament, TCP/UDP i NAT
 
-- Si la destinaciÛ Ès a la mateixa subxarxa, l'equip intenta lliurar-hi directament la trama.
-- Si Ès fora de la subxarxa, l'equip envia el paquet al gateway.
-- Quan hi ha diverses rutes possibles, s'escull la coincidËncia de **prefix mÈs llarg**. La ruta `0.0.0.0/0` Ès la ruta per defecte.
-- **TCP** estableix connexiÛ (*three-way handshake*) i proporciona lliurament fiable i ordenat del flux. **UDP** envia datagrames sense establir una connexiÛ TCP ni oferir aquestes garanties per si mateix.
-- NAT tradueix adreces entre xarxes; **PAT/NAPT** permet que diversos equips comparteixin una IP exterior diferenciant connexions amb ports. NAT no Ès sinÚnim de tallafoc.
+- Si la destinaci√≥ √©s a la mateixa subxarxa, l'equip intenta lliurar-hi directament la trama.
+- Si √©s fora de la subxarxa, l'equip envia el paquet al gateway.
+- Quan hi ha diverses rutes possibles, s'escull la coincid√®ncia de **prefix m√©s llarg**. La ruta `0.0.0.0/0` √©s la ruta per defecte.
+- **TCP** estableix connexi√≥ (*three-way handshake*) i proporciona lliurament fiable i ordenat del flux. **UDP** envia datagrames sense establir una connexi√≥ TCP ni oferir aquestes garanties per si mateix.
+- NAT tradueix adreces entre xarxes; **PAT/NAPT** permet que diversos equips comparteixin una IP exterior diferenciant connexions amb ports. NAT no √©s sin√≤nim de tallafoc.
 
 ---
 
 ## 2. Teoria de DHCP
 
-### 2.1 QuË fa DHCP i quins avantatges aporta
+### 2.1 Qu√® fa DHCP i quins avantatges aporta
 
-**DHCP** (*Dynamic Host Configuration Protocol*) permet que un client demani configuraciÛ de xarxa a un servidor. El servidor pot proporcionar IP, m‡scara/prefix, gateway, DNS, durada de la concessiÛ i altres opcions.
+**DHCP** (*Dynamic Host Configuration Protocol*) permet que un client demani configuraci√≥ de xarxa a un servidor. El servidor pot proporcionar IP, m√†scara/prefix, gateway, DNS, durada de la concessi√≥ i altres opcions.
 
-**Avantatges respecte a la configuraciÛ IP manual** (especialment amb mÈs d'un centenar d'equips, com en una empresa o un centre educatiu):
+**Avantatges respecte a la configuraci√≥ IP manual** (especialment amb m√©s d'un centenar d'equips, com en una empresa o un centre educatiu):
 
-- Menys errors humans: IP duplicades, m‡scares o gateways incorrectes.
-- AdministraciÛ centralitzada: tota la configuraciÛ Ès en un sol punt.
+- Menys errors humans: IP duplicades, m√†scares o gateways incorrectes.
+- Administraci√≥ centralitzada: tota la configuraci√≥ √©s en un sol punt.
 - Estalvi de temps en altes, moviments i canvis.
-- ReutilitzaciÛ d'adreces: quan un equip se'n va, la concessiÛ caduca i la IP torna al pool.
-- Mobilitat: un port‡til rep la configuraciÛ correcta a cada xarxa on es connecta.
+- Reutilitzaci√≥ d'adreces: quan un equip se'n va, la concessi√≥ caduca i la IP torna al pool.
+- Mobilitat: un port√†til rep la configuraci√≥ correcta a cada xarxa on es connecta.
 
-**Exemple: canvi d'adreÁa del gateway.**
+**Exemple: canvi d'adre√ßa del gateway.**
 
-| Escenari | QuË cal fer |
+| Escenari | Qu√® cal fer |
 |---|---|
 | IP manual | Modificar el gateway **equip per equip**: lent, propens a errors i amb risc d'oblidar-se'n alguns, que quedarien sense sortida a Internet. |
-| DHCP | Es canvia **una sola vegada** a l'opciÛ `routers` del servidor; els clients el reben en renovar la concessiÛ (T1) o en renegociar. |
+| DHCP | Es canvia **una sola vegada** a l'opci√≥ `routers` del servidor; els clients el reben en renovar la concessi√≥ (T1) o en renegociar. |
 
 > [!NOTE]
-> Amb DHCP el canvi no Ès instantani: depËn del temps de concessiÛ. Abans d'un canvi planificat es pot reduir temporalment `valid-lifetime`.
+> Amb DHCP el canvi no √©s instantani: dep√®n del temps de concessi√≥. Abans d'un canvi planificat es pot reduir temporalment `valid-lifetime`.
 
-### 2.2 Tipus d'assignaciÛ d'adreces
+### 2.2 Tipus d'assignaci√≥ d'adreces
 
 | Modalitat | On es configura? | Idea clau |
 |---|---|---|
 | IP manual | A cada dispositiu client | Cal mantenir els valors individualment. |
-| AssignaciÛ **din‡mica** | Al servidor, dins d'un pool | El client rep una adreÁa durant una concessiÛ limitada; pot canviar i es recicla en caducar. |
-| AssignaciÛ **permanent** (autom‡tica) | Al servidor, dins d'un pool | La concessiÛ Ès il∑limitada: el client conserva la IP indefinidament, perÚ el servidor tria quina. |
-| **Reserva est‡tica** | Al servidor, vinculada a la MAC o identificador de client | L'adreÁa prevista Ès sempre la mateixa, perÚ el client continua utilitzant DHCP. |
+| Assignaci√≥ **din√†mica** | Al servidor, dins d'un pool | El client rep una adre√ßa durant una concessi√≥ limitada; pot canviar i es recicla en caducar. |
+| Assignaci√≥ **permanent** (autom√†tica) | Al servidor, dins d'un pool | La concessi√≥ √©s il¬∑limitada: el client conserva la IP indefinidament, per√≤ el servidor tria quina. |
+| **Reserva est√†tica** | Al servidor, vinculada a la MAC o identificador de client | L'adre√ßa prevista √©s sempre la mateixa, per√≤ el client continua utilitzant DHCP. |
 
-**QuË cal per configurar una reserva est‡tica:**
+**Qu√® cal per configurar una reserva est√†tica:**
 
-1. Un **identificador ˙nic del client**: normalment la MAC de la interfÌcie (tambÈ `client-id` o DUID).
-2. Una **IP concreta**, dins de la subxarxa i **fora del pool din‡mic** per evitar conflictes.
-3. Opcionalment, un `hostname` o opcions prÚpies.
-4. Recarregar o reiniciar el servei i fer que el client renegociÔ.
+1. Un **identificador √∫nic del client**: normalment la MAC de la interf√≠cie (tamb√© `client-id` o DUID).
+2. Una **IP concreta**, dins de la subxarxa i **fora del pool din√†mic** per evitar conflictes.
+3. Opcionalment, un `hostname` o opcions pr√≤pies.
+4. Recarregar o reiniciar el servei i fer que el client renegoci√Ø.
 
-**Quan Ès imprescindible:** servidors, impressores de xarxa, c‡meres IP, punts d'accÈs i, en general, qualsevol dispositiu al qual s'accedeix per IP o sobre el qual hi ha regles de tallafoc, ACL, DNS o redirecciÛ de ports.
+**Quan √©s imprescindible:** servidors, impressores de xarxa, c√†meres IP, punts d'acc√©s i, en general, qualsevol dispositiu al qual s'accedeix per IP o sobre el qual hi ha regles de tallafoc, ACL, DNS o redirecci√≥ de ports.
 
 > [!TIP]
-> Una concessiÛ permanent no garanteix **quina** IP rebr‡s; una reserva sÌ.
+> Una concessi√≥ permanent no garanteix **quina** IP rebr√†s; una reserva s√≠.
 
-Una m‡quina pot tenir funcions diferents en interfÌcies diferents: Ubuntu Server pot ser client DHCP a l'adaptador NAT i alhora servidor DHCP Kea a la xarxa interna. `dhcp4: true` a Netplan configura el comportament de **client** d'aquella interfÌcie; no inicia un servidor DHCP.
+Una m√†quina pot tenir funcions diferents en interf√≠cies diferents: Ubuntu Server pot ser client DHCP a l'adaptador NAT i alhora servidor DHCP Kea a la xarxa interna. `dhcp4: true` a Netplan configura el comportament de **client** d'aquella interf√≠cie; no inicia un servidor DHCP.
 
-DHCP anuncia l'adreÁa d'un servidor DNS o d'un gateway quan est‡ configurat perquË ho faci, perÚ no crea aquests serveis. Instal∑lar Kea tampoc configura autom‡ticament encaminament o NAT.
+DHCP anuncia l'adre√ßa d'un servidor DNS o d'un gateway quan est√† configurat perqu√® ho faci, per√≤ no crea aquests serveis. Instal¬∑lar Kea tampoc configura autom√†ticament encaminament o NAT.
 
-<!-- IMATGE 03 ó PROMPT: Crea un diagrama de xarxa original amb un Ubuntu Server que tÈ dues interfÌcies: NAT com a client DHCP i xarxa interna com a servidor Kea DHCPv4. Connecta-hi un client Zorin a la xarxa interna. Diferencia clarament les dues funcions DHCP, mostra que Kea nomÈs escolta a la interfÌcie interna i indica que anunciar un gateway o DNS no crea aquests serveis. Etiquetes en catal‡, sense captures de pantalla. Fitxer suggerit: source/05_RA01_Repas/03-client-i-servidor-dhcp.png -->
+<!-- IMATGE 03 ‚Äî PROMPT: Crea un diagrama de xarxa original amb un Ubuntu Server que t√© dues interf√≠cies: NAT com a client DHCP i xarxa interna com a servidor Kea DHCPv4. Connecta-hi un client Zorin a la xarxa interna. Diferencia clarament les dues funcions DHCP, mostra que Kea nom√©s escolta a la interf√≠cie interna i indica que anunciar un gateway o DNS no crea aquests serveis. Etiquetes en catal√†, sense captures de pantalla. Fitxer suggerit: source/05_RA01_Repas/03-client-i-servidor-dhcp.png -->
 ![Client i Servidor DHCP](./Imatges/05_RA01_Guia_Repas/03-client-i-servidor-dhcp.png)
 
-### 2.3 DORA: la seq¸Ëncia d'assignaciÛ inicial
+### 2.3 DORA: la seq√º√®ncia d'assignaci√≥ inicial
 
-Quan el client encara no tÈ IP, pot iniciar la cerca des de `0.0.0.0` i enviar un broadcast local. L'ordre inicial Ès **DORA**:
+Quan el client encara no t√© IP, pot iniciar la cerca des de `0.0.0.0` i enviar un broadcast local. L'ordre inicial √©s **DORA**:
 
-| Pas | Missatge | Emissor | Mode | FunciÛ |
+| Pas | Missatge | Emissor | Mode | Funci√≥ |
 |---:|---|---|---|---|
-| 1 | `DHCPDISCOVER` | Client | Broadcast | Busca servidors DHCP; encara no tÈ IP ni coneix cap servidor. |
-| 2 | `DHCPOFFER` | Servidor | Broadcast o unicast segons el cas | Proposa una IP i opcions (m‡scara, gateway, DNS, durada). |
-| 3 | `DHCPREQUEST` | Client | Broadcast | Sol∑licita una de les ofertes i identifica el servidor escollit. |
-| 4 | `DHCPACK` | Servidor | Broadcast o unicast segons el cas | Confirma la concessiÛ i les opcions. |
+| 1 | `DHCPDISCOVER` | Client | Broadcast | Busca servidors DHCP; encara no t√© IP ni coneix cap servidor. |
+| 2 | `DHCPOFFER` | Servidor | Broadcast o unicast segons el cas | Proposa una IP i opcions (m√†scara, gateway, DNS, durada). |
+| 3 | `DHCPREQUEST` | Client | Broadcast | Sol¬∑licita una de les ofertes i identifica el servidor escollit. |
+| 4 | `DHCPACK` | Servidor | Broadcast o unicast segons el cas | Confirma la concessi√≥ i les opcions. |
 
-**Per quË el `REQUEST` Ès broadcast?** Pot haver respost mÈs d'un servidor. El broadcast permet que tots s‡piguen quina oferta s'ha acceptat; els altres retiren la seva oferta i alliberen la IP que havien reservat. A mÈs, el client encara no tÈ IP configurada. En una **renovaciÛ** (T1) el `REQUEST` sÌ que Ès unicast cap al servidor que va concedir l'adreÁa; en T2 torna a ser broadcast.
+**Per qu√® el `REQUEST` √©s broadcast?** Pot haver respost m√©s d'un servidor. El broadcast permet que tots s√†piguen quina oferta s'ha acceptat; els altres retiren la seva oferta i alliberen la IP que havien reservat. A m√©s, el client encara no t√© IP configurada. En una **renovaci√≥** (T1) el `REQUEST` s√≠ que √©s unicast cap al servidor que va concedir l'adre√ßa; en T2 torna a ser broadcast.
 
-Una oferta no Ès encara una concessiÛ confirmada: cal veure el `REQUEST` i l'`ACK`. L'˙s de broadcast o unicast depËn de l'estat i del missatge; no assumeixis que tots els `OFFER` o `ACK` han de ser broadcast.
+Una oferta no √©s encara una concessi√≥ confirmada: cal veure el `REQUEST` i l'`ACK`. L'√∫s de broadcast o unicast dep√®n de l'estat i del missatge; no assumeixis que tots els `OFFER` o `ACK` han de ser broadcast.
 
-<!-- IMATGE 04 ó PROMPT: Dibuixa una seq¸Ëncia DORA clara entre un client i dos servidors DHCP. Mostra Discover, dues ofertes, Request seleccionant un servidor i ACK d'aquest servidor. Afegeix UDP 68?67 per client a servidor i UDP 67?68 en el sentit contrari. Destaca que l'oferta no confirma per si sola la concessiÛ i no classifiquis tots els missatges com a broadcast obligatori. Textos en catal‡, diagrama original i llegible. Fitxer suggerit: source/05_RA01_Repas/04-sequencia-dora.png -->
-![Seq¸Ëncia DORA](./Imatges/05_RA01_Guia_Repas/04-sequencia-dora.png)
+<!-- IMATGE 04 ‚Äî PROMPT: Dibuixa una seq√º√®ncia DORA clara entre un client i dos servidors DHCP. Mostra Discover, dues ofertes, Request seleccionant un servidor i ACK d'aquest servidor. Afegeix UDP 68‚Üí67 per client a servidor i UDP 67‚Üí68 en el sentit contrari. Destaca que l'oferta no confirma per si sola la concessi√≥ i no classifiquis tots els missatges com a broadcast obligatori. Textos en catal√†, diagrama original i llegible. Fitxer suggerit: source/05_RA01_Repas/04-sequencia-dora.png -->
+![Seq√º√®ncia DORA](./Imatges/05_RA01_Guia_Repas/04-sequencia-dora.png)
 
 ### 2.4 Transport: UDP i els ports 67 i 68
 
-| Sentit | Port UDP d'origen | Port UDP de destinaciÛ |
+| Sentit | Port UDP d'origen | Port UDP de destinaci√≥ |
 |---|---:|---:|
-| Client ? servidor | 68 | 67 |
-| Servidor ? client | 67 | 68 |
+| Client ‚Üí servidor | 68 | 67 |
+| Servidor ‚Üí client | 67 | 68 |
 
-**Per quË UDP i no TCP?**
+**Per qu√® UDP i no TCP?**
 
-- TCP necessita establir una connexiÛ prËvia, cosa que exigeix que els dos extrems tinguin IP; el client encara no en tÈ.
-- TCP no admet broadcast, i DHCP en depËn per descobrir servidors.
-- UDP Ès mÈs lleuger, i DHCP ja gestiona pel seu compte les retransmissions i els temporitzadors.
+- TCP necessita establir una connexi√≥ pr√®via, cosa que exigeix que els dos extrems tinguin IP; el client encara no en t√©.
+- TCP no admet broadcast, i DHCP en dep√®n per descobrir servidors.
+- UDP √©s m√©s lleuger, i DHCP ja gestiona pel seu compte les retransmissions i els temporitzadors.
 
-**Per quË el client usa un port conegut (68) i no un d'efÌmer?** El servidor pot respondre amb broadcast, perquË encara no coneix la IP del client. Aquest missatge arriba a tots els equips del segment; amb un port fix, nomÈs el procÈs client DHCP (68) el recull i la resta el descarten. Un port efÌmer Ès aleatori i el servidor no podria predir-lo.
+**Per qu√® el client usa un port conegut (68) i no un d'ef√≠mer?** El servidor pot respondre amb broadcast, perqu√® encara no coneix la IP del client. Aquest missatge arriba a tots els equips del segment; amb un port fix, nom√©s el proc√©s client DHCP (68) el recull i la resta el descarten. Un port ef√≠mer √©s aleatori i el servidor no podria predir-lo.
 
 ### 2.5 Concessions, renovacions i altres missatges
 
-Una **concessiÛ** (*lease*) autoritza el client a utilitzar la IP durant un temps. Renovar-la no vol dir necess‡riament canviar d'adreÁa.
+Una **concessi√≥** (*lease*) autoritza el client a utilitzar la IP durant un temps. Renovar-la no vol dir necess√†riament canviar d'adre√ßa.
 
-- **T1 (`renew-timer`):** el client intenta renovar amb el servidor que li va concedir l'adreÁa.
-- **T2 (`rebind-timer`):** si no ha pogut renovar, el client intenta obtenir renovaciÛ d'un servidor adequat, habitualment mitjanÁant broadcast.
-- **Venciment (`valid-lifetime`):** si no es renova abans d'aquest moment, la concessiÛ expira.
+- **T1 (`renew-timer`):** el client intenta renovar amb el servidor que li va concedir l'adre√ßa.
+- **T2 (`rebind-timer`):** si no ha pogut renovar, el client intenta obtenir renovaci√≥ d'un servidor adequat, habitualment mitjan√ßant broadcast.
+- **Venciment (`valid-lifetime`):** si no es renova abans d'aquest moment, la concessi√≥ expira.
 
-Exemple teÚric d'una concessiÛ de 8 hores iniciada a les 09.00: T1 al 50 % Ès a les 13.00; T2 al 87,5 % Ès a les 16.00; el venciment Ès a les 17.00. A la configuraciÛ concreta de Kea, comprova els valors explÌcits: a l'exemple did‡ctic `valid-lifetime: 4000`, `renew-timer: 1000` i `rebind-timer: 2000`, de manera que T1 i T2 sÛn el 25 % i el 50 % de la durada.
+Exemple te√≤ric d'una concessi√≥ de 8 hores iniciada a les 09.00: T1 al 50 % √©s a les 13.00; T2 al 87,5 % √©s a les 16.00; el venciment √©s a les 17.00. A la configuraci√≥ concreta de Kea, comprova els valors expl√≠cits: a l'exemple did√†ctic `valid-lifetime: 4000`, `renew-timer: 1000` i `rebind-timer: 2000`, de manera que T1 i T2 s√≥n el 25 % i el 50 % de la durada.
 
-| Missatge | FunciÛ |
+| Missatge | Funci√≥ |
 |---|---|
-| `DHCPRELEASE` | El client comunica que deixa d'utilitzar la concessiÛ. |
-| `DHCPNAK` | El servidor rebutja una peticiÛ no v‡lida en aquell context. |
-| `DHCPDECLINE` | El client indica que la IP proposada sembla estar en ˙s. |
+| `DHCPRELEASE` | El client comunica que deixa d'utilitzar la concessi√≥. |
+| `DHCPNAK` | El servidor rebutja una petici√≥ no v√†lida en aquell context. |
+| `DHCPDECLINE` | El client indica que la IP proposada sembla estar en √∫s. |
 
-Si un servidor deixa de respondre, el client no perd immediatament una concessiÛ encara vigent.
+Si un servidor deixa de respondre, el client no perd immediatament una concessi√≥ encara vigent.
 
 ### 2.6 APIPA: quan no hi ha servidor DHCP
 
-Si un client configurat en DHCP no obtÈ resposta de cap servidor, el sistema s'autoassigna una adreÁa de `169.254.0.0/16` (m‡scara `255.255.0.0`). …s l'**APIPA** (*link-local* IPv4).
+Si un client configurat en DHCP no obt√© resposta de cap servidor, el sistema s'autoassigna una adre√ßa de `169.254.0.0/16` (m√†scara `255.255.0.0`). √âs l'**APIPA** (*link-local* IPv4).
 
 | Pregunta | Resposta |
 |---|---|
-| Pot navegar per Internet? | **No:** no tÈ gateway ni DNS, i aquest rang no s'encamina. |
-| Pot comunicar-se amb la xarxa local? | **NomÈs amb equips del mateix segment que tambÈ tinguin una adreÁa APIPA.** No pot parlar amb equips d'un altre rang (per exemple `192.168.x.x`). |
-| Com detecta si l'adreÁa est‡ duplicada? | Amb **ARP**: abans d'usar-la pregunta qui tÈ aquella IP (*ARP probe*); si alg˙ respon, en tria una altra a l'atzar. |
+| Pot navegar per Internet? | **No:** no t√© gateway ni DNS, i aquest rang no s'encamina. |
+| Pot comunicar-se amb la xarxa local? | **Nom√©s amb equips del mateix segment que tamb√© tinguin una adre√ßa APIPA.** No pot parlar amb equips d'un altre rang (per exemple `192.168.x.x`). |
+| Com detecta si l'adre√ßa est√† duplicada? | Amb **ARP**: abans d'usar-la pregunta qui t√© aquella IP (*ARP probe*); si alg√∫ respon, en tria una altra a l'atzar. |
 
-El sistema continua intentant contactar amb DHCP periÚdicament i abandona l'APIPA quan apareix un servidor. Una adreÁa `169.254.x.x` no Ès una concessiÛ del pool de Kea i, per si sola, no prova quin component ha fallat.
+El sistema continua intentant contactar amb DHCP peri√≤dicament i abandona l'APIPA quan apareix un servidor. Una adre√ßa `169.254.x.x` no √©s una concessi√≥ del pool de Kea i, per si sola, no prova quin component ha fallat.
 
-### 2.7 ¿mbits, pools i reserves
+### 2.7 √Ämbits, pools i reserves
 
-- **¿mbit/subxarxa:** xarxa per a la qual s'apliquen les regles DHCP.
-- **Pool:** interval d'adreces que es poden assignar din‡micament. La capacitat del pool no Ès la capacitat total de la subxarxa.
-- **Reserva:** associaciÛ d'una IP a un client identificat per MAC o identificador. Ha de pert‡nyer a la subxarxa i es mantÈ fora del pool din‡mic per evitar conflictes.
-- **Pool esgotat:** no hi ha adreces din‡miques disponibles; revisa rang, exclusions, reserves i concessions vigents.
+- **√Ämbit/subxarxa:** xarxa per a la qual s'apliquen les regles DHCP.
+- **Pool:** interval d'adreces que es poden assignar din√†micament. La capacitat del pool no √©s la capacitat total de la subxarxa.
+- **Reserva:** associaci√≥ d'una IP a un client identificat per MAC o identificador. Ha de pert√†nyer a la subxarxa i es mant√© fora del pool din√†mic per evitar conflictes.
+- **Pool esgotat:** no hi ha adreces din√†miques disponibles; revisa rang, exclusions, reserves i concessions vigents.
 
 ### 2.8 DHCP Relay
 
@@ -255,46 +255,46 @@ El sistema continua intentant contactar amb DHCP periÚdicament i abandona l'APIP
 
 **Com transforma els missatges:**
 
-1. Rep el broadcast del client a la interfÌcie de la seva subxarxa.
-2. El converteix en un **unicast** adreÁat al servidor DHCP central.
-3. Hi afegeix el camp **`giaddr`** (*Gateway IP Address*) amb la seva prÚpia IP a la subxarxa del client.
-4. El servidor utilitza `giaddr` per triar l'**‡mbit correcte** i respon en unicast al relay.
+1. Rep el broadcast del client a la interf√≠cie de la seva subxarxa.
+2. El converteix en un **unicast** adre√ßat al servidor DHCP central.
+3. Hi afegeix el camp **`giaddr`** (*Gateway IP Address*) amb la seva pr√≤pia IP a la subxarxa del client.
+4. El servidor utilitza `giaddr` per triar l'**√†mbit correcte** i respon en unicast al relay.
 5. El relay lliura la resposta al client.
 
-**Resultat:** un sol servidor centralitzat, amb un ‡mbit per cada VLAN, serveix tota l'organitzaciÛ.
+**Resultat:** un sol servidor centralitzat, amb un √†mbit per cada VLAN, serveix tota l'organitzaci√≥.
 
-<!-- IMATGE 05 ó PROMPT: Crea una infografia original amb dues subxarxes i un router que fa de DHCP relay cap a un servidor central. Mostra el broadcast del client fins al relay, el reenviament cap al servidor i la resposta associada a l'‡mbit correcte. Afegeix un requadre separat amb pool din‡mic, IP reservada i una nota que el snooping confia el port del servidor, no els ports dels clients. Etiquetes breus en catal‡, sense afegir configuracions concretes. Fitxer suggerit: source/05_RA01_Repas/05-relay-pool-i-proteccio.png -->
-![Relay Pool i ProtecciÛ](./Imatges/05_RA01_Guia_Repas/05-relay-pool-i-proteccio.png)
+<!-- IMATGE 05 ‚Äî PROMPT: Crea una infografia original amb dues subxarxes i un router que fa de DHCP relay cap a un servidor central. Mostra el broadcast del client fins al relay, el reenviament cap al servidor i la resposta associada a l'√†mbit correcte. Afegeix un requadre separat amb pool din√†mic, IP reservada i una nota que el snooping confia el port del servidor, no els ports dels clients. Etiquetes breus en catal√†, sense afegir configuracions concretes. Fitxer suggerit: source/05_RA01_Repas/05-relay-pool-i-proteccio.png -->
+![Relay Pool i Protecci√≥](./Imatges/05_RA01_Guia_Repas/05-relay-pool-i-proteccio.png)
 
 ### 2.9 Seguretat: atacs a DHCP i DHCP Snooping
 
-| Atac | En quË consisteix | Finalitat |
+| Atac | En qu√® consisteix | Finalitat |
 |---|---|---|
-| **DHCP Starvation** | L'atacant envia moltes peticions amb **MAC falses** i consumeix totes les adreces del pool. | **DenegaciÛ de servei:** els clients legÌtims no reben IP. Sovint prepara l'atac seg¸ent. |
-| **DHCP Rogue Server** | Un servidor DHCP **no autoritzat** respon als clients amb configuraciÛ falsa. | Facilitar un gateway o DNS maliciÛs: *man-in-the-middle*, intercepciÛ, *phishing* per DNS o denegaciÛ de servei. |
+| **DHCP Starvation** | L'atacant envia moltes peticions amb **MAC falses** i consumeix totes les adreces del pool. | **Denegaci√≥ de servei:** els clients leg√≠tims no reben IP. Sovint prepara l'atac seg√ºent. |
+| **DHCP Rogue Server** | Un servidor DHCP **no autoritzat** respon als clients amb configuraci√≥ falsa. | Facilitar un gateway o DNS malici√≥s: *man-in-the-middle*, intercepci√≥, *phishing* per DNS o denegaci√≥ de servei. |
 
-Combinats, sÛn especialment efectius: la *starvation* deixa el servidor legÌtim sense adreces i el servidor fals passa a ser l'˙nic que respon.
+Combinats, s√≥n especialment efectius: la *starvation* deixa el servidor leg√≠tim sense adreces i el servidor fals passa a ser l'√∫nic que respon.
 
-**DHCP Snooping** Ès una funciÛ dels switches que filtra els missatges DHCP segons el tipus de port:
+**DHCP Snooping** √©s una funci√≥ dels switches que filtra els missatges DHCP segons el tipus de port:
 
 | Tipus de port | On es configura | Comportament |
 |---|---|---|
-| **Trusted** (de confianÁa) | Ports cap al servidor DHCP legÌtim, relay o enllaÁos cap a ells. | Permet tots els missatges DHCP, tambÈ els de servidor (`OFFER`, `ACK`, `NAK`). |
-| **Untrusted** (sense confianÁa) | Ports on es connecten els clients (valor per defecte). | Bloqueja els missatges de servidor, i aixÌ neutralitza el servidor no autoritzat. |
+| **Trusted** (de confian√ßa) | Ports cap al servidor DHCP leg√≠tim, relay o enlla√ßos cap a ells. | Permet tots els missatges DHCP, tamb√© els de servidor (`OFFER`, `ACK`, `NAK`). |
+| **Untrusted** (sense confian√ßa) | Ports on es connecten els clients (valor per defecte). | Bloqueja els missatges de servidor, i aix√≠ neutralitza el servidor no autoritzat. |
 
 Mecanismes complementaris:
 
-- **Taula d'associacions (*binding table*):** MACñIPñportñVLANñconcessiÛ, construÔda a partir de les concessions legÌtimes. TambÈ l'aprofiten altres proteccions (*Dynamic ARP Inspection*, *IP Source Guard*).
-- **LÌmit de taxa** de missatges DHCP per port untrusted: mitiga la *starvation*.
-- **VerificaciÛ de MAC:** comprova que la MAC de la trama coincideixi amb el camp `chaddr` del missatge DHCP.
+- **Taula d'associacions (*binding table*):** MAC‚ÄìIP‚Äìport‚ÄìVLAN‚Äìconcessi√≥, constru√Øda a partir de les concessions leg√≠times. Tamb√© l'aprofiten altres proteccions (*Dynamic ARP Inspection*, *IP Source Guard*).
+- **L√≠mit de taxa** de missatges DHCP per port untrusted: mitiga la *starvation*.
+- **Verificaci√≥ de MAC:** comprova que la MAC de la trama coincideixi amb el camp `chaddr` del missatge DHCP.
 
 ---
 
-## 3. Procediment pr‡ctic i ordres Bash
+## 3. Procediment pr√†ctic i ordres Bash
 
-> Aquest apartat Ès un resum breu de consulta. Substitueix els marcadors en MAJ⁄SCULES pels valors reals abans d'executar les ordres. Executa les ordres de modificaciÛ nomÈs desprÈs de confirmar la interfÌcie, el fitxer i el valor que vols canviar.
+> Aquest apartat √©s un resum breu de consulta. Substitueix els marcadors en MAJ√öSCULES pels valors reals abans d'executar les ordres. Executa les ordres de modificaci√≥ nom√©s despr√©s de confirmar la interf√≠cie, el fitxer i el valor que vols canviar.
 
-### 3.1 Identificar la m‡quina i les interfÌcies
+### 3.1 Identificar la m√†quina i les interf√≠cies
 
 ```bash
 whoami
@@ -305,14 +305,14 @@ ip route
 ip neigh
 ```
 
-- `ip -br link`: interfÌcies, estat i MAC.
-- `ip -4 -br addr`: adreces IPv4 i prefixos per interfÌcie.
+- `ip -br link`: interf√≠cies, estat i MAC.
+- `ip -4 -br addr`: adreces IPv4 i prefixos per interf√≠cie.
 - `ip route`: rutes i ruta per defecte.
-- `ip neigh`: veÔns coneguts a l'enllaÁ local.
+- `ip neigh`: ve√Øns coneguts a l'enlla√ß local.
 
-No dedueixis quin adaptador Ès NAT o xarxa interna nomÈs pel nom `enp0s3`/`enp0s8`: contrasta la MAC amb la configuraciÛ de VirtualBox.
+No dedueixis quin adaptador √©s NAT o xarxa interna nom√©s pel nom `enp0s3`/`enp0s8`: contrasta la MAC amb la configuraci√≥ de VirtualBox.
 
-### 3.2 Comprovar configuraciÛ i connectivitat
+### 3.2 Comprovar configuraci√≥ i connectivitat
 
 ```bash
 resolvectl status
@@ -320,7 +320,7 @@ ping -c 4 IP_DEL_GATEWAY
 ping -c 4 IP_DEL_SERVIDOR
 ```
 
-`resolvectl status` mostra la informaciÛ DNS disponible amb systemd-resolved. `ping` comprova si hi ha resposta ICMP, no prova per si sol DHCP, DNS ni l'estat d'un servei concret.
+`resolvectl status` mostra la informaci√≥ DNS disponible amb systemd-resolved. `ping` comprova si hi ha resposta ICMP, no prova per si sol DHCP, DNS ni l'estat d'un servei concret.
 
 Al client Zorin amb NetworkManager:
 
@@ -330,7 +330,7 @@ nmcli connection show
 nmcli -f GENERAL,IP4,DHCP4 device show INTERFICIE
 ```
 
-Per renovar una connexiÛ, comprova primer el nom real del perfil. Exemple, nomÈs si el perfil s'anomena `Kea-LAB`:
+Per renovar una connexi√≥, comprova primer el nom real del perfil. Exemple, nom√©s si el perfil s'anomena `Kea-LAB`:
 
 ```bash
 sudo nmcli connection down "Kea-LAB"
@@ -339,14 +339,14 @@ sudo nmcli connection up "Kea-LAB"
 
 ### 3.3 Canviar i provar Netplan al servidor
 
-Primer consulta els fitxers i la configuraciÛ actual:
+Primer consulta els fitxers i la configuraci√≥ actual:
 
 ```bash
 ls -l /etc/netplan
 sudo netplan get
 ```
 
-DesprÈs de fer una cÚpia de seguretat i editar el fitxer YAML correcte, valida i prova des de la consola de la VM:
+Despr√©s de fer una c√≤pia de seguretat i editar el fitxer YAML correcte, valida i prova des de la consola de la VM:
 
 ```bash
 sudo netplan generate
@@ -355,9 +355,9 @@ ip -4 -br addr
 ip route
 ```
 
-`generate` detecta errors de generaciÛ; `try` aplica temporalment la configuraciÛ i permet revertir si no es confirma. Revisa l'adreÁament abans de confirmar.
+`generate` detecta errors de generaci√≥; `try` aplica temporalment la configuraci√≥ i permet revertir si no es confirma. Revisa l'adre√ßament abans de confirmar.
 
-### 3.4 Instal∑lar i configurar Kea
+### 3.4 Instal¬∑lar i configurar Kea
 
 Amb connectivitat operativa a NAT:
 
@@ -369,7 +369,7 @@ kea-dhcp4 -v
 systemctl list-unit-files 'kea*'
 ```
 
-La configuraciÛ DHCPv4 de Kea Ès `/etc/kea/kea-dhcp4.conf`. Fes una cÚpia amb un nom que encara no existeixi abans d'editar:
+La configuraci√≥ DHCPv4 de Kea √©s `/etc/kea/kea-dhcp4.conf`. Fes una c√≤pia amb un nom que encara no existeixi abans d'editar:
 
 ```bash
 sudo cp -a /etc/kea/kea-dhcp4.conf /etc/kea/kea-dhcp4.conf.abans-canvis
@@ -378,8 +378,8 @@ sudo nano /etc/kea/kea-dhcp4.conf
 
 En el fitxer, comprova sobretot:
 
-1. `interfaces-config.interfaces`: interfÌcie interna real on ha d'escoltar Kea.
-2. `subnet4`: adreÁa de xarxa i prefix correctes.
+1. `interfaces-config.interfaces`: interf√≠cie interna real on ha d'escoltar Kea.
+2. `subnet4`: adre√ßa de xarxa i prefix correctes.
 3. `pools`: rang dins de la subxarxa i sense incloure adreces reservades.
 4. `option-data`: opcions `routers` i `domain-name-servers` coherents amb l'escenari.
 5. `valid-lifetime`, `renew-timer` i `rebind-timer`: valors en segons i ordenats abans del venciment.
@@ -392,7 +392,7 @@ Valida sempre abans d'aplicar:
 sudo kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
 ```
 
-Si la prova falla, no reiniciÔs el servei: corregeix el missatge i torna a validar. Si Ès correcta:
+Si la prova falla, no reinici√Øs el servei: corregeix el missatge i torna a validar. Si √©s correcta:
 
 ```bash
 sudo systemctl restart kea-dhcp4-server
@@ -402,20 +402,20 @@ systemctl is-enabled kea-dhcp4-server
 sudo journalctl -u kea-dhcp4-server -b --no-pager -n 50
 ```
 
-`active` descriu si el servei funciona ara; `enabled` indica si arrencar‡ autom‡ticament. Si hi ha un error, els registres ajuden a trobar-ne la causa. No canviÔs permisos de manera general ni ignoris un error de validaciÛ.
+`active` descriu si el servei funciona ara; `enabled` indica si arrencar√† autom√†ticament. Si hi ha un error, els registres ajuden a trobar-ne la causa. No canvi√Øs permisos de manera general ni ignoris un error de validaci√≥.
 
 ### 3.5 Interpretar un fitxer `kea-dhcp4.conf`
 
-Davant d'un fragment de configuraciÛ, respon sempre a partir del que hi ha escrit:
+Davant d'un fragment de configuraci√≥, respon sempre a partir del que hi ha escrit:
 
 | Pregunta | On mirar-ho | Nota |
 |---|---|---|
-| Quin Ès el rang din‡mic? | `pools` ? `"pool": "X - Y"` | Les dues adreces extrem estan incloses. |
-| Quin gateway i quins DNS reben els clients? | `option-data` ? `routers` i `domain-name-servers` | Pot haver-hi diversos DNS separats per coma. |
-| Quina IP rep un equip amb una MAC concreta? | `reservations` ? `hw-address` | Si la MAC hi Ès, rep la IP reservada (tÈ prioritat sobre el pool); si no, una IP del pool. |
-| Quant dura la concessiÛ? | `valid-lifetime` (en segons) | Converteix: segons ˜ 60 = minuts; segons ˜ 3600 = hores. |
+| Quin √©s el rang din√†mic? | `pools` ‚Üí `"pool": "X - Y"` | Les dues adreces extrem estan incloses. |
+| Quin gateway i quins DNS reben els clients? | `option-data` ‚Üí `routers` i `domain-name-servers` | Pot haver-hi diversos DNS separats per coma. |
+| Quina IP rep un equip amb una MAC concreta? | `reservations` ‚Üí `hw-address` | Si la MAC hi √©s, rep la IP reservada (t√© prioritat sobre el pool); si no, una IP del pool. |
+| Quant dura la concessi√≥? | `valid-lifetime` (en segons) | Converteix: segons √∑ 60 = minuts; segons √∑ 3600 = hores. |
 
-### 3.6 Verificar la concessiÛ al client i al servidor
+### 3.6 Verificar la concessi√≥ al client i al servidor
 
 Al client, consulta IP, ruta, opcions DHCP i DNS:
 
@@ -427,72 +427,72 @@ resolvectl status
 ping -c 4 IP_INTERNA_DEL_SERVIDOR
 ```
 
-Al servidor, consulta la capÁalera i les ˙ltimes entrades del fitxer indicat a `lease-database.name`:
+Al servidor, consulta la cap√ßalera i les √∫ltimes entrades del fitxer indicat a `lease-database.name`:
 
 ```bash
 sudo head -n 6 /var/lib/kea/kea-leases4.csv
 sudo tail -n 15 /var/lib/kea/kea-leases4.csv
 ```
 
-Relaciona IP, MAC/identificador de client, temps de concessiÛ i subnet ID. El CSV pot contenir actualitzacions successives d'una mateixa concessiÛ; no comptis files com si fossin clients actius.
+Relaciona IP, MAC/identificador de client, temps de concessi√≥ i subnet ID. El CSV pot contenir actualitzacions successives d'una mateixa concessi√≥; no comptis files com si fossin clients actius.
 
-Si captures tr‡fic amb Wireshark, filtra amb `dhcp` (o `bootp`, segons la versiÛ) i comprova l'ordre dels missatges, els ports UDP i les opcions de l'ACK. Anota el que mostra la captura: Offer i ACK no sÛn sempre broadcast.
+Si captures tr√†fic amb Wireshark, filtra amb `dhcp` (o `bootp`, segons la versi√≥) i comprova l'ordre dels missatges, els ports UDP i les opcions de l'ACK. Anota el que mostra la captura: Offer i ACK no s√≥n sempre broadcast.
 
-<!-- IMATGE 06 ó PROMPT: Crea un diagrama original de flux de treball pr‡ctic per a DHCP Kea: identificar interfÌcies ? editar Netplan/kea-dhcp4.conf ? validar la configuraciÛ amb kea-dhcp4 -t ? reiniciar i comprovar systemd/logs ? verificar IP i ruta del client ? relacionar concessiÛ CSV i captura DORA. Utilitza icones simples, fletxes en ordre i etiquetes curtes en catal‡. Remarca que cal aturar-se si falla la validaciÛ i que les adreces/interfÌcies s'han de substituir per les reals del laboratori. No imitis una captura de terminal. Fitxer suggerit: source/05_RA01_Repas/06-flux-practica-kea.png -->
-![Flux Pr‡ctica](./Imatges/05_RA01_Guia_Repas/06-flux-practica-kea.png)
+<!-- IMATGE 06 ‚Äî PROMPT: Crea un diagrama original de flux de treball pr√†ctic per a DHCP Kea: identificar interf√≠cies ‚Üí editar Netplan/kea-dhcp4.conf ‚Üí validar la configuraci√≥ amb kea-dhcp4 -t ‚Üí reiniciar i comprovar systemd/logs ‚Üí verificar IP i ruta del client ‚Üí relacionar concessi√≥ CSV i captura DORA. Utilitza icones simples, fletxes en ordre i etiquetes curtes en catal√†. Remarca que cal aturar-se si falla la validaci√≥ i que les adreces/interf√≠cies s'han de substituir per les reals del laboratori. No imitis una captura de terminal. Fitxer suggerit: source/05_RA01_Repas/06-flux-practica-kea.png -->
+![Flux Pr√†ctica](./Imatges/05_RA01_Guia_Repas/06-flux-practica-kea.png)
 
 ---
 
-## 4. DiagnÚstic de problemes habituals
+## 4. Diagn√≤stic de problemes habituals
 
-### 4.1 Errors habituals i primera comprovaciÛ
+### 4.1 Errors habituals i primera comprovaci√≥
 
-| SÌmptoma | ComenÁa comprovant |
+| S√≠mptoma | Comen√ßa comprovant |
 |---|---|
-| No apareix la interfÌcie esperada | Adaptadors a VirtualBox, MAC i `ip -br link`. |
-| El client mostra `169.254.x.x` o no rep IP | Xarxa interna correcta, client en mode DHCP, servei actiu, interfÌcie Kea, pool, relay i snooping. |
-| Kea no arrenca | `kea-dhcp4 -t`, desprÈs `systemctl status` i `journalctl`. |
-| El client rep una IP del rang incorrecte | Si Ès al segment correcte i quin servidor DHCP ha respost; revisa la captura (possible servidor no autoritzat). |
-| IP correcta perÚ sense Internet | Gateway anunciat, existËncia del router i encaminament. DHCP correcte no implica que hi hagi un gateway funcional. |
-| IP funciona perÚ el nom no resol | DNS anunciat i accessible; comprova les dades efectives del client. |
-| Reserva no s'aplica | MAC de la interfÌcie del client, ubicaciÛ de `reservations` i nova negociaciÛ. |
+| No apareix la interf√≠cie esperada | Adaptadors a VirtualBox, MAC i `ip -br link`. |
+| El client mostra `169.254.x.x` o no rep IP | Xarxa interna correcta, client en mode DHCP, servei actiu, interf√≠cie Kea, pool, relay i snooping. |
+| Kea no arrenca | `kea-dhcp4 -t`, despr√©s `systemctl status` i `journalctl`. |
+| El client rep una IP del rang incorrecte | Si √©s al segment correcte i quin servidor DHCP ha respost; revisa la captura (possible servidor no autoritzat). |
+| IP correcta per√≤ sense Internet | Gateway anunciat, exist√®ncia del router i encaminament. DHCP correcte no implica que hi hagi un gateway funcional. |
+| IP funciona per√≤ el nom no resol | DNS anunciat i accessible; comprova les dades efectives del client. |
+| Reserva no s'aplica | MAC de la interf√≠cie del client, ubicaci√≥ de `reservations` i nova negociaci√≥. |
 
 ### 4.2 Dos casos tipus
 
-**Cas 1 ∑ El client tÈ una adreÁa `169.254.x.x` (m‡scara `255.255.0.0`) i no accedeix a res.**
-- *Causa probable:* Ès APIPA; el client no ha rebut resposta de cap servidor DHCP (servei aturat, xarxa o cable incorrectes, pool esgotat, relay o snooping mal configurats).
-- *AcciÛ:* comprovar enllaÁ i xarxa, servei actiu, pool i relay; renovar la concessiÛ i verificar que ara rep una IP del rang esperat.
+**Cas 1 ¬∑ El client t√© una adre√ßa `169.254.x.x` (m√†scara `255.255.0.0`) i no accedeix a res.**
+- *Causa probable:* √©s APIPA; el client no ha rebut resposta de cap servidor DHCP (servei aturat, xarxa o cable incorrectes, pool esgotat, relay o snooping mal configurats).
+- *Acci√≥:* comprovar enlla√ß i xarxa, servei actiu, pool i relay; renovar la concessi√≥ i verificar que ara rep una IP del rang esperat.
 
-**Cas 2 ∑ El client tÈ IP v‡lida de la xarxa, perÚ no navega, i el seu gateway no coincideix amb el del router real** (per exemple, gateway `.250` quan el router Ès `.1`).
-- *Causa probable:* la xarxa local funciona, perÚ el gateway Ès incorrecte (configuraciÛ manual o opciÛ `routers` errÚnia al servidor): el tr‡nsit cap a fora no arriba al router.
-- *AcciÛ:* corregir el gateway (millor a l'opciÛ `routers` del servidor DHCP), renovar la concessiÛ i comprovar amb `ip route` i `ping`.
+**Cas 2 ¬∑ El client t√© IP v√†lida de la xarxa, per√≤ no navega, i el seu gateway no coincideix amb el del router real** (per exemple, gateway `.250` quan el router √©s `.1`).
+- *Causa probable:* la xarxa local funciona, per√≤ el gateway √©s incorrecte (configuraci√≥ manual o opci√≥ `routers` err√≤nia al servidor): el tr√†nsit cap a fora no arriba al router.
+- *Acci√≥:* corregir el gateway (millor a l'opci√≥ `routers` del servidor DHCP), renovar la concessi√≥ i comprovar amb `ip route` i `ping`.
 
-Presenta l'evidËncia en aquest ordre: **quË esperaves ? quË has observat ? quË conclous ? quina prova ho demostra**.
+Presenta l'evid√®ncia en aquest ordre: **qu√® esperaves ‚Üí qu√® has observat ‚Üí qu√® conclous ‚Üí quina prova ho demostra**.
 
 ---
 
-## 5. Preguntes d'autoavaluaciÛ
+## 5. Preguntes d'autoavaluaci√≥
 
 Comprova que pots respondre sense consultar la guia:
 
-- Quina diferËncia hi ha entre MAC, IP i port?
-- Quantes adreces tÈ IPv4 i quina funciÛ tÈ el prefix?
-- Com calcules xarxa, broadcast, primer/˙ltim host i capacitat d'un `/24`?
-- Quina diferËncia hi ha entre gateway i servidor DNS?
-- Quina ruta s'escull si diverses coincideixen? QuË representa `0.0.0.0/0`?
-- QuË fan NAT i PAT? Per quË NAT no Ès equivalent a un tallafoc?
-- Quina Ès la funciÛ de DHCP i quins avantatges tÈ sobre la IP manual en una xarxa gran?
-- QuË passa quan canvia el gateway amb IP manual i amb DHCP?
-- Quins tres tipus d'assignaciÛ existeixen? QuË cal per fer una reserva i quan Ès imprescindible?
-- Quins sÛn els quatre passos DORA, qui els envia i en quin mode? Per quË el `REQUEST` Ès broadcast?
-- Per quË DHCP usa UDP i no TCP? Per quË el client usa el port 68?
-- QuË signifiquen T1, T2 i `valid-lifetime`? Quan expira la IP?
-- QuË Ès APIPA, quË pot i quË no pot fer l'equip, i com detecta duplicats?
-- Quina diferËncia hi ha entre una subxarxa, un pool i una reserva?
-- QuË Ès un DHCP relay, qui l'executa i com transforma els missatges?
-- En quË consisteixen la *starvation* i el servidor no autoritzat? Com els frena el DHCP snooping?
-- Com distingiries un pool esgotat d'una adreÁa `169.254.x.x` o d'un servidor no autoritzat?
-- Quines tres comprovacions cal completar: configuraciÛ v‡lida, servei actiu i client amb concessiÛ correcta?
+- Quina difer√®ncia hi ha entre MAC, IP i port?
+- Quantes adreces t√© IPv4 i quina funci√≥ t√© el prefix?
+- Com calcules xarxa, broadcast, primer/√∫ltim host i capacitat d'un `/24`?
+- Quina difer√®ncia hi ha entre gateway i servidor DNS?
+- Quina ruta s'escull si diverses coincideixen? Qu√® representa `0.0.0.0/0`?
+- Qu√® fan NAT i PAT? Per qu√® NAT no √©s equivalent a un tallafoc?
+- Quina √©s la funci√≥ de DHCP i quins avantatges t√© sobre la IP manual en una xarxa gran?
+- Qu√® passa quan canvia el gateway amb IP manual i amb DHCP?
+- Quins tres tipus d'assignaci√≥ existeixen? Qu√® cal per fer una reserva i quan √©s imprescindible?
+- Quins s√≥n els quatre passos DORA, qui els envia i en quin mode? Per qu√® el `REQUEST` √©s broadcast?
+- Per qu√® DHCP usa UDP i no TCP? Per qu√® el client usa el port 68?
+- Qu√® signifiquen T1, T2 i `valid-lifetime`? Quan expira la IP?
+- Qu√® √©s APIPA, qu√® pot i qu√® no pot fer l'equip, i com detecta duplicats?
+- Quina difer√®ncia hi ha entre una subxarxa, un pool i una reserva?
+- Qu√® √©s un DHCP relay, qui l'executa i com transforma els missatges?
+- En qu√® consisteixen la *starvation* i el servidor no autoritzat? Com els frena el DHCP snooping?
+- Com distingiries un pool esgotat d'una adre√ßa `169.254.x.x` o d'un servidor no autoritzat?
+- Quines tres comprovacions cal completar: configuraci√≥ v√†lida, servei actiu i client amb concessi√≥ correcta?
 
 ---
 
@@ -500,25 +500,25 @@ Comprova que pots respondre sense consultar la guia:
 
 Esquema general de tota la guia, en un sol cop d'ull:
 
-<!-- IMATGE 07 ó PROMPT: Crea una infografia vectorial original, horitzontal i molt ordenada, que resumeixi tot el rep‡s de RA1 ´Servei DHCPª. Textos en catal‡, estil did‡ctic, fons clar, icones simples i fletxes numerades. Organitza-la en 6 blocs: (1) FONAMENTS: capes TCP/IP, MAC/IP/port, IPv4 amb prefix i c‡lcul /22 (bloc 256-m‡scara, xarxa, broadcast), gateway vs DNS. (2) DHCP I ASSIGNACIONS: IP manual vs din‡mica, permanent i reserva est‡tica (MAC + IP fora del pool); avantatge en xarxes grans i canvi de gateway en un sol punt. (3) DORA: Discover (broadcast) ? Offer ? Request (broadcast, anuncia el servidor triat) ? Ack, amb UDP 68?67 i 67?68, per quË UDP i no TCP; T1 50 %, T2 87,5 %, venciment. (4) DIAGN“STIC: APIPA 169.254.0.0/16 (nomÈs local, detecciÛ amb ARP), gateway erroni, pool esgotat; ordre de comprovaciÛ enllaÁ ? IP ? gateway ? rutes ? DNS ? servei. (5) RELAY I XARXES AMB VLAN: router L3 que converteix broadcast en unicast amb giaddr cap a un servidor central. (6) SEGURETAT: Starvation i Rogue Server, i DHCP Snooping amb ports Trusted (servidor) i Untrusted (clients). Afegeix una banda inferior ´Keaª: kea-dhcp4.conf amb subnet4, pool, option-data routers/DNS, reservations, valid-lifetime, comprovaciÛ amb kea-dhcp4 -t, systemctl i fitxer de concessions. Paleta coherent de 4-5 colors, tipografia gran i llegible, sense captures de pantalla reals ni textos amb faltes. Fitxer suggerit: source/05_RA01_Guia_Repas/07-resum-general.png -->
+<!-- IMATGE 07 ‚Äî PROMPT: Crea una infografia vectorial original, horitzontal i molt ordenada, que resumeixi tot el rep√†s de RA1 ¬´Servei DHCP¬ª. Textos en catal√†, estil did√†ctic, fons clar, icones simples i fletxes numerades. Organitza-la en 6 blocs: (1) FONAMENTS: capes TCP/IP, MAC/IP/port, IPv4 amb prefix i c√†lcul /22 (bloc 256-m√†scara, xarxa, broadcast), gateway vs DNS. (2) DHCP I ASSIGNACIONS: IP manual vs din√†mica, permanent i reserva est√†tica (MAC + IP fora del pool); avantatge en xarxes grans i canvi de gateway en un sol punt. (3) DORA: Discover (broadcast) ‚Üí Offer ‚Üí Request (broadcast, anuncia el servidor triat) ‚Üí Ack, amb UDP 68‚Üí67 i 67‚Üí68, per qu√® UDP i no TCP; T1 50 %, T2 87,5 %, venciment. (4) DIAGN√íSTIC: APIPA 169.254.0.0/16 (nom√©s local, detecci√≥ amb ARP), gateway erroni, pool esgotat; ordre de comprovaci√≥ enlla√ß ‚Üí IP ‚Üí gateway ‚Üí rutes ‚Üí DNS ‚Üí servei. (5) RELAY I XARXES AMB VLAN: router L3 que converteix broadcast en unicast amb giaddr cap a un servidor central. (6) SEGURETAT: Starvation i Rogue Server, i DHCP Snooping amb ports Trusted (servidor) i Untrusted (clients). Afegeix una banda inferior ¬´Kea¬ª: kea-dhcp4.conf amb subnet4, pool, option-data routers/DNS, reservations, valid-lifetime, comprovaci√≥ amb kea-dhcp4 -t, systemctl i fitxer de concessions. Paleta coherent de 4-5 colors, tipografia gran i llegible, sense captures de pantalla reals ni textos amb faltes. Fitxer suggerit: source/05_RA01_Guia_Repas/07-resum-general.png -->
 
 ---
 
 ## Materials relacionats
 
-- [01 ∑ Rep‡s de xarxes TCP/IP](01_Repas_TCP_IP_Guide_Activity.md)
-- [02 ∑ IntroducciÛ al servei DHCP](02_Teoria_DHCP_Guide.md)
-- [03 A ∑ ConfiguraciÛ de DHCP amb Kea a Ubuntu Server](03_A_DHCP_Kea_Guia.md)
-- [03 B ∑ Activitat guiada de DHCP amb Kea i Zorin](03_B_DHCP_Kea_Activitat.md)
-- [04 ∑ Enunciat de l'activitat d'avaluaciÛ de Kea DHCP](04_DHCP_RepasUnsolved.md)
-- [04 ∑ Guia resolta de l'activitat de Kea DHCP](04_DHCP_Repas_Solved.md)
+- [03 ¬∑ Rep√†s de xarxes TCP/IP](03_Repas_TCP_IP_Guide_Activity.md)
+- [04 ¬∑ Introducci√≥ al servei DHCP](04_Teoria_DHCP_Guide.md)
+- [Pr√†ctiques ‚Ä∫ 01 ¬∑ Configuraci√≥ de DHCP amb Kea a Ubuntu Server](Practiques_i_Examen/01_DHCP_Kea_Guia.md)
+- [Pr√†ctiques ‚Ä∫ 02 ¬∑ Activitat guiada de DHCP amb Kea i Zorin](Practiques_i_Examen/02_DHCP_Kea_Activitat.md)
+- [Pr√†ctiques ‚Ä∫ 03 ¬∑ Enunciat de l'activitat d'avaluaci√≥ de Kea DHCP](Practiques_i_Examen/03_DHCP_Repas_Unsolved.md)
+- [Pr√†ctiques ‚Ä∫ 04 ¬∑ Solucionari de l'activitat d'avaluaci√≥ de Kea DHCP](Practiques_i_Examen/04_DHCP_Repas_Solved.md)
 
 
 
 
 ---
 
-**NavegaciÛ:** [? Teoria DHCP](./04_Teoria_DHCP_Guide.md) ∑ [? Õndex](../README.md#lliÁons-principals) ∑ [Guia DHCP Kea ?](./Practiques_i_Examen/01_DHCP_Kea_Guia.md)
+**Navegaci√≥:** [‚Üê Teoria DHCP](./04_Teoria_DHCP_Guide.md) ¬∑ [‚Üë √çndex](../README.md#lli√ßons-principals) ¬∑ [Guia DHCP Kea ‚Üí](./Practiques_i_Examen/01_DHCP_Kea_Guia.md)
 
 ---
 

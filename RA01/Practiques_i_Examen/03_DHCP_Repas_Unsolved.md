@@ -3,129 +3,129 @@
 ---
 
 
-**NavegaciÛ:** [? Activitat Kea](./02_DHCP_Kea_Activitat.md) ∑ [? Õndex](../../README.md#pr‡ctiques-i-examen) ∑ [Solucions ?](./04_DHCP_Repas_Solved.md)
-# Activitat d'avaluaciÛ: desplegament, configuraciÛ i an‡lisi de Kea DHCP
+**Navegaci√≥:** [‚Üê Activitat Kea](./02_DHCP_Kea_Activitat.md) ¬∑ [‚Üë √çndex](../../README.md#pr√†ctiques-i-examen) ¬∑ [Solucions ‚Üí](./04_DHCP_Repas_Solved.md)
+# Activitat d'avaluaci√≥: desplegament, configuraci√≥ i an√†lisi de Kea DHCP
 
 ## Objectiu
 
-Demostrar el domini teÚric i pr‡ctic de la gestiÛ d'adreÁament IP din‡mic mitjanÁant el servei Kea DHCP4 en entorns Linux. L'activitat inclou la configuraciÛ de paquets, subxarxes, pools i reserves per adreÁa MAC, l'˙s d'eines de diagnÚstic i la representaciÛ esquem‡tica del servei mitjanÁant un mapa conceptual.
+Demostrar el domini te√≤ric i pr√†ctic de la gesti√≥ d'adre√ßament IP din√†mic mitjan√ßant el servei Kea DHCP4 en entorns Linux. L'activitat inclou la configuraci√≥ de paquets, subxarxes, pools i reserves per adre√ßa MAC, l'√∫s d'eines de diagn√≤stic i la representaci√≥ esquem√†tica del servei mitjan√ßant un mapa conceptual.
 
 ## Escenari de treball
 
-L'empresa *TechMatarÛ SL* requereix la posada en marxa d'un servidor DHCP centralitzat per a la xarxa local d'oficines (`192.168.x.0/24`).
+L'empresa *TechMatar√≥ SL* requereix la posada en marxa d'un servidor DHCP centralitzat per a la xarxa local d'oficines (`192.168.x.0/24`).
 
-Com a tËcnic/a de sistemes, cal redactar la documentaciÛ teÚrica, preparar els fitxers de configuraciÛ JSON, definir els procediments de comprovaciÛ i dissenyar el mapa conceptual del servei.
+Com a t√®cnic/a de sistemes, cal redactar la documentaci√≥ te√≤rica, preparar els fitxers de configuraci√≥ JSON, definir els procediments de comprovaci√≥ i dissenyar el mapa conceptual del servei.
 
-<!-- IMATGE 01 ó ESCENARI DE LA XARXA
-Prompt per generar la imatge: Crea una il∑lustraciÛ vectorial did‡ctica, clara i horitzontal, d'una petita xarxa d'oficina connectada a un switch: un servidor etiquetat ´Kea DHCP4ª, dos ordinadors clients i una impressora. Representa que tots sÛn al mateix segment i posa nomÈs l'etiqueta ´192.168.x.0/24ª. Fes servir icones simples, fons clar i textos breus en catal‡. No dibuixis adreces IP concretes, missatges DORA, configuracions ni resultats; no imitis una captura real de terminal o d'una aplicaciÛ. Fitxer suggerit: source/04_DHCP_Repas/01-escenari-xarxa.png
+<!-- IMATGE 01 ‚Äî ESCENARI DE LA XARXA
+Prompt per generar la imatge: Crea una il¬∑lustraci√≥ vectorial did√†ctica, clara i horitzontal, d'una petita xarxa d'oficina connectada a un switch: un servidor etiquetat ¬´Kea DHCP4¬ª, dos ordinadors clients i una impressora. Representa que tots s√≥n al mateix segment i posa nom√©s l'etiqueta ¬´192.168.x.0/24¬ª. Fes servir icones simples, fons clar i textos breus en catal√†. No dibuixis adreces IP concretes, missatges DORA, configuracions ni resultats; no imitis una captura real de terminal o d'una aplicaci√≥. Fitxer suggerit: source/04_DHCP_Repas/01-escenari-xarxa.png
 -->
 ![Escenari Xarxa](../Imatges/Practiques_i_Examen/03_DHCP_Repas_Unsolved/01-escenari-xarxa.png)
 
-## Bloc 1. Fonaments del protocol i an‡lisi de tr‡fic
+## Bloc 1. Fonaments del protocol i an√†lisi de tr√†fic
 
-### 1.1 ProcÈs de negociaciÛ (DORA)
+### 1.1 Proc√©s de negociaci√≥ (DORA)
 
-<!-- IMATGE 02 ó CICLE DORA
-Prompt per generar la imatge: Dissenya un esquema de seq¸Ëncia en dues columnes, ´Client DHCPª i ´Servidor DHCPª, amb quatre fletxes numerades i etiquetades, en aquest ordre: Discover, Offer, Request i Acknowledge. Utilitza un estil infogr‡fic sobri, llegible i en catal‡. Deixa espai al costat de cada fletxa perquË l'alumne hi pugui anotar si Ès broadcast o unicast. No indiquis aquesta classificaciÛ, no hi afegeixis ports ni expliquis la funciÛ dels missatges. Fitxer suggerit: source/04_DHCP_Repas/02-cicle-dora.png
+<!-- IMATGE 02 ‚Äî CICLE DORA
+Prompt per generar la imatge: Dissenya un esquema de seq√º√®ncia en dues columnes, ¬´Client DHCP¬ª i ¬´Servidor DHCP¬ª, amb quatre fletxes numerades i etiquetades, en aquest ordre: Discover, Offer, Request i Acknowledge. Utilitza un estil infogr√†fic sobri, llegible i en catal√†. Deixa espai al costat de cada fletxa perqu√® l'alumne hi pugui anotar si √©s broadcast o unicast. No indiquis aquesta classificaci√≥, no hi afegeixis ports ni expliquis la funci√≥ dels missatges. Fitxer suggerit: source/04_DHCP_Repas/02-cicle-dora.png
 -->
 ![Cicle Dora](../Imatges/Practiques_i_Examen/03_DHCP_Repas_Unsolved/02-cicle-dora.png)
 
-- Descriu la funciÛ dels quatre missatges del cicle DHCP:
+- Descriu la funci√≥ dels quatre missatges del cicle DHCP:
   - `Discover`
   - `Offer`
   - `Request`
   - `Acknowledge`
-- Indica quines fases es realitzen mitjanÁant missatges de tipus broadcast i quines en unicast en un entorn local sense *DHCP Relay*.
+- Indica quines fases es realitzen mitjan√ßant missatges de tipus broadcast i quines en unicast en un entorn local sense *DHCP Relay*.
 
-### 1.2 Captura i capÁaleres de paquet
+### 1.2 Captura i cap√ßaleres de paquet
 
-<!-- IMATGE 03 ó ANATOMIA D'UNA CAPTURA DHCP
-Prompt per generar la imatge: Crea un esquema did‡ctic original d'una vista de captura de xarxa, amb una llista de paquets DHCP i un panell de detall ampliat. Mostra espais buits o marcadors neutres per a ´UDP origenª, ´UDP destinaciÛª, ´identificador del clientª i ´opcions DHCPª, perquË l'alumne els completi. No omplis els camps amb valors, n˙meros d'opciÛ ni respostes. Ha de quedar clar que Ès un dibuix explicatiu i no una captura autËntica de Wireshark. Fitxer suggerit: source/04_DHCP_Repas/03-anatomia-captura-dhcp.png
+<!-- IMATGE 03 ‚Äî ANATOMIA D'UNA CAPTURA DHCP
+Prompt per generar la imatge: Crea un esquema did√†ctic original d'una vista de captura de xarxa, amb una llista de paquets DHCP i un panell de detall ampliat. Mostra espais buits o marcadors neutres per a ¬´UDP origen¬ª, ¬´UDP destinaci¬ª, ¬´identificador del client¬ª i ¬´opcions DHCP¬ª, perqu√® l'alumne els completi. No omplis els camps amb valors, n√∫meros d'opci√≥ ni respostes. Ha de quedar clar que √©s un dibuix explicatiu i no una captura aut√®ntica de Wireshark. Fitxer suggerit: source/04_DHCP_Repas/03-anatomia-captura-dhcp.png
 -->
 ![Anatomia Captura](../Imatges/Practiques_i_Examen/03_DHCP_Repas_Unsolved/03-anatomia-captura-dhcp.png)
 
-- Especifica els ports UDP de font i de destinaciÛ utilitzats pel client i pel servidor DHCP.
-- Quin camp de la capÁalera DHCP s'utilitza per identificar unÌvocament la targeta de xarxa (*NIC*) del client?
-- Identifica el n˙mero o nom de les opcions DHCP (*DHCP Options*) encarregades de transmetre:
-  - La porta d'enllaÁ per defecte (*Router*).
+- Especifica els ports UDP de font i de destinaci√≥ utilitzats pel client i pel servidor DHCP.
+- Quin camp de la cap√ßalera DHCP s'utilitza per identificar un√≠vocament la targeta de xarxa (*NIC*) del client?
+- Identifica el n√∫mero o nom de les opcions DHCP (*DHCP Options*) encarregades de transmetre:
+  - La porta d'enlla√ß per defecte (*Router*).
   - Els servidors DNS.
   - El nom de domini.
 
-## Bloc 2. ConfiguraciÛ del servidor Kea DHCP
+## Bloc 2. Configuraci√≥ del servidor Kea DHCP
 
-Redacta l'estructura del fitxer de configuraciÛ JSON `kea-dhcp4.conf` complint els requisits seg¸ents.
+Redacta l'estructura del fitxer de configuraci√≥ JSON `kea-dhcp4.conf` complint els requisits seg√ºents.
 
-### 2.1 InterfÌcie i emmagatzematge
+### 2.1 Interf√≠cie i emmagatzematge
 
-- InterfÌcie de xarxa: `eth0`.
-- Model de base de dades de cessions en memÚria (`memfile`) amb persistËncia activada.
+- Interf√≠cie de xarxa: `eth0`.
+- Model de base de dades de cessions en mem√≤ria (`memfile`) amb persist√®ncia activada.
 
-### 2.2 Par‡metres globals i de temps
+### 2.2 Par√†metres globals i de temps
 
-- Temps de cessiÛ (*valid-lifetime*): 2 hores (7200 segons).
-- Temps de renovaciÛ (*renew-timer*): 1 hora (3600 segons).
+- Temps de cessi√≥ (*valid-lifetime*): 2 hores (7200 segons).
+- Temps de renovaci√≥ (*renew-timer*): 1 hora (3600 segons).
 
-### 2.3 Subxarxa i pool din‡mic
+### 2.3 Subxarxa i pool din√†mic
 
-- AdreÁa de xarxa: `192.168.x.0/24`.
-- Rang d'adreces din‡miques assignables (*pool*): de `192.168.x.50` a `192.168.x.200`.
+- Adre√ßa de xarxa: `192.168.x.0/24`.
+- Rang d'adreces din√†miques assignables (*pool*): de `192.168.x.50` a `192.168.x.200`.
 
 ### 2.4 Opcions de xarxa (*option-data*)
 
-- Encaminador / porta d'enllaÁ: `192.168.x.1`.
+- Encaminador / porta d'enlla√ß: `192.168.x.1`.
 - Servidors DNS primari i secundari: `1.1.1.1` i `8.8.8.8`.
 - Nom de domini local: `oficina.local`.
 
-## Bloc 3. AssignaciÛ est‡tica: reserves per adreÁa MAC
+## Bloc 3. Assignaci√≥ est√†tica: reserves per adre√ßa MAC
 
-Afegeix la secciÛ de reserves (`reservations`) dins de la configuraciÛ de la subxarxa per garantir una adreÁa IP fixa a una impressora de xarxa de l'oficina.
+Afegeix la secci√≥ de reserves (`reservations`) dins de la configuraci√≥ de la subxarxa per garantir una adre√ßa IP fixa a una impressora de xarxa de l'oficina.
 
-### 3.1 Par‡metres de la reserva
+### 3.1 Par√†metres de la reserva
 
-- AdreÁa MAC de la targeta (`hw-address`): `aa:bb:cc:11:22:33`.
-- AdreÁa IP assignada: `192.168.x.20`.
+- Adre√ßa MAC de la targeta (`hw-address`): `aa:bb:cc:11:22:33`.
+- Adre√ßa IP assignada: `192.168.x.20`.
 - Nom de l'equip (*hostname*): `impresora-dir`.
 
-### 3.2 ValidaciÛ de sintaxi
+### 3.2 Validaci√≥ de sintaxi
 
-- Indica quines eines o comandes utilitza Kea o el sistema per comprovar que el fitxer JSON no contÈ errors de sintaxi abans d'iniciar el servei.
+- Indica quines eines o comandes utilitza Kea o el sistema per comprovar que el fitxer JSON no cont√© errors de sintaxi abans d'iniciar el servei.
 
-<!-- IMATGE 04 ó RESERVA D'ADRE«A
-Prompt per generar la imatge: Genera una infografia simple que relacioni una impressora de xarxa amb tres camps buits: ´hw-addressª, ´IP reservadaª i ´hostnameª. Uneix-los visualment amb una lÌnia o targeta de reserva per mostrar que pertanyen a un mateix dispositiu. No escriguis cap MAC, adreÁa IP ni nom d'equip concret i no incloguis sintaxi JSON. Estil vectorial, fons clar i etiquetes en catal‡. Fitxer suggerit: source/04_DHCP_Repas/04-esquema-reserva.png
+<!-- IMATGE 04 ‚Äî RESERVA D'ADRE√áA
+Prompt per generar la imatge: Genera una infografia simple que relacioni una impressora de xarxa amb tres camps buits: ¬´hw-address¬ª, ¬´IP reservada¬ª i ¬´hostname¬ª. Uneix-los visualment amb una l√≠nia o targeta de reserva per mostrar que pertanyen a un mateix dispositiu. No escriguis cap MAC, adre√ßa IP ni nom d'equip concret i no incloguis sintaxi JSON. Estil vectorial, fons clar i etiquetes en catal√†. Fitxer suggerit: source/04_DHCP_Repas/04-esquema-reserva.png
 -->
 ![Esquema Reserva](../Imatges/Practiques_i_Examen/03_DHCP_Repas_Unsolved/04-esquema-reserva.png)
 
-## Bloc 4. ComprovaciÛ, diagnÚstic i resoluciÛ d'incidËncies
+## Bloc 4. Comprovaci√≥, diagn√≤stic i resoluci√≥ d'incid√®ncies
 
-<!-- IMATGE 05 ó RECORREGUT DE DIAGNOSI
-Prompt per generar la imatge: Dibuixa un flux visual de diagnosi DHCP amb tres ‡rees connectades: ´Servidorª, ´Registres i cessionsª i ´Clientª. Deixa espais buits sota cada ‡rea perquË l'alumne hi anoti les ordres i comprovacions que investigar‡. Inclou icones genËriques de servidor, fitxer de registre i ordinador; no escriguis ordres, rutes, resultats ni solucions. No imitis una captura real de terminal. Fitxer suggerit: source/04_DHCP_Repas/05-flux-diagnosi.png
+<!-- IMATGE 05 ‚Äî RECORREGUT DE DIAGNOSI
+Prompt per generar la imatge: Dibuixa un flux visual de diagnosi DHCP amb tres √†rees connectades: ¬´Servidor¬ª, ¬´Registres i cessions¬ª i ¬´Client¬ª. Deixa espais buits sota cada √†rea perqu√® l'alumne hi anoti les ordres i comprovacions que investigar√†. Inclou icones gen√®riques de servidor, fitxer de registre i ordinador; no escriguis ordres, rutes, resultats ni solucions. No imitis una captura real de terminal. Fitxer suggerit: source/04_DHCP_Repas/05-flux-diagnosi.png
 -->
 ![Flux Diagnosi](../Imatges/Practiques_i_Examen/03_DHCP_Repas_Unsolved/05-flux-diagnosi.png)
 
 ### 4.1 Comprovacions al servidor
 
 - Quines comandes de `systemctl` permeten verificar l'estat, reiniciar o aturar el servei de Kea DHCP?
-- MitjanÁant quines comandes o utilitats del sistema (`journalctl` / registres) es poden consultar les peticions i incidËncies del servei Kea?
+- Mitjan√ßant quines comandes o utilitats del sistema (`journalctl` / registres) es poden consultar les peticions i incid√®ncies del servei Kea?
 - En quina ruta i quin fitxer emmagatzema Kea la llista de cessions actives (*leases*) quan s'utilitza el motor `memfile`?
 
 ### 4.2 Proves des del client
 
-- Especifica les comandes necess‡ries en un client Linux (`dhclient` / `nmcli` / `ip`) per alliberar la IP actual i sol∑licitar-ne una de nova.
+- Especifica les comandes necess√†ries en un client Linux (`dhclient` / `nmcli` / `ip`) per alliberar la IP actual i sol¬∑licitar-ne una de nova.
 - Especifica les comandes equivalents en un client Windows (`ipconfig`).
 
 ## Bloc 5. Disseny del mapa conceptual del servei DHCP
 
 Dibuixa o esquematitza un mapa conceptual que connecti visualment tots els components del servei.
 
-<!-- IMATGE 06 ó PLANTILLA BUIDA PER AL MAPA CONCEPTUAL
-Prompt per generar la imatge: Crea una plantilla gr‡fica buida per elaborar un mapa conceptual sobre un servei de xarxa. Situa al centre un espai gran sense text i al voltant diversos nodes buits de formes variades, amb connectors fins i sense fletxes ni etiquetes. Deixa prou espai per escriure a m‡ o afegir-hi conceptes i relacions. No escriguis DHCP, Kea, ports, fases, ordres ni cap altre concepte de l'activitat: la plantilla no ha de contenir respostes. Estil net, apte per imprimir en A4 horitzontal. Fitxer suggerit: source/04_DHCP_Repas/06-plantilla-mapa-conceptual.png
+<!-- IMATGE 06 ‚Äî PLANTILLA BUIDA PER AL MAPA CONCEPTUAL
+Prompt per generar la imatge: Crea una plantilla gr√†fica buida per elaborar un mapa conceptual sobre un servei de xarxa. Situa al centre un espai gran sense text i al voltant diversos nodes buits de formes variades, amb connectors fins i sense fletxes ni etiquetes. Deixa prou espai per escriure a m√† o afegir-hi conceptes i relacions. No escriguis DHCP, Kea, ports, fases, ordres ni cap altre concepte de l'activitat: la plantilla no ha de contenir respostes. Estil net, apte per imprimir en A4 horitzontal. Fitxer suggerit: source/04_DHCP_Repas/06-plantilla-mapa-conceptual.png
 -->
 ![Plantilla Mapa](../Imatges/Practiques_i_Examen/03_DHCP_Repas_Unsolved/06-plantilla-mapa-conceptual.png)
-Al mapa han d'aparËixer obligatÚriament els conceptes i les relacions seg¸ents, **sense incloure'n la definiciÛ o l'explicaciÛ**:
+Al mapa han d'apar√®ixer obligat√≤riament els conceptes i les relacions seg√ºents, **sense incloure'n la definici√≥ o l'explicaci√≥**:
 
 - **Nivell de transport i protocols:** ports UDP (`67` i `68`), broadcast i unicast.
 - **Cicle de vida DHCP:** fases DORA (`Discover`, `Offer`, `Request`, `Acknowledge`).
-- **Fitxer de configuraciÛ Kea (`kea-dhcp4.conf`):**
+- **Fitxer de configuraci√≥ Kea (`kea-dhcp4.conf`):**
   - `interfaces-config`
   - `lease-database`
   - `valid-lifetime`
@@ -134,23 +134,23 @@ Al mapa han d'aparËixer obligatÚriament els conceptes i les relacions seg¸ents, 
   - `pools`
   - `option-data`
   - `reservations`
-- **IdentificaciÛ de dispositius:** adreÁa MAC (`hw-address`) i nom d'host (`hostname`).
-- **Fitxers de registre i gestiÛ:** cessions actives (`kea-leases4.csv`), dimoni de sistema (`kea-dhcp4-server`) i registre de logs (`journalctl`).
-- **DiagnÚstic de xarxa:** captura de paquets (`tcpdump` / Wireshark) i comandes de client (`ipconfig` / `dhclient`).
+- **Identificaci√≥ de dispositius:** adre√ßa MAC (`hw-address`) i nom d'host (`hostname`).
+- **Fitxers de registre i gesti√≥:** cessions actives (`kea-leases4.csv`), dimoni de sistema (`kea-dhcp4-server`) i registre de logs (`journalctl`).
+- **Diagn√≤stic de xarxa:** captura de paquets (`tcpdump` / Wireshark) i comandes de client (`ipconfig` / `dhclient`).
 
 ## Requisits de lliurament
 
-1. **Format:** un ˙nic document en PDF, amb el nom `M0227_RA1_Nom_Cognom.pdf`.
-2. **RedacciÛ prÚpia (cap d'IA):** queda prohibit copiar respostes generades directament per eines d'IA. Cal argumentar les respostes tËcniques amb paraules prÚpies.
-3. **EvidËncies pr‡ctiques:** totes les configuracions i comandes han d'incloure captures de pantalla reals de la terminal on s'apreciÔ clarament el nom d'usuari o el *prompt*.
-4. **Mapa conceptual:** cal integrar la imatge o l'esquema gr‡fic al mateix PDF.
+1. **Format:** un √∫nic document en PDF, amb el nom `M0227_RA1_Nom_Cognom.pdf`.
+2. **Redacci√≥ pr√≤pia (cap d'IA):** queda prohibit copiar respostes generades directament per eines d'IA. Cal argumentar les respostes t√®cniques amb paraules pr√≤pies.
+3. **Evid√®ncies pr√†ctiques:** totes les configuracions i comandes han d'incloure captures de pantalla reals de la terminal on s'apreci√Ø clarament el nom d'usuari o el *prompt*.
+4. **Mapa conceptual:** cal integrar la imatge o l'esquema gr√†fic al mateix PDF.
 
 
 
 
 ---
 
-**NavegaciÛ:** [? Activitat Kea](./02_DHCP_Kea_Activitat.md) ∑ [? Õndex](../../README.md#pr‡ctiques-i-examen) ∑ [Solucions ?](./04_DHCP_Repas_Solved.md)
+**Navegaci√≥:** [‚Üê Activitat Kea](./02_DHCP_Kea_Activitat.md) ¬∑ [‚Üë √çndex](../../README.md#pr√†ctiques-i-examen) ¬∑ [Solucions ‚Üí](./04_DHCP_Repas_Solved.md)
 
 ---
 

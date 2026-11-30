@@ -3,97 +3,97 @@
 ---
 
 
-**NavegaciÛ:** [? Õndex](../README.md#lliÁons-principals) ∑ [InstallaciÛ Zorin OS ?](./02_Installacio_Zorin_OS.md)
+**Navegaci√≥:** [‚Üë √çndex](../README.md#lli√ßons-principals) ¬∑ [Instal¬∑laci√≥ de Zorin OS ‚Üí](./02_Installacio_Zorin_OS.md)
 # Ubuntu Server 24.04 LTS base per a Serveis en Xarxa
 
-> **MP07 ∑ Serveis de xarxa ∑ 2n SMX**
+> **MP07 ¬∑ Serveis de xarxa ¬∑ 2n SMX**
 
-Guia pas a pas per crear una m‡quina virtual amb Ubuntu Server 24.04 LTS i deixar-la preparada per a les pr‡ctiques de **MP07 Serveis de Xarxa de 2n de SMX**.
+Guia pas a pas per crear una m√†quina virtual amb Ubuntu Server 24.04 LTS i deixar-la preparada per a les pr√†ctiques de **MP07 Serveis de Xarxa de 2n de SMX**.
 
-En acabar no tindr‡s nomÈs un sistema que arrenca: tindr‡s una base actualitzada, identificada, accessible per SSH, amb dues interfÌcies de xarxa, una instant‡nia i una OVA comprovada.
+En acabar no tindr√†s nom√©s un sistema que arrenca: tindr√†s una base actualitzada, identificada, accessible per SSH, amb dues interf√≠cies de xarxa, una instant√†nia i una OVA comprovada.
 
 > [!IMPORTANT]
-> No copiÔs cegament noms d'interfÌcie, fitxers de Netplan o adreces IP de les captures. Valida sempre quins valors existeixen realment a la teva m‡quina.
+> No copi√Øs cegament noms d'interf√≠cie, fitxers de Netplan o adreces IP de les captures. Valida sempre quins valors existeixen realment a la teva m√†quina.
 
 ## Ruta de treball
 
-| Fase | Apartats | QuË aconseguir‡s? |
+| Fase | Apartats | Qu√® aconseguir√†s? |
 |---|---|---|
-| **[Fase 1. Instal∑laciÛ](#fase-1)** | 1ñ2 | Crear la VM i instal∑lar Ubuntu Server. |
-| **[Fase 2. ConfiguraciÛ b‡sica](#fase-2)** | 3ñ9 | Actualitzar el sistema i configurar identitat, administraciÛ, SSH, teclat i hora. |
-| **[Fase 3. Xarxa del laboratori](#fase-3)** | 10ñ11 | Afegir la segona interfÌcie i configurar Netplan de manera segura. |
-| **[Fase 4. Base recuperable](#fase-4)** | 12ñ13 | Validar-ho tot i crear una instant‡nia. |
-| **[Fase 5. Escenari i distribuciÛ](#fase-5)** | 14ñ15 | Connectar un client i exportar/importar una OVA. |
+| **[Fase 1. Instal¬∑laci√≥](#fase-1)** | 1‚Äì2 | Crear la VM i instal¬∑lar Ubuntu Server. |
+| **[Fase 2. Configuraci√≥ b√†sica](#fase-2)** | 3‚Äì9 | Actualitzar el sistema i configurar identitat, administraci√≥, SSH, teclat i hora. |
+| **[Fase 3. Xarxa del laboratori](#fase-3)** | 10‚Äì11 | Afegir la segona interf√≠cie i configurar Netplan de manera segura. |
+| **[Fase 4. Base recuperable](#fase-4)** | 12‚Äì13 | Validar-ho tot i crear una instant√†nia. |
+| **[Fase 5. Escenari i distribuci√≥](#fase-5)** | 14‚Äì15 | Connectar un client i exportar/importar una OVA. |
 
 > [!TIP]
-> Segueix els apartats en ordre la primera vegada. Si reprens la pr‡ctica, consulta el **resultat esperat** de cada apartat per saber des d'on has de continuar.
+> Segueix els apartats en ordre la primera vegada. Si reprens la pr√†ctica, consulta el **resultat esperat** de cada apartat per saber des d'on has de continuar.
 
-## Õndex
+## √çndex
 
-- **PreparaciÛ:** [Objectius i resultats esperats](#objectius-i-resultats-esperats) ∑ [Convencions](#convencions-de-la-guia) ∑ [Requisits previs](#requisits-previs)
-- **[Fase 1 ó Instal∑laciÛ](#fase-1):** [1. Crear la VM](#1-crear-la-m‡quina-virtual) ∑ [2. Instal∑lar Ubuntu Server](#2-installar-ubuntu-server)
-- **[Fase 2 ó ConfiguraciÛ b‡sica](#fase-2):** [3. Primeres comprovacions](#3-fer-les-primeres-comprovacions) ∑ [4. Actualitzar](#4-actualitzar-el-sistema) ∑ [5. Nom del servidor](#5-configurar-el-nom-del-servidor) ∑ [6. OpenSSH](#6-comprovar-openssh) ∑ [7. Permisos](#7-gestionar-els-permisos-administratius) ∑ [8. Teclat](#8-configurar-el-teclat) ∑ [9. Data i hora](#9-configurar-la-data-i-lhora)
-- **[Fase 3 ó Xarxa del laboratori](#fase-3):** [10. Segona interfÌcie](#10-entendre-i-afegir-una-segona-interfÌcie) ∑ [11. Netplan](#11-configurar-netplan)
-- **[Fase 4 ó Base recuperable](#fase-4):** [12. ValidaciÛ](#12-validar-la-m‡quina-base) ∑ [13. Instant‡nia](#13-crear-una-instant‡nia)
-- **[Fase 5 ó Escenari i distribuciÛ](#fase-5):** [14. Servidor-client](#14-preparar-lescenari-servidor-client) ∑ [15. OVA](#15-crear-i-validar-lova-de-la-m‡quina-base)
-- **Consulta i ajuda:** [Protocol de diagnosi](#protocol-general-de-diagnosi) ∑ [Errors freq¸ents](#errors-freq¸ents) ∑ [Estructura del repositori](#estructura-proposada-del-repositori) ∑ [Fonts](#fonts-tËcniques-de-suport) ∑ [Autoria](#autoria-i-˙s-docent)
+- **Preparaci√≥:** [Objectius i resultats esperats](#objectius-i-resultats-esperats) ¬∑ [Convencions](#convencions-de-la-guia) ¬∑ [Requisits previs](#requisits-previs)
+- **[Fase 1 ‚Äî Instal¬∑laci√≥](#fase-1):** [1. Crear la VM](#1-crear-la-m√†quina-virtual) ¬∑ [2. Instal¬∑lar Ubuntu Server](#2-installar-ubuntu-server)
+- **[Fase 2 ‚Äî Configuraci√≥ b√†sica](#fase-2):** [3. Primeres comprovacions](#3-fer-les-primeres-comprovacions) ¬∑ [4. Actualitzar](#4-actualitzar-el-sistema) ¬∑ [5. Nom del servidor](#5-configurar-el-nom-del-servidor) ¬∑ [6. OpenSSH](#6-comprovar-openssh) ¬∑ [7. Permisos](#7-gestionar-els-permisos-administratius) ¬∑ [8. Teclat](#8-configurar-el-teclat) ¬∑ [9. Data i hora](#9-configurar-la-data-i-lhora)
+- **[Fase 3 ‚Äî Xarxa del laboratori](#fase-3):** [10. Segona interf√≠cie](#10-entendre-i-afegir-una-segona-interf√≠cie) ¬∑ [11. Netplan](#11-configurar-netplan)
+- **[Fase 4 ‚Äî Base recuperable](#fase-4):** [12. Validaci√≥](#12-validar-la-m√†quina-base) ¬∑ [13. Instant√†nia](#13-crear-una-instant√†nia)
+- **[Fase 5 ‚Äî Escenari i distribuci√≥](#fase-5):** [14. Servidor-client](#14-preparar-lescenari-servidor-client) ¬∑ [15. OVA](#15-crear-i-validar-lova-de-la-m√†quina-base)
+- **Consulta i ajuda:** [Protocol de diagnosi](#protocol-general-de-diagnosi) ¬∑ [Errors freq√ºents](#errors-freq√ºents) ¬∑ [Estructura del repositori](#estructura-proposada-del-repositori) ¬∑ [Fonts](#fonts-t√®cniques-de-suport) ¬∑ [Autoria](#autoria-i-√∫s-docent)
 
 ---
 
-## PreparaciÛ
+## Preparaci√≥
 
 ### Objectius i resultats esperats
 
 En completar la guia tindrem:
 
-- [ ] Ubuntu Server 24.04 LTS instal∑lat sense entorn gr‡fic.
+- [ ] Ubuntu Server 24.04 LTS instal¬∑lat sense entorn gr√†fic.
 - [ ] 4 GB de RAM i 25 GB de disc virtual.
 - [ ] Sistema actualitzat.
 - [ ] Servidor identificat com a `srv-smx01`.
-- [ ] Usuari ordinari amb permisos administratius mitjanÁant `sudo`.
-- [ ] OpenSSH instal∑lat i comprovat.
+- [ ] Usuari ordinari amb permisos administratius mitjan√ßant `sudo`.
+- [ ] OpenSSH instal¬∑lat i comprovat.
 - [ ] Fus horari `Europe/Madrid`.
-- [ ] SincronitzaciÛ de l'hora activada.
-- [ ] Una interfÌcie NAT amb DHCP per a Internet.
-- [ ] Una interfÌcie de xarxa interna amb IP est‡tica per al laboratori.
-- [ ] RelaciÛ documentada entre adaptadors de VirtualBox, interfÌcies d'Ubuntu i adreces MAC.
-- [ ] ConfiguraciÛ persistent desprÈs de reiniciar.
-- [ ] Instant‡nia d'una base funcional abans d'instal∑lar altres serveis.
-- [ ] Fitxer OVA de la base exportat i comprovat mitjanÁant una importaciÛ de prova.
+- [ ] Sincronitzaci√≥ de l'hora activada.
+- [ ] Una interf√≠cie NAT amb DHCP per a Internet.
+- [ ] Una interf√≠cie de xarxa interna amb IP est√†tica per al laboratori.
+- [ ] Relaci√≥ documentada entre adaptadors de VirtualBox, interf√≠cies d'Ubuntu i adreces MAC.
+- [ ] Configuraci√≥ persistent despr√©s de reiniciar.
+- [ ] Instant√†nia d'una base funcional abans d'instal¬∑lar altres serveis.
+- [ ] Fitxer OVA de la base exportat i comprovat mitjan√ßant una importaci√≥ de prova.
 - [ ] Disseny preparat per connectar el servidor amb un client Zorin OS a `SMX-LAB`.
 
-La configuraciÛ de xarxa final proposada Ès:
+La configuraci√≥ de xarxa final proposada √©s:
 
-| Adaptador | Mode a VirtualBox | ConfiguraciÛ a Ubuntu | FunciÛ |
+| Adaptador | Mode a VirtualBox | Configuraci√≥ a Ubuntu | Funci√≥ |
 |---|---|---|---|
-| Adaptador 1 | NAT | DHCP | AccÈs a Internet, actualitzacions i desc‡rrega de paquets |
-| Adaptador 2 | Xarxa interna `SMX-LAB` | `192.168.50.10/24` | ComunicaciÛ amb clients i servidors del laboratori |
+| Adaptador 1 | NAT | DHCP | Acc√©s a Internet, actualitzacions i desc√†rrega de paquets |
+| Adaptador 2 | Xarxa interna `SMX-LAB` | `192.168.50.10/24` | Comunicaci√≥ amb clients i servidors del laboratori |
 
-La guia original menciona mDNS a l'Ìndex, perÚ no en desenvolupa la configuraciÛ. Per tant, no s'instal∑lar‡ en aquesta preparaciÛ inicial.
+La guia original menciona mDNS a l'√≠ndex, per√≤ no en desenvolupa la configuraci√≥. Per tant, no s'instal¬∑lar√† en aquesta preparaci√≥ inicial.
 
 ### Convencions de la guia
 
-Durant el document trobar‡s comentaris HTML amb el format seg¸ent:
+Durant el document trobar√†s comentaris HTML amb el format seg√ºent:
 
 ```html
-<!-- IMATGE IMPRESCINDIBLE: descripciÛ de la captura. Fitxer recomanat: imatges/nom-fitxer.png -->
+<!-- IMATGE IMPRESCINDIBLE: descripci√≥ de la captura. Fitxer recomanat: imatges/nom-fitxer.png -->
 ```
 
-Aquests comentaris sÛn visibles quan edites el fitxer a Visual Studio Code, perÚ no apareixen en la previsualitzaciÛ del Markdown ni al README publicat. Substitueix cada comentari per la imatge corresponent quan disposis de la captura.
+Aquests comentaris s√≥n visibles quan edites el fitxer a Visual Studio Code, per√≤ no apareixen en la previsualitzaci√≥ del Markdown ni al README publicat. Substitueix cada comentari per la imatge corresponent quan disposis de la captura.
 
 Per seguir els passos amb seguretat:
 
-- Executa nomÈs les ordres del bloc de codi; no copiÔs el *prompt* ni la sortida de les captures.
-- Substitueix els noms d'usuari, interfÌcie i fitxer pels que hagis comprovat a la teva VM.
-- DesprÈs de cada canvi, compara el resultat amb el text **Resultat esperat** de l'apartat.
+- Executa nom√©s les ordres del bloc de codi; no copi√Øs el *prompt* ni la sortida de les captures.
+- Substitueix els noms d'usuari, interf√≠cie i fitxer pels que hagis comprovat a la teva VM.
+- Despr√©s de cada canvi, compara el resultat amb el text **Resultat esperat** de l'apartat.
 - Si el resultat no coincideix, atura't i resol aquell pas abans de continuar.
-- Les captures poden mostrar noms o adreces d'una execuciÛ diferent. La taula seg¸ent defineix els valors comuns d'aquesta guia.
+- Les captures poden mostrar noms o adreces d'una execuci√≥ diferent. La taula seg√ºent defineix els valors comuns d'aquesta guia.
 
-Els valors seg¸ents s'utilitzen com a proposta comuna:
+Els valors seg√ºents s'utilitzen com a proposta comuna:
 
 | Element | Valor proposat |
 |---|---|
-| Nom de la m‡quina a VirtualBox | `UbuntuServer24.04_BASE` |
+| Nom de la m√†quina a VirtualBox | `UbuntuServer24.04_BASE` |
 | Nom intern del servidor | `srv-smx01` |
 | Nom complet local | `srv-smx01.aula.test` |
 | Nom de la xarxa interna | `SMX-LAB` |
@@ -104,187 +104,187 @@ Els valors seg¸ents s'utilitzen com a proposta comuna:
 
 Cal distingir tres noms diferents:
 
-- `UbuntuServer24.04_BASE` identifica la m‡quina dins de VirtualBox.
-- `srv-smx01` Ès el nom intern o `hostname` d'Ubuntu.
-- El nom de l'usuari identifica el compte amb quË s'inicia sessiÛ.
+- `UbuntuServer24.04_BASE` identifica la m√†quina dins de VirtualBox.
+- `srv-smx01` √©s el nom intern o `hostname` d'Ubuntu.
+- El nom de l'usuari identifica el compte amb qu√® s'inicia sessi√≥.
 
 ### Requisits previs
 
-Abans de comenÁar, cal disposar de:
+Abans de comen√ßar, cal disposar de:
 
-- Oracle VirtualBox instal∑lat.
+- Oracle VirtualBox instal¬∑lat.
 - ISO d'Ubuntu Server 24.04 LTS Live Server compatible amb l'arquitectura de l'equip.
-- Com a mÌnim 25 GB lliures al disc fÌsic.
-- ConnexiÛ a Internet.
-- VirtualitzaciÛ activada a la BIOS o UEFI.
-- Capacitat per assignar 4 GB de RAM a la m‡quina virtual sense deixar l'amfitriÛ sense recursos.
+- Com a m√≠nim 25 GB lliures al disc f√≠sic.
+- Connexi√≥ a Internet.
+- Virtualitzaci√≥ activada a la BIOS o UEFI.
+- Capacitat per assignar 4 GB de RAM a la m√†quina virtual sense deixar l'amfitri√≥ sense recursos.
 
-La ISO es troba a l'ordinador fÌsic. VirtualBox la presenta a la m‡quina virtual com un suport Úptic d'instal∑laciÛ.
+La ISO es troba a l'ordinador f√≠sic. VirtualBox la presenta a la m√†quina virtual com un suport √≤ptic d'instal¬∑laci√≥.
 
 ---
 
 <a id="fase-1"></a>
 
-## Fase 1. Instal∑laciÛ
+## Fase 1. Instal¬∑laci√≥
 
-Crea la m‡quina virtual i instal∑la el sistema operatiu.
+Crea la m√†quina virtual i instal¬∑la el sistema operatiu.
 
-### 1. Crear la m‡quina virtual
+### 1. Crear la m√†quina virtual
 
-> **Objectiu:** crear una VM amb els recursos correctes i una sola interfÌcie NAT.
+> **Objectiu:** crear una VM amb els recursos correctes i una sola interf√≠cie NAT.
 >
 > **Resultat esperat:** la VM queda apagada, amb 4 GB de RAM, disc de 25 GB, ISO muntada i Adaptador 1 en NAT.
 
-#### 1.1 Crear una m‡quina nova
+#### 1.1 Crear una m√†quina nova
 
-Obre VirtualBox i selecciona **M‡quina > Nova**. A la primera pantalla de l'assistent indica el nom de la VM, la carpeta on es desar‡ i la ISO d'Ubuntu Server. VirtualBox detecta el sistema operatiu convidat a partir de la ISO seleccionada.
+Obre VirtualBox i selecciona **M√†quina > Nova**. A la primera pantalla de l'assistent indica el nom de la VM, la carpeta on es desar√† i la ISO d'Ubuntu Server. VirtualBox detecta el sistema operatiu convidat a partir de la ISO seleccionada.
 
 <!-- CAPTURA VIRTUALBOX: pantalla "Virtual machine name and operating system" amb el nom, la carpeta i la ISO seleccionats -->
 ![Nom de la VM i sistema operatiu](./Imatges/01_Ubuntu_Server/01-virtualbox-creacioserver.png)
 
 > [!NOTE]
-> La captura mostra un exemple amb el nom `UbuntuServer_BaseStudy` i Ubuntu 24.10 detectat autom‡ticament. Per a aquesta guia utilitza el nom acordat `UbuntuServer24.04_BASE` i comprova que la ISO correspongui a Ubuntu Server **24.04 LTS**.
+> La captura mostra un exemple amb el nom `UbuntuServer_BaseStudy` i Ubuntu 24.10 detectat autom√†ticament. Per a aquesta guia utilitza el nom acordat `UbuntuServer24.04_BASE` i comprova que la ISO correspongui a Ubuntu Server **24.04 LTS**.
 
-Configura els valors seg¸ents:
+Configura els valors seg√ºents:
 
-| Par‡metre | Valor |
+| Par√†metre | Valor |
 |---|---|
 | Nom | `UbuntuServer24.04_BASE` |
 | Tipus | Linux |
-| VersiÛ | Ubuntu 64-bit |
-| MemÚria RAM | 4096 MB |
+| Versi√≥ | Ubuntu 64-bit |
+| Mem√≤ria RAM | 4096 MB |
 | Disc virtual | 25 GB |
 | Tipus de disc | VDI |
-| Reserva del disc | Din‡mica |
+| Reserva del disc | Din√†mica |
 | Xarxa inicial | NAT |
 
 > [!NOTE]
-> La presentaciÛ original mostra un disc de 10 GB. Per preparar una base ˙til per a actualitzacions i pr‡ctiques posteriors, la guia docent recomana 25 GB.
+> La presentaci√≥ original mostra un disc de 10 GB. Per preparar una base √∫til per a actualitzacions i pr√†ctiques posteriors, la guia docent recomana 25 GB.
 
-#### 1.2 Assistent d'instal∑laciÛ desatesa
+#### 1.2 Assistent d'instal¬∑laci√≥ desatesa
 
-VirtualBox 7.x pot automatitzar la instal∑laciÛ amb **Proceed with Unattended Installation**. Per a aquesta pr‡ctica es recomana el recorregut manual:
+VirtualBox 7.x pot automatitzar la instal¬∑laci√≥ amb **Proceed with Unattended Installation**. Per a aquesta pr√†ctica es recomana el recorregut manual:
 
-| OpciÛ | QuË passa? | Quan utilitzar-la? |
+| Opci√≥ | Qu√® passa? | Quan utilitzar-la? |
 |---|---|---|
-| **Desactivada** | Veur‡s i completar‡s totes les pantalles de la secciÛ 2. | Primera instal∑laciÛ i activitat d'aprenentatge. |
+| **Desactivada** | Veur√†s i completar√†s totes les pantalles de la secci√≥ 2. | Primera instal¬∑laci√≥ i activitat d'aprenentatge. |
 | **Activada** | VirtualBox injecta usuari, contrasenya i hostname i automatitza part de l'assistent. | Repeticions posteriors, si el professorat ho indica. |
 
 <!-- CAPTURA VIRTUALBOX: pantalla "Set up unattended guest OS installation" amb el nom d'usuari, la contrasenya i el Host Name -->
-![Instal∑laciÛ desatesa: usuari i nom del servidor](./Imatges/01_Ubuntu_Server/00-virtualbox-config-inicial.png)
+![Instal¬∑laci√≥ desatesa: usuari i nom del servidor](./Imatges/01_Ubuntu_Server/00-virtualbox-config-inicial.png)
 
 > [!IMPORTANT]
-> Desactiva **Proceed with Unattended Installation** si vols seguir aquesta guia pantalla per pantalla. Si ja has fet una instal∑laciÛ desatesa, continua a la secciÛ 3 i comprova els valors obtinguts; no assumeixis que coincideixen amb els proposats.
+> Desactiva **Proceed with Unattended Installation** si vols seguir aquesta guia pantalla per pantalla. Si ja has fet una instal¬∑laci√≥ desatesa, continua a la secci√≥ 3 i comprova els valors obtinguts; no assumeixis que coincideixen amb els proposats.
 
-A continuaciÛ, l'assistent demana la memÚria RAM, el nombre de processadors i la mida del disc.
+A continuaci√≥, l'assistent demana la mem√≤ria RAM, el nombre de processadors i la mida del disc.
 
-<!-- CAPTURA VIRTUALBOX: pantalla "Specify virtual hardware" amb la memÚria base, el nombre de CPU i la mida del disc -->
+<!-- CAPTURA VIRTUALBOX: pantalla "Specify virtual hardware" amb la mem√≤ria base, el nombre de CPU i la mida del disc -->
 <!-- Missing image: 02_virtualbox-assignaciomemoria.png -->
 
-Ajusta la memÚria base a **4096 MB** i la mida del disc a **25 GB**, tal com indica la taula anterior.
+Ajusta la mem√≤ria base a **4096 MB** i la mida del disc a **25 GB**, tal com indica la taula anterior.
 
 Abans de crear la VM, l'assistent mostra un resum de tots els valors escollits.
 
-<!-- CAPTURA VIRTUALBOX: pantalla "Resumen" amb el nom, la carpeta, la ISO, el tipus de SO, la memÚria i la mida del disc -->
+<!-- CAPTURA VIRTUALBOX: pantalla "Resumen" amb el nom, la carpeta, la ISO, el tipus de SO, la mem√≤ria i la mida del disc -->
 <!-- Missing image: 03_virtualbox-resum.png -->
 
-Revisa'l abans de prÈmer **Terminar/Finish** i corregeix qualsevol valor que no coincideixi amb la taula de l'apartat 1.1.
+Revisa'l abans de pr√©mer **Terminar/Finish** i corregeix qualsevol valor que no coincideixi amb la taula de l'apartat 1.1.
 
-#### 1.3 Revisar la configuraciÛ
+#### 1.3 Revisar la configuraci√≥
 
-Amb la m‡quina apagada, entra a **ConfiguraciÛ** i comprova:
+Amb la m√†quina apagada, entra a **Configuraci√≥** i comprova:
 
 - [ ] RAM configurada a 4096 MB.
 - [ ] Disc virtual de 25 GB connectat.
 - [ ] Adaptador 1 activat en mode NAT.
-- [ ] OpciÛ de cable connectat activada.
-- [ ] ISO d'Ubuntu Server muntada a la unitat Úptica virtual.
+- [ ] Opci√≥ de cable connectat activada.
+- [ ] ISO d'Ubuntu Server muntada a la unitat √≤ptica virtual.
 
-Encara no afegeixis la segona interfÌcie. Primer instal∑larem i comprovarem el sistema amb una ˙nica connexiÛ NAT.
+Encara no afegeixis la segona interf√≠cie. Primer instal¬∑larem i comprovarem el sistema amb una √∫nica connexi√≥ NAT.
 
-<!-- CAPTURA PDF (p‡gina 5) / VIRTUALBOX: vista de Detalls de la VM amb el resum General/Sistema/Pantalla/Almacenamiento/Red -->
+<!-- CAPTURA PDF (p√†gina 5) / VIRTUALBOX: vista de Detalls de la VM amb el resum General/Sistema/Pantalla/Almacenamiento/Red -->
 <!-- Missing image: 04_virtualbox-configuraciofinal.png -->
 
 #### Problemes habituals
 
 - **No apareix cap dispositiu d'arrencada:** comprova que la ISO estigui muntada i revisa l'ordre d'arrencada.
-- **No apareix cap disc durant la instal∑laciÛ:** verifica que el disc virtual existeixi i estigui connectat al controlador.
-- **La VM no arrenca:** comprova l'arquitectura de la ISO i que la virtualitzaciÛ estigui activada.
-- **L'ordinador va molt lent:** revisa la RAM disponible a l'amfitriÛ i tanca altres m‡quines virtuals.
+- **No apareix cap disc durant la instal¬∑laci√≥:** verifica que el disc virtual existeixi i estigui connectat al controlador.
+- **La VM no arrenca:** comprova l'arquitectura de la ISO i que la virtualitzaci√≥ estigui activada.
+- **L'ordinador va molt lent:** revisa la RAM disponible a l'amfitri√≥ i tanca altres m√†quines virtuals.
 
-### 2. Instal∑lar Ubuntu Server
+### 2. Instal¬∑lar Ubuntu Server
 
-> **Objectiu:** instal∑lar Ubuntu Server manualment i entendre cada decisiÛ de l'assistent.
+> **Objectiu:** instal¬∑lar Ubuntu Server manualment i entendre cada decisi√≥ de l'assistent.
 >
-> **Resultat esperat:** Ubuntu arrenca des del disc virtual, sense la ISO, i mostra l'inici de sessiÛ.
+> **Resultat esperat:** Ubuntu arrenca des del disc virtual, sense la ISO, i mostra l'inici de sessi√≥.
 
-#### Decisions de la instal∑laciÛ
+#### Decisions de la instal¬∑laci√≥
 
-Utilitza aquesta taula com a mapa de l'assistent. Els apartats seg¸ents expliquen cada pantalla i mostren les captures.
+Utilitza aquesta taula com a mapa de l'assistent. Els apartats seg√ºents expliquen cada pantalla i mostren les captures.
 
-| Pantalla | DecisiÛ per a aquesta guia |
+| Pantalla | Decisi√≥ per a aquesta guia |
 |---|---|
 | Idioma | L'idioma acordat a classe. |
-| Teclat | `Spanish` / `Spanish`, si correspon al teclat fÌsic. |
-| Modalitat | Ubuntu Server est‡ndard, no minimitzat. |
-| Xarxa | DHCP a l'˙nic adaptador NAT. |
+| Teclat | `Spanish` / `Spanish`, si correspon al teclat f√≠sic. |
+| Modalitat | Ubuntu Server est√†ndard, no minimitzat. |
+| Xarxa | DHCP a l'√∫nic adaptador NAT. |
 | Proxy | En blanc, tret que el centre n'utilitzi un. |
-| Mirall | El servidor proposat per l'instal∑lador, si funciona. |
+| Mirall | El servidor proposat per l'instal¬∑lador, si funciona. |
 | Emmagatzematge | Disc complet guiat sobre el disc virtual. |
 | Perfil | Usuari acordat i hostname temporal o definitiu. |
 | Ubuntu Pro | Ometre en aquesta base. |
-| OpenSSH | Instal∑lar el servidor OpenSSH. |
+| OpenSSH | Instal¬∑lar el servidor OpenSSH. |
 | Paquets opcionals | No afegir-ne encara. |
 | Final | Reiniciar i retirar la ISO. |
 
-#### 2.1 Arrencar l'instal∑lador
+#### 2.1 Arrencar l'instal¬∑lador
 
-Inicia la m‡quina virtual i selecciona:
+Inicia la m√†quina virtual i selecciona:
 
 ```text
 Try or Install Ubuntu Server
 ```
 
-![Men˙ d'arrencada GRUB amb Try or Install Ubuntu Server](./Imatges/01_Ubuntu_Server/05-server-tryinstall.png)
+![Men√∫ d'arrencada GRUB amb Try or Install Ubuntu Server](./Imatges/01_Ubuntu_Server/05-server-tryinstall.png)
 <!-- Imatge extreta d'altres guies -->
 
-Encara no estem utilitzant el sistema definitiu. Hem arrencat l'entorn que instal∑lar‡ Ubuntu al disc virtual.
+Encara no estem utilitzant el sistema definitiu. Hem arrencat l'entorn que instal¬∑lar√† Ubuntu al disc virtual.
 
 Si les tecles no responen:
 
 1. Fes clic dins la finestra de VirtualBox.
 2. Comprova que la finestra tingui el focus.
-3. Utilitza la tecla d'amfitriÛ configurada a VirtualBox per alliberar el teclat quan calgui.
+3. Utilitza la tecla d'amfitri√≥ configurada a VirtualBox per alliberar el teclat quan calgui.
 
 #### 2.2 Seleccionar l'idioma
 
-Tria l'idioma acordat per a la instal∑laciÛ.
+Tria l'idioma acordat per a la instal¬∑laci√≥.
 
-![SelecciÛ d'idioma de l'instal∑lador](./Imatges/01_Ubuntu_Server/06-server-seleccionaridioma.png)
+![Selecci√≥ d'idioma de l'instal¬∑lador](./Imatges/01_Ubuntu_Server/06-server-seleccionaridioma.png)
 <!-- Imatge extreta d'altres guies -->
 
 Per navegar per l'assistent pots utilitzar:
 
-- Fletxes de direcciÛ.
+- Fletxes de direcci√≥.
 - Tabulador.
 - Barra espaiadora.
 - Enter.
 
-L'idioma dels men˙s i la distribuciÛ del teclat sÛn configuracions independents.
+L'idioma dels men√∫s i la distribuci√≥ del teclat s√≥n configuracions independents.
 
 #### 2.3 Configurar el teclat
 
-Selecciona la distribuciÛ corresponent al teclat fÌsic. Habitualment:
+Selecciona la distribuci√≥ corresponent al teclat f√≠sic. Habitualment:
 
 ```text
 Layout: Spanish
 Variant: Spanish
 ```
 
-![ConfiguraciÛ de la distribuciÛ i variant del teclat](./Imatges/01_Ubuntu_Server/07-server-selectorteclat.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): ConfiguraciÛ de la distribuciÛ i variant del teclat -->
+![Configuraci√≥ de la distribuci√≥ i variant del teclat](./Imatges/01_Ubuntu_Server/07-server-selectorteclat.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Configuraci√≥ de la distribuci√≥ i variant del teclat -->
 
-Comprova que pots escriure correctament sÌmbols com:
+Comprova que pots escriure correctament s√≠mbols com:
 
 ```text
 / : @ - _
@@ -292,78 +292,78 @@ Comprova que pots escriure correctament sÌmbols com:
 
 No facis aquesta prova escrivint una contrasenya real en un camp visible.
 
-#### 2.4 Escollir la modalitat d'instal∑laciÛ
+#### 2.4 Escollir la modalitat d'instal¬∑laci√≥
 
-Selecciona la instal∑laciÛ normal:
+Selecciona la instal¬∑laci√≥ normal:
 
 ```text
 Ubuntu Server
 ```
 
-![Modalitat d'instal∑laciÛ: Ubuntu Server normal](./Imatges/01_Ubuntu_Server/08-server-modalitat-instal∑lacio.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Modalitat d'instal∑laciÛ: Ubuntu Server normal -->
+![Modalitat d'instal¬∑laci√≥: Ubuntu Server normal](./Imatges/01_Ubuntu_Server/08-server-modalitat-instal¬∑lacio.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Modalitat d'instal¬∑laci√≥: Ubuntu Server normal -->
 
-No seleccionis `Ubuntu Server (minimized)` per a aquesta m‡quina base. Una instal∑laciÛ reduÔda Ès v‡lida, perÚ pot no incloure eines que utilitzarem per aprendre i diagnosticar.
+No seleccionis `Ubuntu Server (minimized)` per a aquesta m√†quina base. Una instal¬∑laci√≥ redu√Øda √©s v√†lida, per√≤ pot no incloure eines que utilitzarem per aprendre i diagnosticar.
 
-#### 2.5 Comprovar la xarxa durant la instal∑laciÛ
+#### 2.5 Comprovar la xarxa durant la instal¬∑laci√≥
 
-L'instal∑lador mostrar‡ una interfÌcie semblant a `enp0s3`. El nom pot ser diferent.
+L'instal¬∑lador mostrar√† una interf√≠cie semblant a `enp0s3`. El nom pot ser diferent.
 
-Com que VirtualBox est‡ configurat en NAT, el seu servei DHCP proporcionar‡ autom‡ticament:
+Com que VirtualBox est√† configurat en NAT, el seu servei DHCP proporcionar√† autom√†ticament:
 
-- AdreÁa IP.
-- M‡scara.
-- Passarel∑la.
+- Adre√ßa IP.
+- M√†scara.
+- Passarel¬∑la.
 - Servidors DNS.
 
-…s habitual veure una IP semblant a:
+√âs habitual veure una IP semblant a:
 
 ```text
 10.0.2.15/24
 ```
 
-No la copiÔs ni la configuris manualment. …s nomÈs un exemple habitual del NAT de VirtualBox.
+No la copi√Øs ni la configuris manualment. √âs nom√©s un exemple habitual del NAT de VirtualBox.
 
-![ConfiguraciÛ de xarxa durant la instal∑laciÛ amb DHCP](./Imatges/01_Ubuntu_Server/09-server-xarxa-instal∑lacio-dhcp.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): ConfiguraciÛ de xarxa durant la instal∑laciÛ amb DHCP -->
+![Configuraci√≥ de xarxa durant la instal¬∑laci√≥ amb DHCP](./Imatges/01_Ubuntu_Server/09-server-xarxa-instal¬∑lacio-dhcp.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Configuraci√≥ de xarxa durant la instal¬∑laci√≥ amb DHCP -->
 
 Abans de continuar, comprova que:
 
-- [ ] Hi ha una interfÌcie detectada.
-- [ ] La interfÌcie apareix connectada.
-- [ ] Ha rebut una adreÁa IP.
+- [ ] Hi ha una interf√≠cie detectada.
+- [ ] La interf√≠cie apareix connectada.
+- [ ] Ha rebut una adre√ßa IP.
 
 #### 2.6 Configurar el proxy
 
-Deixa el camp del proxy buit, tret que la xarxa real on treballis proporcioni explÌcitament una adreÁa de proxy.
+Deixa el camp del proxy buit, tret que la xarxa real on treballis proporcioni expl√≠citament una adre√ßa de proxy.
 
-No hi introdueixis la passarel∑la, el DNS ni la IP del router.
+No hi introdueixis la passarel¬∑la, el DNS ni la IP del router.
 
-![ConfiguraciÛ del proxy amb el camp buit](./Imatges/01_Ubuntu_Server/10-server-proxy-buit.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): ConfiguraciÛ del proxy amb el camp buit -->
+![Configuraci√≥ del proxy amb el camp buit](./Imatges/01_Ubuntu_Server/10-server-proxy-buit.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Configuraci√≥ del proxy amb el camp buit -->
 
 #### 2.7 Seleccionar el servidor de paquets
 
-MantÈn el mirall oficial proposat per l'instal∑lador, per exemple:
+Mant√©n el mirall oficial proposat per l'instal¬∑lador, per exemple:
 
 ```text
 es.archive.ubuntu.com
 ```
 
-Espera que l'instal∑lador comprovi que pot contactar-hi.
+Espera que l'instal¬∑lador comprovi que pot contactar-hi.
 
 ![Mirall de paquets validat correctament](./Imatges/01_Ubuntu_Server/11-server-mirall-paquets.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Mirall de paquets validat correctament -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Mirall de paquets validat correctament -->
 
 Si falla, revisa abans de canviar el mirall:
 
 1. Adaptador activat a VirtualBox.
 2. Mode NAT.
 3. Cable virtual connectat.
-4. ConnexiÛ de l'amfitriÛ.
-5. ConfiguraciÛ DNS.
+4. Connexi√≥ de l'amfitri√≥.
+5. Configuraci√≥ DNS.
 
-Disposar d'una IP no demostra que funcionin la ruta, el DNS i l'accÈs exterior.
+Disposar d'una IP no demostra que funcionin la ruta, el DNS i l'acc√©s exterior.
 
 #### 2.8 Configurar l'emmagatzematge
 
@@ -371,10 +371,10 @@ Selecciona:
 
 - Utilitzar el disc complet.
 - El disc virtual de 25 GB.
-- LVM desactivat per seguir la configuraciÛ senzilla del material.
+- LVM desactivat per seguir la configuraci√≥ senzilla del material.
 
-![ConfiguraciÛ guiada de l'emmagatzematge amb ˙s del disc complet](./Imatges/01_Ubuntu_Server/12-server-emmagatzematge-guiat.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): ConfiguraciÛ guiada de l'emmagatzematge amb ˙s del disc complet -->
+![Configuraci√≥ guiada de l'emmagatzematge amb √∫s del disc complet](./Imatges/01_Ubuntu_Server/12-server-emmagatzematge-guiat.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Configuraci√≥ guiada de l'emmagatzematge amb √∫s del disc complet -->
 
 Abans de confirmar, revisa:
 
@@ -383,17 +383,17 @@ Abans de confirmar, revisa:
 - Resum de particions.
 
 > [!WARNING]
-> La confirmaciÛ del particionament Ès un punt destructiu. En aquesta pr‡ctica nomÈs s'ha de modificar el disc virtual creat expressament per a Ubuntu Server.
+> La confirmaci√≥ del particionament √©s un punt destructiu. En aquesta pr√†ctica nom√©s s'ha de modificar el disc virtual creat expressament per a Ubuntu Server.
 
 ![Resum de particions abans de confirmar](./Imatges/01_Ubuntu_Server/13-server-confirmacio-particions-01.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Resum de particions abans de confirmar -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Resum de particions abans de confirmar -->
 
-![ConfirmaciÛ de l'acciÛ destructiva de particionament](./Imatges/01_Ubuntu_Server/13-server-confirmacio-particions-02.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): ConfirmaciÛ de l'acciÛ destructiva de particionament -->
+![Confirmaci√≥ de l'acci√≥ destructiva de particionament](./Imatges/01_Ubuntu_Server/13-server-confirmacio-particions-02.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Confirmaci√≥ de l'acci√≥ destructiva de particionament -->
 
 #### 2.9 Crear el perfil
 
-Omple els camps de perfil. La configuraciÛ ha d'incloure:
+Omple els camps de perfil. La configuraci√≥ ha d'incloure:
 
 | Camp | Valor |
 |---|---|
@@ -402,21 +402,21 @@ Omple els camps de perfil. La configuraciÛ ha d'incloure:
 | Nom d'usuari | Un compte identificable |
 | Contrasenya | Una contrasenya segura i recordable |
 
-No utilitzis la contrasenya feble que pugui aparËixer a les captures del material.
+No utilitzis la contrasenya feble que pugui apar√®ixer a les captures del material.
 
-![Pantalla de creaciÛ del perfil de l'usuari i el nom del servidor](./Imatges/01_Ubuntu_Server/14-server-perfil-servidor.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Pantalla de creaciÛ del perfil de l'usuari i el nom del servidor -->
+![Pantalla de creaci√≥ del perfil de l'usuari i el nom del servidor](./Imatges/01_Ubuntu_Server/14-server-perfil-servidor.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Pantalla de creaci√≥ del perfil de l'usuari i el nom del servidor -->
 
 #### 2.10 Ometre Ubuntu Pro
 
-Selecciona l'opciÛ d'ometre Ubuntu Pro.
+Selecciona l'opci√≥ d'ometre Ubuntu Pro.
 
-No Ès necessari per instal∑lar el sistema, actualitzar-lo ni completar les pr‡ctiques del mÚdul.
+No √©s necessari per instal¬∑lar el sistema, actualitzar-lo ni completar les pr√†ctiques del m√≤dul.
 
 ![Pantalla d'Ubuntu Pro amb Skip for now seleccionat](./Imatges/01_Ubuntu_Server/15-server-ometre-ubuntu-pro.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Pantalla d'Ubuntu Pro amb Skip for now seleccionat -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Pantalla d'Ubuntu Pro amb Skip for now seleccionat -->
 
-#### 2.11 Instal∑lar OpenSSH
+#### 2.11 Instal¬∑lar OpenSSH
 
 Marca:
 
@@ -424,91 +424,91 @@ Marca:
 Install OpenSSH server
 ```
 
-![Pantalla SSH configuration amb Instalar servidor OpenSSH marcat](./Imatges/01_Ubuntu_Server/16-server-instal∑lar-openssh.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Pantalla SSH configuration amb Instalar servidor OpenSSH marcat -->
+![Pantalla SSH configuration amb Instalar servidor OpenSSH marcat](./Imatges/01_Ubuntu_Server/16-server-instal¬∑lar-openssh.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Pantalla SSH configuration amb Instalar servidor OpenSSH marcat -->
 
-No importis claus de GitHub o Launchpad en aquesta primera preparaciÛ, tret que vulguis treballar explÌcitament amb autenticaciÛ per claus.
+No importis claus de GitHub o Launchpad en aquesta primera preparaci√≥, tret que vulguis treballar expl√≠citament amb autenticaci√≥ per claus.
 
-#### 2.12 No instal∑lar serveis opcionals
+#### 2.12 No instal¬∑lar serveis opcionals
 
 No seleccionis serveis addicionals de la llista de snaps.
 
-Volem mantenir una base comuna i instal∑lar cada servei quan en treballem la funciÛ, la configuraciÛ i la diagnosi.
+Volem mantenir una base comuna i instal¬∑lar cada servei quan en treballem la funci√≥, la configuraci√≥ i la diagnosi.
 
 ![Pantalla Featured server snaps sense cap servei seleccionat](./Imatges/01_Ubuntu_Server/17-server-serveis-opcionals.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Pantalla Featured server snaps sense cap servei seleccionat -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Pantalla Featured server snaps sense cap servei seleccionat -->
 
 #### 2.13 Finalitzar i reiniciar
 
-Espera que acabi la instal∑laciÛ i selecciona:
+Espera que acabi la instal¬∑laci√≥ i selecciona:
 
 ```text
 Reboot Now
 ```
 
-El procÈs passa per aquestes pantalles, en aquest ordre:
+El proc√©s passa per aquestes pantalles, en aquest ordre:
 
-![ProgrÈs de la instal∑laciÛ del sistema](./Imatges/01_Ubuntu_Server/18-server-instalant-sistema.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): ProgrÈs de la instal∑laciÛ del sistema -->
+![Progr√©s de la instal¬∑laci√≥ del sistema](./Imatges/01_Ubuntu_Server/18-server-instalant-sistema.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Progr√©s de la instal¬∑laci√≥ del sistema -->
 
-![Instal∑laciÛ completa, abans de seleccionar Reiniciar ahora](./Imatges/01_Ubuntu_Server/19-server-installacio-completa.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Instal∑laciÛ completa, abans de seleccionar Reiniciar ahora -->
+![Instal¬∑laci√≥ completa, abans de seleccionar Reiniciar ahora](./Imatges/01_Ubuntu_Server/19-server-installacio-completa.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Instal¬∑laci√≥ completa, abans de seleccionar Reiniciar ahora -->
 
-![Instal∑laciÛ completa amb Reiniciar ahora seleccionat](./Imatges/01_Ubuntu_Server/20-server-installacio-completa-reiniciar.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Instal∑laciÛ completa amb Reiniciar ahora seleccionat -->
+![Instal¬∑laci√≥ completa amb Reiniciar ahora seleccionat](./Imatges/01_Ubuntu_Server/20-server-installacio-completa-reiniciar.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Instal¬∑laci√≥ completa amb Reiniciar ahora seleccionat -->
 
 Quan ho demani:
 
 1. Retira la ISO de la unitat virtual.
 2. Prem Enter.
-3. Espera que arrenqui el sistema instal∑lat.
+3. Espera que arrenqui el sistema instal¬∑lat.
 
-![AvÌs per retirar el suport d'instal∑laciÛ abans de reiniciar](./Imatges/01_Ubuntu_Server/21-server-retirar-iso.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): AvÌs per retirar el suport d'instal∑laciÛ abans de reiniciar -->
+![Av√≠s per retirar el suport d'instal¬∑laci√≥ abans de reiniciar](./Imatges/01_Ubuntu_Server/21-server-retirar-iso.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Av√≠s per retirar el suport d'instal¬∑laci√≥ abans de reiniciar -->
 
-Si prement Enter la ISO no s'expulsa sola, pots retirar-la manualment des de **Dispositivos > Unidades Ûpticas** i seleccionar **Remove Disk From Virtual Drive**.
+Si prement Enter la ISO no s'expulsa sola, pots retirar-la manualment des de **Dispositivos > Unidades √≥pticas** i seleccionar **Remove Disk From Virtual Drive**.
 
 <!-- Missing image: 22-virtualbox-treure-iso-unitat.png -->
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Men˙ Dispositivos > Unidades Ûpticas de VirtualBox per treure la ISO manualment -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Men√∫ Dispositivos > Unidades √≥pticas de VirtualBox per treure la ISO manualment -->
 
 > [!NOTE]
-> Si l'opciÛ de treure el disc apareix desactivada i cap ISO est‡ marcada, el disc virtual ja s'ha expulsat autom‡ticament. Tanca el men˙, prem Enter i espera que es reiniciÔ; si es queda encallat, selecciona **M·quina > Reiniciar**. No seleccionis cap ISO del men˙, perquË les tornaries a inserir.
+> Si l'opci√≥ de treure el disc apareix desactivada i cap ISO est√† marcada, el disc virtual ja s'ha expulsat autom√†ticament. Tanca el men√∫, prem Enter i espera que es reinici√Ø; si es queda encallat, selecciona **M√°quina > Reiniciar**. No seleccionis cap ISO del men√∫, perqu√® les tornaries a inserir.
 
 <!-- Missing image: 23-nota-retirada-iso.png -->
-<!-- NOTA/ESQUEMA ó PROMPT: Crea una targeta visual did‡ctica amb els passos que cal seguir quan el disc d'instal∑laciÛ ja s'ha expulsat autom‡ticament. Mostra una seq¸Ëncia numerada amb icones neutres de disc i reinici; deixa el text dels passos curt i editable, sense inventar opcions de men˙. Estil net, llegible i apte per inserir en una guia. Desa-la com a source/00_UbuntuServer_Images/23-nota-retirada-iso.png. -->
+<!-- NOTA/ESQUEMA ‚Äî PROMPT: Crea una targeta visual did√†ctica amb els passos que cal seguir quan el disc d'instal¬∑laci√≥ ja s'ha expulsat autom√†ticament. Mostra una seq√º√®ncia numerada amb icones neutres de disc i reinici; deixa el text dels passos curt i editable, sense inventar opcions de men√∫. Estil net, llegible i apte per inserir en una guia. Desa-la com a source/00_UbuntuServer_Images/23-nota-retirada-iso.png. -->
 
-La instal∑laciÛ haur‡ acabat correctament quan arribis a la peticiÛ d'inici de sessiÛ sense tornar a passar per l'assistent.
+La instal¬∑laci√≥ haur√† acabat correctament quan arribis a la petici√≥ d'inici de sessi√≥ sense tornar a passar per l'assistent.
 
-![Arrencada del sistema instal∑lat desprÈs del reinici](./Imatges/01_Ubuntu_Server/24-server-arrencada-post-installacio.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Arrencada del sistema instal∑lat desprÈs del reinici -->
+![Arrencada del sistema instal¬∑lat despr√©s del reinici](./Imatges/01_Ubuntu_Server/24-server-arrencada-post-installacio.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Arrencada del sistema instal¬∑lat despr√©s del reinici -->
 
-Si torna a aparËixer l'instal∑lador, apaga la VM, desmunta la ISO i revisa l'ordre d'arrencada.
+Si torna a apar√®ixer l'instal¬∑lador, apaga la VM, desmunta la ISO i revisa l'ordre d'arrencada.
 
 ---
 
 <a id="fase-2"></a>
 
-## Fase 2. ConfiguraciÛ b‡sica
+## Fase 2. Configuraci√≥ b√†sica
 
 Comprova el sistema i prepara'l per administrar-lo.
 
 ### 3. Fer les primeres comprovacions
 >
-> **Objectiu:** confirmar que la instal∑laciÛ ha acabat correctament abans de modificar res.
+> **Objectiu:** confirmar que la instal¬∑laci√≥ ha acabat correctament abans de modificar res.
 >
-> **Resultat esperat:** pots iniciar sessiÛ i identificar usuari, hostname, IP, ruta i espai de disc.
+> **Resultat esperat:** pots iniciar sessi√≥ i identificar usuari, hostname, IP, ruta i espai de disc.
 
-#### 3.1 Iniciar sessiÛ
+#### 3.1 Iniciar sessi√≥
 
-Introdueix el nom d'usuari i la contrasenya creats durant la instal∑laciÛ.
+Introdueix el nom d'usuari i la contrasenya creats durant la instal¬∑laci√≥.
 
-Quan escriguis la contrasenya no apareixeran lletres ni asteriscs. …s el comportament normal del terminal.
+Quan escriguis la contrasenya no apareixeran lletres ni asteriscs. √âs el comportament normal del terminal.
 
 ![Prompt de login del servidor](./Imatges/01_Ubuntu_Server/25-server-login-prompt.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Prompt de login del servidor -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Prompt de login del servidor -->
 
-![SessiÛ iniciada amb el missatge de benvinguda i la informaciÛ del sistema](./Imatges/01_Ubuntu_Server/26-server-login-complet.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): SessiÛ iniciada amb el missatge de benvinguda i la informaciÛ del sistema -->
+![Sessi√≥ iniciada amb el missatge de benvinguda i la informaci√≥ del sistema](./Imatges/01_Ubuntu_Server/26-server-login-complet.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Sessi√≥ iniciada amb el missatge de benvinguda i la informaci√≥ del sistema -->
 
 Comprova l'usuari:
 
@@ -516,7 +516,7 @@ Comprova l'usuari:
 whoami
 ```
 
-El resultat ha de ser el nom del compte amb quË has iniciat sessiÛ.
+El resultat ha de ser el nom del compte amb qu√® has iniciat sessi√≥.
 
 #### 3.2 Consultar l'estat inicial
 
@@ -536,57 +536,57 @@ Aquestes ordres permeten identificar:
 - L'usuari actiu.
 - El nom del servidor.
 - El directori actual.
-- Les interfÌcies i les adreces IP.
+- Les interf√≠cies i les adreces IP.
 - La ruta per defecte.
 - L'espai ocupat i disponible.
 
 ![Sortida de whoami, hostname, pwd, ip -br a, ip route i df -h](./Imatges/01_Ubuntu_Server/27-server-comprovacions-inicials.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Sortida de whoami, hostname, pwd, ip -br a, ip route i df -h -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Sortida de whoami, hostname, pwd, ip -br a, ip route i df -h -->
 
-No Ès necessari que totes les dades coincideixin amb les captures. Cal interpretar si corresponen a la configuraciÛ real de la m‡quina.
+No √©s necessari que totes les dades coincideixin amb les captures. Cal interpretar si corresponen a la configuraci√≥ real de la m√†quina.
 
 ### 4. Actualitzar el sistema
 
-> **Objectiu:** instal∑lar les correccions disponibles i carregar-les completament.
+> **Objectiu:** instal¬∑lar les correccions disponibles i carregar-les completament.
 >
 > **Resultat esperat:** `apt` no mostra actualitzacions pendents i, si s'ha actualitzat el nucli, la VM ja s'ha reiniciat.
 
-#### 4.1 Actualitzar el cat‡leg de paquets
+#### 4.1 Actualitzar el cat√†leg de paquets
 
 ```bash
 sudo apt update
 ```
 
-Aquesta ordre actualitza la informaciÛ dels paquets disponibles, perÚ no instal∑la per si sola totes les actualitzacions.
+Aquesta ordre actualitza la informaci√≥ dels paquets disponibles, per√≤ no instal¬∑la per si sola totes les actualitzacions.
 
-#### 4.2 Instal∑lar les actualitzacions
+#### 4.2 Instal¬∑lar les actualitzacions
 
 ```bash
 sudo apt upgrade
 ```
 
-Al terminal veur‡s una seq¸Ëncia semblant a aquesta:
+Al terminal veur√†s una seq√º√®ncia semblant a aquesta:
 
 ![Comanda sudo apt update && sudo apt upgrade -y](./Imatges/01_Ubuntu_Server/28-server-apt-update-upgrade-comanda.png)
-<!-- Aquesta captura utilitza la forma combinada amb && que s'explica mÈs avall -->
+<!-- Aquesta captura utilitza la forma combinada amb && que s'explica m√©s avall -->
 
 ![Llistat de paquets descarregats durant sudo apt update](./Imatges/01_Ubuntu_Server/29-server-apt-update-llistat.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Llistat de paquets descarregats durant sudo apt update -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Llistat de paquets descarregats durant sudo apt update -->
 
-![ActualitzaciÛ completada sense errors pendents](./Imatges/01_Ubuntu_Server/30-server-apt-upgrade-completat.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): ActualitzaciÛ completada sense errors pendents -->
+![Actualitzaci√≥ completada sense errors pendents](./Imatges/01_Ubuntu_Server/30-server-apt-upgrade-completat.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Actualitzaci√≥ completada sense errors pendents -->
 
-Llegeix el resum i confirma l'operaciÛ quan ho demani.
+Llegeix el resum i confirma l'operaci√≥ quan ho demani.
 
-La primera captura mostra `sudo apt update && sudo apt upgrade -y`. En aquesta primera execuciÛ, fes servir les ordres separades dels apartats 4.1 i 4.2: podr‡s llegir cada resultat i confirmar l'actualitzaciÛ. A la forma combinada, `&&` nomÈs executa la segona ordre si la primera acaba correctament i `-y` accepta les confirmacions autom‡ticament.
+La primera captura mostra `sudo apt update && sudo apt upgrade -y`. En aquesta primera execuci√≥, fes servir les ordres separades dels apartats 4.1 i 4.2: podr√†s llegir cada resultat i confirmar l'actualitzaci√≥. A la forma combinada, `&&` nom√©s executa la segona ordre si la primera acaba correctament i `-y` accepta les confirmacions autom√†ticament.
 
-#### 4.3 Reiniciar desprÈs de les actualitzacions
+#### 4.3 Reiniciar despr√©s de les actualitzacions
 
 ```bash
 sudo reboot
 ```
 
-DesprÈs del reinici, torna a iniciar sessiÛ i comprova:
+Despr√©s del reinici, torna a iniciar sessi√≥ i comprova:
 
 ```bash
 whoami
@@ -596,15 +596,15 @@ ip -br a
 
 #### Errors habituals d'APT
 
-- **Error de resoluciÛ o desc‡rrega:** comprova la xarxa i el DNS abans de repetir l'ordre.
-- **Bloqueig d'APT:** espera si hi ha un altre gestor o una actualitzaciÛ autom‡tica treballant. No esborris fitxers de bloqueig a cegues.
-- **Disc ple:** consulta `df -h` i identifica quin sistema de fitxers est‡ afectat.
-- **ConfiguraciÛ interrompuda:** si no hi ha cap altre gestor actiu i el diagnÚstic ho indica, executa `sudo dpkg --configure -a`.
+- **Error de resoluci√≥ o desc√†rrega:** comprova la xarxa i el DNS abans de repetir l'ordre.
+- **Bloqueig d'APT:** espera si hi ha un altre gestor o una actualitzaci√≥ autom√†tica treballant. No esborris fitxers de bloqueig a cegues.
+- **Disc ple:** consulta `df -h` i identifica quin sistema de fitxers est√† afectat.
+- **Configuraci√≥ interrompuda:** si no hi ha cap altre gestor actiu i el diagn√≤stic ho indica, executa `sudo dpkg --configure -a`.
 
-…s habitual que una segona execuciÛ d'`apt upgrade` no trobi res per instal∑lar de seguida:
+√âs habitual que una segona execuci√≥ d'`apt upgrade` no trobi res per instal¬∑lar de seguida:
 
 ![Missatge "The following upgrades have been deferred due to phasing" en un segon sudo apt upgrade](./Imatges/01_Ubuntu_Server/31-server-apt-upgrade-phasing.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Missatge "The following upgrades have been deferred due to phasing" en un segon sudo apt upgrade -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Missatge "The following upgrades have been deferred due to phasing" en un segon sudo apt upgrade -->
 
 <!-- Missing image: 32-nota-phasing-apt.png -->
 <!-- Nota generada per aclarir el missatge, no forma part de la guia original -->
@@ -624,7 +624,7 @@ sudo hostnamectl set-hostname srv-smx01
 <!-- Missing image: 33-nota-hostnamectl-hosts.png -->
 <!-- Imatge extreta d'altres guies -->
 
-#### 5.2 Configurar la resoluciÛ local
+#### 5.2 Configurar la resoluci√≥ local
 
 Obre el fitxer:
 
@@ -633,7 +633,7 @@ sudo nano /etc/hosts
 ```
 
 ![Editor nano acabat d'obrir abans d'editar /etc/hosts](./Imatges/01_Ubuntu_Server/42-server-nano-hosts-obert.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Editor nano acabat d'obrir abans d'editar /etc/hosts -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Editor nano acabat d'obrir abans d'editar /etc/hosts -->
 
 Conserva l'entrada de `localhost`:
 
@@ -647,10 +647,10 @@ Afegeix o adapta l'entrada del servidor:
 127.0.1.1 srv-smx01.aula.test srv-smx01
 ```
 
-![Fitxer /etc/hosts editat amb l'entrada del servidor i les lÌnies IPv6](./Imatges/01_Ubuntu_Server/34-server-hosts-editat.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Fitxer /etc/hosts editat amb l'entrada del servidor i les lÌnies IPv6 -->
+![Fitxer /etc/hosts editat amb l'entrada del servidor i les l√≠nies IPv6](./Imatges/01_Ubuntu_Server/34-server-hosts-editat.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Fitxer /etc/hosts editat amb l'entrada del servidor i les l√≠nies IPv6 -->
 
-No eliminis les entrades necess‡ries d'IPv6.
+No eliminis les entrades necess√†ries d'IPv6.
 
 Per desar amb Nano:
 
@@ -662,10 +662,10 @@ Ctrl + X
 
 #### 5.3 Comprovar el resultat
 
-Obre una sessiÛ nova o torna a iniciar sessiÛ. DesprÈs executa:
+Obre una sessi√≥ nova o torna a iniciar sessi√≥. Despr√©s executa:
 
 <!-- Missing image: 35-nota-passos-hosts-hostnamectl.png -->
-<!-- NOTA/ESQUEMA ó PROMPT: Dissenya una targeta visual que expliqui el flux de treball per editar /etc/hosts i tornar a comprovar el nom amb hostnamectl. Representa nomÈs l'ordre de les dues tasques amb icones de fitxer i terminal; no mostris sortides falses ni inventis ordres addicionals. Estil sobri i llegible, amb espai per afegir instruccions prÚpies. Desa-la com a source/00_UbuntuServer_Images/35-nota-passos-hosts-hostnamectl.png. -->
+<!-- NOTA/ESQUEMA ‚Äî PROMPT: Dissenya una targeta visual que expliqui el flux de treball per editar /etc/hosts i tornar a comprovar el nom amb hostnamectl. Representa nom√©s l'ordre de les dues tasques amb icones de fitxer i terminal; no mostris sortides falses ni inventis ordres addicionals. Estil sobri i llegible, amb espai per afegir instruccions pr√≤pies. Desa-la com a source/00_UbuntuServer_Images/35-nota-passos-hosts-hostnamectl.png. -->
 
 ```bash
 hostname
@@ -679,27 +679,27 @@ srv-smx01
 srv-smx01.aula.test
 ```
 
-Si el teu servidor encara mostra el hostname per defecte, revisa aquesta seq¸Ëncia completa. Mostra un exemple real: ediciÛ de `/etc/hosts`, comprovaciÛ amb `hostname` i persistËncia del nom desprÈs de reiniciar la m‡quina.
+Si el teu servidor encara mostra el hostname per defecte, revisa aquesta seq√º√®ncia completa. Mostra un exemple real: edici√≥ de `/etc/hosts`, comprovaci√≥ amb `hostname` i persist√®ncia del nom despr√©s de reiniciar la m√†quina.
 
 ![Fitxer /etc/hosts amb el nom actualitzat i la comanda hostname escrita](./Imatges/01_Ubuntu_Server/36-server-hosts-hostname-comanda.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Fitxer /etc/hosts amb el nom actualitzat i la comanda hostname escrita -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Fitxer /etc/hosts amb el nom actualitzat i la comanda hostname escrita -->
 
-![Resultat de la comanda hostname desprÈs del canvi](./Imatges/01_Ubuntu_Server/37-server-hostname-resultat.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Resultat de la comanda hostname desprÈs del canvi -->
+![Resultat de la comanda hostname despr√©s del canvi](./Imatges/01_Ubuntu_Server/37-server-hostname-resultat.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Resultat de la comanda hostname despr√©s del canvi -->
 
 ![Resultat de hostname i hostname -f coincidint](./Imatges/01_Ubuntu_Server/38-server-hostname-f-resultat.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Resultat de hostname i hostname -f coincidint -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Resultat de hostname i hostname -f coincidint -->
 
-![Nou inici de sessiÛ desprÈs de reiniciar mostrant el hostname actualitzat de forma persistent](./Imatges/01_Ubuntu_Server/39-server-reinici-hostname-persistent.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Nou inici de sessiÛ desprÈs de reiniciar mostrant el hostname actualitzat de forma persistent -->
+![Nou inici de sessi√≥ despr√©s de reiniciar mostrant el hostname actualitzat de forma persistent](./Imatges/01_Ubuntu_Server/39-server-reinici-hostname-persistent.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Nou inici de sessi√≥ despr√©s de reiniciar mostrant el hostname actualitzat de forma persistent -->
 
-Editar `/etc/hosts` nomÈs crea una associaciÛ local al servidor. No configura el DNS del centre ni permet autom‡ticament que altres equips resolguin aquest nom.
+Editar `/etc/hosts` nom√©s crea una associaci√≥ local al servidor. No configura el DNS del centre ni permet autom√†ticament que altres equips resolguin aquest nom.
 
 ### 6. Comprovar OpenSSH
 
-> **Objectiu:** verificar que el servidor acceptar‡ connexions SSH.
+> **Objectiu:** verificar que el servidor acceptar√† connexions SSH.
 >
-> **Resultat esperat:** `ssh.socket` o `ssh.service` est‡ actiu i el port TCP 22 apareix en escolta.
+> **Resultat esperat:** `ssh.socket` o `ssh.service` est√† actiu i el port TCP 22 apareix en escolta.
 
 Consulta el servei i el socket:
 
@@ -715,24 +715,24 @@ sudo ss -ltnp
 
 Hauries de trobar el port TCP 22 associat a SSH.
 
-![ComprovaciÛ de hostnamectl, hostname i systemctl status ssh.service ssh.socket](./Imatges/01_Ubuntu_Server/40-server-comprovacio-openssh.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): ComprovaciÛ de hostnamectl, hostname i systemctl status ssh.service ssh.socket -->
+![Comprovaci√≥ de hostnamectl, hostname i systemctl status ssh.service ssh.socket](./Imatges/01_Ubuntu_Server/40-server-comprovacio-openssh.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Comprovaci√≥ de hostnamectl, hostname i systemctl status ssh.service ssh.socket -->
 
-Ubuntu 24.04 pot activar SSH mitjanÁant un socket. Per aixÚ, veure ˙nicament `ssh.service` inactiu no Ès suficient per concloure que SSH no funciona. Cal revisar tambÈ `ssh.socket` i els ports en escolta.
+Ubuntu 24.04 pot activar SSH mitjan√ßant un socket. Per aix√≤, veure √∫nicament `ssh.service` inactiu no √©s suficient per concloure que SSH no funciona. Cal revisar tamb√© `ssh.socket` i els ports en escolta.
 
-Amb NAT individual, una connexiÛ entrant des de fora de la VM pot requerir reenviament de ports. La segona interfÌcie interna que configurarem permetr‡ comunicar el servidor amb altres VM del laboratori.
+Amb NAT individual, una connexi√≥ entrant des de fora de la VM pot requerir reenviament de ports. La segona interf√≠cie interna que configurarem permetr√† comunicar el servidor amb altres VM del laboratori.
 
-#### InterpretaciÛ d'errors SSH
+#### Interpretaci√≥ d'errors SSH
 
 - **Temps d'espera esgotat:** comprova IP, ruta, adaptadors i possibles filtres.
-- **ConnexiÛ refusada:** comprova que hi hagi un servei escoltant al destÌ i port previstos.
-- **Error d'autenticaciÛ:** revisa l'usuari, la contrasenya i els mËtodes d'autenticaciÛ permesos.
+- **Connexi√≥ refusada:** comprova que hi hagi un servei escoltant al dest√≠ i port previstos.
+- **Error d'autenticaci√≥:** revisa l'usuari, la contrasenya i els m√®todes d'autenticaci√≥ permesos.
 
 ### 7. Gestionar els permisos administratius
 
 > **Objectiu:** administrar el servidor amb `sudo` sense treballar habitualment com a `root`.
 >
-> **Resultat esperat:** l'usuari principal pot executar `sudo whoami` i obtÈ `root`.
+> **Resultat esperat:** l'usuari principal pot executar `sudo whoami` i obt√© `root`.
 
 #### 7.1 Comprovar sudo
 
@@ -748,11 +748,11 @@ root
 ```
 
 ![Comanda sudo whoami retornant root](./Imatges/01_Ubuntu_Server/41-server-comprovacio-sudo.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Comanda sudo whoami retornant root -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Comanda sudo whoami retornant root -->
 
-La contrasenya que demana `sudo` Ès habitualment la del compte que executa l'ordre.
+La contrasenya que demana `sudo` √©s habitualment la del compte que executa l'ordre.
 
-No Ès necessari habilitar una contrasenya directa per a root.
+No √©s necessari habilitar una contrasenya directa per a root.
 
 Si necessites temporalment una shell administrativa:
 
@@ -786,11 +786,11 @@ Comprova els grups:
 id usuari2
 ```
 
-<!-- CAPTURA PDF (p‡gina 34): terminal amb "sudo usermod -aG sudo usuari2" i "id usuari2" mostrant groups=...,27(sudo) -->
+<!-- CAPTURA PDF (p√†gina 34): terminal amb "sudo usermod -aG sudo usuari2" i "id usuari2" mostrant groups=...,27(sudo) -->
 
 El resultat ha d'incloure `sudo`.
 
-Inicia una sessiÛ nova amb `usuari2` i comprova:
+Inicia una sessi√≥ nova amb `usuari2` i comprova:
 
 ```bash
 sudo whoami
@@ -801,59 +801,59 @@ sudo whoami
 
 ### 8. Configurar el teclat
 
-> **Objectiu:** fer coincidir la distribuciÛ configurada amb el teclat fÌsic.
+> **Objectiu:** fer coincidir la distribuci√≥ configurada amb el teclat f√≠sic.
 >
 > **Resultat esperat:** pots escriure correctament `/`, `:`, `@`, `-` i `_` a la consola.
 
-Si la distribuciÛ de la consola Ès incorrecta:
+Si la distribuci√≥ de la consola √©s incorrecta:
 
 ```bash
 sudo dpkg-reconfigure keyboard-configuration
 ```
 
 ![Terminal amb l'ordre dpkg-reconfigure keyboard-configuration a punt d'executar-se](./Imatges/01_Ubuntu_Server/43-server-teclat-dpkg-reconfigure-comanda.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Terminal amb l'ordre dpkg-reconfigure keyboard-configuration a punt d'executar-se -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Terminal amb l'ordre dpkg-reconfigure keyboard-configuration a punt d'executar-se -->
 
 En demanar privilegis, introdueix la contrasenya de l'usuari:
 
-![Sol∑licitud de contrasenya de sudo per a dpkg-reconfigure](./Imatges/01_Ubuntu_Server/44-server-teclat-sudo-password.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Sol∑licitud de contrasenya de sudo per a dpkg-reconfigure -->
+![Sol¬∑licitud de contrasenya de sudo per a dpkg-reconfigure](./Imatges/01_Ubuntu_Server/44-server-teclat-sudo-password.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Sol¬∑licitud de contrasenya de sudo per a dpkg-reconfigure -->
 
-Selecciona el model, la distribuciÛ i la variant corresponents a l'equip.
+Selecciona el model, la distribuci√≥ i la variant corresponents a l'equip.
 
 ![Assistent de keyboard-configuration amb el llistat de models de teclat](./Imatges/01_Ubuntu_Server/45-server-teclat-model-teclat.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Assistent de keyboard-configuration amb el llistat de models de teclat -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Assistent de keyboard-configuration amb el llistat de models de teclat -->
 
-![SelecciÛ del paÌs d'origen del teclat (Spanish ressaltat)](./Imatges/01_Ubuntu_Server/46-server-teclat-pais-origen.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): SelecciÛ del paÌs d'origen del teclat (Spanish ressaltat) -->
+![Selecci√≥ del pa√≠s d'origen del teclat (Spanish ressaltat)](./Imatges/01_Ubuntu_Server/46-server-teclat-pais-origen.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Selecci√≥ del pa√≠s d'origen del teclat (Spanish ressaltat) -->
 
-![SelecciÛ de la distribuciÛ del teclat (Spanish ressaltat)](./Imatges/01_Ubuntu_Server/47-server-teclat-distribucio.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): SelecciÛ de la distribuciÛ del teclat (Spanish ressaltat) -->
+![Selecci√≥ de la distribuci√≥ del teclat (Spanish ressaltat)](./Imatges/01_Ubuntu_Server/47-server-teclat-distribucio.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Selecci√≥ de la distribuci√≥ del teclat (Spanish ressaltat) -->
 
-L'assistent tambÈ demana la tecla que far‡ de modificador `AltGr` i, si escau, una tecla modificadora addicional. Si no hi ha cap necessitat especial, deixa els valors per defecte:
+L'assistent tamb√© demana la tecla que far√† de modificador `AltGr` i, si escau, una tecla modificadora addicional. Si no hi ha cap necessitat especial, deixa els valors per defecte:
 
-![SelecciÛ de la tecla a utilitzar per a AltGr](./Imatges/01_Ubuntu_Server/48-server-teclat-altgr.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): SelecciÛ de la tecla a utilitzar per a AltGr -->
+![Selecci√≥ de la tecla a utilitzar per a AltGr](./Imatges/01_Ubuntu_Server/48-server-teclat-altgr.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Selecci√≥ de la tecla a utilitzar per a AltGr -->
 
-![SelecciÛ de la tecla modificadora](./Imatges/01_Ubuntu_Server/49-server-teclat-tecla-modificadora.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): SelecciÛ de la tecla modificadora -->
+![Selecci√≥ de la tecla modificadora](./Imatges/01_Ubuntu_Server/49-server-teclat-tecla-modificadora.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Selecci√≥ de la tecla modificadora -->
 
-En finalitzar, el sistema regenera la configuraciÛ de la consola:
+En finalitzar, el sistema regenera la configuraci√≥ de la consola:
 
-![Missatge de confirmaciÛ en actualitzar la configuraciÛ de la consola i el initramfs](./Imatges/01_Ubuntu_Server/50-server-teclat-configuracio-completada.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Missatge de confirmaciÛ en actualitzar la configuraciÛ de la consola i el initramfs -->
+![Missatge de confirmaci√≥ en actualitzar la configuraci√≥ de la consola i el initramfs](./Imatges/01_Ubuntu_Server/50-server-teclat-configuracio-completada.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Missatge de confirmaci√≥ en actualitzar la configuraci√≥ de la consola i el initramfs -->
 
-Comprova car‡cters habituals a les ordres:
+Comprova car√†cters habituals a les ordres:
 
 ```text
 / - _ : @
 ```
 
-Si l'error nomÈs apareix durant una connexiÛ SSH, revisa tambÈ el teclat i el terminal de l'equip client. Canviar el teclat de consola del servidor no corregeix necess‡riament un problema originat al client.
+Si l'error nom√©s apareix durant una connexi√≥ SSH, revisa tamb√© el teclat i el terminal de l'equip client. Canviar el teclat de consola del servidor no corregeix necess√†riament un problema originat al client.
 
 ### 9. Configurar la data i l'hora
 
-> **Objectiu:** configurar el fus horari i la sincronitzaciÛ, imprescindibles per als registres i els serveis.
+> **Objectiu:** configurar el fus horari i la sincronitzaci√≥, imprescindibles per als registres i els serveis.
 >
 > **Resultat esperat:** `timedatectl` mostra `Europe/Madrid` i el rellotge sincronitzat.
 
@@ -871,10 +871,10 @@ Interpreta especialment:
 - `System clock synchronized`
 - `NTP service`
 
-Veure UTC no significa autom‡ticament que el rellotge sigui incorrecte.
+Veure UTC no significa autom√†ticament que el rellotge sigui incorrecte.
 
-![Sortida inicial de timedatectl amb hora UTC i estat de sincronitzaciÛ](./Imatges/01_Ubuntu_Server/51-server-timedatectl-estat-inicial.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Sortida inicial de timedatectl amb hora UTC i estat de sincronitzaciÛ -->
+![Sortida inicial de timedatectl amb hora UTC i estat de sincronitzaci√≥](./Imatges/01_Ubuntu_Server/51-server-timedatectl-estat-inicial.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Sortida inicial de timedatectl amb hora UTC i estat de sincronitzaci√≥ -->
 
 #### 9.2 Configurar el fus horari
 
@@ -883,25 +883,25 @@ sudo timedatectl set-timezone Europe/Madrid
 timedatectl
 ```
 
-Ha d'aparËixer:
+Ha d'apar√®ixer:
 
 ```text
 Time zone: Europe/Madrid
 ```
 
-![Sortida de timedatectl desprÈs de configurar Europe/Madrid](./Imatges/01_Ubuntu_Server/52-server-timedatectl-fus-horari-madrid.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Sortida de timedatectl desprÈs de configurar Europe/Madrid -->
+![Sortida de timedatectl despr√©s de configurar Europe/Madrid](./Imatges/01_Ubuntu_Server/52-server-timedatectl-fus-horari-madrid.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Sortida de timedatectl despr√©s de configurar Europe/Madrid -->
 
-No ajustis manualment una hora mÈs o menys per compensar l'horari d'estiu. La zona `Europe/Madrid` ja incorpora les regles estacionals.
+No ajustis manualment una hora m√©s o menys per compensar l'horari d'estiu. La zona `Europe/Madrid` ja incorpora les regles estacionals.
 
-#### 9.3 Activar la sincronitzaciÛ
+#### 9.3 Activar la sincronitzaci√≥
 
 ```bash
 sudo timedatectl set-ntp true
 timedatectl
 ```
 
-Si el sistema utilitza `systemd-timesyncd`, amplia la comprovaciÛ amb:
+Si el sistema utilitza `systemd-timesyncd`, amplia la comprovaci√≥ amb:
 
 ```bash
 systemctl status systemd-timesyncd --no-pager
@@ -909,10 +909,10 @@ timedatectl timesync-status
 journalctl -u systemd-timesyncd -b --no-pager -n 30
 ```
 
-Activar NTP no demostra que la sincronitzaciÛ sigui immediata. Cal verificar l'estat final.
+Activar NTP no demostra que la sincronitzaci√≥ sigui immediata. Cal verificar l'estat final.
 
 <!-- Missing image: 53-nota-solucionant-errors-data-hora.png -->
-<!-- NOTA/ESQUEMA ó PROMPT: Crea un esquema curt del procediment de sincronitzaciÛ hor‡ria que utilitza timedatectl set-ntp false i timedatectl set-ntp true. Mostra els passos en ordre i inclou una comprovaciÛ final de l'estat, perÚ no inventis la sortida de terminal. Utilitza icones simples de rellotge i terminal, tipografia clara i un disseny apte per a una guia de laboratori. Desa-la com a source/00_UbuntuServer_Images/53-nota-solucionant-errors-data-hora.png. -->
+<!-- NOTA/ESQUEMA ‚Äî PROMPT: Crea un esquema curt del procediment de sincronitzaci√≥ hor√†ria que utilitza timedatectl set-ntp false i timedatectl set-ntp true. Mostra els passos en ordre i inclou una comprovaci√≥ final de l'estat, per√≤ no inventis la sortida de terminal. Utilitza icones simples de rellotge i terminal, tipografia clara i un disseny apte per a una guia de laboratori. Desa-la com a source/00_UbuntuServer_Images/53-nota-solucionant-errors-data-hora.png. -->
 
 ---
 
@@ -920,69 +920,69 @@ Activar NTP no demostra que la sincronitzaciÛ sigui immediata. Cal verificar l'e
 
 ## Fase 3. Xarxa del laboratori
 
-Separa la sortida a Internet de la comunicaciÛ interna.
+Separa la sortida a Internet de la comunicaci√≥ interna.
 
-### 10. Entendre i afegir una segona interfÌcie
+### 10. Entendre i afegir una segona interf√≠cie
 >
-> **Objectiu:** afegir una interfÌcie interna i relacionar cada adaptador de VirtualBox amb la interfÌcie d'Ubuntu corresponent.
+> **Objectiu:** afegir una interf√≠cie interna i relacionar cada adaptador de VirtualBox amb la interf√≠cie d'Ubuntu corresponent.
 >
-> **Resultat esperat:** Adaptador 1 Ès NAT, Adaptador 2 Ès `SMX-LAB` i totes dues MAC estan documentades.
+> **Resultat esperat:** Adaptador 1 √©s NAT, Adaptador 2 √©s `SMX-LAB` i totes dues MAC estan documentades.
 
-A partir d'aquest punt, la xarxa Ès una part central de la pr‡ctica. No n'hi ha prou amb copiar una IP: cal saber quin adaptador virtual, quina interfÌcie d'Ubuntu i quina adreÁa MAC intervenen en cada connexiÛ.
+A partir d'aquest punt, la xarxa √©s una part central de la pr√†ctica. No n'hi ha prou amb copiar una IP: cal saber quin adaptador virtual, quina interf√≠cie d'Ubuntu i quina adre√ßa MAC intervenen en cada connexi√≥.
 
-La segona interfÌcie separar‡ dues funcions:
+La segona interf√≠cie separar√† dues funcions:
 
-- **Sortida exterior:** actualitzacions i desc‡rregues a travÈs de NAT.
-- **Xarxa de laboratori:** comunicaciÛ controlada amb clients i altres servidors a travÈs de `SMX-LAB`.
+- **Sortida exterior:** actualitzacions i desc√†rregues a trav√©s de NAT.
+- **Xarxa de laboratori:** comunicaci√≥ controlada amb clients i altres servidors a trav√©s de `SMX-LAB`.
 
 #### 10.1 Distingir les peces de la xarxa
 
-| Element | On existeix | QuË representa |
+| Element | On existeix | Qu√® representa |
 |---|---|---|
-| Targeta de xarxa fÌsica | Equip amfitriÛ | Maquinari real que connecta l'ordinador per Ethernet o Wi-Fi. |
+| Targeta de xarxa f√≠sica | Equip amfitri√≥ | Maquinari real que connecta l'ordinador per Ethernet o Wi-Fi. |
 | Adaptador de xarxa virtual | VirtualBox | Dispositiu simulat que VirtualBox presenta a la VM. |
-| Mode de connexiÛ | VirtualBox | Indica a quina xarxa s'enganxa l'adaptador virtual. |
-| InterfÌcie de xarxa | Ubuntu Server | Nom amb quË el sistema operatiu veu l'adaptador, per exemple `enp0s3`. |
-| AdreÁa MAC | Adaptador/interfÌcie | Identificador de capa 2 de 48 bits, escrit habitualment amb sis parelles hexadecimals. |
-| AdreÁa IP i prefix | Ubuntu Server | Identificador lÚgic dins d'una xarxa, per exemple `192.168.50.10/24`. |
-| Passarel∑la per defecte | Taula de rutes | DestÌ utilitzat per arribar a xarxes no connectades directament. |
+| Mode de connexi√≥ | VirtualBox | Indica a quina xarxa s'enganxa l'adaptador virtual. |
+| Interf√≠cie de xarxa | Ubuntu Server | Nom amb qu√® el sistema operatiu veu l'adaptador, per exemple `enp0s3`. |
+| Adre√ßa MAC | Adaptador/interf√≠cie | Identificador de capa 2 de 48 bits, escrit habitualment amb sis parelles hexadecimals. |
+| Adre√ßa IP i prefix | Ubuntu Server | Identificador l√≤gic dins d'una xarxa, per exemple `192.168.50.10/24`. |
+| Passarel¬∑la per defecte | Taula de rutes | Dest√≠ utilitzat per arribar a xarxes no connectades directament. |
 | DNS | Sistema operatiu | Servei que tradueix noms, com `ubuntu.com`, a adreces IP. |
 
-La relaciÛ habitual Ès:
+La relaci√≥ habitual √©s:
 
 ```text
-Adaptador de VirtualBox -> adreÁa MAC -> interfÌcie d'Ubuntu -> configuraciÛ IP
+Adaptador de VirtualBox -> adre√ßa MAC -> interf√≠cie d'Ubuntu -> configuraci√≥ IP
 ```
 
-No pressuposis que l'Adaptador 1 sempre ser‡ `enp0s3`. La forma fiable de relacionar-los Ès comparar les adreces MAC.
+No pressuposis que l'Adaptador 1 sempre ser√† `enp0s3`. La forma fiable de relacionar-los √©s comparar les adreces MAC.
 
-![ConfiguraciÛ avanÁada de l'Adaptador 1 amb el mode NAT, el tipus d'adaptador i l'adreÁa MAC visibles](./Imatges/01_Ubuntu_Server/54-server-virtualbox-adaptador1-nat-mac.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): ConfiguraciÛ avanÁada de l'Adaptador 1 amb el mode NAT, el tipus d'adaptador i l'adreÁa MAC visibles -->
+![Configuraci√≥ avan√ßada de l'Adaptador 1 amb el mode NAT, el tipus d'adaptador i l'adre√ßa MAC visibles](./Imatges/01_Ubuntu_Server/54-server-virtualbox-adaptador1-nat-mac.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Configuraci√≥ avan√ßada de l'Adaptador 1 amb el mode NAT, el tipus d'adaptador i l'adre√ßa MAC visibles -->
 
-#### 10.2 ConËixer els modes de xarxa de VirtualBox
+#### 10.2 Con√®ixer els modes de xarxa de VirtualBox
 
-| Mode | ComunicaciÛ principal | Internet per defecte | ⁄s habitual al laboratori |
+| Mode | Comunicaci√≥ principal | Internet per defecte | √ös habitual al laboratori |
 |---|---|---:|---|
-| NAT | VM cap a l'exterior | SÌ | Instal∑lar paquets i actualitzar una VM de manera senzilla. |
-| Xarxa NAT | VM amb altres VM de la mateixa xarxa NAT i amb l'exterior | SÌ | Diverses VM que s'han de veure i tambÈ sortir a Internet. |
-| Adaptador pont | VM connectada a la mateixa xarxa fÌsica que l'amfitriÛ | DepËn de la xarxa real | Integrar la VM a una LAN real; requereix permÌs i control de la xarxa. |
-| Xarxa interna | NomÈs VM amb el mateix nom de xarxa interna | No | Laboratori aÔllat servidor-client. |
-| Adaptador nomÈs amfitriÛ | VM i equip amfitriÛ dins d'una xarxa privada | No, tret que es configuri encaminament | Administrar VM des de l'amfitriÛ sense exposar-les a la LAN. |
+| NAT | VM cap a l'exterior | S√≠ | Instal¬∑lar paquets i actualitzar una VM de manera senzilla. |
+| Xarxa NAT | VM amb altres VM de la mateixa xarxa NAT i amb l'exterior | S√≠ | Diverses VM que s'han de veure i tamb√© sortir a Internet. |
+| Adaptador pont | VM connectada a la mateixa xarxa f√≠sica que l'amfitri√≥ | Dep√®n de la xarxa real | Integrar la VM a una LAN real; requereix perm√≠s i control de la xarxa. |
+| Xarxa interna | Nom√©s VM amb el mateix nom de xarxa interna | No | Laboratori a√Øllat servidor-client. |
+| Adaptador nom√©s amfitri√≥ | VM i equip amfitri√≥ dins d'una xarxa privada | No, tret que es configuri encaminament | Administrar VM des de l'amfitri√≥ sense exposar-les a la LAN. |
 | No connectat | Cap xarxa | No | Simular un cable desconnectat o diagnosticar fallades. |
 
 > [!IMPORTANT]
-> **NAT** i **Xarxa NAT** no sÛn el mateix. Amb el NAT individual, dues VM poden rebre la mateixa IP virtual i, tot i aixÚ, estar en xarxes NAT separades. Per a les pr‡ctiques servidor-client utilitzarem una xarxa interna comuna anomenada `SMX-LAB`.
+> **NAT** i **Xarxa NAT** no s√≥n el mateix. Amb el NAT individual, dues VM poden rebre la mateixa IP virtual i, tot i aix√≤, estar en xarxes NAT separades. Per a les pr√†ctiques servidor-client utilitzarem una xarxa interna comuna anomenada `SMX-LAB`.
 
-<!-- IMATGE IMPRESCINDIBLE: desplegable de VirtualBox amb els modes de connexiÛ disponibles i el mode Xarxa interna seleccionat per a l'Adaptador 2. Fitxer recomanat: imatges/26b-modes-xarxa-virtualbox.png -->
+<!-- IMATGE IMPRESCINDIBLE: desplegable de VirtualBox amb els modes de connexi√≥ disponibles i el mode Xarxa interna seleccionat per a l'Adaptador 2. Fitxer recomanat: imatges/26b-modes-xarxa-virtualbox.png -->
 
 #### 10.3 Planificar els dos adaptadors
 
-| Adaptador | Mode | ConfiguraciÛ prevista | Passarel∑la | FunciÛ |
+| Adaptador | Mode | Configuraci√≥ prevista | Passarel¬∑la | Funci√≥ |
 |---|---|---|---|---|
 | 1 | NAT | DHCP | La proporciona el NAT | Sortida a Internet. |
-| 2 | Xarxa interna `SMX-LAB` | `192.168.50.10/24` | Cap | ComunicaciÛ amb el laboratori. |
+| 2 | Xarxa interna `SMX-LAB` | `192.168.50.10/24` | Cap | Comunicaci√≥ amb el laboratori. |
 
-NomÈs l'Adaptador 1 ha d'aportar la ruta per defecte. Si tambÈ s'afegeix una passarel∑la a la xarxa interna, el servidor pot tenir dues sortides candidates i prendre decisions de ruta no desitjades.
+Nom√©s l'Adaptador 1 ha d'aportar la ruta per defecte. Si tamb√© s'afegeix una passarel¬∑la a la xarxa interna, el servidor pot tenir dues sortides candidates i prendre decisions de ruta no desitjades.
 
 #### 10.4 Apagar correctament el servidor
 
@@ -990,28 +990,28 @@ NomÈs l'Adaptador 1 ha d'aportar la ruta per defecte. Si tambÈ s'afegeix una pas
 sudo poweroff
 ```
 
-Espera que VirtualBox indiqui que la m‡quina est‡ **apagada**, no nomÈs pausada ni amb l'estat desat.
+Espera que VirtualBox indiqui que la m√†quina est√† **apagada**, no nom√©s pausada ni amb l'estat desat.
 
 #### 10.5 Configurar VirtualBox
 
 Amb la VM apagada:
 
-1. Entra a **ConfiguraciÛ > Xarxa**.
-2. MantÈn l'Adaptador 1 activat en mode **NAT**.
-3. Obre **AvanÁat**, comprova **Cable connectat** i anota la seva adreÁa MAC.
+1. Entra a **Configuraci√≥ > Xarxa**.
+2. Mant√©n l'Adaptador 1 activat en mode **NAT**.
+3. Obre **Avan√ßat**, comprova **Cable connectat** i anota la seva adre√ßa MAC.
 4. Activa l'Adaptador 2.
 5. Selecciona **Xarxa interna**.
 6. Escriu exactament `SMX-LAB` com a nom de xarxa.
-7. Obre **AvanÁat**, comprova **Cable connectat** i anota la MAC de l'Adaptador 2.
+7. Obre **Avan√ßat**, comprova **Cable connectat** i anota la MAC de l'Adaptador 2.
 8. Confirma que les dues MAC siguin diferents.
-9. Torna a iniciar la m‡quina.
+9. Torna a iniciar la m√†quina.
 
 ![Resum de la VM amb l'Adaptador 1 en NAT i l'Adaptador 2 a la xarxa interna SMX-LAB](./Imatges/01_Ubuntu_Server/55-server-virtualbox-resum-dos-adaptadors.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Resum de la VM amb l'Adaptador 1 en NAT i l'Adaptador 2 a la xarxa interna SMX-LAB -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Resum de la VM amb l'Adaptador 1 en NAT i l'Adaptador 2 a la xarxa interna SMX-LAB -->
 
 Totes les VM que s'hagin de comunicar dins del laboratori han d'utilitzar exactament el mateix nom de xarxa interna. `SMX-LAB`, `smx-lab` i `SMX_LAB` no s'han de considerar noms intercanviables.
 
-#### 10.6 Identificar les interfÌcies i les MAC a Ubuntu
+#### 10.6 Identificar les interf√≠cies i les MAC a Ubuntu
 
 Executa:
 
@@ -1021,72 +1021,72 @@ ip -br a
 ip link show
 ```
 
-…s habitual trobar noms com `enp0s3` i `enp0s8`, perÚ poden ser diferents. `ip -br link` mostra l'estat de l'enllaÁ i `ip -br a` afegeix les adreces IP assignades.
+√âs habitual trobar noms com `enp0s3` i `enp0s8`, per√≤ poden ser diferents. `ip -br link` mostra l'estat de l'enlla√ß i `ip -br a` afegeix les adreces IP assignades.
 
-Per consultar nomÈs la MAC d'una interfÌcie concreta, substitueix el nom de l'exemple pel nom real:
+Per consultar nom√©s la MAC d'una interf√≠cie concreta, substitueix el nom de l'exemple pel nom real:
 
 ```bash
 cat /sys/class/net/enp0s3/address
 cat /sys/class/net/enp0s8/address
 ```
 
-VirtualBox pot mostrar la MAC sense separadors i amb maj˙scules. Ubuntu acostuma a mostrar-la amb dos punts i min˙scules. Per exemple, `080027A1B2C3` i `08:00:27:a1:b2:c3` representen la mateixa adreÁa.
+VirtualBox pot mostrar la MAC sense separadors i amb maj√∫scules. Ubuntu acostuma a mostrar-la amb dos punts i min√∫scules. Per exemple, `080027A1B2C3` i `08:00:27:a1:b2:c3` representen la mateixa adre√ßa.
 
-![Sortida de ip -br link i ip -br a desprÈs de reiniciar, amb enp0s3 amunt i enp0s8 encara avall perquË Netplan no li ha assignat cap adreÁa](./Imatges/01_Ubuntu_Server/56-server-interficies-post-reinici.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Sortida de ip -br link i ip -br a desprÈs de reiniciar, amb enp0s3 amunt i enp0s8 encara avall perquË Netplan no li ha assignat cap adreÁa -->
+![Sortida de ip -br link i ip -br a despr√©s de reiniciar, amb enp0s3 amunt i enp0s8 encara avall perqu√® Netplan no li ha assignat cap adre√ßa](./Imatges/01_Ubuntu_Server/56-server-interficies-post-reinici.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Sortida de ip -br link i ip -br a despr√©s de reiniciar, amb enp0s3 amunt i enp0s8 encara avall perqu√® Netplan no li ha assignat cap adre√ßa -->
 
-![Sortida de ip link show amb les adreces MAC de les dues interfÌcies, comparables amb les MAC anotades a VirtualBox](./Imatges/01_Ubuntu_Server/57-server-mac-interficies-ip-link-show.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Sortida de ip link show amb les adreces MAC de les dues interfÌcies, comparables amb les MAC anotades a VirtualBox -->
+![Sortida de ip link show amb les adreces MAC de les dues interf√≠cies, comparables amb les MAC anotades a VirtualBox](./Imatges/01_Ubuntu_Server/57-server-mac-interficies-ip-link-show.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Sortida de ip link show amb les adreces MAC de les dues interf√≠cies, comparables amb les MAC anotades a VirtualBox -->
 
 > [!NOTE]
-> En aquest exemple, l'Adaptador 1 de VirtualBox mostra la MAC `080027B70C21`, que coincideix amb `08:00:27:b7:0c:21` a `enp0s3`. …s normal que `enp0s8` aparegui com a `DOWN`: la interfÌcie ja existeix, perÚ encara no tÈ cap configuraciÛ de Netplan aplicada.
+> En aquest exemple, l'Adaptador 1 de VirtualBox mostra la MAC `080027B70C21`, que coincideix amb `08:00:27:b7:0c:21` a `enp0s3`. √âs normal que `enp0s8` aparegui com a `DOWN`: la interf√≠cie ja existeix, per√≤ encara no t√© cap configuraci√≥ de Netplan aplicada.
 
 Completa aquest inventari amb els valors reals de la teva VM:
 
-| Adaptador de VirtualBox | Mode | MAC a VirtualBox | InterfÌcie a Ubuntu | IP prevista |
+| Adaptador de VirtualBox | Mode | MAC a VirtualBox | Interf√≠cie a Ubuntu | IP prevista |
 |---|---|---|---|---|
 | Adaptador 1 | NAT | `_________________` | `_________________` | DHCP |
 | Adaptador 2 | Xarxa interna `SMX-LAB` | `_________________` | `_________________` | `192.168.50.10/24` |
 
-#### 10.7 Entendre quË aporta la MAC
+#### 10.7 Entendre qu√® aporta la MAC
 
-- Cada adaptador virtual activat tÈ la seva prÚpia MAC.
-- La MAC identifica la interfÌcie dins del mateix segment de capa 2; no substitueix l'adreÁa IP.
-- Els equips aprenen quina MAC correspon a una IP veÔna mitjanÁant ARP. La informaciÛ apresa es pot consultar amb `ip neigh`.
-- Dues m‡quines amb la mateixa MAC a la mateixa xarxa poden provocar comunicacions intermitents o entrades de veÔns incorrectes.
+- Cada adaptador virtual activat t√© la seva pr√≤pia MAC.
+- La MAC identifica la interf√≠cie dins del mateix segment de capa 2; no substitueix l'adre√ßa IP.
+- Els equips aprenen quina MAC correspon a una IP ve√Øna mitjan√ßant ARP. La informaci√≥ apresa es pot consultar amb `ip neigh`.
+- Dues m√†quines amb la mateixa MAC a la mateixa xarxa poden provocar comunicacions intermitents o entrades de ve√Øns incorrectes.
 - En clonar o importar una OVA per crear diverses VM, s'han de generar MAC noves.
-- Una MAC no Ès una contrasenya ni una dada secreta, perÚ continua sent una dada tËcnica que cal documentar correctament.
+- Una MAC no √©s una contrasenya ni una dada secreta, per√≤ continua sent una dada t√®cnica que cal documentar correctament.
 
-DesprÈs que hi hagi un altre equip actiu a `SMX-LAB`, podr‡s comprovar la taula de veÔns amb:
+Despr√©s que hi hagi un altre equip actiu a `SMX-LAB`, podr√†s comprovar la taula de ve√Øns amb:
 
 ```bash
 ip neigh
 ```
 
-Si encara no has enviat tr‡nsit a cap altre equip de la xarxa interna, Ès normal que no hi aparegui cap veÌ d'aquesta xarxa.
+Si encara no has enviat tr√†nsit a cap altre equip de la xarxa interna, √©s normal que no hi aparegui cap ve√≠ d'aquesta xarxa.
 
-Tenir dues interfÌcies no converteix autom‡ticament Ubuntu en un encaminador i tampoc activa NAT dins del servidor. En aquesta guia cada interfÌcie nomÈs far‡ la funciÛ definida a la taula anterior.
+Tenir dues interf√≠cies no converteix autom√†ticament Ubuntu en un encaminador i tampoc activa NAT dins del servidor. En aquesta guia cada interf√≠cie nom√©s far√† la funci√≥ definida a la taula anterior.
 
 ### 11. Configurar Netplan
 
 > **Objectiu:** mantenir el NAT per DHCP i assignar `192.168.50.10/24` a la xarxa interna.
 >
-> **Resultat esperat:** les dues IP sÛn persistents, nomÈs hi ha una ruta per defecte i la resoluciÛ DNS funciona.
+> **Resultat esperat:** les dues IP s√≥n persistents, nom√©s hi ha una ruta per defecte i la resoluci√≥ DNS funciona.
 
-Netplan desa la configuraciÛ persistent en fitxers YAML. No saltis l'ordre seg¸ent:
+Netplan desa la configuraci√≥ persistent en fitxers YAML. No saltis l'ordre seg√ºent:
 
-| Pas | AcciÛ | Per quË? |
+| Pas | Acci√≥ | Per qu√®? |
 |---:|---|---|
-| 1 | Observar l'estat actual | Identificar interfÌcies, IP i ruta abans del canvi. |
+| 1 | Observar l'estat actual | Identificar interf√≠cies, IP i ruta abans del canvi. |
 | 2 | Localitzar el YAML real | Evitar editar o crear el fitxer equivocat. |
-| 3 | Fer una cÚpia | Poder recuperar la configuraciÛ anterior. |
+| 3 | Fer una c√≤pia | Poder recuperar la configuraci√≥ anterior. |
 | 4 | Editar | Afegir la IP interna sense canviar la sortida NAT. |
 | 5 | Validar amb `netplan generate` | Detectar errors de sintaxi. |
-| 6 | Provar amb `netplan try` | Revertir autom‡ticament si es perd la connexiÛ. |
+| 6 | Provar amb `netplan try` | Revertir autom√†ticament si es perd la connexi√≥. |
 | 7 | Comprovar | Revisar adreces, rutes, DNS i connectivitat. |
 
 > [!CAUTION]
-> MantÈn oberta la consola de VirtualBox durant tot el procÈs. No facis el primer canvi de xarxa nomÈs des d'una sessiÛ SSH.
+> Mant√©n oberta la consola de VirtualBox durant tot el proc√©s. No facis el primer canvi de xarxa nom√©s des d'una sessi√≥ SSH.
 
 #### 11.1 Registrar l'estat abans del canvi
 
@@ -1099,10 +1099,10 @@ ip route
 resolvectl status
 ```
 
-Anota quin nom i quina MAC corresponen a cada adaptador. Aquesta evidËncia permet comparar l'abans i el desprÈs i recuperar-se d'una configuraciÛ incorrecta.
+Anota quin nom i quina MAC corresponen a cada adaptador. Aquesta evid√®ncia permet comparar l'abans i el despr√©s i recuperar-se d'una configuraci√≥ incorrecta.
 
 ![Sortida de ip -br link, ip -br a, ip route i ip link show abans de tocar cap fitxer de Netplan](./Imatges/01_Ubuntu_Server/58-server-netplan-estat-abans-copia-edicio.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Sortida de ip -br link, ip -br a, ip route i ip link show abans de tocar cap fitxer de Netplan -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Sortida de ip -br link, ip -br a, ip route i ip link show abans de tocar cap fitxer de Netplan -->
 
 #### 11.2 Identificar el fitxer existent
 
@@ -1118,31 +1118,31 @@ El fitxer pot tenir noms com:
 50-cloud-init.yaml
 ```
 
-![Sortida de sudo netplan get mostrant la configuraciÛ real aplicada, amb enp0s3 en dhcp4: true](./Imatges/01_Ubuntu_Server/61-server-netplan-get.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Sortida de sudo netplan get mostrant la configuraciÛ real aplicada, amb enp0s3 en dhcp4: true -->
+![Sortida de sudo netplan get mostrant la configuraci√≥ real aplicada, amb enp0s3 en dhcp4: true](./Imatges/01_Ubuntu_Server/61-server-netplan-get.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Sortida de sudo netplan get mostrant la configuraci√≥ real aplicada, amb enp0s3 en dhcp4: true -->
 
-No obris amb Nano un nom copiat sense haver comprovat que existeix. Si el nom no existeix, podries crear un YAML buit i afegir una configuraciÛ conflictiva.
+No obris amb Nano un nom copiat sense haver comprovat que existeix. Si el nom no existeix, podries crear un YAML buit i afegir una configuraci√≥ conflictiva.
 
-Netplan pot combinar diversos fitxers YAML. Cal inspeccionar-los si la configuraciÛ aplicada no coincideix amb el fitxer editat.
+Netplan pot combinar diversos fitxers YAML. Cal inspeccionar-los si la configuraci√≥ aplicada no coincideix amb el fitxer editat.
 
 ##### 11.2.1 Quan Nano mostra `[ New File ]`
 
-Aquest error Ès habitual: escriure un nom de fitxer o de directori que no existeix.
+Aquest error √©s habitual: escriure un nom de fitxer o de directori que no existeix.
 
 ```bash
 sudo nano /etc/netplan/00-instaaller-config.yaml
 ```
 
 ![Terminal amb l'ordre nano escrita amb un nom de fitxer erroni, dins d'un directori que tampoc existeix](./Imatges/01_Ubuntu_Server/59-server-netplan-nano-fitxer-incorrecte.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Terminal amb l'ordre nano escrita amb un nom de fitxer erroni, dins d'un directori que tampoc existeix -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Terminal amb l'ordre nano escrita amb un nom de fitxer erroni, dins d'un directori que tampoc existeix -->
 
-![Nano mostrant l'indicador New File perquË la ruta escrita no existeix](./Imatges/01_Ubuntu_Server/60-server-netplan-new-file.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Nano mostrant l'indicador New File perquË la ruta escrita no existeix -->
+![Nano mostrant l'indicador New File perqu√® la ruta escrita no existeix](./Imatges/01_Ubuntu_Server/60-server-netplan-new-file.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Nano mostrant l'indicador New File perqu√® la ruta escrita no existeix -->
 
 > [!WARNING]
-> Si Nano mostra `[ New File ]`, la ruta escrita no existeix i l'editor est‡ preparat per crear-ne un de nou. **AixÚ no demostra que Netplan estigui buit.** Desar aquest fitxer nou no modifica la configuraciÛ real i pot afegir un YAML conflictiu al directori.
+> Si Nano mostra `[ New File ]`, la ruta escrita no existeix i l'editor est√† preparat per crear-ne un de nou. **Aix√≤ no demostra que Netplan estigui buit.** Desar aquest fitxer nou no modifica la configuraci√≥ real i pot afegir un YAML conflictiu al directori.
 
-ActuaciÛ correcta:
+Actuaci√≥ correcta:
 
 1. Surt sense desar amb `Ctrl + X` i respon `N` si et pregunta si vols desar.
 2. Consulta `/etc/netplan` amb `ls -lah` per veure quins fitxers existeixen realment.
@@ -1153,16 +1153,16 @@ ls -lah /etc/netplan
 ```
 
 ![Resultat de ls -lah /etc/netplan mostrant el fitxer real 50-cloud-init.yaml amb propietari root i permisos 600](./Imatges/01_Ubuntu_Server/62-server-netplan-ls-permisos.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Resultat de ls -lah /etc/netplan mostrant el fitxer real 50-cloud-init.yaml amb propietari root i permisos 600 -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Resultat de ls -lah /etc/netplan mostrant el fitxer real 50-cloud-init.yaml amb propietari root i permisos 600 -->
 
 ```bash
 sudo nano /etc/netplan/50-cloud-init.yaml
 ```
 
-![Fitxer real obert amb Nano, mostrant la configuraciÛ DHCP inicial d'enp0s3](./Imatges/01_Ubuntu_Server/63-server-netplan-fitxer-real-obert.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Fitxer real obert amb Nano, mostrant la configuraciÛ DHCP inicial d'enp0s3 -->
+![Fitxer real obert amb Nano, mostrant la configuraci√≥ DHCP inicial d'enp0s3](./Imatges/01_Ubuntu_Server/63-server-netplan-fitxer-real-obert.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Fitxer real obert amb Nano, mostrant la configuraci√≥ DHCP inicial d'enp0s3 -->
 
-#### 11.3 Fer una cÚpia de seguretat
+#### 11.3 Fer una c√≤pia de seguretat
 
 ```bash
 sudo cp -a /etc/netplan /root/netplan-abans-canvi
@@ -1174,9 +1174,9 @@ Comprova els fitxers i permisos:
 ls -l /etc/netplan
 ```
 
-Habitualment, els fitxers de configuraciÛ han de pert‡nyer a root i tenir permisos restrictius, com ara `600`. En una instal∑laciÛ est‡ndard, el fitxer generat per `cloud-init` ja acostuma a tenir aquests permisos per defecte, tal com es veu a la captura anterior.
+Habitualment, els fitxers de configuraci√≥ han de pert√†nyer a root i tenir permisos restrictius, com ara `600`. En una instal¬∑laci√≥ est√†ndard, el fitxer generat per `cloud-init` ja acostuma a tenir aquests permisos per defecte, tal com es veu a la captura anterior.
 
-Si el fitxer editat tÈ permisos massa oberts, ajusta'ls substituint el nom pel fitxer real:
+Si el fitxer editat t√© permisos massa oberts, ajusta'ls substituint el nom pel fitxer real:
 
 ```bash
 sudo chown root:root /etc/netplan/50-cloud-init.yaml
@@ -1185,13 +1185,13 @@ sudo chmod 600 /etc/netplan/50-cloud-init.yaml
 
 #### 11.4 Editar el fitxer real
 
-La captura mostra `50-cloud-init.yaml`; utilitza aquest nom nomÈs si Ès el que has trobat a l'apartat 11.2:
+La captura mostra `50-cloud-init.yaml`; utilitza aquest nom nom√©s si √©s el que has trobat a l'apartat 11.2:
 
 ```bash
 sudo nano /etc/netplan/50-cloud-init.yaml
 ```
 
-Exemple de configuraciÛ:
+Exemple de configuraci√≥:
 
 ```yaml
 network:
@@ -1206,26 +1206,26 @@ network:
         - 192.168.50.10/24
 ```
 
-![Fitxer YAML complet obert a l'editor amb les dues interfÌcies, la indentaciÛ visible i els noms reals enp0s3/enp0s8](./Imatges/01_Ubuntu_Server/64-server-netplan-editor-final-editat.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): Fitxer YAML complet obert a l'editor amb les dues interfÌcies, la indentaciÛ visible i els noms reals enp0s3/enp0s8 -->
+![Fitxer YAML complet obert a l'editor amb les dues interf√≠cies, la indentaci√≥ visible i els noms reals enp0s3/enp0s8](./Imatges/01_Ubuntu_Server/64-server-netplan-editor-final-editat.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): Fitxer YAML complet obert a l'editor amb les dues interf√≠cies, la indentaci√≥ visible i els noms reals enp0s3/enp0s8 -->
 
 > [!NOTE]
-> La captura mostra el fitxer real `50-cloud-init.yaml` sense la clau `renderer`. Ometre-la Ès v‡lid: Netplan utilitza `systemd-networkd` per defecte a Ubuntu Server. Afegir-la explÌcitament nomÈs documenta la intenciÛ de manera mÈs clara.
+> La captura mostra el fitxer real `50-cloud-init.yaml` sense la clau `renderer`. Ometre-la √©s v√†lid: Netplan utilitza `systemd-networkd` per defecte a Ubuntu Server. Afegir-la expl√≠citament nom√©s documenta la intenci√≥ de manera m√©s clara.
 
 Adapta `enp0s3` i `enp0s8` als noms reals.
 
-Aquesta configuraciÛ estableix:
+Aquesta configuraci√≥ estableix:
 
-- `version: 2`: versiÛ de l'esquema de configuraciÛ de Netplan.
+- `version: 2`: versi√≥ de l'esquema de configuraci√≥ de Netplan.
 - `renderer: networkd`: el sistema delega la xarxa a `systemd-networkd`, habitual a Ubuntu Server.
-- Primera interfÌcie per DHCP mitjanÁant NAT.
-- Segona interfÌcie amb IP est‡tica `192.168.50.10/24`.
-- Una ˙nica ruta de sortida, proporcionada pel NAT.
-- Cap passarel∑la fictÌcia a la xarxa interna.
+- Primera interf√≠cie per DHCP mitjan√ßant NAT.
+- Segona interf√≠cie amb IP est√†tica `192.168.50.10/24`.
+- Una √∫nica ruta de sortida, proporcionada pel NAT.
+- Cap passarel¬∑la fict√≠cia a la xarxa interna.
 
-No afegeixis una ruta per defecte a la xarxa interna si nomÈs ha de comunicar equips del mateix segment.
+No afegeixis una ruta per defecte a la xarxa interna si nom√©s ha de comunicar equips del mateix segment.
 
-Utilitza espais i no tabuladors. La indentaciÛ forma part de la sintaxi YAML.
+Utilitza espais i no tabuladors. La indentaci√≥ forma part de la sintaxi YAML.
 
 > [!NOTE]
 > Abans d'utilitzar `192.168.50.0/24`, comprova que no se superposi amb una altra xarxa del teu entorn.
@@ -1236,19 +1236,19 @@ Utilitza espais i no tabuladors. La indentaciÛ forma part de la sintaxi YAML.
 sudo netplan generate
 ```
 
-<!-- IMATGE IMPRESCINDIBLE: validaciÛ de Netplan sense errors abans d'aplicar els canvis. Fitxer recomanat: imatges/31-validacio-netplan.png -->
+<!-- IMATGE IMPRESCINDIBLE: validaci√≥ de Netplan sense errors abans d'aplicar els canvis. Fitxer recomanat: imatges/31-validacio-netplan.png -->
 
-Si no mostra errors, Netplan pot interpretar la sintaxi. AixÚ encara no demostra que les IP, interfÌcies, rutes o DNS siguin adequats.
+Si no mostra errors, Netplan pot interpretar la sintaxi. Aix√≤ encara no demostra que les IP, interf√≠cies, rutes o DNS siguin adequats.
 
-Si hi ha un error amb n˙mero de lÌnia, revisa:
+Si hi ha un error amb n√∫mero de l√≠nia, revisa:
 
-- La lÌnia indicada i l'anterior.
+- La l√≠nia indicada i l'anterior.
 - Els dos punts.
-- La indentaciÛ.
+- La indentaci√≥.
 - El nom exacte de les propietats.
-- L'absËncia de tabuladors.
+- L'abs√®ncia de tabuladors.
 
-#### 11.6 Provar la configuraciÛ
+#### 11.6 Provar la configuraci√≥
 
 Des de la consola de VirtualBox:
 
@@ -1256,19 +1256,19 @@ Des de la consola de VirtualBox:
 sudo netplan try
 ```
 
-![Netplan try pendent de confirmaciÛ i comprovaciÛ posterior de les dues interfÌcies](./Imatges/01_Ubuntu_Server/65-server-netplan-prova-adreces-estat.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): netplan try mostra el termini de reversiÛ; desprÈs de confirmar, ip -br a i netplan status --all mostren la interfÌcie NAT per DHCP i la interfÌcie interna amb 192.168.50.10/24 -->
-<!-- CAPTURA PENDENT: sudo netplan ip leases enp0s3 mostrant ADDRESS, NETMASK, ROUTER i DNS de la concessiÛ DHCP. No cal repetir la resta de comprovacions de la captura anterior. -->
+![Netplan try pendent de confirmaci√≥ i comprovaci√≥ posterior de les dues interf√≠cies](./Imatges/01_Ubuntu_Server/65-server-netplan-prova-adreces-estat.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): netplan try mostra el termini de reversi√≥; despr√©s de confirmar, ip -br a i netplan status --all mostren la interf√≠cie NAT per DHCP i la interf√≠cie interna amb 192.168.50.10/24 -->
+<!-- CAPTURA PENDENT: sudo netplan ip leases enp0s3 mostrant ADDRESS, NETMASK, ROUTER i DNS de la concessi√≥ DHCP. No cal repetir la resta de comprovacions de la captura anterior. -->
 
-Confirma dins del termini nomÈs si la configuraciÛ funciona.
+Confirma dins del termini nom√©s si la configuraci√≥ funciona.
 
-Si treballes directament des de la consola i tens la cÚpia disponible, tambÈ pots aplicar:
+Si treballes directament des de la consola i tens la c√≤pia disponible, tamb√© pots aplicar:
 
 ```bash
 sudo netplan apply
 ```
 
-MantÈn disponible la consola de VirtualBox. Un canvi incorrecte pot interrompre una sessiÛ SSH.
+Mant√©n disponible la consola de VirtualBox. Un canvi incorrecte pot interrompre una sessi√≥ SSH.
 
 #### 11.7 Comprovar les adreces i l'estat de Netplan
 
@@ -1279,10 +1279,10 @@ sudo netplan status --all
 
 Hauries de veure:
 
-- Una IP autom‡tica a la interfÌcie NAT.
-- `192.168.50.10/24` a la interfÌcie interna.
+- Una IP autom√†tica a la interf√≠cie NAT.
+- `192.168.50.10/24` a la interf√≠cie interna.
 
-La captura de l'apartat anterior permet comprovar totes dues adreces i evita repetir la mateixa evidËncia.
+La captura de l'apartat anterior permet comprovar totes dues adreces i evita repetir la mateixa evid√®ncia.
 
 #### 11.8 Comprovar les rutes
 
@@ -1291,9 +1291,9 @@ ip route
 ip route get 1.1.1.1
 ```
 
-La ruta per defecte i el resultat d'`ip route get 1.1.1.1` han de correspondre a la interfÌcie NAT. La xarxa `192.168.50.0/24` ha d'aparËixer com a xarxa connectada directament a la interfÌcie interna. En aquesta base simplifiquem la configuraciÛ a una ˙nica sortida principal.
+La ruta per defecte i el resultat d'`ip route get 1.1.1.1` han de correspondre a la interf√≠cie NAT. La xarxa `192.168.50.0/24` ha d'apar√®ixer com a xarxa connectada directament a la interf√≠cie interna. En aquesta base simplifiquem la configuraci√≥ a una √∫nica sortida principal.
 
-<!-- IMATGE IMPRESCINDIBLE: sortida de ip route amb una ˙nica ruta per defecte associada a la interfÌcie NAT. Fitxer recomanat: imatges/34-rutes-finals.png -->
+<!-- IMATGE IMPRESCINDIBLE: sortida de ip route amb una √∫nica ruta per defecte associada a la interf√≠cie NAT. Fitxer recomanat: imatges/34-rutes-finals.png -->
 
 #### 11.9 Comprovar el DNS
 
@@ -1302,13 +1302,13 @@ resolvectl status
 getent hosts ubuntu.com
 ```
 
-![ResoluciÛ correcta del nom ubuntu.com amb getent hosts](./Imatges/01_Ubuntu_Server/66-server-comprovacio-dns-resolucio.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): getent hosts ubuntu.com retorna diverses adreces, fet que comprova la resoluciÛ del nom. La sortida pot variar amb el temps. -->
-<!-- CAPTURA PENDENT: resolvectl status enquadrat juntament amb una consulta correcta de getent hosts, de manera que es vegin tant els DNS efectius de la interfÌcie NAT com el resultat funcional. -->
+![Resoluci√≥ correcta del nom ubuntu.com amb getent hosts](./Imatges/01_Ubuntu_Server/66-server-comprovacio-dns-resolucio.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): getent hosts ubuntu.com retorna diverses adreces, fet que comprova la resoluci√≥ del nom. La sortida pot variar amb el temps. -->
+<!-- CAPTURA PENDENT: resolvectl status enquadrat juntament amb una consulta correcta de getent hosts, de manera que es vegin tant els DNS efectius de la interf√≠cie NAT com el resultat funcional. -->
 
 #### 11.10 Fer proves de connectivitat per capes
 
-1. Comprova la ruta que utilitzar‡ el sistema:
+1. Comprova la ruta que utilitzar√† el sistema:
 
 ```bash
 ip route get 1.1.1.1
@@ -1320,7 +1320,7 @@ ip route get 1.1.1.1
 ping -c 4 1.1.1.1
 ```
 
-3. Prova la resoluciÛ de noms:
+3. Prova la resoluci√≥ de noms:
 
 ```bash
 getent hosts ubuntu.com
@@ -1332,9 +1332,9 @@ getent hosts ubuntu.com
 ping -c 4 ubuntu.com
 ```
 
-Un ping fallit no demostra per si sol que un servei sigui inaccessible, perquË ICMP pot estar filtrat. Cal provar tambÈ el servei concret que es necessita.
+Un ping fallit no demostra per si sol que un servei sigui inaccessible, perqu√® ICMP pot estar filtrat. Cal provar tamb√© el servei concret que es necessita.
 
-Quan existeixi el client Zorin amb IP `192.168.50.20/24`, completa la validaciÛ interna amb:
+Quan existeixi el client Zorin amb IP `192.168.50.20/24`, completa la validaci√≥ interna amb:
 
 ```bash
 ip route get 192.168.50.20
@@ -1342,13 +1342,13 @@ ping -c 4 192.168.50.20
 ip neigh
 ```
 
-La ruta cap a `192.168.50.20` ha d'utilitzar directament la interfÌcie de `SMX-LAB`, sense passar per la passarel∑la NAT.
+La ruta cap a `192.168.50.20` ha d'utilitzar directament la interf√≠cie de `SMX-LAB`, sense passar per la passarel¬∑la NAT.
 
 #### 11.11 Recuperar-se des de la consola
 
-Si una configuraciÛ incorrecta talla la connexiÛ SSH, entra per la consola de VirtualBox. Primer identifica el fitxer incorrecte i compara'l amb la cÚpia feta al pas 11.3. No eliminis tots els YAML a cegues.
+Si una configuraci√≥ incorrecta talla la connexi√≥ SSH, entra per la consola de VirtualBox. Primer identifica el fitxer incorrecte i compara'l amb la c√≤pia feta al pas 11.3. No eliminis tots els YAML a cegues.
 
-Per restaurar el fitxer concret utilitzat en aquesta m‡quina:
+Per restaurar el fitxer concret utilitzat en aquesta m√†quina:
 
 ```bash
 sudo cp /root/netplan-abans-canvi/50-cloud-init.yaml /etc/netplan/50-cloud-init.yaml
@@ -1357,27 +1357,27 @@ sudo netplan generate
 sudo netplan apply
 ```
 
-Substitueix `50-cloud-init.yaml` pel nom real del fitxer de la teva m‡quina.
+Substitueix `50-cloud-init.yaml` pel nom real del fitxer de la teva m√†quina.
 
-Si existeixen altres fitxers creats desprÈs de la cÚpia, inspecciona'ls abans de prendre cap decisiÛ. Restaurar un fitxer no elimina autom‡ticament altres YAML que puguin entrar en conflicte.
+Si existeixen altres fitxers creats despr√©s de la c√≤pia, inspecciona'ls abans de prendre cap decisi√≥. Restaurar un fitxer no elimina autom√†ticament altres YAML que puguin entrar en conflicte.
 
 #### Errors habituals de Netplan
 
-| SÌmptoma | Causa probable | ActuaciÛ |
+| S√≠mptoma | Causa probable | Actuaci√≥ |
 |---|---|---|
 | Nano mostra `[ New File ]` | Ruta o nom de fitxer inexistents | Surt sense desar i executa `ls -lah /etc/netplan` |
-| El YAML nomÈs mostra `enp0s3` | L'adaptador nou no s'afegeix autom‡ticament al fitxer | Identifica la segona interfÌcie amb `ip -br link` i afegeix-la manualment |
-| NomÈs es detecta una interfÌcie | L'Adaptador 2 est‡ desactivat o el cable desconnectat | Revisa la configuraciÛ de VirtualBox i reinicia la VM |
-| `netplan generate` marca una lÌnia | IndentaciÛ, tabulador o propietat incorrectes | Revisa la lÌnia indicada i l'anterior |
-| La IP no s'aplica a la interfÌcie esperada | El nom d'interfÌcie del YAML no Ès el real | Compara `ip -br link` amb les MAC anotades |
-| AvÌs de permisos | El YAML Ès massa accessible | Aplica propietari `root:root` i permisos `600` |
-| Es perd Internet | La ruta per defecte o el NAT no sÛn correctes | Revisa `ip route` i la configuraciÛ de l'Adaptador 1 |
-| Hi ha Internet per IP perÚ no per nom | Problema de resoluciÛ DNS | Revisa `resolvectl status` i `getent hosts` |
-| No es veu el client de `SMX-LAB` | Nom de xarxa interna, IP, prefix, cable o MAC incorrectes | Revisa `ip neigh` i la configuraciÛ dels dos adaptadors |
-| El canvi desapareix desprÈs d'aplicar-lo | Hi ha diversos YAML o `cloud-init` regenera el fitxer | Revisa `sudo netplan get` i inspecciona tots els fitxers de `/etc/netplan` |
-| La xarxa Ès intermitent | Adreces IP o MAC duplicades entre VM | Assigna identificadors ˙nics a cada m‡quina |
-| Es perd SSH en aplicar el canvi | El YAML nou talla la connexiÛ activa | Entra per la consola de VirtualBox, revisa el YAML i restaura la cÚpia |
-| Restaures una cÚpia perÚ el problema continua | Han quedat altres YAML que entren en conflicte | Inspecciona tots els fitxers abans de prendre cap decisiÛ |
+| El YAML nom√©s mostra `enp0s3` | L'adaptador nou no s'afegeix autom√†ticament al fitxer | Identifica la segona interf√≠cie amb `ip -br link` i afegeix-la manualment |
+| Nom√©s es detecta una interf√≠cie | L'Adaptador 2 est√† desactivat o el cable desconnectat | Revisa la configuraci√≥ de VirtualBox i reinicia la VM |
+| `netplan generate` marca una l√≠nia | Indentaci√≥, tabulador o propietat incorrectes | Revisa la l√≠nia indicada i l'anterior |
+| La IP no s'aplica a la interf√≠cie esperada | El nom d'interf√≠cie del YAML no √©s el real | Compara `ip -br link` amb les MAC anotades |
+| Av√≠s de permisos | El YAML √©s massa accessible | Aplica propietari `root:root` i permisos `600` |
+| Es perd Internet | La ruta per defecte o el NAT no s√≥n correctes | Revisa `ip route` i la configuraci√≥ de l'Adaptador 1 |
+| Hi ha Internet per IP per√≤ no per nom | Problema de resoluci√≥ DNS | Revisa `resolvectl status` i `getent hosts` |
+| No es veu el client de `SMX-LAB` | Nom de xarxa interna, IP, prefix, cable o MAC incorrectes | Revisa `ip neigh` i la configuraci√≥ dels dos adaptadors |
+| El canvi desapareix despr√©s d'aplicar-lo | Hi ha diversos YAML o `cloud-init` regenera el fitxer | Revisa `sudo netplan get` i inspecciona tots els fitxers de `/etc/netplan` |
+| La xarxa √©s intermitent | Adreces IP o MAC duplicades entre VM | Assigna identificadors √∫nics a cada m√†quina |
+| Es perd SSH en aplicar el canvi | El YAML nou talla la connexi√≥ activa | Entra per la consola de VirtualBox, revisa el YAML i restaura la c√≤pia |
+| Restaures una c√≤pia per√≤ el problema continua | Han quedat altres YAML que entren en conflicte | Inspecciona tots els fitxers abans de prendre cap decisi√≥ |
 
 ---
 
@@ -1385,15 +1385,15 @@ Si existeixen altres fitxers creats desprÈs de la cÚpia, inspecciona'ls abans de
 
 ## Fase 4. Base recuperable
 
-Demostra que la configuraciÛ funciona i desa un punt de retorn.
+Demostra que la configuraci√≥ funciona i desa un punt de retorn.
 
-### 12. Validar la m‡quina base
+### 12. Validar la m√†quina base
 >
-> **Objectiu:** comprovar conjuntament identitat, xarxa, administraciÛ, hora i persistËncia.
+> **Objectiu:** comprovar conjuntament identitat, xarxa, administraci√≥, hora i persist√®ncia.
 >
-> **Resultat esperat:** totes les comprovacions i la llista final d'aquest apartat sÛn correctes desprÈs de reiniciar.
+> **Resultat esperat:** totes les comprovacions i la llista final d'aquest apartat s√≥n correctes despr√©s de reiniciar.
 
-Una instal∑laciÛ no es considera acabada simplement perquË arribi a la pantalla d'inici de sessiÛ. Cal demostrar que la configuraciÛ funciona i persisteix.
+Una instal¬∑laci√≥ no es considera acabada simplement perqu√® arribi a la pantalla d'inici de sessi√≥. Cal demostrar que la configuraci√≥ funciona i persisteix.
 
 #### 12.1 Identitat i permisos
 
@@ -1416,7 +1416,7 @@ srv-smx01
 srv-smx01.aula.test
 ```
 
-#### 12.3 InterfÌcies i adreces
+#### 12.3 Interf√≠cies i adreces
 
 ```bash
 ip -br link
@@ -1425,7 +1425,7 @@ ip link show
 sudo netplan status --all
 ```
 
-Compara les MAC amb l'inventari de l'apartat 10 i confirma que cada IP s'ha aplicat a la interfÌcie prevista.
+Compara les MAC amb l'inventari de l'apartat 10 i confirma que cada IP s'ha aplicat a la interf√≠cie prevista.
 
 #### 12.4 Rutes i DNS
 
@@ -1448,13 +1448,13 @@ sudo ss -ltnp
 df -h
 ```
 
-#### 12.7 Fus i sincronitzaciÛ
+#### 12.7 Fus i sincronitzaci√≥
 
 ```bash
 timedatectl
 ```
 
-#### 12.8 PersistËncia
+#### 12.8 Persist√®ncia
 
 Reinicia:
 
@@ -1462,7 +1462,7 @@ Reinicia:
 sudo reboot
 ```
 
-DesprÈs del reinici, repeteix:
+Despr√©s del reinici, repeteix:
 
 ```bash
 hostname
@@ -1475,33 +1475,33 @@ timedatectl
 sudo ss -ltnp
 ```
 
-La base nomÈs es dona per acabada si les configuracions pertinents es conserven desprÈs del reinici.
+La base nom√©s es dona per acabada si les configuracions pertinents es conserven despr√©s del reinici.
 
-<!-- IMATGE IMPRESCINDIBLE: evidËncia conjunta de les comprovacions finals desprÈs del reinici, especialment hostname, adreces, ruta i hora. Fitxer recomanat: imatges/36-validacio-despres-reinici.png -->
+<!-- IMATGE IMPRESCINDIBLE: evid√®ncia conjunta de les comprovacions finals despr√©s del reinici, especialment hostname, adreces, ruta i hora. Fitxer recomanat: imatges/36-validacio-despres-reinici.png -->
 
-#### Llista final de validaciÛ
+#### Llista final de validaci√≥
 
 - [ ] `whoami` identifica l'usuari correcte.
 - [ ] `sudo whoami` retorna `root`.
 - [ ] `hostname` retorna `srv-smx01`.
 - [ ] `hostname -f` retorna `srv-smx01.aula.test`.
-- [ ] La interfÌcie NAT obtÈ una IP per DHCP.
-- [ ] La interfÌcie interna conserva `192.168.50.10/24`.
-- [ ] Cada adaptador est‡ relacionat amb la interfÌcie correcta mitjanÁant la seva MAC.
-- [ ] NomÈs hi ha una ruta per defecte per a aquesta configuraciÛ base.
-- [ ] La resoluciÛ de noms funciona.
+- [ ] La interf√≠cie NAT obt√© una IP per DHCP.
+- [ ] La interf√≠cie interna conserva `192.168.50.10/24`.
+- [ ] Cada adaptador est√† relacionat amb la interf√≠cie correcta mitjan√ßant la seva MAC.
+- [ ] Nom√©s hi ha una ruta per defecte per a aquesta configuraci√≥ base.
+- [ ] La resoluci√≥ de noms funciona.
 - [ ] SSH escolta al port previst.
-- [ ] El fus horari Ès `Europe/Madrid`.
-- [ ] NTP est‡ activat i se n'ha comprovat l'estat.
-- [ ] Les dades continuen sent correctes desprÈs de reiniciar.
+- [ ] El fus horari √©s `Europe/Madrid`.
+- [ ] NTP est√† activat i se n'ha comprovat l'estat.
+- [ ] Les dades continuen sent correctes despr√©s de reiniciar.
 
-### 13. Crear una instant‡nia
+### 13. Crear una instant√†nia
 
-> **Objectiu:** conservar un punt de retorn abans d'instal∑lar serveis addicionals.
+> **Objectiu:** conservar un punt de retorn abans d'instal¬∑lar serveis addicionals.
 >
-> **Resultat esperat:** existeix la instant‡nia `00_BASE_UBUNTU_SERVER_24_04` amb la VM apagada.
+> **Resultat esperat:** existeix la instant√†nia `00_BASE_UBUNTU_SERVER_24_04` amb la VM apagada.
 
-#### 13.1 Fer una ˙ltima actualitzaciÛ
+#### 13.1 Fer una √∫ltima actualitzaci√≥
 
 ```bash
 sudo apt update
@@ -1514,7 +1514,7 @@ sudo apt upgrade
 sudo poweroff
 ```
 
-#### 13.3 Crear la instant‡nia a VirtualBox
+#### 13.3 Crear la instant√†nia a VirtualBox
 
 Nom recomanat:
 
@@ -1522,33 +1522,33 @@ Nom recomanat:
 00_BASE_UBUNTU_SERVER_24_04
 ```
 
-DescripciÛ recomanada:
+Descripci√≥ recomanada:
 
 ```text
 Ubuntu Server 24.04 LTS actualitzat.
 Hostname srv-smx01.
-OpenSSH instal∑lat.
+OpenSSH instal¬∑lat.
 Adaptador 1 NAT amb DHCP.
 Adaptador 2 SMX-LAB amb IP 192.168.50.10/24.
-Zona hor‡ria Europe/Madrid i NTP actiu.
+Zona hor√†ria Europe/Madrid i NTP actiu.
 ```
 
-<!-- IMATGE IMPRESCINDIBLE: gestor d'instant‡nies de VirtualBox mostrant 00_BASE_UBUNTU_SERVER_24_04 creada correctament. Fitxer recomanat: imatges/37-instantania-maquina-base.png -->
+<!-- IMATGE IMPRESCINDIBLE: gestor d'instant√†nies de VirtualBox mostrant 00_BASE_UBUNTU_SERVER_24_04 creada correctament. Fitxer recomanat: imatges/37-instantania-maquina-base.png -->
 
-Una instant‡nia facilita tornar a un estat anterior, perÚ no substitueix una cÚpia independent perquË depËn dels fitxers de la m‡quina virtual.
+Una instant√†nia facilita tornar a un estat anterior, per√≤ no substitueix una c√≤pia independent perqu√® dep√®n dels fitxers de la m√†quina virtual.
 
-Si es clona la base per desplegar diverses m‡quines en una mateixa pr‡ctica, cal revisar els elements que han de ser ˙nics:
+Si es clona la base per desplegar diverses m√†quines en una mateixa pr√†ctica, cal revisar els elements que han de ser √∫nics:
 
 - Nom del servidor.
-- AdreÁa MAC.
-- IP est‡tica.
-- Identificadors o credencials especÌfics de la m‡quina.
+- Adre√ßa MAC.
+- IP est√†tica.
+- Identificadors o credencials espec√≠fics de la m√†quina.
 
 ---
 
 <a id="fase-5"></a>
 
-## Fase 5. Escenari i distribuciÛ
+## Fase 5. Escenari i distribuci√≥
 
 Connecta un client i prepara una base transportable.
 
@@ -1556,48 +1556,48 @@ Connecta un client i prepara una base transportable.
 >
 > **Objectiu:** connectar el servidor i un client Zorin a la mateixa xarxa interna.
 >
-> **Resultat esperat:** servidor i client es veuen per `SMX-LAB`, responen al ping intern i el client pot obrir una sessiÛ SSH.
+> **Resultat esperat:** servidor i client es veuen per `SMX-LAB`, responen al ping intern i el client pot obrir una sessi√≥ SSH.
 
-Les pr‡ctiques posteriors combinaran habitualment un servidor sense entorn gr‡fic i un client d'escriptori. Es recomana **Zorin OS** com a client perquË ofereix un entorn gr‡fic accessible i permet treballar amb eines compatibles amb la famÌlia Ubuntu.
+Les pr√†ctiques posteriors combinaran habitualment un servidor sense entorn gr√†fic i un client d'escriptori. Es recomana **Zorin OS** com a client perqu√® ofereix un entorn gr√†fic accessible i permet treballar amb eines compatibles amb la fam√≠lia Ubuntu.
 
 #### 14.1 Dissenyar la topologia
 
-Les dues VM tindran dos adaptadors, perÚ cada adaptador complir‡ una funciÛ concreta:
+Les dues VM tindran dos adaptadors, per√≤ cada adaptador complir√† una funci√≥ concreta:
 
-| M‡quina | Adaptador 1 | Adaptador 2 | IP a `SMX-LAB` | FunciÛ |
+| M√†quina | Adaptador 1 | Adaptador 2 | IP a `SMX-LAB` | Funci√≥ |
 |---|---|---|---|---|
 | Ubuntu Server | NAT amb DHCP | Xarxa interna `SMX-LAB` | `192.168.50.10/24` | Oferir els serveis. |
 | Zorin OS | NAT amb DHCP | Xarxa interna `SMX-LAB` | `192.168.50.20/24` | Consumir, provar i administrar els serveis. |
 
 En tots dos equips:
 
-- L'Adaptador 1 permet actualitzar i instal∑lar paquets.
-- L'Adaptador 2 permet la comunicaciÛ privada del laboratori.
-- La passarel∑la per defecte correspon ˙nicament a l'Adaptador 1.
-- La interfÌcie interna no necessita passarel∑la ni DNS mentre nomÈs s'utilitzi per al mateix segment.
+- L'Adaptador 1 permet actualitzar i instal¬∑lar paquets.
+- L'Adaptador 2 permet la comunicaci√≥ privada del laboratori.
+- La passarel¬∑la per defecte correspon √∫nicament a l'Adaptador 1.
+- La interf√≠cie interna no necessita passarel¬∑la ni DNS mentre nom√©s s'utilitzi per al mateix segment.
 
-<!-- IMATGE IMPRESCINDIBLE: evidËncia de la topologia servidor-client; han de veure's els dos adaptadors de l'Ubuntu Server i del client Zorin, amb l'Adaptador 2 de totes dues VM connectat exactament a SMX-LAB. Fitxer recomanat: imatges/38-topologia-servidor-client-virtualbox.png -->
+<!-- IMATGE IMPRESCINDIBLE: evid√®ncia de la topologia servidor-client; han de veure's els dos adaptadors de l'Ubuntu Server i del client Zorin, amb l'Adaptador 2 de totes dues VM connectat exactament a SMX-LAB. Fitxer recomanat: imatges/38-topologia-servidor-client-virtualbox.png -->
 
 #### 14.2 Crear el client Zorin
 
-Quan la pr‡ctica requereixi el client:
+Quan la pr√†ctica requereixi el client:
 
 1. Descarrega la ISO de Zorin OS des del web oficial.
 2. Crea una VM nova anomenada, per exemple, `ZorinClient_BASE`.
-3. Assigna recursos adequats a l'equip disponible; com a punt de partida, 4 GB de RAM i 25 GB de disc din‡mic.
-4. MantÈn inicialment un ˙nic adaptador NAT.
-5. Instal∑la Zorin OS al disc virtual.
-6. Reinicia, retira la ISO i instal∑la les actualitzacions.
+3. Assigna recursos adequats a l'equip disponible; com a punt de partida, 4 GB de RAM i 25 GB de disc din√†mic.
+4. Mant√©n inicialment un √∫nic adaptador NAT.
+5. Instal¬∑la Zorin OS al disc virtual.
+6. Reinicia, retira la ISO i instal¬∑la les actualitzacions.
 7. Apaga completament el client.
-8. MantÈn l'Adaptador 1 en NAT.
+8. Mant√©n l'Adaptador 1 en NAT.
 9. Activa l'Adaptador 2 en mode **Xarxa interna** i selecciona `SMX-LAB`.
 10. Anota les MAC de tots dos adaptadors abans d'arrencar.
 
 No connectis el client a una xarxa interna amb un nom diferent, encara que tingui una IP del rang `192.168.50.0/24`.
 
-<!-- IMATGE IMPRESCINDIBLE: configuraciÛ de xarxa del client Zorin a VirtualBox amb Adaptador 1 en NAT, Adaptador 2 a SMX-LAB, cables connectats i MAC visibles. Fitxer recomanat: imatges/39-adaptadors-client-zorin.png -->
+<!-- IMATGE IMPRESCINDIBLE: configuraci√≥ de xarxa del client Zorin a VirtualBox amb Adaptador 1 en NAT, Adaptador 2 a SMX-LAB, cables connectats i MAC visibles. Fitxer recomanat: imatges/39-adaptadors-client-zorin.png -->
 
-#### 14.3 Identificar les interfÌcies del client
+#### 14.3 Identificar les interf√≠cies del client
 
 Obre un terminal a Zorin i executa:
 
@@ -1608,24 +1608,24 @@ ip link show
 nmcli device status
 ```
 
-Compara les MAC amb VirtualBox i determina quina interfÌcie correspon a NAT i quina a `SMX-LAB`. No configuris la IP fins que aquesta relaciÛ sigui inequÌvoca.
+Compara les MAC amb VirtualBox i determina quina interf√≠cie correspon a NAT i quina a `SMX-LAB`. No configuris la IP fins que aquesta relaci√≥ sigui inequ√≠voca.
 
 #### 14.4 Configurar la IP interna a Zorin
 
-Des de la configuraciÛ gr‡fica de xarxa de Zorin:
+Des de la configuraci√≥ gr√†fica de xarxa de Zorin:
 
-1. Obre **ConfiguraciÛ > Xarxa**.
-2. Selecciona la connexiÛ cablejada que correspon a l'Adaptador 2; comprova'n la MAC.
-3. Obre les opcions de la connexiÛ.
-4. A **IPv4**, canvia el mËtode a **Manual**.
-5. Escriu l'adreÁa `192.168.50.20`.
-6. Escriu la m‡scara `255.255.255.0`, equivalent a `/24`.
-7. Deixa la passarel∑la buida.
-8. Deixa el DNS buit per a aquesta connexiÛ interna.
+1. Obre **Configuraci√≥ > Xarxa**.
+2. Selecciona la connexi√≥ cablejada que correspon a l'Adaptador 2; comprova'n la MAC.
+3. Obre les opcions de la connexi√≥.
+4. A **IPv4**, canvia el m√®tode a **Manual**.
+5. Escriu l'adre√ßa `192.168.50.20`.
+6. Escriu la m√†scara `255.255.255.0`, equivalent a `/24`.
+7. Deixa la passarel¬∑la buida.
+8. Deixa el DNS buit per a aquesta connexi√≥ interna.
 9. Desa els canvis.
-10. Desconnecta i torna a connectar la connexiÛ, o reinicia el client.
+10. Desconnecta i torna a connectar la connexi√≥, o reinicia el client.
 
-Els noms exactes dels men˙s poden variar lleugerament segons la versiÛ de Zorin, perÚ els valors de xarxa han de ser els indicats.
+Els noms exactes dels men√∫s poden variar lleugerament segons la versi√≥ de Zorin, per√≤ els valors de xarxa han de ser els indicats.
 
 Comprova el resultat:
 
@@ -1635,9 +1635,9 @@ ip route
 nmcli device status
 ```
 
-<!-- IMATGE IMPRESCINDIBLE: configuraciÛ IPv4 manual de la interfÌcie interna del client Zorin amb 192.168.50.20/24, sense passarel∑la i sense DNS. Fitxer recomanat: imatges/40-ip-estatica-client-zorin.png -->
+<!-- IMATGE IMPRESCINDIBLE: configuraci√≥ IPv4 manual de la interf√≠cie interna del client Zorin amb 192.168.50.20/24, sense passarel¬∑la i sense DNS. Fitxer recomanat: imatges/40-ip-estatica-client-zorin.png -->
 
-#### 14.5 Validar la comunicaciÛ servidor-client
+#### 14.5 Validar la comunicaci√≥ servidor-client
 
 Amb les dues VM enceses, des de Zorin:
 
@@ -1646,7 +1646,7 @@ ping -c 4 192.168.50.10
 ssh NOM_USUARI_SERVIDOR@192.168.50.10
 ```
 
-Substitueix `NOM_USUARI_SERVIDOR` pel compte real d'Ubuntu Server. La primera connexiÛ SSH pot demanar confirmar l'empremta del servidor; comprova que el destÌ sigui correcte abans d'acceptar-la.
+Substitueix `NOM_USUARI_SERVIDOR` pel compte real d'Ubuntu Server. La primera connexi√≥ SSH pot demanar confirmar l'empremta del servidor; comprova que el dest√≠ sigui correcte abans d'acceptar-la.
 
 Des d'Ubuntu Server:
 
@@ -1655,59 +1655,59 @@ ping -c 4 192.168.50.20
 ip neigh
 ```
 
-La taula de veÔns hauria de relacionar la IP del client amb la MAC de la seva interfÌcie interna. Compara-la amb l'inventari de VirtualBox.
+La taula de ve√Øns hauria de relacionar la IP del client amb la MAC de la seva interf√≠cie interna. Compara-la amb l'inventari de VirtualBox.
 
-<!-- IMATGE IMPRESCINDIBLE: prova completa des de Zorin amb ping correcte a 192.168.50.10 i inici de sessiÛ SSH al servidor; no mostris cap contrasenya. Fitxer recomanat: imatges/41-prova-zorin-ping-ssh.png -->
+<!-- IMATGE IMPRESCINDIBLE: prova completa des de Zorin amb ping correcte a 192.168.50.10 i inici de sessi√≥ SSH al servidor; no mostris cap contrasenya. Fitxer recomanat: imatges/41-prova-zorin-ping-ssh.png -->
 
 <!-- IMATGE IMPRESCINDIBLE: sortida d'ip neigh al servidor mostrant 192.168.50.20 associada a la MAC interna correcta del client Zorin. Fitxer recomanat: imatges/42-veinat-servidor-client.png -->
 
 La topologia queda validada si:
 
-- [ ] Tots dos equips tenen Internet mitjanÁant els seus adaptadors NAT.
+- [ ] Tots dos equips tenen Internet mitjan√ßant els seus adaptadors NAT.
 - [ ] El servidor conserva `192.168.50.10/24` a `SMX-LAB`.
 - [ ] El client conserva `192.168.50.20/24` a `SMX-LAB`.
-- [ ] NomÈs el NAT aporta la ruta per defecte a cada equip.
+- [ ] Nom√©s el NAT aporta la ruta per defecte a cada equip.
 - [ ] El ping intern funciona en tots dos sentits.
-- [ ] Zorin pot iniciar una sessiÛ SSH al servidor per la IP interna.
-- [ ] Les IP, les interfÌcies i les MAC estan documentades.
+- [ ] Zorin pot iniciar una sessi√≥ SSH al servidor per la IP interna.
+- [ ] Les IP, les interf√≠cies i les MAC estan documentades.
 
-### 15. Crear i validar l'OVA de la m‡quina base
+### 15. Crear i validar l'OVA de la m√†quina base
 
-> **Objectiu:** obtenir una cÚpia transportable i demostrar que es pot importar.
+> **Objectiu:** obtenir una c√≤pia transportable i demostrar que es pot importar.
 >
-> **Resultat esperat:** l'OVA tÈ una suma SHA-256 registrada i una cÚpia importada amb MAC noves supera la validaciÛ.
+> **Resultat esperat:** l'OVA t√© una suma SHA-256 registrada i una c√≤pia importada amb MAC noves supera la validaci√≥.
 
-L'˙ltima operaciÛ de la preparaciÛ Ès exportar la m‡quina base com a **OVA**. El fitxer OVA empaqueta la definiciÛ de la VM i els seus discos virtuals en un ˙nic arxiu transportable, perÚ nomÈs ser‡ fiable si desprÈs se'n comprova la importaciÛ.
+L'√∫ltima operaci√≥ de la preparaci√≥ √©s exportar la m√†quina base com a **OVA**. El fitxer OVA empaqueta la definici√≥ de la VM i els seus discos virtuals en un √∫nic arxiu transportable, per√≤ nom√©s ser√† fiable si despr√©s se'n comprova la importaci√≥.
 
-#### 15.1 Diferenciar instant‡nia, clon i OVA
+#### 15.1 Diferenciar instant√†nia, clon i OVA
 
-| Recurs | On queda | ⁄s principal | LimitaciÛ principal |
+| Recurs | On queda | √ös principal | Limitaci√≥ principal |
 |---|---|---|---|
-| Instant‡nia | Associada a la VM original | Tornar r‡pidament a un estat anterior. | DepËn dels fitxers de la VM original. |
-| Clon | Nova VM dins de VirtualBox | Crear una cÚpia de treball al mateix entorn. | No Ès el format mÈs pr‡ctic per transportar o arxivar. |
-| OVA | Fitxer independent | Distribuir, importar o conservar una m‡quina virtual. | Pot copiar hostname, IP i altres identificadors que desprÈs caldr‡ personalitzar. |
+| Instant√†nia | Associada a la VM original | Tornar r√†pidament a un estat anterior. | Dep√®n dels fitxers de la VM original. |
+| Clon | Nova VM dins de VirtualBox | Crear una c√≤pia de treball al mateix entorn. | No √©s el format m√©s pr√†ctic per transportar o arxivar. |
+| OVA | Fitxer independent | Distribuir, importar o conservar una m√†quina virtual. | Pot copiar hostname, IP i altres identificadors que despr√©s caldr√† personalitzar. |
 
-Una instant‡nia no substitueix una OVA, i una OVA no substitueix les cÚpies de seguretat de les dades que es generin durant el curs.
+Una instant√†nia no substitueix una OVA, i una OVA no substitueix les c√≤pies de seguretat de les dades que es generin durant el curs.
 
 #### 15.2 Preparar la base abans d'exportar
 
-1. Inicia nomÈs la m‡quina base original.
-2. Instal∑la les actualitzacions pendents:
+1. Inicia nom√©s la m√†quina base original.
+2. Instal¬∑la les actualitzacions pendents:
 
    ```bash
    sudo apt update
    sudo apt upgrade
    ```
 
-   ![ActualitzaciÛ final completada amb l'avÌs que cal reiniciar per carregar el nucli nou](./Imatges/01_Ubuntu_Server/67-server-actualitzacio-final-reinici-pendent.png)
-   <!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): apt indica que els paquets estan actualitzats, perÚ needrestart detecta un nucli nou pendent de carregar -->
+   ![Actualitzaci√≥ final completada amb l'av√≠s que cal reiniciar per carregar el nucli nou](./Imatges/01_Ubuntu_Server/67-server-actualitzacio-final-reinici-pendent.png)
+   <!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): apt indica que els paquets estan actualitzats, per√≤ needrestart detecta un nucli nou pendent de carregar -->
 
    > [!WARNING]
    > Si apareix **Pending kernel upgrade**, reinicia abans d'exportar i repeteix les comprovacions. Que `apt` indiqui que no hi ha paquets pendents no significa que el nucli nou ja s'estigui executant.
 
 3. Revisa que no hi hagi cap contrasenya, clau privada, token o fitxer personal que no s'hagi de distribuir.
-4. Repeteix la validaciÛ de l'apartat 12.
-5. Comprova localment l'identificador de la instal∑laciÛ per poder detectar cÚpies duplicades:
+4. Repeteix la validaci√≥ de l'apartat 12.
+5. Comprova localment l'identificador de la instal¬∑laci√≥ per poder detectar c√≤pies duplicades:
 
    ```bash
    cat /etc/machine-id
@@ -1721,98 +1721,98 @@ Una instant‡nia no substitueix una OVA, i una OVA no substitueix les cÚpies de s
    sudo poweroff
    ```
 
-7. A VirtualBox, comprova que la ISO ja no estigui muntada a la unitat Úptica.
+7. A VirtualBox, comprova que la ISO ja no estigui muntada a la unitat √≤ptica.
 8. Confirma que l'estat de la VM sigui **Apagada**, no **Desada**.
-9. Conserva la instant‡nia `00_BASE_UBUNTU_SERVER_24_04` creada anteriorment.
+9. Conserva la instant√†nia `00_BASE_UBUNTU_SERVER_24_04` creada anteriorment.
 
 > [!IMPORTANT]
-> L'OVA conserva la configuraciÛ del sistema convidat. Si s'importen diverses cÚpies, el hostname, la IP est‡tica i altres identificadors poden quedar duplicats. La polÌtica de MAC de la importaciÛ i la personalitzaciÛ posterior sÛn obligatÚries abans d'executar diverses cÚpies a la mateixa xarxa.
+> L'OVA conserva la configuraci√≥ del sistema convidat. Si s'importen diverses c√≤pies, el hostname, la IP est√†tica i altres identificadors poden quedar duplicats. La pol√≠tica de MAC de la importaci√≥ i la personalitzaci√≥ posterior s√≥n obligat√≤ries abans d'executar diverses c√≤pies a la mateixa xarxa.
 
-<!-- IMATGE IMPRESCINDIBLE: m‡quina base apagada a VirtualBox, amb la instant‡nia creada i sense la ISO d'instal∑laciÛ muntada. Fitxer recomanat: imatges/43-base-preparada-exportacio-ova.png -->
+<!-- IMATGE IMPRESCINDIBLE: m√†quina base apagada a VirtualBox, amb la instant√†nia creada i sense la ISO d'instal¬∑laci√≥ muntada. Fitxer recomanat: imatges/43-base-preparada-exportacio-ova.png -->
 
-#### 15.3 Exportar l'aplicaciÛ virtual
+#### 15.3 Exportar l'aplicaci√≥ virtual
 
 Amb la VM apagada:
 
-1. Obre l'opciÛ **Fitxer > Exporta una aplicaciÛ virtual** de VirtualBox. Segons la versiÛ, tambÈ pot aparËixer dins de l'eina **Aplicacions**.
+1. Obre l'opci√≥ **Fitxer > Exporta una aplicaci√≥ virtual** de VirtualBox. Segons la versi√≥, tamb√© pot apar√®ixer dins de l'eina **Aplicacions**.
 
    <!-- Missing image: 68-virtualbox-menu-exportar-ova.png -->
-   <!-- Captura prÚpia de la pr‡ctica (VirtualBox): accÈs a l'assistent d'exportaciÛ des del men˙ Archivo de la interfÌcie en castell‡ -->
+   <!-- Captura pr√≤pia de la pr√†ctica (VirtualBox): acc√©s a l'assistent d'exportaci√≥ des del men√∫ Archivo de la interf√≠cie en castell√† -->
 
-2. Selecciona ˙nicament `UbuntuServer24.04_BASE`.
+2. Selecciona √∫nicament `UbuntuServer24.04_BASE`.
 
    <!-- Missing image: 69-virtualbox-exportar-seleccio-maquina.png -->
-   <!-- Captura prÚpia de la pr‡ctica (VirtualBox): selecciÛ d'una ˙nica m‡quina virtual abans d'exportar -->
+   <!-- Captura pr√≤pia de la pr√†ctica (VirtualBox): selecci√≥ d'una √∫nica m√†quina virtual abans d'exportar -->
 
-3. Tria el format **Open Virtualization Format 2.0** si est‡ disponible.
+3. Tria el format **Open Virtualization Format 2.0** si est√† disponible.
 4. Selecciona un fitxer de sortida amb un nom clar, per exemple:
 
    ```text
    UbuntuServer24.04_BASE.ova
    ```
 
-5. Revisa la llista de discos i confirma que no s'hi inclogui la ISO d'instal∑laciÛ.
-6. Activa la creaciÛ del manifest si VirtualBox ofereix aquesta opciÛ.
+5. Revisa la llista de discos i confirma que no s'hi inclogui la ISO d'instal¬∑laci√≥.
+6. Activa la creaci√≥ del manifest si VirtualBox ofereix aquesta opci√≥.
 
    <!-- Missing image: 70-virtualbox-exportar-format-manifest.png -->
-   <!-- Captura prÚpia de la pr‡ctica (VirtualBox): format Open Virtualization Format 2.0, ruta de sortida, polÌtica de MAC i manifest -->
+   <!-- Captura pr√≤pia de la pr√†ctica (VirtualBox): format Open Virtualization Format 2.0, ruta de sortida, pol√≠tica de MAC i manifest -->
 
-7. Completa les metadades ˙tils, com el nom del producte, la versiÛ i una descripciÛ breu.
+7. Completa les metadades √∫tils, com el nom del producte, la versi√≥ i una descripci√≥ breu.
 
    <!-- Missing image: 71-virtualbox-exportar-metadades.png -->
-   <!-- Captura prÚpia de la pr‡ctica (VirtualBox): camps de nom, producte, versiÛ, descripciÛ i llicËncia de l'OVA -->
+   <!-- Captura pr√≤pia de la pr√†ctica (VirtualBox): camps de nom, producte, versi√≥, descripci√≥ i llic√®ncia de l'OVA -->
 
-8. Inicia l'exportaciÛ i espera que finalitzi sense tancar VirtualBox.
+8. Inicia l'exportaci√≥ i espera que finalitzi sense tancar VirtualBox.
 
    <!-- Missing image: 72-virtualbox-exportacio-ova-progres.png -->
-   <!-- Captura prÚpia de la pr‡ctica (VirtualBox): indicador de progrÈs de l'escriptura del servei virtualitzat -->
+   <!-- Captura pr√≤pia de la pr√†ctica (VirtualBox): indicador de progr√©s de l'escriptura del servei virtualitzat -->
 
 > [!NOTE]
-> Les captures mostren els noms utilitzats durant aquesta execuciÛ (`UbuntuServer_BaseStudy` i `UbuntuServer_OVA_Test`). Pots adaptar-los a la convenciÛ del curs; el que cal mantenir Ès que la base i la cÚpia importada tinguin noms inequÌvocament diferents.
+> Les captures mostren els noms utilitzats durant aquesta execuci√≥ (`UbuntuServer_BaseStudy` i `UbuntuServer_OVA_Test`). Pots adaptar-los a la convenci√≥ del curs; el que cal mantenir √©s que la base i la c√≤pia importada tinguin noms inequ√≠vocament diferents.
 
-<!-- IMATGE IMPRESCINDIBLE PENDENT: fitxer UbuntuServer24.04_BASE.ova creat correctament, amb el nom, la mida i la data visibles i sense men˙s que el tapin. Fitxer suggerit: source/00_UbuntuServer_Images/72a-fitxer-ova-exportat.png -->
+<!-- IMATGE IMPRESCINDIBLE PENDENT: fitxer UbuntuServer24.04_BASE.ova creat correctament, amb el nom, la mida i la data visibles i sense men√∫s que el tapin. Fitxer suggerit: source/00_UbuntuServer_Images/72a-fitxer-ova-exportat.png -->
 
 #### 15.4 Registrar la integritat de l'OVA
 
-Si l'amfitriÛ Ès Linux, genera una suma de verificaciÛ al mateix directori que l'OVA:
+Si l'amfitri√≥ √©s Linux, genera una suma de verificaci√≥ al mateix directori que l'OVA:
 
 ```bash
 sha256sum UbuntuServer24.04_BASE.ova > UbuntuServer24.04_BASE.ova.sha256
 sha256sum -c UbuntuServer24.04_BASE.ova.sha256
 ```
 
-La suma permet comprovar que el fitxer no s'ha corromput desprÈs de copiar-lo o descarregar-lo. En altres sistemes operatius es pot utilitzar una eina equivalent de SHA-256.
+La suma permet comprovar que el fitxer no s'ha corromput despr√©s de copiar-lo o descarregar-lo. En altres sistemes operatius es pot utilitzar una eina equivalent de SHA-256.
 
-<!-- IMATGE IMPRESCINDIBLE: comprovaciÛ correcta de la suma SHA-256 de l'OVA amb el resultat OK. Fitxer recomanat: imatges/45a-verificacio-sha256-ova.png -->
+<!-- IMATGE IMPRESCINDIBLE: comprovaci√≥ correcta de la suma SHA-256 de l'OVA amb el resultat OK. Fitxer recomanat: imatges/45a-verificacio-sha256-ova.png -->
 
 > [!CAUTION]
-> Els fitxers OVA, ISO, VDI i VMDK sÛn binaris molt grans. No els afegeixis al repositori Git tret que el professorat ho demani expressament i s'hagi definit un sistema adequat d'emmagatzematge, com Git LFS. Al repositori n'hi ha prou amb documentar el nom, la versiÛ, la suma SHA-256 i la ubicaciÛ autoritzada.
+> Els fitxers OVA, ISO, VDI i VMDK s√≥n binaris molt grans. No els afegeixis al repositori Git tret que el professorat ho demani expressament i s'hagi definit un sistema adequat d'emmagatzematge, com Git LFS. Al repositori n'hi ha prou amb documentar el nom, la versi√≥, la suma SHA-256 i la ubicaci√≥ autoritzada.
 
-#### 15.5 Importar una cÚpia de prova
+#### 15.5 Importar una c√≤pia de prova
 
-No donis l'exportaciÛ per bona nomÈs perquË existeixi el fitxer. Fes una importaciÛ controlada:
+No donis l'exportaci√≥ per bona nom√©s perqu√® existeixi el fitxer. Fes una importaci√≥ controlada:
 
-1. MantÈn apagada la VM original.
-2. Obre **Fitxer > Importa una aplicaciÛ virtual**.
+1. Mant√©n apagada la VM original.
+2. Obre **Fitxer > Importa una aplicaci√≥ virtual**.
 3. Selecciona `UbuntuServer24.04_BASE.ova`.
-4. Assigna a la cÚpia un nom diferent, per exemple `UbuntuServer24.04_PROVA_OVA`.
-5. Revisa la carpeta de destinaciÛ i els recursos assignats.
-6. A la polÌtica d'adreces MAC, selecciona l'opciÛ que **genera MAC noves per a tots els adaptadors de xarxa**.
-7. Completa la importaciÛ.
+4. Assigna a la c√≤pia un nom diferent, per exemple `UbuntuServer24.04_PROVA_OVA`.
+5. Revisa la carpeta de destinaci√≥ i els recursos assignats.
+6. A la pol√≠tica d'adreces MAC, selecciona l'opci√≥ que **genera MAC noves per a tots els adaptadors de xarxa**.
+7. Completa la importaci√≥.
 8. Abans d'arrencar, revisa els dos adaptadors: Adaptador 1 en NAT i Adaptador 2 a `SMX-LAB`.
 9. Anota les MAC noves i confirma que no coincideixen amb les de la VM original.
 
 <!-- Missing image: 73-virtualbox-importar-ova-mac-noves.png -->
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox): nom UbuntuServer_OVA_Test i polÌtica de generaciÛ d'una MAC nova per a tots els adaptadors -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox): nom UbuntuServer_OVA_Test i pol√≠tica de generaci√≥ d'una MAC nova per a tots els adaptadors -->
 
 <!-- Missing image: 74-virtualbox-ova-importada.png -->
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox): resultat de la importaciÛ amb la base original i UbuntuServer_OVA_Test separades -->
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox): resultat de la importaci√≥ amb la base original i UbuntuServer_OVA_Test separades -->
 
-<!-- CAPTURA PENDENT: resum de la cÚpia importada amb l'Adaptador 1 en NAT i l'Adaptador 2 a SMX-LAB, tots dos amb cable connectat i MAC noves. No utilitzis una captura on SMX-LAB aparegui com a Adaptador 1. -->
+<!-- CAPTURA PENDENT: resum de la c√≤pia importada amb l'Adaptador 1 en NAT i l'Adaptador 2 a SMX-LAB, tots dos amb cable connectat i MAC noves. No utilitzis una captura on SMX-LAB aparegui com a Adaptador 1. -->
 
-#### 15.6 Validar la m‡quina importada
+#### 15.6 Validar la m√†quina importada
 
-Amb la VM original encara apagada, inicia la cÚpia importada i comprova:
+Amb la VM original encara apagada, inicia la c√≤pia importada i comprova:
 
 ```bash
 hostname
@@ -1826,41 +1826,41 @@ systemctl status ssh.service ssh.socket --no-pager
 sudo ss -ltnp
 ```
 
-![ValidaciÛ de DNS, zona hor‡ria, sincronitzaciÛ i estat del socket SSH a la cÚpia importada](./Imatges/01_Ubuntu_Server/75-server-ova-validacio-dns-hora-ssh.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): resolvectl, timedatectl i systemctl mostren DNS, Europe/Madrid, sincronitzaciÛ i ssh.socket actiu -->
+![Validaci√≥ de DNS, zona hor√†ria, sincronitzaci√≥ i estat del socket SSH a la c√≤pia importada](./Imatges/01_Ubuntu_Server/75-server-ova-validacio-dns-hora-ssh.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): resolvectl, timedatectl i systemctl mostren DNS, Europe/Madrid, sincronitzaci√≥ i ssh.socket actiu -->
 
-![Ports en escolta de la cÚpia importada amb SSH al port 22 en IPv4 i IPv6](./Imatges/01_Ubuntu_Server/76-server-ova-ports-escolta.png)
-<!-- Captura prÚpia de la pr‡ctica (VirtualBox/Ubuntu Server): sudo ss -ltnp mostra el port 22 en escolta sense exposar contrasenyes ni machine-id -->
+![Ports en escolta de la c√≤pia importada amb SSH al port 22 en IPv4 i IPv6](./Imatges/01_Ubuntu_Server/76-server-ova-ports-escolta.png)
+<!-- Captura pr√≤pia de la pr√†ctica (VirtualBox/Ubuntu Server): sudo ss -ltnp mostra el port 22 en escolta sense exposar contrasenyes ni machine-id -->
 
-Verifica tambÈ que:
+Verifica tamb√© que:
 
 - L'arrencada acaba sense errors.
-- L'usuari autoritzat pot iniciar sessiÛ.
+- L'usuari autoritzat pot iniciar sessi√≥.
 - Les MAC coincideixen amb les MAC noves mostrades per VirtualBox.
-- L'Adaptador 1 obtÈ xarxa per DHCP i mantÈ la ruta per defecte.
-- L'Adaptador 2 conserva la configuraciÛ interna prevista.
-- La resoluciÛ DNS, l'hora i OpenSSH funcionen.
+- L'Adaptador 1 obt√© xarxa per DHCP i mant√© la ruta per defecte.
+- L'Adaptador 2 conserva la configuraci√≥ interna prevista.
+- La resoluci√≥ DNS, l'hora i OpenSSH funcionen.
 
-<!-- IMATGE PENDENT: captura complement‡ria de la VM importada amb hostname, MAC, IP i ruta visibles. No mostris contrasenyes ni el valor de machine-id. Fitxer suggerit: source/00_UbuntuServer_Images/77-server-ova-validacio-identitat-xarxa.png -->
+<!-- IMATGE PENDENT: captura complement√†ria de la VM importada amb hostname, MAC, IP i ruta visibles. No mostris contrasenyes ni el valor de machine-id. Fitxer suggerit: source/00_UbuntuServer_Images/77-server-ova-validacio-identitat-xarxa.png -->
 
-#### 15.7 Personalitzar cada cÚpia abans d'utilitzar-la
+#### 15.7 Personalitzar cada c√≤pia abans d'utilitzar-la
 
-La importaciÛ de prova demostra que l'OVA funciona, perÚ una cÚpia destinada a una pr‡ctica ha de rebre una identitat prÚpia. Abans d'encendre alhora diverses cÚpies a `SMX-LAB`, revisa:
+La importaci√≥ de prova demostra que l'OVA funciona, per√≤ una c√≤pia destinada a una pr√†ctica ha de rebre una identitat pr√≤pia. Abans d'encendre alhora diverses c√≤pies a `SMX-LAB`, revisa:
 
-| Element | AcciÛ requerida |
+| Element | Acci√≥ requerida |
 |---|---|
-| Nom a VirtualBox | Assignar un nom ˙nic a cada VM. |
-| MAC | Generar MAC noves durant la importaciÛ. |
-| Hostname | Canviar-lo si les cÚpies representen servidors diferents. |
-| IP interna | Assignar una IP ˙nica dins de `192.168.50.0/24`. |
-| Credencials i claus | Revisar-les segons la polÌtica de la pr‡ctica. |
-| `machine-id` | Comprovar-lo si es desplegaran m˙ltiples cÚpies; aplicar el procediment de generalitzaciÛ indicat pel professorat abans de posar-les en producciÛ. |
+| Nom a VirtualBox | Assignar un nom √∫nic a cada VM. |
+| MAC | Generar MAC noves durant la importaci√≥. |
+| Hostname | Canviar-lo si les c√≤pies representen servidors diferents. |
+| IP interna | Assignar una IP √∫nica dins de `192.168.50.0/24`. |
+| Credencials i claus | Revisar-les segons la pol√≠tica de la pr√†ctica. |
+| `machine-id` | Comprovar-lo si es desplegaran m√∫ltiples c√≤pies; aplicar el procediment de generalitzaci√≥ indicat pel professorat abans de posar-les en producci√≥. |
 
-No arrenquis simult‡niament la base original i una cÚpia encara configurada amb el mateix hostname i `192.168.50.10/24`. Primer personalitza la cÚpia amb l'original apagada.
+No arrenquis simult√†niament la base original i una c√≤pia encara configurada amb el mateix hostname i `192.168.50.10/24`. Primer personalitza la c√≤pia amb l'original apagada.
 
-La preparaciÛ es considera acabada quan l'OVA s'ha exportat, se n'ha registrat la integritat, s'ha importat amb MAC noves i la cÚpia ha superat totes les comprovacions.
+La preparaci√≥ es considera acabada quan l'OVA s'ha exportat, se n'ha registrat la integritat, s'ha importat amb MAC noves i la c√≤pia ha superat totes les comprovacions.
 
-<!-- IMATGE IMPRESCINDIBLE: evidËncia final de l'OVA validada, amb la VM original apagada i la cÚpia importada identificada amb un nom diferent i MAC noves. Fitxer recomanat: imatges/48-ova-final-validada.png -->
+<!-- IMATGE IMPRESCINDIBLE: evid√®ncia final de l'OVA validada, amb la VM original apagada i la c√≤pia importada identificada amb un nom diferent i MAC noves. Fitxer recomanat: imatges/48-ova-final-validada.png -->
 
 ---
 
@@ -1868,31 +1868,31 @@ La preparaciÛ es considera acabada quan l'OVA s'ha exportat, se n'ha registrat l
 
 ### Protocol general de diagnosi
 
-Quan alguna cosa no funcioni, evita modificar diversos elements alhora. Primer concreta el problema, formula una hipÚtesi i fes una prova que no alteri la configuraciÛ.
+Quan alguna cosa no funcioni, evita modificar diversos elements alhora. Primer concreta el problema, formula una hip√≤tesi i fes una prova que no alteri la configuraci√≥.
 
 #### 1. Definir l'objectiu
 
-- QuË intentaves fer?
+- Qu√® intentaves fer?
 - Des de quin equip?
-- A quin destÌ?
+- A quin dest√≠?
 - Quin resultat esperaves?
 - Quin missatge exacte has obtingut?
-- Quin ha estat l'˙ltim canvi?
+- Quin ha estat l'√∫ltim canvi?
 
 #### 2. Revisar la xarxa virtual
 
 Comprova:
 
-- Quin adaptador s'est‡ revisant.
+- Quin adaptador s'est√† revisant.
 - Mode de xarxa assignat a l'adaptador.
 - Adaptador activat i cable virtual connectat.
 - Nom exacte de la xarxa interna.
-- AdreÁa MAC anotada per a aquell adaptador.
-- Adaptador fÌsic seleccionat si s'utilitza mode pont.
+- Adre√ßa MAC anotada per a aquell adaptador.
+- Adaptador f√≠sic seleccionat si s'utilitza mode pont.
 
 Si dues VM han de comunicar-se per xarxa interna, totes dues han d'estar connectades a una xarxa amb el mateix nom.
 
-#### 3. Revisar l'enllaÁ i la MAC
+#### 3. Revisar l'enlla√ß i la MAC
 
 ```bash
 ip -br link
@@ -1901,12 +1901,12 @@ ip link show
 
 Identifica:
 
-- Quina interfÌcie correspon a cada adaptador.
-- Si l'estat administratiu Ès `UP`.
-- Si hi ha enllaÁ detectat.
+- Quina interf√≠cie correspon a cada adaptador.
+- Si l'estat administratiu √©s `UP`.
+- Si hi ha enlla√ß detectat.
 - Si la MAC coincideix amb la de VirtualBox.
 
-Una interfÌcie pot existir perÚ continuar sense enllaÁ si el cable virtual est‡ desconnectat. TambÈ pot estar enllaÁada perÚ no tenir cap IP; sÛn problemes diferents.
+Una interf√≠cie pot existir per√≤ continuar sense enlla√ß si el cable virtual est√† desconnectat. Tamb√© pot estar enlla√ßada per√≤ no tenir cap IP; s√≥n problemes diferents.
 
 #### 4. Revisar les adreces i els prefixos
 
@@ -1917,20 +1917,20 @@ sudo netplan status --all
 
 Comprova que:
 
-- La IP est‡ assignada a la interfÌcie correcta.
-- El prefix Ès l'esperat; en aquest laboratori, `/24`.
+- La IP est√† assignada a la interf√≠cie correcta.
+- El prefix √©s l'esperat; en aquest laboratori, `/24`.
 - Servidor i client comparteixen xarxa: `192.168.50.10/24` i `192.168.50.20/24`.
-- No hi ha una IP est‡tica duplicada en una altra VM.
+- No hi ha una IP est√†tica duplicada en una altra VM.
 
-#### 5. Revisar els veÔns de capa 2
+#### 5. Revisar els ve√Øns de capa 2
 
-DesprÈs d'intentar contactar amb l'altre equip:
+Despr√©s d'intentar contactar amb l'altre equip:
 
 ```bash
 ip neigh
 ```
 
-Una entrada `FAILED` o `INCOMPLETE` indica que el sistema no ha pogut descobrir la MAC corresponent a la IP veÔna. Revisa especialment el nom de la xarxa interna, el cable virtual, la IP, el prefix, la MAC duplicada i si l'altra VM est‡ encesa.
+Una entrada `FAILED` o `INCOMPLETE` indica que el sistema no ha pogut descobrir la MAC corresponent a la IP ve√Øna. Revisa especialment el nom de la xarxa interna, el cable virtual, la IP, el prefix, la MAC duplicada i si l'altra VM est√† encesa.
 
 #### 6. Revisar les rutes
 
@@ -1940,16 +1940,16 @@ ip route get 1.1.1.1
 ip route get 192.168.50.20
 ```
 
-Determina si el destÌ Ès local o necessita una passarel∑la. La sortida cap a Internet ha d'utilitzar el NAT; el client `192.168.50.20` ha de ser accessible directament per la interfÌcie interna.
+Determina si el dest√≠ √©s local o necessita una passarel¬∑la. La sortida cap a Internet ha d'utilitzar el NAT; el client `192.168.50.20` ha de ser accessible directament per la interf√≠cie interna.
 
-#### 7. Revisar la resoluciÛ de noms
+#### 7. Revisar la resoluci√≥ de noms
 
 ```bash
 resolvectl status
 getent hosts ubuntu.com
 ```
 
-Si es pot arribar a una IP perÚ no a un nom, el problema probablement es troba en la resoluciÛ.
+Si es pot arribar a una IP per√≤ no a un nom, el problema probablement es troba en la resoluci√≥.
 
 #### 8. Provar la connectivitat en ordre
 
@@ -1962,10 +1962,10 @@ getent hosts ubuntu.com
 Interpreta cada prova per separat:
 
 - Falla el client intern: revisa `SMX-LAB`, les IP, els prefixos i les MAC.
-- Funciona la xarxa interna perÚ falla `1.1.1.1`: revisa NAT i la ruta per defecte.
-- Funciona `1.1.1.1` perÚ falla el nom: revisa DNS.
+- Funciona la xarxa interna per√≤ falla `1.1.1.1`: revisa NAT i la ruta per defecte.
+- Funciona `1.1.1.1` per√≤ falla el nom: revisa DNS.
 
-<!-- IMATGE IMPRESCINDIBLE: diagnosi ordenada amb ip -br link, ip -br a, ip route, ip neigh i una prova de connectivitat; s'han de poder relacionar interfÌcie, MAC, IP i ruta. Fitxer recomanat: imatges/37a-diagnosi-xarxa-per-capes.png -->
+<!-- IMATGE IMPRESCINDIBLE: diagnosi ordenada amb ip -br link, ip -br a, ip route, ip neigh i una prova de connectivitat; s'han de poder relacionar interf√≠cie, MAC, IP i ruta. Fitxer recomanat: imatges/37a-diagnosi-xarxa-per-capes.png -->
 
 #### 9. Revisar el servei
 
@@ -1979,7 +1979,7 @@ systemctl status NOM_SERVEI --no-pager
 sudo ss -ltnp
 ```
 
-Que la xarxa respongui no garanteix que el servei estigui iniciat ni que escolti a l'adreÁa o al port correctes.
+Que la xarxa respongui no garanteix que el servei estigui iniciat ni que escolti a l'adre√ßa o al port correctes.
 
 #### 11. Revisar els registres
 
@@ -1987,38 +1987,38 @@ Que la xarxa respongui no garanteix que el servei estigui iniciat ni que escolti
 journalctl -u NOM_SERVEI -b --no-pager -n 50
 ```
 
-#### 12. Documentar la resoluciÛ
+#### 12. Documentar la resoluci√≥
 
 Registra:
 
-1. SÌmptoma observat.
-2. ConfiguraciÛ inicial.
-3. HipÚtesi plantejada.
+1. S√≠mptoma observat.
+2. Configuraci√≥ inicial.
+3. Hip√≤tesi plantejada.
 4. Prova realitzada.
 5. Resultat obtingut.
-6. SoluciÛ aplicada.
-7. ComprovaciÛ final.
+6. Soluci√≥ aplicada.
+7. Comprovaci√≥ final.
 
-DesprÈs de cada canvi, repeteix exactament la prova que havia fallat. Si canvies alhora VirtualBox, Netplan, el servei i el tallafoc, no podr‡s saber quin canvi ha resolt o empitjorat el problema.
+Despr√©s de cada canvi, repeteix exactament la prova que havia fallat. Si canvies alhora VirtualBox, Netplan, el servei i el tallafoc, no podr√†s saber quin canvi ha resolt o empitjorat el problema.
 
-### Errors freq¸ents
+### Errors freq√ºents
 
-#### El sistema torna a mostrar l'instal∑lador
+#### El sistema torna a mostrar l'instal¬∑lador
 
-La ISO encara est‡ muntada o tÈ prioritat en l'ordre d'arrencada. Desmunta-la i arrenca des del disc virtual.
+La ISO encara est√† muntada o t√© prioritat en l'ordre d'arrencada. Desmunta-la i arrenca des del disc virtual.
 
-#### No puc iniciar sessiÛ
+#### No puc iniciar sessi√≥
 
 Comprova:
 
 - Nom d'usuari real, no el nom complet ni el nom de la VM.
-- DistribuciÛ del teclat.
+- Distribuci√≥ del teclat.
 - Bloq Maj.
-- SÌmbols de la contrasenya.
+- S√≠mbols de la contrasenya.
 
 #### `sudo` no pot resoldre el nom del servidor
 
-Revisa la coherËncia entre:
+Revisa la coher√®ncia entre:
 
 ```bash
 hostname
@@ -2030,41 +2030,41 @@ i:
 cat /etc/hosts
 ```
 
-#### La interfÌcie interna no rep cap IP
+#### La interf√≠cie interna no rep cap IP
 
-Una xarxa interna no proporciona DHCP autom‡ticament. Configura una IP est‡tica o incorpora un servidor DHCP a la xarxa.
+Una xarxa interna no proporciona DHCP autom√†ticament. Configura una IP est√†tica o incorpora un servidor DHCP a la xarxa.
 
 #### Dues VM amb NAT mostren la mateixa IP
 
-En NAT individual poden tenir la mateixa IP virtual sense conflicte perquË es troben en entorns NAT separats.
+En NAT individual poden tenir la mateixa IP virtual sense conflicte perqu√® es troben en entorns NAT separats.
 
 #### Les VM amb NAT no es veuen entre elles
 
-El NAT individual no crea autom‡ticament una xarxa comuna. Utilitza una mateixa xarxa NAT o una mateixa xarxa interna segons l'objectiu.
+El NAT individual no crea autom√†ticament una xarxa comuna. Utilitza una mateixa xarxa NAT o una mateixa xarxa interna segons l'objectiu.
 
-#### Les dues VM tenen IP del mateix rang perÚ no es veuen
+#### Les dues VM tenen IP del mateix rang per√≤ no es veuen
 
 Comprova que:
 
 - Totes dues utilitzen exactament la mateixa xarxa interna, `SMX-LAB`.
 - Els cables virtuals estan connectats.
-- Les interfÌcies estan `UP`.
-- Les IP sÛn diferents i els prefixos coincideixen.
+- Les interf√≠cies estan `UP`.
+- Les IP s√≥n diferents i els prefixos coincideixen.
 - No hi ha MAC duplicades.
 
-DesprÈs d'un intent de `ping`, consulta `ip neigh` per saber si s'ha pogut descobrir la MAC de l'altre equip.
+Despr√©s d'un intent de `ping`, consulta `ip neigh` per saber si s'ha pogut descobrir la MAC de l'altre equip.
 
-#### No sÈ quina interfÌcie correspon a cada adaptador
+#### No s√© quina interf√≠cie correspon a cada adaptador
 
-No ho dedueixis nomÈs pel nom `enp0s3` o `enp0s8`. Compara la MAC mostrada a **VirtualBox > ConfiguraciÛ > Xarxa > AvanÁat** amb la sortida de:
+No ho dedueixis nom√©s pel nom `enp0s3` o `enp0s8`. Compara la MAC mostrada a **VirtualBox > Configuraci√≥ > Xarxa > Avan√ßat** amb la sortida de:
 
 ```bash
 ip link show
 ```
 
-#### Una m‡quina importada tÈ problemes de xarxa intermitents
+#### Una m√†quina importada t√© problemes de xarxa intermitents
 
-Comprova que no comparteixi MAC ni IP est‡tica amb la m‡quina original. En importar l'OVA per crear una VM nova, genera adreces MAC noves i assigna a cada equip un hostname i una IP ˙nics.
+Comprova que no comparteixi MAC ni IP est√†tica amb la m√†quina original. En importar l'OVA per crear una VM nova, genera adreces MAC noves i assigna a cada equip un hostname i una IP √∫nics.
 
 #### Netplan no aplica el fitxer modificat
 
@@ -2077,7 +2077,7 @@ sudo netplan get
 
 Pot haver-hi diversos YAML combinats o potser s'ha editat un fitxer que no era l'actiu.
 
-#### Hi ha Internet per IP perÚ no per nom
+#### Hi ha Internet per IP per√≤ no per nom
 
 Revisa:
 
@@ -2097,46 +2097,46 @@ systemctl status ssh.service ssh.socket --no-pager
 sudo ss -ltnp
 ```
 
-#### L'hora Ès incorrecta
+#### L'hora √©s incorrecta
 
-No canviÔs el rellotge manualment abans de distingir entre:
+No canvi√Øs el rellotge manualment abans de distingir entre:
 
 - Fus horari incorrecte.
-- NTP actiu perÚ encara no sincronitzat.
+- NTP actiu per√≤ encara no sincronitzat.
 - Problema de xarxa o DNS.
-- Canvi produÔt desprÈs de pausar o reprendre la VM.
+- Canvi produ√Øt despr√©s de pausar o reprendre la VM.
 
 ### Estructura proposada del repositori
 
-El repositori es pot ampliar a mesura que avancin les pr‡ctiques:
+El repositori es pot ampliar a mesura que avancin les pr√†ctiques:
 
 ```text
 ubuntu-server-smx/
 +-- README.md
 +-- imatges/
-¶   +-- 01-virtualbox-configuracio-inicial.png
-¶   +-- 02-arrencada-instal∑lador.png
-¶   +-- ...
+‚îÇ   +-- 01-virtualbox-configuracio-inicial.png
+‚îÇ   +-- 02-arrencada-instal¬∑lador.png
+‚îÇ   +-- ...
 +-- docs/
-¶   +-- 01-installacio/
-¶   +-- 02-xarxa-base/
-¶   +-- 03-dhcp/
-¶   +-- 04-dns/
-¶   +-- 05-ssh/
-¶   +-- 06-transferencia-fitxers/
-¶   +-- 07-servidor-web/
-¶   +-- 08-correu/
+‚îÇ   +-- 01-installacio/
+‚îÇ   +-- 02-xarxa-base/
+‚îÇ   +-- 03-dhcp/
+‚îÇ   +-- 04-dns/
+‚îÇ   +-- 05-ssh/
+‚îÇ   +-- 06-transferencia-fitxers/
+‚îÇ   +-- 07-servidor-web/
+‚îÇ   +-- 08-correu/
 +-- configuracions/
-¶   +-- netplan/
+‚îÇ   +-- netplan/
 +-- scripts/
 +-- evidencies/
 +-- artefactes/
-¶   +-- README-OVA.md
-¶   +-- UbuntuServer24.04_BASE.ova.sha256
+‚îÇ   +-- README-OVA.md
+‚îÇ   +-- UbuntuServer24.04_BASE.ova.sha256
 +-- .gitignore
 ```
 
-Per evitar pujar accidentalment m‡quines virtuals, discos i ISO, afegeix al `.gitignore`:
+Per evitar pujar accidentalment m√†quines virtuals, discos i ISO, afegeix al `.gitignore`:
 
 ```gitignore
 *.ova
@@ -2151,44 +2151,44 @@ No publiquis al repositori:
 - Contrasenyes.
 - Claus privades SSH.
 - Tokens.
-- CÚpies de fitxers que continguin credencials.
+- C√≤pies de fitxers que continguin credencials.
 - Adreces o dades sensibles de la xarxa real del centre.
 
-### Fonts tËcniques de suport
+### Fonts t√®cniques de suport
 
 Materials docents de partida:
 
-- `00_GuiaUbuntuServer.pdf`, guia visual d'instal∑laciÛ.
+- `00_GuiaUbuntuServer.pdf`, guia visual d'instal¬∑laci√≥.
 - `01_Guia_docent_Ubuntu_Server_24_04.docx`, orientacions docents, resultats esperats i errors habituals.
 
-DocumentaciÛ tËcnica consultada:
+Documentaci√≥ t√®cnica consultada:
 
 - [Ubuntu Server documentation](https://ubuntu.com/server/docs)
 - [Ubuntu Server installation requirements](https://ubuntu.com/server/docs/reference/installation/system-requirements/)
 - [Ubuntu Server basic installation](https://ubuntu.com/server/docs/tutorial/basic-installation/)
 - [Subiquity screen by screen](https://canonical-subiquity.readthedocs-hosted.com/en/latest/tutorial/screen-by-screen.html)
 - [Oracle VirtualBox networking](https://docs.oracle.com/en/virtualization/virtualbox/7.1/user/networkingdetails.html)
-- [Oracle VirtualBox: importaciÛ i exportaciÛ de m‡quines virtuals](https://docs.oracle.com/en/virtualization/virtualbox/7.1/user/Introduction.html#importing-and-exporting-virtual-machines)
+- [Oracle VirtualBox: importaci√≥ i exportaci√≥ de m√†quines virtuals](https://docs.oracle.com/en/virtualization/virtualbox/7.1/user/Introduction.html#importing-and-exporting-virtual-machines)
 - [Ubuntu network configuration](https://ubuntu.com/server/docs/explanation/networking/configuring-networks/)
 - [Netplan YAML](https://netplan.readthedocs.io/en/stable/netplan-yaml/)
 - [Netplan try](https://netplan.readthedocs.io/en/stable/netplan-try/)
 - [Ubuntu OpenSSH](https://ubuntu.com/server/docs/how-to/security/openssh-server/)
 - [Ubuntu user management](https://ubuntu.com/server/docs/how-to/security/user-management/)
-- [Zorin OS: instal∑laciÛ en una m‡quina virtual](https://help.zorin.com/docs/getting-started/install-zorin-os-in-a-virtual-machine/)
+- [Zorin OS: instal¬∑laci√≥ en una m√†quina virtual](https://help.zorin.com/docs/getting-started/install-zorin-os-in-a-virtual-machine/)
 - [systemd machine ID](https://www.freedesktop.org/software/systemd/man/latest/machine-id.html)
 
-### Autoria i ˙s docent
+### Autoria i √∫s docent
 
-Aquesta guia adapta el procediment d'instal∑laciÛ i configuraciÛ b‡sica d'Ubuntu Server 24.04 LTS elaborat originalment per [Carlos Alonso MartÌnez a GitHub](https://github.com/carlesalonso), amb supervisiÛ de Blai Redondo. TambÈ incorpora els aclariments tËcnics i did‡ctics de la guia docent complement‡ria elaborada per [MartÌ Zamora i Merino a GitHub](https://github.com/martizamorapia).
+Aquesta guia adapta el procediment d'instal¬∑laci√≥ i configuraci√≥ b√†sica d'Ubuntu Server 24.04 LTS elaborat originalment per [Carlos Alonso Mart√≠nez a GitHub](https://github.com/carlesalonso), amb supervisi√≥ de Blai Redondo. Tamb√© incorpora els aclariments t√®cnics i did√†ctics de la guia docent complement√†ria elaborada per [Mart√≠ Zamora i Merino a GitHub](https://github.com/martizamorapia).
 
-En qualsevol adaptaciÛ o lliurament cal conservar la referËncia a l'autoria i la llicËncia del material original, i diferenciar les ampliacions prÚpies de les instruccions de partida.
+En qualsevol adaptaci√≥ o lliurament cal conservar la refer√®ncia a l'autoria i la llic√®ncia del material original, i diferenciar les ampliacions pr√≤pies de les instruccions de partida.
 
 
 
 
 ---
 
-**NavegaciÛ:** [? Õndex](../README.md#lliÁons-principals) ∑ [InstallaciÛ Zorin OS ?](./02_Installacio_Zorin_OS.md)
+**Navegaci√≥:** [‚Üë √çndex](../README.md#lli√ßons-principals) ¬∑ [Instal¬∑laci√≥ de Zorin OS ‚Üí](./02_Installacio_Zorin_OS.md)
 
 ---
 
