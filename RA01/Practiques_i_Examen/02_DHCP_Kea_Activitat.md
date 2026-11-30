@@ -139,7 +139,7 @@ El segon resultat ha de ser `root`. La configuració inicial esperada de la base
 
 **Si falla:** resol els errors de la base abans d'instal·lar Kea. Una IP duplicada o una interfície mal identificada no es corregeix editant el pool.
 
-<!-- CAPTURA 01: VM de treball identificades a VirtualBox, bases apagades i dos adaptadors del servidor. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/01-vm-treball.png -->
+> **[CAPTURA 01 — Màquines virtuals i adaptadors]** Mostra a VirtualBox les VM de treball i els adaptadors configurats: Ubuntu Server amb NAT i la xarxa interna `SMX-LAB`, i Zorin connectat només a `SMX-LAB` durant la prova. Identifica les interfícies i comprova que les VM base estan apagades; no hi incloguis contrasenyes.
 
 ### 2. Planificar les adreces
 
@@ -219,7 +219,7 @@ Si Zorin només tenia un adaptador NAT, pots canviar **aquell adaptador** a xarx
 
 Conservem la interfície interna de la base quan existeix, però retirem el NAT del client durant la prova perquè no amagui els resultats amb una segona ruta, un altre DNS o un altre DHCP.
 
-<!-- CAPTURA 02: Wireshark mostra les interfícies locals des de l'usuari ordinari. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/02-wireshark-preparat.png -->
+> **[CAPTURA 02 — Wireshark preparat]** Mostra Wireshark obert amb l'usuari ordinari i la llista d'interfícies de captura disponible. Ha de permetre identificar la interfície interna de Zorin; no cal que hi hagi trànsit DHCP abans d'iniciar la prova.
 
 ---
 
@@ -302,7 +302,7 @@ getent hosts ubuntu.com
 
 **Si falla:** revisa nom real de fitxer, indentació, noms d'interfície i altres YAML. Si perds SSH, continua per la consola. Canviar la IP interna també canvia la destinació que utilitzaves per entrar per SSH.
 
-<!-- CAPTURA 03: YAML final i sortides d'adreces/rutes que permetin relacionar NAT i xarxa interna. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/03-netplan-servidor.png -->
+> **[CAPTURA 03 — Xarxa del servidor]** Inclou el Netplan final i les sortides de `ip -4 -br addr` i `ip route`. Identifica quina interfície conserva NAT i quina té `192.168.X.1/24` a `SMX-LAB`; la sortida ha de mostrar també la ruta per defecte i evitar confondre les dues xarxes.
 
 ---
 
@@ -351,7 +351,7 @@ El PDF parla d'editar un fitxer per desactivar components. En aquest entorn ho f
 
 **Si surt `Unit not found`:** torna a la llista d'unitats i comprova els paquets. No escriguis `kea-dhcp-ddns` si la unitat instal·lada és `kea-dhcp-ddns-server`.
 
-<!-- CAPTURA 04: versió de Kea i estat inactive/disabled de DHCPv6 i DDNS. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/04-components.png -->
+> **[CAPTURA 04 — Components de Kea]** Mostra la versió de Kea i les comprovacions que indiquen DHCPv6 i DDNS `inactive` i `disabled`. Inclou les ordres o sortides de `systemctl` completes perquè es pugui distingir l'estat dels serveis; no hi mostris cap contrasenya de l'assistent.
 
 ### 6. Configurar DHCPv4
 
@@ -413,7 +413,7 @@ Substitueix el contingut per aquesta estructura, adaptada al teu número i inter
 
 **Comprova que ho entens:** l'adreça `.1` del servidor no apareix com a pool ni com a gateway. Kea selecciona la subxarxa que correspon a la seva interfície; la IP del servidor ja està configurada a Netplan.
 
-<!-- CAPTURA 05: fitxer DHCPv4 complet i llegible amb les dades pròpies, sense contrasenyes. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/05-configuracio-kea.png -->
+> **[CAPTURA 05 — Configuració DHCPv4]** Mostra el fitxer JSON amb la interfície interna real, la subxarxa assignada, el pool `.10–.50`, el gateway `.254`, el DNS `8.8.8.8` i la ruta de la base de concessions. Assegura't que es poden llegir les claus i l'estructura, i que el tercer octet correspon al teu número de llista.
 
 ### 7. Validar i iniciar el servei
 
@@ -441,7 +441,7 @@ sudo journalctl -u kea-dhcp4-server -b --no-pager -n 50
 
 **Si la prova és correcta però el servei falla:** els registres poden revelar una interfície inexistent, un conflicte amb un altre procés o permisos d'escriptura. Comprova `/var/lib/kea` i els permisos del paquet; no apliquis `chmod 777` ni canviïs tots els fitxers a cegues.
 
-<!-- CAPTURA 06: validació correcta i servei DHCPv4 active/running. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/06-servei-actiu.png -->
+> **[CAPTURA 06 — Validació i servei actiu]** Inclou l'ordre `kea-dhcp4 -t` executada sobre el fitxer que utilitza el servei i la sortida sense errors. Afegeix `systemctl status` amb `active (running)`, l'estat `enabled` i els registres pertinents de l'arrencada; retalla missatges que no tinguin relació amb la prova.
 
 ---
 
@@ -487,6 +487,8 @@ Substitueix `NOM_PERFIL_ANTERIOR` pel nom real. Si ja existeix `Kea-LAB`, revisa
 **Escull un dels dos recorreguts, gràfic o terminal.** No cal executar-los tots dos. No activis encara el perfil nou.
 
 ![Exemple de perfil de NetworkManager amb IPv4 automàtic i DNS i rutes automàtics; la imatge no demostra per si sola que el client sigui a SMX-LAB ni que Kea li hagi concedit una IP](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/07-client-ipv4-automatic.png)
+
+> **[CAPTURA 07 — Client configurat en automàtic]** Afegeix una captura pròpia del perfil de NetworkManager amb IPv4 i DNS automàtics, i identifica el perfil i la interfície interna que has preparat. Aquesta imatge documenta la configuració del client, però per si sola no demostra que Kea li hagi concedit una adreça.
 
 ### 9. Capturar i interpretar la negociació
 
@@ -584,7 +586,10 @@ Una reconnexió amb una concessió recordada pot començar amb Request, i una re
 Una petició d'una adreça de la xarxa anterior pot anar seguida d'un NAK i després d'una descoberta. Conserva i interpreta aquesta seqüència si apareix.
 
 ![Captura Wireshark amb els missatges DHCP Discover, Offer, Request i ACK del client i el servidor Kea](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/08-dora.png)
-<!-- CAPTURA 09: detall d'un paquet amb destinació MAC i IPv4 desplegades per justificar-ne la classificació. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/09-broadcast-unicast.png -->
+
+> **[CAPTURA 08 — Negociació DHCP]** Inclou una captura pròpia de la interfície interna amb els missatges observats i, si s'ha produït, la seqüència Discover, Offer, Request i ACK del mateix client. Deixa visibles el Transaction ID i els camps necessaris per relacionar els paquets. Si només has capturat una renovació, indica-ho i no la presentis com una negociació DORA completa.
+
+> **[CAPTURA 09 — Broadcast i unicast]** Mostra el detall d'un paquet DHCP amb Ethernet II, IPv4 i UDP desplegats. Identifica les adreces MAC i IP de destinació, els ports i el tipus de missatge; justifica per separat si és broadcast o unicast a cada capa segons les adreces observades.
 
 ### 10. Comprovar la configuració del client
 
@@ -640,7 +645,7 @@ Distingeix:
 
 No canviïs el gateway a `.1` per intentar navegar: Ubuntu no s'ha configurat com a router i, a més, deixaries de comprovar el valor demanat.
 
-<!-- CAPTURA 10: IP, ruta, dades DHCP i DNS del client, amb prova local cap al servidor. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/10-client-validat.png -->
+> **[CAPTURA 10 — Configuració rebuda pel client]** Mostra l'adreça i el prefix, la ruta, les opcions DHCP (gateway, DNS i identificador del servidor) i una prova de comunicació amb la IP interna del servidor. La IP ha de ser del pool assignat; no afirmis que hi ha Internet si només has comprovat connectivitat local.
 
 ---
 
@@ -677,7 +682,7 @@ El CSV pot acumular actualitzacions; diverses files no signifiquen necessàriame
 
 **Si no trobes el fitxer:** comprova la ruta configurada, si s'ha produït una concessió i els registres. El PDF cita també `dhcp4.leases`; no el busquis com a ruta obligatòria si has configurat `kea-leases4.csv`.
 
-<!-- CAPTURA 11: capçalera del CSV i registre que es relaciona amb el client. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/11-concessio-servidor.png -->
+> **[CAPTURA 11 — Registre de la concessió]** Mostra la capçalera del CSV de concessions i només el registre que puguis relacionar amb la IP i la MAC del teu client. Fes llegibles els camps de concessió i evita exposar registres d'altres dispositius.
 
 ### 12. Crear i provar la reserva
 
@@ -784,8 +789,9 @@ nmcli -f GENERAL,IP4,DHCP4 device show enp0s8
 
 Si manté l'adreça anterior, comprova primer que hi ha hagut un intercanvi nou, que Kea ha carregat la reserva i que la MAC coincideix. Pot aparèixer un rebuig de l'adreça anterior abans d'una nova assignació. No posis `.55` manualment per simular que la reserva funciona.
 
-<!-- CAPTURA 12: reserva al JSON amb la MAC real i IP .55. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/12-reserva-configurada.png -->
-<!-- CAPTURA 13: client automàtic amb .55, ACK corresponent i registre del servidor. Fitxer suggerit: source/03_B_DHCP_KeaActivitat/13-reserva-validada.png -->
+> **[CAPTURA 12 — Reserva configurada]** Mostra la reserva del fitxer JSON amb la MAC real del client, l'adreça `192.168.X.55` i el nom d'equip. Comprova que els tres valors són dins de la subxarxa correcta i que la configuració supera la validació de Kea.
+
+> **[CAPTURA 13 — Reserva comprovada]** Aporta evidències que relacionin la configuració del client en mode automàtic, la concessió de `192.168.X.55`, l'ACK corresponent i el registre del servidor. No configuris la IP manualment per simular la reserva.
 
 ---
 

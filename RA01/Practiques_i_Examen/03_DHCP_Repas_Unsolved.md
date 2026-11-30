@@ -51,6 +51,8 @@ Prompt per generar la imatge: Crea un esquema didàctic original d'una vista de 
   - Els servidors DNS.
   - El nom de domini.
 
+> **[CAPTURA 1 — Anàlisi d'un paquet DHCP]** Inclou una captura real de Wireshark o `tcpdump` amb un paquet DHCP del laboratori i el detall dels camps necessaris per respondre: ports UDP, identificador del client i opcions Router, DNS i Domain Name. No facis servir els esquemes didàctics d'aquesta activitat com si fossin captures reals.
+
 ## Bloc 2. Configuració del servidor Kea DHCP
 
 Redacta l'estructura del fitxer de configuració JSON `kea-dhcp4.conf` complint els requisits següents.
@@ -95,6 +97,8 @@ Prompt per generar la imatge: Genera una infografia simple que relacioni una imp
 -->
 ![Esquema Reserva](../Imatges/Practiques_i_Examen/03_DHCP_Repas_Unsolved/04-esquema-reserva.png)
 
+> **[CAPTURA 2 — Configuració i reserva de Kea]** Mostra el JSON elaborat amb la interfície, la base de concessions, els temps, la subxarxa, el pool, les opcions i la reserva. Afegeix la validació real del fitxer abans d'iniciar el servei; comprova que la MAC, la IP reservada i el hostname corresponen a la mateixa impressora.
+
 ## Bloc 4. Comprovació, diagnòstic i resolució d'incidències
 
 <!-- IMATGE 05 — RECORREGUT DE DIAGNOSI
@@ -112,6 +116,10 @@ Prompt per generar la imatge: Dibuixa un flux visual de diagnosi DHCP amb tres �
 
 - Especifica les comandes necessàries en un client Linux (`dhclient` / `nmcli` / `ip`) per alliberar la IP actual i sol·licitar-ne una de nova.
 - Especifica les comandes equivalents en un client Windows (`ipconfig`).
+
+> **[CAPTURA 3 — Estat del servei i concessions]** Inclou les sortides reals que permeten comprovar l'estat del servei Kea, consultar els registres pertinents i localitzar una concessió activa al fitxer de leases. Mostra només la informació necessària per a la pràctica.
+
+> **[CAPTURA 4 — Renovació des del client]** Mostra una petició de configuració del client i el resultat obtingut a Linux o Windows. Identifica l'adreça rebuda i relaciona-la amb la concessió del servidor; no utilitzis una IP configurada manualment com a evidència de DHCP.
 
 ## Bloc 5. Disseny del mapa conceptual del servei DHCP
 

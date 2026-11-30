@@ -276,8 +276,7 @@ dig @127.0.0.1 google.com A
 
 La resposta ha de tenir `status: NOERROR` i una adreça a la secció `ANSWER`. Si no és així, no continuïs amb les zones fins a resoldre la configuració o la connectivitat.
 
-<!-- CAPTURA 1: Insereix una captura pròpia del hostname, l'adreçament del servidor i la consulta de google.com al BIND local. -->
-> **[CAPTURA 1 — Servidor i reenviament absolut]** Mostra `hostname -f`, la configuració de xarxa i la consulta que ha respost a través del BIND local. No utilitzis sortides d'exemple com si fossin les de la teva màquina.
+> **[CAPTURA 1 — Identitat, xarxa i reenviament absolut]** Inclou `hostname -f`, les interfícies i la ruta del servidor, i la consulta `dig @127.0.0.1 google.com A`. Ha de quedar clar que la consulta s'ha fet al BIND local i que ha retornat una resposta vàlida; no presentis sortides d'exemple com si fossin de la teva màquina.
 
 ---
 
@@ -386,8 +385,7 @@ dig @192.168.C.X -x 192.168.C.X
 
 Comprova que els noms resolen a les adreces assignades i que la consulta inversa retorna el FQDN esperat. Una resposta `NXDOMAIN` és diferent d'un error de servei: indica que el nom consultat no existeix a la zona que ha respost.
 
-<!-- CAPTURA 2: Insereix captures reals dels dos fitxers de zona, de named-checkzone i de les consultes directa i inversa. -->
-> **[CAPTURA 2 — Zones i comprovacions]** Inclou els registres de la zona directa i inversa, les validacions de sintaxi i les consultes `dig`. Les IP i els noms han de correspondre al teu laboratori.
+> **[CAPTURA 2 — Zones directa i inversa]** Mostra els registres dels dos fitxers de zona i les sortides de `named-checkconf` i `named-checkzone` per a cada zona. Afegeix consultes `dig` de la zona directa (inclòs l'àlies) i una consulta inversa; han de correspondre a les IP i als noms assignats al teu laboratori.
 
 ---
 
@@ -439,8 +437,7 @@ dig @IP_SECUNDARI serveisXX.test NS
 
 La resposta del secundari ha de contenir les dades de la zona i un número de sèrie coherent amb el primari. Si edites la zona, incrementa el serial i torna a validar-la abans de recarregar BIND.
 
-<!-- CAPTURA 3: Insereix evidències de la declaració secondary, la còpia descarregada i l'autorització de transferència cap al company. -->
-> **[CAPTURA 3 — Zona secundària i transferència]** Mostra la zona secundària en funcionament i la transferència de la teva zona cap al secundari autoritzat. Identifica quin equip actua de primari i quin de secundari en cada prova.
+> **[CAPTURA 3 — Zona secundària i transferència]** Documenta les dues parts: `waytoit.test` descarregada al teu servidor secundari i la teva zona pròpia consultable des del secundari del company. Identifica quin equip fa de primari i quin de secundari en cada cas, i mostra les consultes i els serials que permeten comprovar les dades transferides.
 
 ---
 
@@ -510,8 +507,7 @@ dig @192.168.C.X escolapia.cat NS
 
 Si fas servir Windows, pots comprovar el servidor configurat amb `ipconfig /all` i consultar noms amb `nslookup`. No confonguis un error de `ping` amb un error DNS: ICMP pot estar filtrat encara que la resolució del nom funcioni.
 
-<!-- CAPTURA 4: Insereix una captura del client amb la configuració DNS pròpia i consultes correctes a noms locals i externs. -->
-> **[CAPTURA 4 — Proves des del client]** Inclou la configuració del client i les consultes a la zona pròpia, la zona inversa, un domini extern i el reenviador condicional.
+> **[CAPTURA 4 — Client i proves de resolució]** Mostra que el client utilitza la IP del servidor DNS del laboratori i les consultes a un nom propi, la IP del servidor amb `-x`, `google.com` i `escolapia.cat`. Deixa visibles el servidor consultat i els resultats; si fas servir Windows, pots aportar la sortida equivalent de `nslookup`.
 
 ---
 

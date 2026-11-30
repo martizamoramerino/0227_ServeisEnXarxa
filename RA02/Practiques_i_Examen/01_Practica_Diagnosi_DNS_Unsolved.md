@@ -70,6 +70,8 @@ dig tecnocampus.cat SOA
 
 - **Anàlisi requerida:** Quina és la informació del correu de l'administrador (`rname`) i quin és el número de sèrie (`serial`) del domini?
 
+> **[CAPTURA 1 — Consultes A, NS i SOA]** Insereix una captura pròpia del terminal amb les tres consultes `dig` i les respostes reals. Ha de permetre llegir la IP i el TTL de la consulta A, els servidors NS i els camps principals del SOA; deixa visible el domini consultat i no substitueixis els resultats per valors d'exemple.
+
 #### Comanda 4: consulta de resolució inversa
 
 ```bash
@@ -77,6 +79,8 @@ dig -x <IP_obtinguda_a_la_comanda_1>
 ```
 
 - **Anàlisi requerida:** Quina informació sobre els registres `PTR` s'obté i a quin nom de domini correspon aquesta IP?
+
+> **[CAPTURA 2 — Consulta inversa PTR]** Mostra la comanda `dig -x` amb una IP obtinguda a la primera consulta i la resposta completa del servidor. Si no hi ha registre PTR o la consulta falla, conserva el resultat i explica'l en lloc d'amagar-lo.
 
 ### Part B. Comprovació de resolució amb `nslookup` (mode interactiu amb Windows o Linux)
 
@@ -102,6 +106,8 @@ Exploreu l'ús de l'eina `nslookup` en mode interactiu executant la comanda `nsl
 
 - **Anàlisi requerida:** Quines diferències s'observen en la resposta obtinguda respecte a la comanda 5? Comproveu si l'indicador "no autoritatiu" ha desaparegut.
 
+> **[CAPTURA 3 — Consultes amb `nslookup`]** Inclou les dues proves: la consulta al resolutor inicial i la consulta directa al servidor autoritatiu. La captura ha de mostrar el servidor actiu, els dominis consultats i les respostes, perquè es pugui comparar si són autoritatives.
+
 ### Part C. Resolucions locals i protocol mDNS
 
 Comproveu la resolució local sense un servidor DNS dedicat. Els dos equips han d'estar al mateix segment de xarxa, perquè mDNS no s'encamina entre subxarxes.
@@ -117,6 +123,8 @@ ping -c 3 NOM_EQUIP.local
 Si `avahi-resolve-host-name` no està disponible, instal·leu `avahi-utils` a l'equip de consulta. El servei `avahi-daemon` ha d'estar actiu a l'equip que anuncia el nom. Analitzeu per separat la resolució del nom i la resposta ICMP: un `ping` sense resposta no demostra, per si sol, que mDNS hagi fallat.
 
 - **Anàlisi requerida:** Descriviu com funciona el protocol **mDNS** (*Multicast DNS*), quin port utilitza (UDP 5353) i quin avantatge aporta en entorns on no es disposa d'un servidor DNS configurat.
+
+> **[CAPTURA 4 — Proves mDNS i xarxa del client]** Mostra el nom de l'equip, la configuració de les interfícies de xarxa i les ordres `avahi-resolve-host-name` i `ping` amb els resultats reals. Indica quina adreça resol mDNS i interpreta per separat una possible manca de resposta ICMP.
 
 ## 4. Lliurables del projecte
 

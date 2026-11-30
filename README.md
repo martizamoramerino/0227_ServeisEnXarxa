@@ -1,3 +1,5 @@
+![Portada del mòdul MP 0227 Serveis en Xarxa](Imatges/00-portada-0227.png)
+
 # MP 0227 Serveis en Xarxa
 
 Aquest repositori recull els materials, guies i pràctiques del mòdul professional **MP 0227 Serveis en Xarxa** de 2n del cicle formatiu de Sistemes Microinformàtics i Xarxes (SMX).
@@ -19,8 +21,8 @@ Al llarg del mòdul configurarem i administrarem serveis de xarxa en entorns Lin
 
 El repositori organitza els continguts per **Resultats d'Aprenentatge (RA)**:
 
-- **[RA01 · Servei DHCP](#ra01--servei-dhcp)** — Configuració automàtica de xarxa amb DHCP
-- **[RA02 · Servei DNS](#ra02--servei-dns)** — Resolució de noms i gestió de zones DNS
+- **[RA01 · Servei DHCP](#ra01-dhcp)** — Configuració automàtica de xarxa amb DHCP
+- **[RA02 · Servei DNS](#ra02-dns)** — Resolució de noms i gestió de zones DNS
 
 Cada carpeta RA conté:
 - **Fitxers MD principals** al nivell arrel: introducció, teoria i repàs
@@ -142,9 +144,12 @@ Ves directament al catàleg de [RA01 · Servei DHCP](#ra01-dhcp) o [RA02 · Serv
 
 ## 📁 Organització de les imatges
 
-Les imatges estan organitzades per document Markdown per facilitar-ne la localització:
+Les imatges estan organitzades per document Markdown per facilitar-ne la localització. La portada general del mòdul és a la carpeta `Imatges/` de l'arrel:
 
 ```
+Imatges/
+└── 00-portada-0227.png          → Portada general del mòdul
+
 RA01/Imatges/
 ├── 01_Ubuntu_Server/           → Imatges per al MD 01
 ├── 02_Installacio_Zorin_OS/    → Imatges per al MD 02
