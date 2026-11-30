@@ -3,7 +3,7 @@
 ---
 
 
-**Navegació:** [← Instal·lació de Zorin OS](./02_Installacio_Zorin_OS.md) · [↑ Índex](../README.md#lliçons-principals) · [Teoria DHCP →](./04_Teoria_DHCP_Guide.md)
+**Navegació:** [← Instal·lació de Zorin OS](./02_Installacio_Zorin_OS.md) · [↑ Índex](../README.md#ra01-dhcp) · [Teoria DHCP →](./04_Teoria_DHCP_Guide.md)
 # Repàs de xarxes TCP/IP
 
 > **MP 0227 · Serveis de xarxa · 2n SMX**
@@ -701,7 +701,7 @@ Si alguna resposta no és clara, torna a la secció corresponent, construeix un 
 
 ---
 
-**Navegació:** [← Instal·lació de Zorin OS](./02_Installacio_Zorin_OS.md) · [↑ Índex](../README.md#lliçons-principals) · [Teoria DHCP →](./04_Teoria_DHCP_Guide.md)
+**Navegació:** [← Instal·lació de Zorin OS](./02_Installacio_Zorin_OS.md) · [↑ Índex](../README.md#ra01-dhcp) · [Teoria DHCP →](./04_Teoria_DHCP_Guide.md)
 
 ---
 

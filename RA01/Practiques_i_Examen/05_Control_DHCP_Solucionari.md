@@ -2,7 +2,7 @@
 ---
 
 
-**Navegació:** [← Solucionari de l'activitat](./04_DHCP_Repas_Solved.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Control de recuperació →](./06_Control_DHCP_Recuperacio_Solucionari.md)
+**Navegació:** [← Solucionari de l'activitat](./04_DHCP_Repas_Solved.md) · [↑ Índex](../../README.md#ra01-practiques) · [Control de recuperació →](./06_Control_DHCP_Recuperacio_Solucionari.md)
 # RA01 · Solucionari del control de DHCP
 
 Aquest document recull els enunciats del control de la RA1 sobre DHCP i Kea, amb respostes raonades. Les adreces i les ordres s'interpreten d'acord amb les dades de cada pregunta.
@@ -206,7 +206,7 @@ Analitza les dues situacions i argumenta quina és la causa probable de cada fal
 
 ---
 
-**Navegació:** [← Solucionari de l'activitat](./04_DHCP_Repas_Solved.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Control de recuperació →](./06_Control_DHCP_Recuperacio_Solucionari.md)
+**Navegació:** [← Solucionari de l'activitat](./04_DHCP_Repas_Solved.md) · [↑ Índex](../../README.md#ra01-practiques) · [Control de recuperació →](./06_Control_DHCP_Recuperacio_Solucionari.md)
 
 ---
 

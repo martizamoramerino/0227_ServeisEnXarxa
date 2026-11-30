@@ -3,7 +3,7 @@
 ---
 
 
-**Navegació:** [← Control DHCP](./05_Control_DHCP_Solucionari.md) · [↑ Índex](../../README.md#pràctiques-i-examen)
+**Navegació:** [← Control DHCP](./05_Control_DHCP_Solucionari.md) · [↑ Índex](../../README.md#ra01-practiques)
 # RA01 · Solucionari del control de recuperació de DHCP
 
 Aquest document recull els enunciats del **control de recuperació de la RA1** sobre DHCP i Kea, amb les respostes raonades. Les adreces IP, les ordres i els paràmetres es corresponen amb l'examen de recuperació. Quan una incidència admet diverses causes, s'indica quina informació es pot concloure i què cal comprovar abans d'aplicar una solució.
@@ -391,7 +391,7 @@ Aquest rang proporciona:
 
 ---
 
-**Navegació:** [← Control DHCP](./05_Control_DHCP_Solucionari.md) · [↑ Índex](../../README.md#pràctiques-i-examen)
+**Navegació:** [← Control DHCP](./05_Control_DHCP_Solucionari.md) · [↑ Índex](../../README.md#ra01-practiques)
 
 ---
 

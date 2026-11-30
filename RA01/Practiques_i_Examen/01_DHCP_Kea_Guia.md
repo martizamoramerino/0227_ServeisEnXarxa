@@ -3,7 +3,7 @@
 ---
 
 
-**Navegació:** [← Guia de Repàs RA01](../05_RA01_Guia_Repas.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Activitat Kea →](./02_DHCP_Kea_Activitat.md)
+**Navegació:** [← Guia de Repàs RA01](../05_RA01_Guia_Repas.md) · [↑ Índex](../../README.md#ra01-practiques) · [Activitat Kea →](./02_DHCP_Kea_Activitat.md)
 # Configuració de DHCP amb Kea a Ubuntu Server
 
 > **MP 0227 · Serveis de xarxa · 2n SMX · RA1**
@@ -620,7 +620,7 @@ Consulta `kea-dhcp4 -v` i utilitza el manual de la versió instal·lada si difer
 
 ---
 
-**Navegació:** [← Guia de Repàs RA01](../05_RA01_Guia_Repas.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Activitat Kea →](./02_DHCP_Kea_Activitat.md)
+**Navegació:** [← Guia de Repàs RA01](../05_RA01_Guia_Repas.md) · [↑ Índex](../../README.md#ra01-practiques) · [Activitat Kea →](./02_DHCP_Kea_Activitat.md)
 
 ---
 

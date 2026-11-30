@@ -3,7 +3,7 @@
 
 ---
 
-**Navegació:** [← Control DNS](./02_Control_01_DNS_Solucionari.md) · [↑ Índex](../../README.md#pràctiques-i-examen)
+**Navegació:** [← Control DNS](./02_Control_01_DNS_Solucionari.md) · [↑ Índex](../../README.md#ra02-practiques)
 # AA3 · Desplegament d'un servidor Linux DNS amb BIND9
 
 > **MP 0227 · Serveis de xarxa · 2n SMX · RA2**
@@ -586,7 +586,7 @@ La pràctica s'avalua sobre **10 punts**. Els nivells descriuen el grau d'assoli
 
 ### Material docent de partida
 
-Aquesta guia adapta les diapositives 7–35 de **UD3.AA3. Servidor Linux DNS BIND**, Carlos Alonso Martínez, versió `v20250808`. El material original indica llicència **CC BY-NC-ND 4.0**; aquesta adaptació s'ha preparat amb autorització expressa de l'autor. Es manté la referència a l'autoria i al [PDF original](../AA3_DNS_Linux.pdf).
+Aquesta guia adapta les diapositives 7–35 de **UD3.AA3. Servidor Linux DNS BIND**, Carlos Alonso Martínez, versió `v20250808`. El material original indica llicència **CC BY-NC-ND 4.0**; aquesta adaptació s'ha preparat amb autorització expressa de l'autor. Es manté la referència a l'autoria i al fitxer original `AA3_DNS_Linux.pdf`, que no s'inclou en aquest repositori.
 
 Les diapositives 4–5 i 28–33 contenen valors d'adreçament que no coincideixen completament. Els punts afectats s'han assenyalat a l'apartat [Escenari i dades del laboratori](#escenari); prevalen les dades que assigni el docent.
 
@@ -602,6 +602,6 @@ Les diapositives 4–5 i 28–33 contenen valors d'adreçament que no coincideix
 
 ---
 
-**Navegació:** [← Control DNS](./02_Control_01_DNS_Solucionari.md) · [↑ Índex](../../README.md#pràctiques-i-examen)
+**Navegació:** [← Control DNS](./02_Control_01_DNS_Solucionari.md) · [↑ Índex](../../README.md#ra02-practiques)
 
 ---

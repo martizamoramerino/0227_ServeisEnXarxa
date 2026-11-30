@@ -3,12 +3,12 @@
 ---
 
 
-**Navegació:** [↑ Índex](../README.md#lliçons-principals) · [Instal·lació de Zorin OS →](./02_Installacio_Zorin_OS.md)
+**Navegació:** [↑ Índex](../README.md#ra01-dhcp) · [Instal·lació de Zorin OS →](./02_Installacio_Zorin_OS.md)
 # Ubuntu Server 24.04 LTS base per a Serveis en Xarxa
 
-> **MP07 · Serveis de xarxa · 2n SMX**
+> **MP 0227 · Serveis de xarxa · 2n SMX**
 
-Guia pas a pas per crear una màquina virtual amb Ubuntu Server 24.04 LTS i deixar-la preparada per a les pràctiques de **MP07 Serveis de Xarxa de 2n de SMX**.
+Guia pas a pas per crear una màquina virtual amb Ubuntu Server 24.04 LTS i deixar-la preparada per a les pràctiques del **MP 0227 Serveis de Xarxa de 2n de SMX**.
 
 En acabar no tindràs només un sistema que arrenca: tindràs una base actualitzada, identificada, accessible per SSH, amb dues interfícies de xarxa, una instantània i una OVA comprovada.
 
@@ -2188,7 +2188,7 @@ En qualsevol adaptació o lliurament cal conservar la referència a l'autoria i 
 
 ---
 
-**Navegació:** [↑ Índex](../README.md#lliçons-principals) · [Instal·lació de Zorin OS →](./02_Installacio_Zorin_OS.md)
+**Navegació:** [↑ Índex](../README.md#ra01-dhcp) · [Instal·lació de Zorin OS →](./02_Installacio_Zorin_OS.md)
 
 ---
 

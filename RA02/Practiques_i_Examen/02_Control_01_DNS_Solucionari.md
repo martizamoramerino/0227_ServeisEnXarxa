@@ -4,7 +4,7 @@
 ---
 
 
-**Navegació:** [← Diagnosi DNS](./01_Practica_Diagnosi_DNS_Unsolved.md) · [↑ Índex](../../README.md#pràctiques-i-examen)
+**Navegació:** [← Diagnosi DNS](./01_Practica_Diagnosi_DNS_Unsolved.md) · [↑ Índex](../../README.md#ra02-practiques)
 # RA02 · Solucionari del control de DNS
 
 > **MP 0227 · Serveis de xarxa · 2n SMX · RA2**
@@ -638,7 +638,7 @@ En els exercicis pràctics no s'ha de valorar únicament que aparegui una respos
 
 ---
 
-**Navegació:** [← Diagnosi DNS](./01_Practica_Diagnosi_DNS_Unsolved.md) · [↑ Índex](../../README.md#pràctiques-i-examen)
+**Navegació:** [← Diagnosi DNS](./01_Practica_Diagnosi_DNS_Unsolved.md) · [↑ Índex](../../README.md#ra02-practiques)
 
 ---
 

@@ -3,7 +3,7 @@
 ---
 
 
-**Navegació:** [← Activitat Kea](./02_DHCP_Kea_Activitat.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Solucions →](./04_DHCP_Repas_Solved.md)
+**Navegació:** [← Activitat Kea](./02_DHCP_Kea_Activitat.md) · [↑ Índex](../../README.md#ra01-practiques) · [Solucions →](./04_DHCP_Repas_Solved.md)
 # Activitat d'avaluació: desplegament, configuració i anàlisi de Kea DHCP
 
 ## Objectiu
@@ -158,7 +158,7 @@ Al mapa han d'aparèixer obligatòriament els conceptes i les relacions següent
 
 ---
 
-**Navegació:** [← Activitat Kea](./02_DHCP_Kea_Activitat.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Solucions →](./04_DHCP_Repas_Solved.md)
+**Navegació:** [← Activitat Kea](./02_DHCP_Kea_Activitat.md) · [↑ Índex](../../README.md#ra01-practiques) · [Solucions →](./04_DHCP_Repas_Solved.md)
 
 ---
 

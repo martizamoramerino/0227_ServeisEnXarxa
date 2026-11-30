@@ -48,6 +48,8 @@ Configuració automàtica de xarxa amb DHCP i el servidor Kea.
 
 ### Pràctiques i exàmens
 
+<a id="ra01-practiques"></a>
+
 | Portada | Activitat | Descripció | Tipus |
 |---------|-----------|-----------|-------|
 | <img src="RA01/Imatges/Practiques_i_Examen/01_DHCP_Kea_Guia/00-configuracio-dhcp-kea-portada.png" width="280" alt="Portada"/> | **[Pràctiques › 01 · Configuració de DHCP amb Kea](RA01/Practiques_i_Examen/01_DHCP_Kea_Guia.md)** | Relaciona la teoria amb la configuració d'un servidor DHCPv4 a Ubuntu: interfícies, serveis, JSON, pools, opcions. | 📖 Guia |
@@ -72,6 +74,8 @@ Resolució de noms i gestió de zones DNS.
 | <img src="RA02/Imatges/02_Comandes_DNS/00-comandes-dns-portada.png" width="280" alt="Portada"/> | **[02 · Comandes bàsiques de diagnosi DNS](RA02/02_Comandes_DNS.md)** | Guia d'estudi de `dig`, `nslookup` i `host`, amb exemples i diagnosi. | 45 min |
 
 ### Pràctiques i exàmens
+
+<a id="ra02-practiques"></a>
 
 | Portada | Activitat | Descripció | Tipus |
 |---------|-----------|-----------|-------|

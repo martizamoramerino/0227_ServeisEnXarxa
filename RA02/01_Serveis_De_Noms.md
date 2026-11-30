@@ -3,7 +3,7 @@
 ---
 
 
-**Navegació:** [← Guia de repàs RA01](../RA01/05_RA01_Guia_Repas.md) · [↑ Índex](../README.md#lliçons-principals) · [Comandes DNS →](./02_Comandes_DNS.md)
+**Navegació:** [← Guia de repàs RA01](../RA01/05_RA01_Guia_Repas.md) · [↑ Índex](../README.md#ra02-dns) · [Comandes DNS →](./02_Comandes_DNS.md)
 # Serveis de noms: introducció al DNS
 
 > **MP 0227 · Serveis de xarxa · 2n SMX · RA2**
@@ -1244,7 +1244,7 @@ La mateixa manera de treballar continua en DNS: **entendre la configuració, com
 
 ---
 
-**Navegació:** [← Guia de repàs RA01](../RA01/05_RA01_Guia_Repas.md) · [↑ Índex](../README.md#lliçons-principals) · [Comandes DNS →](./02_Comandes_DNS.md)
+**Navegació:** [← Guia de repàs RA01](../RA01/05_RA01_Guia_Repas.md) · [↑ Índex](../README.md#ra02-dns) · [Comandes DNS →](./02_Comandes_DNS.md)
 
 ---
 

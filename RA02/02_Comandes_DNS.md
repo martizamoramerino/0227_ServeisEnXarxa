@@ -4,7 +4,7 @@
 ---
 
 
-**Navegació:** [← Serveis de noms](./01_Serveis_De_Noms.md) · [↑ Índex](../README.md#lliçons-principals) · [Projecte de consultoria DNS →](./Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md)
+**Navegació:** [← Serveis de noms](./01_Serveis_De_Noms.md) · [↑ Índex](../README.md#ra02-dns) · [Projecte de consultoria DNS →](./Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md)
 # Comandes bàsiques de diagnosi DNS
 
 > **MP 0227 · Serveis de xarxa · 2n SMX · RA2**
@@ -14,6 +14,8 @@ Guia d'estudi i consulta de les comandes essencials per diagnosticar la resoluci
 Ara que coneixem la teoria del DNS i els servidors autoritatius, és moment de practicar les comandes que utilitzen els professionals per validar la configuració, auditar zones i solucionar problemes de resolució. Aquestes eines permeten consultar registres, navegar per la jerarquia i comprovar els temps de resposta.
 
 L'activitat que cal executar i documentar és el [projecte de consultoria DNS](./Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md). Els valors de demostració d'aquesta guia no substitueixen els de l'activitat.
+
+<a id="xuleta-rapida"></a>
 
 ## Xuleta ràpida
 
@@ -37,7 +39,7 @@ La imatge següent resumeix les comandes més habituals de `dig`, `nslookup` i `
 ## Índex
 
 - **Preparació:** [Objectius i resultats esperats](#objectius-i-resultats-esperats) · [Convencions](#convencions-de-la-guia) · [Requisits previs](#requisits-previs)
-- **[Fase 1 — Eines fonamentals](#fase-1):** [1. Eines disponibles](#1-eines-disponibles-per-diagnosticar-dns) · [2. Instal·lació](#2-instal·lació-i-verificació)
+- **[Fase 1 — Eines fonamentals](#fase-1):** [1. Eines disponibles](#1-eines-disponibles-per-diagnosticar-dns) · [2. Instal·lació](#instalacio-verificacio)
 - **[Fase 2 — Consultes amb `dig`](#fase-2):** [3. Sintaxi bàsica](#3-sintaxi-bàsica-de-dig) · [4. Registres](#4-consultar-tipus-de-registres) · [5. Jerarquia](#5-explorar-la-jerarquia-dns) · [6. Iterativa](#6-consultes-iteratives-amb-dig) · [7. Analitzar la resposta](#7-analitzar-la-resposta-de-dig)
 - **[Fase 3 — Consultes amb `nslookup`](#fase-3):** [8. Mode interactiu](#8-nslookup-mode-interactiu) · [9. Comandes útils](#9-comandes-del-mode-interactiu) · [10. Canviar servidor](#10-canviar-el-servidor-de-consulta) · [11. Casos d'ús](#11-casos-dús-amb-nslookup)
 - **[Fase 4 — Verificació ràpida amb `host`](#fase-4):** [12. Sintaxi i ús](#12-sintaxi-de-host) · [13. Comparació amb altres eines](#13-comparació-dig-vs-nslookup-vs-host)
@@ -104,6 +106,8 @@ Existeixen diverses comandes per consultar DNS. Cadascuna ofereix un nivell de d
 Per començar, ens centrarem en les tres primeres: `dig`, `nslookup` i `host`, que són les més habituals per fer consultes manuals.
 
 <!-- IMATGE 01 — PROMPT: Crea un diagrama vectorial mostrando el flujo de una consulta DNS desde el cliente local, pasando por el resolvedor del sistema (systemd-resolve), até llegar a dig/nslookup/host. Etiqueta claramente "local caching resolver", "recursive query", "authoritative server", y la respuesta. -->
+
+<a id="instalacio-verificacio"></a>
 
 ### 2. Instal·lació i verificació
 
@@ -679,7 +683,7 @@ Respon les preguntes següents sense consultar la guia. Comprova les teves respo
 
 ---
 
-**Navegació:** [← Serveis de noms](./01_Serveis_De_Noms.md) · [↑ Índex](../README.md#lliçons-principals) · [Projecte de consultoria DNS →](./Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md)
+**Navegació:** [← Serveis de noms](./01_Serveis_De_Noms.md) · [↑ Índex](../README.md#ra02-dns) · [Projecte de consultoria DNS →](./Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md)
 
 ---
 

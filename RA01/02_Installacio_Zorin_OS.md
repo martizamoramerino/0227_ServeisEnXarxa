@@ -3,7 +3,7 @@
 ---
 
 
-**Navegació:** [← Ubuntu Server](./01_Ubuntu_Server.md) · [↑ Índex](../README.md#lliçons-principals) · [Repàs TCP/IP →](./03_Repas_TCP_IP_Guide_Activity.md)
+**Navegació:** [← Ubuntu Server](./01_Ubuntu_Server.md) · [↑ Índex](../README.md#ra01-dhcp) · [Repàs TCP/IP →](./03_Repas_TCP_IP_Guide_Activity.md)
 # Instal·lació de Zorin OS en una màquina virtual
 
 > **MP 0227 · Serveis de xarxa · 2n SMX**
@@ -682,7 +682,7 @@ Segueix aquest ordre: **observa el símptoma, recull dades, formula una hipòtes
 
 ---
 
-**Navegació:** [← Ubuntu Server](./01_Ubuntu_Server.md) · [↑ Índex](../README.md#lliçons-principals) · [Repàs TCP/IP →](./03_Repas_TCP_IP_Guide_Activity.md)
+**Navegació:** [← Ubuntu Server](./01_Ubuntu_Server.md) · [↑ Índex](../README.md#ra01-dhcp) · [Repàs TCP/IP →](./03_Repas_TCP_IP_Guide_Activity.md)
 
 ---
 

@@ -3,7 +3,7 @@
 ---
 
 
-**Navegació:** [← Comandes DNS](../02_Comandes_DNS.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Control DNS →](./02_Control_01_DNS_Solucionari.md)
+**Navegació:** [← Comandes DNS](../02_Comandes_DNS.md) · [↑ Índex](../../README.md#ra02-practiques) · [Control DNS →](./02_Control_01_DNS_Solucionari.md)
 # Projecte de consultoria DNS — *TechCloud Solutions*
 
 ## 1. Context professional (estudi de cas)
@@ -151,7 +151,7 @@ L'avaluació d'aquesta activitat de consultoria es realitzarà sobre un total de
 
 ---
 
-**Navegació:** [← Comandes DNS](../02_Comandes_DNS.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Control DNS →](./02_Control_01_DNS_Solucionari.md)
+**Navegació:** [← Comandes DNS](../02_Comandes_DNS.md) · [↑ Índex](../../README.md#ra02-practiques) · [Control DNS →](./02_Control_01_DNS_Solucionari.md)
 
 ---
 

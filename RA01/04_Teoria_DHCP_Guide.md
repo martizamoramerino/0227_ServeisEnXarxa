@@ -3,7 +3,7 @@
 ---
 
 
-**Navegació:** [← Repàs TCP/IP](./03_Repas_TCP_IP_Guide_Activity.md) · [↑ Índex](../README.md#lliçons-principals) · [Guia de repàs RA01 →](./05_RA01_Guia_Repas.md)
+**Navegació:** [← Repàs TCP/IP](./03_Repas_TCP_IP_Guide_Activity.md) · [↑ Índex](../README.md#ra01-dhcp) · [Guia de repàs RA01 →](./05_RA01_Guia_Repas.md)
 # Introducció al servei DHCP
 
 > **MP 0227 · Serveis de xarxa · 2n SMX**
@@ -519,7 +519,7 @@ Fonts tècniques per ampliar i comprovar els matisos del protocol:
 
 ---
 
-**Navegació:** [← Repàs TCP/IP](./03_Repas_TCP_IP_Guide_Activity.md) · [↑ Índex](../README.md#lliçons-principals) · [Guia de repàs RA01 →](./05_RA01_Guia_Repas.md)
+**Navegació:** [← Repàs TCP/IP](./03_Repas_TCP_IP_Guide_Activity.md) · [↑ Índex](../README.md#ra01-dhcp) · [Guia de repàs RA01 →](./05_RA01_Guia_Repas.md)
 
 ---
 

@@ -3,7 +3,7 @@
 ---
 
 
-**Navegació:** [← Guia DHCP Kea](./01_DHCP_Kea_Guia.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Activitat d'avaluació →](./03_DHCP_Repas_Unsolved.md)
+**Navegació:** [← Guia DHCP Kea](./01_DHCP_Kea_Guia.md) · [↑ Índex](../../README.md#ra01-practiques) · [Activitat d'avaluació →](./03_DHCP_Repas_Unsolved.md)
 # Activitat guiada de DHCP amb Kea i Zorin
 
 > **MP 0227 · Serveis de xarxa · 2n SMX · RA1**
@@ -955,7 +955,7 @@ Les sortides i captures s'han d'obtenir a les VM de l'alumnat. Els exemples no s
 
 ---
 
-**Navegació:** [← Guia DHCP Kea](./01_DHCP_Kea_Guia.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Activitat d'avaluació →](./03_DHCP_Repas_Unsolved.md)
+**Navegació:** [← Guia DHCP Kea](./01_DHCP_Kea_Guia.md) · [↑ Índex](../../README.md#ra01-practiques) · [Activitat d'avaluació →](./03_DHCP_Repas_Unsolved.md)
 
 ---
 

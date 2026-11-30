@@ -1,3 +1,8 @@
+![Portada: activitat resolta de DHCP Kea](../Imatges/Practiques_i_Examen/04_DHCP_Repas_Solved/00-avaluacio-kea-dhcp-portada.png)
+
+---
+
+**Navegació:** [← Activitat d'avaluació](./03_DHCP_Repas_Unsolved.md) · [↑ Índex](../../README.md#ra01-practiques) · [Control DHCP →](./05_Control_DHCP_Solucionari.md)
 # Activitat resolta: Desplegament, configuració i anàlisi de Kea DHCP
 
 > **Model de resolució i guia d'evidències.** Aquesta versió serveix per estudiar i preparar la pràctica. Personalitza les explicacions amb les teves paraules i substitueix els marcadors de captura per evidències reals de la teva màquina. No lliuris captures simulades ni exemples com si fossin execucions pròpies.
@@ -337,7 +342,7 @@ Cada criteri es valora en quatre nivells. Es poden assignar valors intermedis qu
 
 ---
 
-**Navegació:** [← Activitat d'avaluació](./03_DHCP_Repas_Unsolved.md) · [↑ Índex](../../README.md#pràctiques-i-examen) · [Control DHCP →](./05_Control_DHCP_Solucionari.md)
+**Navegació:** [← Activitat d'avaluació](./03_DHCP_Repas_Unsolved.md) · [↑ Índex](../../README.md#ra01-practiques) · [Control DHCP →](./05_Control_DHCP_Solucionari.md)
 
 ---
 
