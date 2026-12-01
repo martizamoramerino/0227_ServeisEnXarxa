@@ -13,14 +13,16 @@ Aquest document recull els **enunciats i les respostes raonades** del control **
 
 El solucionari segueix l'ordre de l'enunciat `EX02_RA2_ServeisDeNoms.pdf` (no inclòs al repositori) i diferencia les **respostes conceptuals**, les **comandes de diagnosi** i les **evidències que s'han d'obtenir realment** durant la pràctica. Les consultes a dominis públics poden retornar valors diferents segons el moment, el servidor consultat o la configuració de xarxa. Per aquest motiu, no es presenten resultats variables com si fossin valors fixos de l'examen.
 
-> **Nota per al docent:** el qüestionari conté algunes ambigüitats i una errada de maquetació que poden afectar-ne la correcció, especialment a les preguntes **3, 4 i 15**. Es documenten al final per evitar penalitzacions injustes. En el PDF, les ponderacions de les parts **20 % + 10 % + 10 %** només sumen el **40 %**; cal concretar el pes real de la part pràctica abans de calcular la nota global.
+> **Nota per al docent:** el qüestionari conté algunes ambigüitats i una errada de maquetació que poden afectar-ne la correcció, especialment a les preguntes **3, 4 i 15**. Es documenten al final per evitar penalitzacions injustes. Segons el PDF, les ponderacions són **20 % (qüestionari) + 70 % (casos) + 10 % (control pràctic) = 100 %**. La Part 3 es corregeix sobre 7 punts amb el criteri **2 + 2 + 2 + 1** ([barem](#barem-part-3)).
 
 ## Índex
 
 - [Part 1. Qüestionari teòric](#part-1)
 - [Part 2. Casos teòrics](#part-2)
 - [Part 3. Control pràctic](#part-3)
+  - [Barem de correcció (2 + 2 + 2 + 1)](#barem-part-3)
 - [Observacions docents per a la correcció](#observacions-docents)
+- [Annex A. Execució anterior de la Part 3](#annex-a)
 
 ---
 
@@ -151,7 +153,7 @@ Al PDF, les opcions d'aquesta pregunta **han quedat trencades**. Es mostren `b) 
 | **4** | **c), amb reserva important** | El **SOA** descriu la zona i el manteniment de les còpies, però l'opció **b) `AAA` no és un tipus de registre DNS estàndard**. La pregunta no és inequívoca. |
 | **5** | **b)** | El resolutor que respon **no és autoritatiu** de la zona consultada; pot haver obtingut les dades d'altres servidors o de la memòria cau. |
 | **6** | **c)** | Una petició nova **no buida** tota la memòria cau. La informació es reutilitza mentre sigui vàlida segons les regles del DNS. |
-| **7** | **b), amb matís** | El sistema pot utilitzar **`hosts` i memòries cau** abans de fer consultes de xarxa. L'ordre concret depèn del sistema i de l'aplicació; `hosts` no s'ha de considerar necessàriament «carregat a la cau en iniciar sessi». |
+| **7** | **b), amb matís** | El sistema pot utilitzar **`hosts` i memòries cau** abans de fer consultes de xarxa. L'ordre concret depèn del sistema i de l'aplicació; `hosts` no s'ha de considerar necessàriament «carregat a la cau en iniciar sessió». |
 | **8** | **b)** | Un **reenviador** rep consultes perquè un altre servidor en completi la resolució. Els condicionals s'apliquen als dominis configurats. |
 | **9** | **b)** | Una **zona secundària** és una còpia sincronitzada de la zona. També pot donar **respostes autoritatives**. |
 | **10** | **c)** | La definició d'una còpia ordinàriament de només lectura correspon a la secundària, no a la primària. |
@@ -170,7 +172,7 @@ Al PDF, les opcions d'aquesta pregunta **han quedat trencades**. Es mostren `b) 
 
 <a id="part-2"></a>
 
-## Part 2. Casos teòrics (10 % de la nota)
+## Part 2. Casos teòrics (70 % de la nota)
 
 ### Cas 1. Auditoria interactiva amb `nslookup`
 
@@ -270,30 +272,463 @@ Quan una entrada local de `hosts` es modifica, el seu comportament no s'ha de co
 
 <a id="part-3"></a>
 
-## Part 3. Control pràctic: auditoria i resolució de noms DNS (al PDF figura com a 10 %)
+## Part 3. Control pràctic: auditoria i resolució de noms DNS (10 % de la nota)
+
+> **Execució de referència:** aquesta part s'ha tornat a executar pas a pas el **01/12/2026** des de la terminal del client **Zorin OS** (`user1-VirtualBox`), amb captures de cada ordre i de la seva sortida real. La resolució publicada anteriorment (execució del 17/11/2026) **es conserva íntegrament** a l'[Annex A](#annex-a) com a material de contrast.
 
 ### Context de l'activitat
 
-Sou tècnics júnior de **NetMaresme Logistics S.A.** i treballeu des d'un equip **Zorin OS** per revisar dominis, servidors autoritatius, registres, resolució inversa, consultes interactives i mDNS.
+Sou l'administrador/a de sistemes júnior de **NetMaresme Logistics S.A.**. El departament de sistemes està migrant la infraestructura web i de correu i us demana una comprovació tècnica real des d'un equip client **Zorin OS**: funcionament de dominis corporatius i públics, jerarquia de servidors autoritatius, resolució inversa i resolució local a la xarxa de l'oficina.
+
+#### Entorn utilitzat en l'execució de referència
+
+| Element | Valor observat | Observació |
+|---|---|---|
+| Client | Zorin OS · `user1-VirtualBox` | Màquina virtual a VirtualBox. |
+| Interfície `enp0s3` | `10.0.2.15/24` | Adaptador **NAT**: dona accés a Internet. |
+| Interfície `enp0s8` | `192.168.56.101/24` | Adaptador **només amfitrió** (*host-only*): enllaç local amb l'equip Windows amfitrió. |
+| Segon equip (Bloc D) | Amfitrió Windows · `laptop-marti-zamora-merino` | Respon a la xarxa `192.168.56.0/24` amb l'adreça `192.168.56.1`. |
+| Resolutor del sistema | `127.0.0.53` (stub de `systemd-resolved`) | Reenvia a `8.8.8.8`, `8.8.4.4` i `fd17:625c:f037:2::3` (DNS de l'enllaç NAT). |
+
+> **Adaptació de l'entorn:** l'enunciat demana un adaptador **pont** (*bridged*) per a la xarxa de l'aula. En aquesta execució el segon equip és el mateix amfitrió Windows, accessible per l'adaptador **només amfitrió**. Per a mDNS el resultat és equivalent: tots dos equips comparteixen el mateix enllaç local.
 
 #### Criteris per interpretar les evidències
+
+- La comanda i el **tipus de registre** consultat han de ser coherents amb la pregunta.
+- Les IP, els servidors NS i els valors SOA de dominis públics **no són valors invariants**: es corregeixen a partir de les sortides reals documentades per l'alumne.
+- Un `timeout`, `SERVFAIL` o un `ping` sense resposta **no equivalen automàticament** a una execució incorrecta: cal comprovar la causa i valorar el procés seguit.
+- `dig` s'utilitza habitualment per a consultes no interactives; **`nslookup`** és l'eina indicada quan l'exercici exigeix un **prompt interactiu**.
+
+<a id="barem-part-3"></a>
+
+### Barem de correcció de la Part 3 (2 + 2 + 2 + 1 = 7 punts)
+
+La Part 3 es valora sobre **7 punts**, repartits per blocs segons el criteri **2 + 2 + 2 + 1**. La nota del bloc es converteix després al pes que té la Part 3 en el control: `nota Part 3 (sobre 10) = punts obtinguts / 7 × 10`.
+
+| Bloc | Apartat | Què s'ha de demostrar | Valor |
+|---|---|---|---:|
+| **A** · Dominis i autoritatius | **1.1** Consulta bàsica | Comanda correcta (0,20) · IPv4 obtinguda (0,15) · servidor que respon (0,15) | **0,50** |
+| | **1.2** Servidors NS | Comanda amb tipus `NS` (0,25) · almenys un NS identificat (0,25) | **0,50** |
+| | **1.3** Flag `aa` | Consulta `dig @NS … SOA` ben formada (0,40) · identificar `aa` (0,20) · explicar-ne el significat i la diferència amb un resolutor públic (0,40) | **1,00** |
+| | | **Total bloc A** | **2,00** |
+| **B** · Zona i inversa | **2.1** Consultes | Consulta `SOA` de `upc.edu` (0,25) · consulta `PTR` de `8.8.8.8` (0,25) | **0,50** |
+| | **2.2** Interpretació | MNAME (0,20) · serial (0,20) · refresh amb unitats (0,15) · nom PTR (0,20) | **0,75** |
+| | **2.3** Raonament | Funció de `serial` i `refresh` en el secundari (0,40) · ordre invers a `in-addr.arpa` (0,35) | **0,75** |
+| | | **Total bloc B** | **2,00** |
+| **C** · `nslookup` interactiu | **3.1** MX | Seqüència interactiva correcta (0,30) · servidor de correu + preferència (0,30) | **0,60** |
+| | **3.2** Canvi de servidor i AAAA | `server 1.1.1.1` (0,20) · `set type=AAAA` (0,20) · consulta `wikipedia.org` amb IPv6 (0,20) · sortida amb `exit` (0,20) | **0,80** |
+| | **3.3** Interpretació | Diferència MX/AAAA (0,30) · efecte de `server` (0,15) · **una única captura** amb tot el procés (0,15) | **0,60** |
+| | | **Total bloc C** | **2,00** |
+| **D** · mDNS | **4.1** Hostnames | Nom del Zorin (0,10) · nom del segon equip (0,10) | **0,20** |
+| | **4.2** Prova `.local` | Comanda (0,15) · indicar si resol i a quina IP (0,15) · resultat observat (0,10) | **0,40** |
+| | **4.3** Interpretació | mDNS + UDP 5353 (0,15) · diferència amb `/etc/hosts` (0,15) · comprovació de diagnosi (0,10) | **0,40** |
+| | | **Total bloc D** | **1,00** |
+| | | **TOTAL PART 3** | **7,00** |
+
+**Criteris transversals** (segons les notes del control):
+
+- Una resposta **sense argumentació ni evidència** no puntua, encara que el valor sigui correcte.
+- Un valor **inventat** o que no coincideix amb la captura aportada es puntua amb **0** en aquell ítem.
+- Una prova que falla (`timeout`, `100% packet loss`) **puntua** si l'alumne la documenta i n'analitza la causa.
+- Es pot descomptar fins a **0,25 punts per bloc** per falta d'estructura, desordre de les evidències o faltes d'ortografia reiterades.
+
+---
+
+### Bloc A. Resolució de dominis i servidors autoritatius (2 punts)
+
+**Objectiu:** comprovar com es resol un domini i diferenciar un resolutor d'un servidor autoritatiu.
+
+#### A.1. Consulta bàsica: `gencat.cat` (0,50 punts)
+
+##### Enunciat
+
+Executeu una consulta DNS per obtenir l'adreça IPv4 del domini `gencat.cat`. Anoteu la comanda utilitzada, una adreça IPv4 obtinguda i el servidor DNS que ha respost a la consulta.
+
+##### Resposta
+
+```bash
+dig gencat.cat A
+```
+
+Per saber quin DNS real hi ha darrere del resolutor local:
+
+```bash
+resolvectl dns
+```
+
+| Dada demanada | Valor observat |
+|---|---|
+| Comanda | `dig gencat.cat A` |
+| IPv4 obtinguda | `83.247.151.41` (registre `A`, TTL `1691` s) |
+| Servidor que respon | `127.0.0.53#53` (stub local de `systemd-resolved`) |
+| DNS de xarxa configurats | `8.8.8.8`, `8.8.4.4` i `fd17:625c:f037:2::3` a `enp0s3` |
+
+**Interpretació:** el camp `SERVER` mostra el **resolutor local** del sistema (`127.0.0.53`), no un servidor autoritatiu de `gencat.cat`. Aquest resolutor reenvia la consulta als DNS configurats a la interfície NAT. Els flags `rd ra`, sense `aa`, ho confirmen: la resposta és **recursiva i no autoritativa**.
+
+![Consulta A de gencat.cat i DNS configurats al client](../Imatges/Practiques_i_Examen/02_Control_DNS/14-a1-dig-gencat-resolvectl.png)
+
+#### A.2. Identificació de servidors: `escolapia.cat` (0,50 punts)
+
+##### Enunciat
+
+Executeu una consulta per identificar els servidors de noms (registres `NS`) del domini `escolapia.cat`. Anoteu almenys un servidor de noms retornat.
+
+##### Resposta
+
+```bash
+dig escolapia.cat NS
+```
+
+A la secció `ANSWER SECTION` apareixen dos registres `NS`:
+
+```text
+escolapia.cat.    900    IN    NS    dns1.nominalia.com.
+escolapia.cat.    900    IN    NS    dns2.nominalia.com.
+```
+
+**Servidors de noms identificats:** `dns1.nominalia.com.` i `dns2.nominalia.com.`. Són els servidors publicats com a **autoritatius de la zona** `escolapia.cat`. La consulta l'ha resolta igualment el resolutor local (`127.0.0.53`).
+
+![Consulta NS d'escolapia.cat](../Imatges/Practiques_i_Examen/02_Control_DNS/15-a2-dig-escolapia-ns.png)
+
+#### A.3. Interpretació de la resposta: flag `aa` (1,00 punt)
+
+##### Enunciat
+
+Utilitzant `dig`, feu una consulta del registre `SOA` de `escolapia.cat` directament a un dels servidors autoritatius identificats. Comproveu si apareix el flag `aa` i expliqueu breument què indica i en què es diferencia de la resposta d'un resolutor públic.
+
+##### Resposta
+
+**Consulta al servidor autoritatiu:**
+
+```bash
+dig @dns1.nominalia.com escolapia.cat SOA
+```
+
+```text
+;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+;; WARNING: recursion requested but not available
+escolapia.cat.  900  IN  SOA  dns1.nominalia.com. root.dns1.nominalia.com. 1793976590 86400 7200 2592000 300
+;; SERVER: 81.88.61.3#53(dns1.nominalia.com) (UDP)
+```
+
+![Consulta SOA directa al servidor autoritatiu amb flag aa](../Imatges/Practiques_i_Examen/02_Control_DNS/16-a3-soa-autoritatiu-aa.png)
+
+**Consulta de contrast a un resolutor públic:**
+
+```bash
+dig @8.8.8.8 escolapia.cat SOA
+```
+
+```text
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+;; SERVER: 8.8.8.8#53(8.8.8.8) (UDP)
+```
+
+![Consulta SOA d'escolapia.cat al resolutor públic 8.8.8.8](../Imatges/Practiques_i_Examen/02_Control_DNS/17-a3-soa-resolutor-public.png)
+
+**Comparació de les dues respostes:**
+
+| Aspecte | `@dns1.nominalia.com` (`81.88.61.3`) | `@8.8.8.8` |
+|---|---|---|
+| Flag `aa` | **Sí** (`qr aa rd`) | **No** (`qr rd ra`) |
+| Flag `ra` (recursió disponible) | No. `dig` avisa: *recursion requested but not available* | Sí |
+| Tipus de servidor | **Autoritatiu** de la zona | **Resolutor recursiu** públic |
+| Dades SOA | `1793976590 86400 7200 2592000 300` | Les mateixes |
+
+**Interpretació:**
+
+- El flag **`aa`** (*Authoritative Answer*) indica que la resposta la dona un servidor que **té la zona carregada** i n'és la font oficial. No ve de la memòria cau d'un tercer.
+- El resolutor públic `8.8.8.8` retorna **les mateixes dades**, però sense `aa`: les ha obtingudes consultant els autoritatius o de la seva memòria cau. Per això ofereix recursió (`ra`), cosa que l'autoritatiu no fa.
+- L'avís `recursion requested but not available` és normal: `dig` demana recursió per defecte (`rd`), però un servidor purament autoritatiu no resol dominis aliens.
+- El flag `aa` descriu l'**origen** de la resposta. **No garanteix** l'autenticitat criptogràfica de les dades; aquesta és una funció de DNSSEC.
+
+### Bloc B. Informació de zona i resolució inversa (2 punts)
+
+**Objectiu:** identificar informació administrativa del DNS i entendre la resolució d'una IP cap a un nom.
+
+#### B.1. Consultes: SOA de `upc.edu` i PTR de `8.8.8.8` (0,50 punts)
+
+##### Enunciat
+
+Executeu les consultes necessàries per obtenir el registre `SOA` del domini `upc.edu` i la resolució inversa (`PTR`) de l'adreça `8.8.8.8`.
+
+##### Resposta
+
+```bash
+dig upc.edu SOA
+```
+
+![Consulta SOA de upc.edu](../Imatges/Practiques_i_Examen/02_Control_DNS/18-b1-soa-upc.png)
+
+```bash
+dig -x 8.8.8.8
+host 8.8.8.8
+```
+
+L'opció `-x` construeix automàticament el nom `8.8.8.8.in-addr.arpa.` i demana el registre `PTR`. `host` és una alternativa més breu.
+
+![Resolució inversa PTR de 8.8.8.8 amb dig -x i host](../Imatges/Practiques_i_Examen/02_Control_DNS/19-b1-ptr-dig-host-8-8-8-8.png)
+
+#### B.2. Interpretació dels resultats (0,75 punts)
+
+##### Enunciat
+
+A partir de les respostes, identifiqueu el servidor principal indicat al SOA, el número de sèrie (*serial*), el temps de refresc (*refresh*) i el nom retornat per la consulta inversa, si existeix.
+
+##### Resposta
+
+Registre SOA obtingut:
+
+```text
+upc.edu.  21600  IN  SOA  ns.upc.edu. hostmaster.upcnet.es. 2019142732 1800 900 1814400 7200
+```
+
+| Camp | Valor observat | Significat |
+|---|---|---|
+| **MNAME** (servidor principal) | `ns.upc.edu.` | Servidor primari indicat per a la zona. |
+| **RNAME** (contacte) | `hostmaster.upcnet.es.` | Equival a l'adreça `hostmaster@upcnet.es`. |
+| **Serial** | `2019142732` | Versió actual de la zona. |
+| **Refresh** | `1800` s = **30 minuts** | Cada quant el secundari comprova si hi ha canvis. |
+| Retry | `900` s = 15 minuts | Espera abans de reintentar si el primari no respon. |
+| Expire | `1814400` s = 21 dies | Temps màxim que el secundari manté la còpia sense contactar amb el primari. |
+| Minimum / TTL negatiu | `7200` s = 2 hores | Temps de memòria cau per a respostes negatives. |
+
+**Consulta inversa:** `8.8.8.8.in-addr.arpa.  6160  IN  PTR  dns.google.` → el nom retornat és **`dns.google.`**.
+
+> **Evidència del funcionament del serial:** a l'execució anterior (17/11/2026, [Annex A](#annex-a)) el serial de `upc.edu` era `2019142543`; ara és `2019142732`. L'administrador de la zona hi ha fet canvis entre les dues dates i el serial ha augmentat. És exactament el mecanisme que permet als secundaris detectar que s'han d'actualitzar.
+
+#### B.3. Raonament tècnic (0,75 punts)
+
+##### Enunciat
+
+Expliqueu breument per què un servidor DNS secundari necessita els valors `serial` i `refresh`. Indiqueu també per què, en una resolució inversa IPv4, els octets apareixen en ordre invers dins de `in-addr.arpa`.
+
+##### Resposta
+
+- **`refresh`** fixa **cada quant** el secundari pregunta pel SOA del primari. Amb `upc.edu`, cada **1800 s**.
+- **`serial`** és el **número de versió** de la zona. El secundari compara el serial rebut amb el de la seva còpia: si és més gran, demana una transferència de zona (**AXFR** completa o **IXFR** incremental); si és igual, no transfereix res. Sense serial, el secundari no podria saber si la seva còpia està obsoleta i hauria de transferir sempre la zona sencera.
+- **Ordre invers a `in-addr.arpa`:** els noms DNS es llegeixen de **dreta a esquerra**, del més general al més concret (`.` → `arpa` → `in-addr` → …). Les adreces IPv4 són al revés: el primer octet és el més general (la xarxa). Invertint els octets, la jerarquia de la IP coincideix amb la del DNS. Així es pot **delegar** la resolució inversa de cada bloc d'adreces al seu propietari. Per exemple, `8.8.8.8` → `8.8.8.8.in-addr.arpa.`, i `192.168.50.20` → `20.50.168.192.in-addr.arpa.`.
+
+**Important:** crear un registre `A` no crea automàticament el `PTR` corresponent; la zona inversa es gestiona per separat.
+
+### Bloc C. Consultes interactives amb `nslookup` (2 punts)
+
+**Objectiu:** treballar amb diferents tipus de registres i canviar el servidor DNS consultat.
+
+#### C.1. Consulta de correu electrònic (0,60 punts)
+
+##### Enunciat
+
+Inicieu `nslookup` en mode interactiu i consulteu els registres MX de `google.com`. Anoteu les comandes utilitzades i un servidor de correu retornat amb el seu valor de preferència.
+
+##### Resposta
+
+```text
+$ nslookup
+> set type=MX
+> google.com
+```
+
+Resposta obtinguda (servidor per defecte `127.0.0.53`):
+
+```text
+Non-authoritative answer:
+google.com      mail exchanger = 10 smtp.google.com.
+```
+
+- **Servidor de correu:** `smtp.google.com.`
+- **Preferència:** `10`. Com més baix és el valor, més prioritari és el servidor. Aquí només n'hi ha un.
+
+La resposta és **no autoritativa** perquè l'ha donada el resolutor local, no un servidor autoritatiu de `google.com`.
+
+#### C.2. Canvi de servidor i consulta IPv6 (0,80 punts)
+
+##### Enunciat
+
+Sense sortir del mode interactiu: canvieu el servidor DNS de consulta a `1.1.1.1`, configureu una consulta de tipus AAAA, consulteu `wikipedia.org`, anoteu una adreça IPv6 retornada si n'hi ha i sortiu amb `exit`.
+
+##### Resposta
+
+```text
+> server 1.1.1.1
+Default server: 1.1.1.1
+Address: 1.1.1.1#53
+> set type=AAAA
+> wikipedia.org
+Server:         1.1.1.1
+Address:        1.1.1.1#53
+
+Non-authoritative answer:
+Name:   wikipedia.org
+Address: 2a02:ec80:600:ed1a::1
+> exit
+```
+
+**IPv6 obtinguda:** `2a02:ec80:600:ed1a::1`. Les línies `Server: 1.1.1.1` confirmen que aquesta consulta ja no ha passat pel resolutor local.
+
+#### C.3. Interpretació i captura única (0,60 punts)
+
+##### Enunciat
+
+Expliqueu breument quina diferència hi ha entre els registres MX i AAAA i què heu modificat en canviar el servidor DNS dins de `nslookup`. Adjunteu una única captura que mostri les comandes i les consultes realitzades.
+
+##### Resposta
+
+- **MX** (*Mail eXchanger*) associa un **domini** amb el **nom** dels servidors que reben el seu correu, amb una **preferència** numèrica. No conté cap IP: el nom `smtp.google.com` s'ha de resoldre després amb A/AAAA.
+- **AAAA** associa un **nom** amb una **adreça IPv6** (128 bits). És l'equivalent IPv6 del registre `A`.
+- **`server 1.1.1.1`** canvia el servidor al qual `nslookup` envia les consultes **només durant aquella sessió interactiva**. No modifica la configuració DNS de Zorin OS: en sortir amb `exit`, el sistema continua utilitzant `127.0.0.53`.
+
+**Captura única de tot el procés (C.1 + C.2):**
+
+![Sessió interactiva de nslookup: MX de google.com, canvi a 1.1.1.1 i AAAA de wikipedia.org](../Imatges/Practiques_i_Examen/02_Control_DNS/20-c-nslookup-interactiu-mx-aaaa.png)
+
+### Bloc D. Resolució local amb mDNS (1 punt)
+
+> **Observació de numeració:** el PDF etiqueta aquest apartat com a «Bloc C» per segona vegada. Aquí s'identifica com a **Bloc D**, perquè és el quart bloc de la Part 3.
+
+**Objectiu:** comprovar com es poden resoldre noms dins d'una xarxa local sense un servidor DNS centralitzat.
+
+#### D.1. Identificació dels equips (0,20 punts)
+
+##### Enunciat
+
+Esbrineu el nom de màquina (*hostname*) del vostre Zorin OS i el d'un segon equip connectat a la mateixa xarxa local. Anoteu els dos noms.
+
+##### Resposta
+
+```bash
+hostname
+ip -br addr
+```
+
+| Equip | Hostname | Adreça a l'enllaç local |
+|---|---|---|
+| Client Zorin OS | `user1-VirtualBox` | `192.168.56.101/24` · `fe80::55e6:a5b3:6071:e7ca` (`enp0s8`) |
+| Amfitrió Windows (segon equip) | `laptop-marti-zamora-merino` | `192.168.56.1` |
+
+El nom de l'equip Windows es pot comprovar amb `hostname` a PowerShell.
+
+#### D.2. Comprovació de la resolució `.local` (0,40 punts)
+
+##### Enunciat
+
+Executeu una prova utilitzant el nom del segon equip acabat en `.local`. Anoteu la comanda utilitzada, si el nom s'ha resolt correctament a una IP i el resultat observat.
+
+##### Resposta
+
+**Des de Zorin cap a l'amfitrió Windows:**
+
+```bash
+ping -c 3 laptop-marti-zamora-merino.local
+getent hosts laptop-marti-zamora-merino.local
+systemctl is-active avahi-daemon
+```
+
+| Dada demanada | Resultat observat |
+|---|---|
+| Comanda | `ping -c 3 laptop-marti-zamora-merino.local` |
+| S'ha resolt el nom? | **Sí**, a `192.168.56.1`, confirmat també amb `getent hosts` |
+| Resultat del `ping` | `3 packets transmitted, 0 received, 100% packet loss` |
+| Servei mDNS al client | `avahi-daemon` → `active` |
+
+**Interpretació:** la **resolució mDNS ha funcionat**: `ping` mostra la IP de destinació a la primera línia i `getent hosts` retorna el mateix resultat sense enviar cap paquet ICMP. La pèrdua del 100 % **no és un error de DNS**: el tallafoc de Windows, per defecte, **no respon als ICMP Echo Request**. Resoldre un nom i rebre resposta al `ping` són dues comprovacions diferents.
+
+![hostname, ip -br addr, ping .local, getent hosts i estat d'avahi-daemon a Zorin](../Imatges/Practiques_i_Examen/02_Control_DNS/21-d-mdns-zorin-amfitrio.png)
+
+**En sentit contrari (Windows → Zorin):** la captura de l'execució anterior mostra `ping user1-VirtualBox.local` des de PowerShell. El nom es resol a `fe80::55e6:a5b3:6071:e7ca%9`, que coincideix amb l'adreça d'enllaç local d'`enp0s8` observada ara amb `ip -br addr`, i rep 4 respostes. En aquest sentit el `ping` funciona perquè Zorin no bloqueja ICMP.
+
+![Resolució i ping correctes del nom user1-VirtualBox.local des de Windows](../Imatges/Practiques_i_Examen/02_Control_DNS/13-d-mdns-local-correcte.png)
+
+#### D.3. Interpretació i diagnosi (0,40 punts)
+
+##### Enunciat
+
+Expliqueu breument quin protocol permet resoldre noms `.local` i quin port UDP utilitza, quina diferència hi ha entre aquest mecanisme i definir manualment una entrada al fitxer `/etc/hosts`, i, si la resolució falla, quina comprovació faríeu per investigar el problema.
+
+##### Resposta
+
+- **Protocol:** **mDNS** (*Multicast DNS*). Port **UDP 5353**, grups multicast **`224.0.0.251`** (IPv4) i **`ff02::fb`** (IPv6). L'equip que pregunta envia la consulta a tot l'enllaç local i el propietari del nom respon ell mateix, **sense servidor DNS central**. A Zorin el servei el proporciona **Avahi** (`avahi-daemon`) i, a Windows, el mateix sistema operatiu.
+- **Diferència amb `/etc/hosts`:**
+
+| mDNS | `/etc/hosts` |
+|---|---|
+| Dinàmic: si l'equip canvia d'IP, la resposta s'actualitza sola. | Estàtic: s'ha d'editar a mà a **cada** equip. |
+| Funciona a qualsevol equip de l'enllaç que tingui mDNS. | Només afecta l'equip on s'ha escrit l'entrada. |
+| Limitat al segment local; no travessa routers. | Funciona amb qualsevol IP, encara que sigui remota. |
+| Depèn que el servei estigui actiu i que el tallafoc permeti UDP 5353. | No depèn de la xarxa, però pot quedar desactualitzat. |
+
+- **Comprovacions si falla** (n'hi ha prou amb una de ben justificada):
+  1. `systemctl status avahi-daemon` per verificar que el servei mDNS està actiu al client.
+  2. `ip -br addr` per confirmar que tots dos equips són al **mateix enllaç** (aquí, `192.168.56.0/24`).
+  3. `getent hosts nom.local` o `avahi-resolve -n nom.local` per separar la **resolució** de la connectivitat ICMP.
+  4. Revisar que el tallafoc dels dos equips permeti **UDP 5353**, sense confondre-ho amb el bloqueig d'ICMP que afecta el `ping`.
+
+**Conclusió:** un nom `.local` es pot resoldre correctament amb mDNS encara que el `ping` no rebi resposta. És el cas observat cap a l'amfitrió Windows en aquesta execució.
+
+### Valoració de l'execució de referència
+
+Aplicant el barem anterior a l'execució del 01/12/2026:
+
+| Bloc | Punts possibles | Punts assolits | Comentari |
+|---|---:|---:|---|
+| A | 2,00 | 2,00 | Inclou la consulta directa a `@dns1.nominalia.com` amb `aa`, que faltava a l'execució anterior. |
+| B | 2,00 | 2,00 | Camps SOA identificats amb unitats; PTR verificat amb dues eines. |
+| C | 2,00 | 2,00 | Una sola captura amb tota la sessió interactiva, tal com demana l'enunciat. |
+| D | 1,00 | 1,00 | Resolució mDNS demostrada en tots dos sentits; la pèrdua ICMP està diagnosticada, no amagada. |
+| **Total** | **7,00** | **7,00** | Equival a **10/10** en la Part 3. |
+
+---
+
+<a id="observacions-docents"></a>
+
+## Observacions docents per a la correcció
+
+1. **Pregunta 3 del test:** la resposta prevista és `dig`, però `nslookup` també admet consultes no interactives. Si s'avalua com a pregunta d'opció única, convé valorar aquesta ambigüitat abans d'aplicar cap penalització.
+2. **Pregunta 4 del test:** `AAA` no és un registre DNS estàndard; el `SOA` tampoc identifica directament una IP. No hi ha una única resposta indiscutible amb aquest enunciat i aquestes opcions. Es recomana **anul·lar-la o acceptar respostes justificades**.
+3. **Pregunta 7 del test:** el fitxer `hosts`, la memòria cau i els DNS poden intervenir en ordres que depenen del sistema. No és exacte afirmar universalment que el fitxer `hosts` es carrega sempre a la memòria cau en iniciar sessió.
+4. **Pregunta 11 del test:** on apareix `SVR`, el nom tècnic correcte del registre de servei és `SRV`. La resposta de la pregunta continua essent `MX`.
+5. **Pregunta 15 del test:** les opcions impreses estan mal maquetades: hi ha un nom de PDF com a alternativa i la resposta prevista està dividida en dues opcions. **No s'ha de penalitzar** l'alumnat per no trobar una opció ben formada. És preferible anul·lar o compensar aquest ítem.
+6. **Percentatges del PDF:** el qüestionari val el **20 %**, els casos (Part 2) el **70 %** i el control pràctic (Part 3) el **10 %**, que sumen el **100 %**. *(Una versió anterior d'aquest solucionari indicava erròniament un 10 % per a la Part 2.)* La Part 3 es puntua internament sobre **7 punts** (criteri **2 + 2 + 2 + 1**) i es converteix al seu pes: `punts / 7 × 10`.
+7. **Part 3, quart bloc:** el PDF el torna a anomenar «Bloc C»; en aquest solucionari s'identifica com a **Bloc D** per evitar confusions.
+8. **Resultats de consultes públiques:** cal corregir `gencat.cat`, `escolapia.cat`, `upc.edu`, `google.com` i `wikipedia.org` segons les **captures i les sortides realment obtingudes**. Una IP o un serial diferents no són necessàriament incorrectes si corresponen a una consulta vàlida.
+9. **mDNS i entorn de xarxa:** una fallada tècnica del laboratori no hauria de suposar automàticament un zero si l'alumne ha executat les proves, ha identificat el problema i ha documentat les evidències disponibles.
+
+## Criteri pedagògic general
+
+En els exercicis pràctics no s'ha de valorar únicament que aparegui una resposta «correcta», sinó també si l'alumne **ha triat una ordre adequada, ha identificat la informació rellevant i ha justificat la conclusió**. Quan existeixen diverses causes possibles, cal premiar una diagnosi fonamentada en les observacions i no en hipòtesis sense comprovar.
+
+---
+
+<a id="annex-a"></a>
+
+## Annex A. Execució anterior de la Part 3 (17/11/2026)
+
+> Es conserva sense canvis la resolució publicada abans de l'execució de referència del 01/12/2026. Serveix per contrastar valors que canvien amb el temps (per exemple, el serial de `upc.edu`) i per mantenir les captures de diagnosi originals. Quan hi hagi discrepàncies, preval la [Part 3](#part-3) actual.
+
+### Part 3. Control pràctic: auditoria i resolució de noms DNS (al PDF figura com a 10 %)
+
+#### Context de l'activitat
+
+Sou tècnics júnior de **NetMaresme Logistics S.A.** i treballeu des d'un equip **Zorin OS** per revisar dominis, servidors autoritatius, registres, resolució inversa, consultes interactives i mDNS.
+
+##### Criteris per interpretar les evidències
 
 - La comanda i el **tipus de registre** consultat han de ser coherents amb la pregunta.
 - Les IP, els servidors NS i els valors SOA de dominis públics **no s'han de memoritzar com a valors invariants**: es corregeixen a partir de les sortides reals documentades per l'alumne.
 - Un `timeout`, `SERVFAIL`, un error de xarxa o una prova mDNS fallida **no equivalen automàticament** a haver executat malament l'activitat. Cal comprovar la causa i valorar el procés seguit.
 - `dig` s'utilitza habitualment per a consultes no interactives; **`nslookup`** és l'eina indicada quan l'exercici exigeix un **prompt interactiu**.
 
-### Bloc A. Resolució de dominis i servidors autoritatius
+#### Bloc A. Resolució de dominis i servidors autoritatius
 
 **Objectiu:** comprovar la resolució d'un domini i distingir un resolutor d'un servidor DNS autoritatiu.
 
-#### A.1. Consulta bàsica: `gencat.cat`
+##### A.1. Consulta bàsica: `gencat.cat`
 
-##### Enunciat
+###### Enunciat
 
 Executeu una consulta per obtenir l'IPv4 de `gencat.cat`. Anoteu la comanda, una IP retornada i el servidor DNS que ha respost.
 
-##### Resposta
+###### Resposta
 
 Per exemple:
 
@@ -322,13 +757,13 @@ La resposta de `gencat.cat` **pot variar**. També pot aparèixer `127.0.0.53` c
 
 ![Consulta A de gencat.cat amb nslookup](../Imatges/Practiques_i_Examen/02_Control_DNS/02-a-nslookup-gencat.png)
 
-#### A.2. Identificació de servidors: `escolapia.cat`
+##### A.2. Identificació de servidors: `escolapia.cat`
 
-##### Enunciat
+###### Enunciat
 
 Consulteu els registres `NS` de `escolapia.cat` i anoteu almenys un servidor de noms retornat.
 
-##### Resposta
+###### Resposta
 
 ```bash
 dig escolapia.cat NS
@@ -348,13 +783,13 @@ En les captures d'aquesta prova apareixen `dns1.nominalia.com.` i `dns2.nominali
 
 ![Consulta NS d'escolapia.cat amb nslookup](../Imatges/Practiques_i_Examen/02_Control_DNS/04-a-nslookup-escolapia-ns.png)
 
-#### A.3. Autoritat de la resposta i flag `aa`
+##### A.3. Autoritat de la resposta i flag `aa`
 
-##### Enunciat
+###### Enunciat
 
 Amb `dig`, consulteu el registre `SOA` de `escolapia.cat` directament a un dels servidors autoritatius identificats. Comproveu el flag `aa` i compareu-lo amb una consulta a un resolutor públic.
 
-##### Resposta
+###### Resposta
 
 Primer s'ha d'identificar un servidor `NS` real amb la consulta anterior. Un cop seleccionat, la forma general és:
 
@@ -382,17 +817,17 @@ Si un servidor identificat com a NS no és accessible des de la xarxa de l'alumn
 
 > **Nota sobre les captures de diagnosi:** dues proves inicials no són consultes vàlides al servidor indicat: en una s'ha omès `@` davant de `8.8.8.8` i en una altra s'ha escrit el nom de l'equip com a primer argument. Per això, no s'utilitzen com a evidència d'una resposta autoritativa. La sintaxi correcta és `dig @8.8.8.8 escolapia.cat SOA` o `dig @dns1.nominalia.com escolapia.cat SOA`.
 
-### Bloc B. Informació de zona i resolució inversa
+#### Bloc B. Informació de zona i resolució inversa
 
 **Objectiu:** interpretar el SOA i fer una consulta d'IP a nom.
 
-#### B.1. Consultes sobre `upc.edu` i `8.8.8.8`
+##### B.1. Consultes sobre `upc.edu` i `8.8.8.8`
 
-##### Enunciat
+###### Enunciat
 
 Feu una consulta del registre `SOA` de `upc.edu` i una resolució inversa (`PTR`) de la IP `8.8.8.8`.
 
-##### Resposta
+###### Resposta
 
 ```bash
 dig upc.edu SOA
@@ -414,13 +849,13 @@ host 8.8.8.8
 
 ![Consulta PTR de 8.8.8.8 amb host](../Imatges/Practiques_i_Examen/02_Control_DNS/08-b-ptr-host-8-8-8-8.png)
 
-#### B.2. Interpretació del SOA i del PTR
+##### B.2. Interpretació del SOA i del PTR
 
-##### Enunciat
+###### Enunciat
 
 Identifiqueu el servidor principal indicat al SOA, el número de sèrie (*serial*), el temps de refresc (*refresh*) i el nom retornat a la consulta inversa.
 
-##### Resposta
+###### Resposta
 
 La sortida del **SOA** inclou, en aquest ordre conceptual:
 
@@ -439,13 +874,13 @@ A la consulta inversa, la resposta és un registre **PTR** associat al nom `8.8.
 
 En les captures d'aquesta prova, el SOA de `upc.edu` mostra `ns.upc.edu.` com a MNAME, el serial `2019142543` i un refresh de `1800` segons. La consulta PTR retorna `dns.google.`. Són valors observats en aquesta execució.
 
-#### B.3. Per què s'utilitzen `serial`, `refresh` i `in-addr.arpa`?
+##### B.3. Per què s'utilitzen `serial`, `refresh` i `in-addr.arpa`?
 
-##### Enunciat
+###### Enunciat
 
 Expliqueu breument per què un servidor DNS secundari necessita `serial` i `refresh`, i per què els octets d'una IPv4 s'escriuen en ordre invers en una consulta sota `in-addr.arpa`.
 
-##### Resposta
+###### Resposta
 
 - **`serial`**: identifica la versió de la zona. Quan el primari actualitza les dades i incrementa el serial, el secundari pot detectar que necessita actualitzar la seva còpia.
 - **`refresh`**: estableix l'interval de comprovació periòdica. El secundari consulta el SOA segons la configuració i, si detecta una versió nova, pot iniciar una transferència de zona autoritzada, completa (**AXFR**) o incremental (**IXFR**) quan estigui disponible. També hi pot haver notificacions de canvi.
@@ -453,17 +888,17 @@ Expliqueu breument per què un servidor DNS secundari necessita `serial` i `refr
 
 **Important:** crear un registre `A` no crea automàticament el seu registre `PTR`; la resolució inversa s'ha de gestionar per separat o mitjançant un mecanisme d'actualització que ho coordini.
 
-### Bloc C. Consultes interactives amb `nslookup`
+#### Bloc C. Consultes interactives amb `nslookup`
 
 **Objectiu:** consultar registres MX i AAAA i seleccionar el servidor que rep la consulta.
 
-#### C.1. Registres MX de `google.com`
+##### C.1. Registres MX de `google.com`
 
-##### Enunciat
+###### Enunciat
 
 Inicieu `nslookup` en mode interactiu, consulteu els registres MX de `google.com` i anoteu un servidor de correu amb el seu valor de preferència.
 
-##### Resposta
+###### Resposta
 
 ```bash
 nslookup
@@ -482,13 +917,13 @@ En aquesta captura, `google.com` retorna `smtp.google.com.` amb preferència `10
 
 ![Consulta interactiva dels registres MX de google.com](../Imatges/Practiques_i_Examen/02_Control_DNS/09-c-nslookup-mx-google.png)
 
-#### C.2. Canvi de servidor i consulta AAAA de `wikipedia.org`
+##### C.2. Canvi de servidor i consulta AAAA de `wikipedia.org`
 
-##### Enunciat
+###### Enunciat
 
 Sense sortir de `nslookup`, canvieu el DNS consultat a `1.1.1.1`, seleccioneu el tipus AAAA, consulteu `wikipedia.org`, anoteu una IPv6 si n'hi ha i finalment sortiu amb `exit`.
 
-##### Resposta
+###### Resposta
 
 ```text
 > server 1.1.1.1
@@ -503,13 +938,13 @@ En la captura, la consulta retorna `2a02:ec80:600:ed1a::1` després de canviar e
 
 ![Consultes interactives MX i AAAA amb nslookup](../Imatges/Practiques_i_Examen/02_Control_DNS/10-c-nslookup-mx-aaaa.png)
 
-#### C.3. Diferència entre MX i AAAA i evidències
+##### C.3. Diferència entre MX i AAAA i evidències
 
-##### Enunciat
+###### Enunciat
 
 Expliqueu la diferència entre els registres MX i AAAA i què canvia quan es modifica el servidor dins de `nslookup`. Adjunteu una única captura del procés.
 
-##### Resposta
+###### Resposta
 
 - **MX**: relaciona un domini amb els noms dels servidors que reben correu electrònic i inclou les seves preferències.
 - **AAAA**: relaciona un nom amb una **adreça IPv6**.
@@ -517,19 +952,19 @@ Expliqueu la diferència entre els registres MX i AAAA i què canvia quan es mod
 
 La captura vàlida hauria de mostrar **comandes executades i respostes reals**. No ha de fabricar-se cap sortida: quan una consulta falla, la captura de l'error i l'anàlisi del problema són evidències útils.
 
-### Bloc D. Resolució local amb mDNS
+#### Bloc D. Resolució local amb mDNS
 
 > **Observació de numeració:** el PDF etiqueta aquest apartat com a «Bloc C» per segona vegada. Aquí s'identifica com a **Bloc D**, perquè és el quart bloc de la Part 3.
 
 **Objectiu:** provar resolució de noms `.local` dins d'un mateix enllaç local.
 
-#### D.1. Identificació dels equips
+##### D.1. Identificació dels equips
 
-##### Enunciat
+###### Enunciat
 
 Esbrineu el `hostname` de Zorin OS i el d'un segon equip de la mateixa xarxa i anoteu-los.
 
-##### Resposta
+###### Resposta
 
 A cada equip es pot executar:
 
@@ -549,13 +984,13 @@ La captura del client Zorin mostra `user1-VirtualBox` com a resultat de `hostnam
 
 ![Hostname del client Zorin](../Imatges/Practiques_i_Examen/02_Control_DNS/11-d-hostname-zorin.png)
 
-#### D.2. Prova de resolució `.local`
+##### D.2. Prova de resolució `.local`
 
-##### Enunciat
+###### Enunciat
 
 Proveu la resolució del nom del segon equip acabat en `.local`. Anoteu l'ordre, si s'ha pogut resoldre a una IP i quin resultat s'ha observat.
 
-##### Resposta
+###### Resposta
 
 Una prova possible és:
 
@@ -573,13 +1008,13 @@ En una prova posterior, `user1-VirtualBox.local` es resol a una adreça IPv6 d'e
 
 ![Resolució i ping correctes del nom user1-VirtualBox.local](../Imatges/Practiques_i_Examen/02_Control_DNS/13-d-mdns-local-correcte.png)
 
-#### D.3. Funcionament de mDNS i diferència amb `hosts`
+##### D.3. Funcionament de mDNS i diferència amb `hosts`
 
-##### Enunciat
+###### Enunciat
 
 Expliqueu quin protocol resol els noms `.local`, quin port UDP utilitza, la diferència amb `/etc/hosts` i què comprovaríeu si no funciona.
 
-##### Resposta
+###### Resposta
 
 **mDNS** (*Multicast DNS*) permet descobrir i resoldre noms dins d'un enllaç local **sense necessitat d'un servidor DNS convencional centralitzat**. Utilitza habitualment:
 
@@ -607,26 +1042,6 @@ Aquesta línia no crea cap registre en un servidor DNS ni fa que altres ordinado
 **Conclusió:** és possible resoldre correctament un nom `.local` amb mDNS mentre falla DNS convencional d'Internet. Igualment, trobar trànsit mDNS no demostra que DHCP hagi funcionat.
 
 > Les captures amb el prefix `extra-` es conserven a la carpeta com a material de diagnosi: inclouen ordres mal formades, sortides parcials o comprovacions de xarxa que no són necessàries per justificar les respostes principals. No s'han d'interpretar com a evidències d'una resolució correcta.
-
----
-
-<a id="observacions-docents"></a>
-
-## Observacions docents per a la correcció
-
-1. **Pregunta 3 del test:** la resposta prevista és `dig`, però `nslookup` també admet consultes no interactives. Si s'avalua com a pregunta d'opció única, convé valorar aquesta ambigüitat abans d'aplicar cap penalització.
-2. **Pregunta 4 del test:** `AAA` no és un registre DNS estàndard; el `SOA` tampoc identifica directament una IP. No hi ha una única resposta indiscutible amb aquest enunciat i aquestes opcions. Es recomana **anul·lar-la o acceptar respostes justificades**.
-3. **Pregunta 7 del test:** el fitxer `hosts`, la memòria cau i els DNS poden intervenir en ordres que depenen del sistema. No és exacte afirmar universalment que el fitxer `hosts` es carrega sempre a la memòria cau en iniciar sessió.
-4. **Pregunta 11 del test:** on apareix `SVR`, el nom tècnic correcte del registre de servei és `SRV`. La resposta de la pregunta continua essent `MX`.
-5. **Pregunta 15 del test:** les opcions impreses estan mal maquetades: hi ha un nom de PDF com a alternativa i la resposta prevista està dividida en dues opcions. **No s'ha de penalitzar** l'alumnat per no trobar una opció ben formada. És preferible anul·lar o compensar aquest ítem.
-6. **Percentatges del PDF:** les parts figuren com a **20 % + 10 % + 10 % = 40 %**, de manera que **no hi ha un repartiment complet sobre el 100 %**. Cal especificar el pes de la Part 3 o el criteri de conversió de notes. No s'ha inventat cap ponderació en aquest solucionari.
-7. **Part 3, quart bloc:** el PDF el torna a anomenar «Bloc C»; en aquest solucionari s'identifica com a **Bloc D** per evitar confusions.
-8. **Resultats de consultes públiques:** cal corregir `gencat.cat`, `escolapia.cat`, `upc.edu`, `google.com` i `wikipedia.org` segons les **captures i les sortides realment obtingudes**. Una IP o un serial diferents no són necessàriament incorrectes si corresponen a una consulta vàlida.
-9. **mDNS i entorn de xarxa:** una fallada tècnica del laboratori no hauria de suposar automàticament un zero si l'alumne ha executat les proves, ha identificat el problema i ha documentat les evidències disponibles.
-
-## Criteri pedagògic general
-
-En els exercicis pràctics no s'ha de valorar únicament que aparegui una resposta «correcta», sinó també si l'alumne **ha triat una ordre adequada, ha identificat la informació rellevant i ha justificat la conclusió**. Quan existeixen diverses causes possibles, cal premiar una diagnosi fonamentada en les observacions i no en hipòtesis sense comprovar.
 
 ---
 

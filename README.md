@@ -91,6 +91,7 @@ Resolució de noms i gestió de zones DNS.
 | <img src="RA02/Imatges/Practiques_i_Examen/01_Practica_Diagnosi_DNS/00-portada-laboratori-dns.png" width="280" alt="Portada"/> | **[Pràctiques › 01 · Projecte de consultoria DNS](RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md)** | Enunciat per a l'alumnat, sense respostes ni orientacions. Auditoria DNS amb eines CLI. | 💻 Pràctica |
 | <img src="RA02/Imatges/Practiques_i_Examen/02_Control_DNS/00-portada-solucionari-dns.png" width="280" alt="Portada"/> | **[Pràctiques › 02 · Control de DNS (solucionari)](RA02/Practiques_i_Examen/02_Control_01_DNS_Solucionari.md)** | Enunciats i respostes raonades del control, amb criteris d'avaluació i observacions docents. | 📝 Control |
 | <img src="RA02/Imatges/Practiques_i_Examen/03_DNS_Bind_Linux/00-portada-dns-bind.png" width="280" alt="Portada"/> | **[Pràctiques › 03 · Servidor Linux DNS amb BIND9](RA02/Practiques_i_Examen/03_DNS_Bind_Linux.md)** | Guia pràctica de BIND9: reenviadors, zones directa i inversa, secundària i comprovacions des d'un client. | 💻 Pràctica |
+| <img src="RA02/Imatges/Practiques_i_Examen/04_Tasca09_DNS/00-portada-tasca09-dns.png" width="280" alt="Portada"/> | **[Pràctiques › 04 · Tasca 09: Instal·lant un servidor de noms](RA02/Practiques_i_Examen/04_Tasca09_DNS_Bind_Digicore.md)** | Enunciat del Projecte Intermodular 4: DNS intern de Digicore amb BIND9, zones directa i inversa, reenviador, zona secundària en equip i lliurament a GitHub. | 📋 Enunciat |
 
 ---
 
@@ -124,7 +125,8 @@ Segueix aquesta ruta:
 2. Referència de comandes: **[RA02/02_Comandes_DNS.md](RA02/02_Comandes_DNS.md)**
 3. Pràctica de consultoria: **[RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md](RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md)**
 4. Pràctica de servidor BIND9: **[RA02/Practiques_i_Examen/03_DNS_Bind_Linux.md](RA02/Practiques_i_Examen/03_DNS_Bind_Linux.md)**
-5. Control de DNS: **[RA02/Practiques_i_Examen/02_Control_01_DNS_Solucionari.md](RA02/Practiques_i_Examen/02_Control_01_DNS_Solucionari.md)**
+5. Projecte Intermodular · Tasca 09: **[RA02/Practiques_i_Examen/04_Tasca09_DNS_Bind_Digicore.md](RA02/Practiques_i_Examen/04_Tasca09_DNS_Bind_Digicore.md)**
+6. Control de DNS: **[RA02/Practiques_i_Examen/02_Control_01_DNS_Solucionari.md](RA02/Practiques_i_Examen/02_Control_01_DNS_Solucionari.md)**
 
 ---
 
@@ -184,7 +186,8 @@ RA02/Imatges/
 └── Practiques_i_Examen/        → Pràctiques i exàmens
     ├── 01_Practica_Diagnosi_DNS/
     ├── 02_Control_DNS/
-    └── 03_DNS_Bind_Linux/
+    ├── 03_DNS_Bind_Linux/
+    └── 04_Tasca09_DNS/
 ```
 
 ---
@@ -213,12 +216,12 @@ Pots:
 
 ### Verificació d'integritat de materials
 
-- ✅ **17 imatges de portada** — totes amb dimensions uniformes de **1672×941 píxels**
+- ✅ **18 imatges de portada** — totes amb dimensions uniformes de **1672×941 píxels**
   - 1 portada general (mòdul)
   - 5 portades de lliçons principals RA01
   - 6 portades de pràctiques RA01
   - 2 portades de lliçons principals RA02
-  - 3 portades de pràctiques RA02
+  - 4 portades de pràctiques RA02
 
 - ✅ **Totes les references d'imatges en el README** — validadas i existents
 - ✅ **Estructura de carpetes** — cohrent i ben organitzada per MD
