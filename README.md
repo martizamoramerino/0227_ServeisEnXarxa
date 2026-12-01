@@ -89,9 +89,10 @@ Resolució de noms i gestió de zones DNS.
 
 | Portada | Activitat | Descripció | Tipus |
 |---------|-----------|-----------|-------|
-| <img src="RA02/Imatges/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved/00-portada-laboratori-dns.png" width="280" alt="Portada"/> | **[Pràctiques › 01 · Projecte de consultoria DNS](RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md)** | Enunciat per a l'alumnat, sense respostes ni orientacions. Auditoria DNS amb eines CLI. | 💻 Pràctica |
-| <img src="RA02/Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/00-portada-solucionari-dns.png" width="280" alt="Portada"/> | **[Pràctiques › 02 · Control de DNS (solucionari)](RA02/Practiques_i_Examen/02_Control_01_DNS_Solucionari.md)** | Enunciats i respostes raonades del control, amb criteris d'avaluació i observacions docents. | 📝 Control |
-| <img src="RA02/Imatges/Practiques_i_Examen/03_DNS_Bind_Linux/00-portada-dns-bind.png" width="280" alt="Portada"/> | **[Pràctiques › 03 · Servidor Linux DNS amb BIND9](RA02/Practiques_i_Examen/03_DNS_Bind_Linux.md)** | Guia pràctica de BIND9: reenviadors, zones directa i inversa, secundària i comprovacions des d'un client. | 💻 Pràctica |
+| <img src="RA02/Imatges/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Solved/00-portada-laboratori-dns.png" width="280" alt="Portada"/> | **[Pràctiques › 01 · Projecte de consultoria DNS (resolt a Zorin)](RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Solved.md)** | Execució real de l'auditoria DNS a Zorin OS: `dig`, `nslookup` interactiu i mDNS, amb captures, anàlisi i evidències. | 💻 Pràctica |
+| <img src="RA02/Imatges/Practiques_i_Examen/02_Practica_Diagnosi_DNS_Unsolved/00-portada-laboratori-dns.png" width="280" alt="Portada"/> | **[Pràctiques › 02 · Projecte de consultoria DNS (enunciat)](RA02/Practiques_i_Examen/02_Practica_Diagnosi_DNS_Unsolved.md)** | Enunciat per a l'alumnat, sense respostes ni orientacions. Auditoria DNS amb eines CLI. | 💻 Pràctica |
+| <img src="RA02/Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/00-portada-solucionari-dns.png" width="280" alt="Portada"/> | **[Pràctiques › 03 · Control de DNS (solucionari)](RA02/Practiques_i_Examen/03_Control_01_DNS_Solucionari.md)** | Enunciats i respostes raonades del control, amb criteris d'avaluació i observacions docents. | 📝 Control |
+| <img src="RA02/Imatges/Practiques_i_Examen/04_DNS_Bind_Linux/00-portada-dns-bind.png" width="280" alt="Portada"/> | **[Pràctiques › 04 · Servidor Linux DNS amb BIND9](RA02/Practiques_i_Examen/04_DNS_Bind_Linux.md)** | Guia pràctica de BIND9: reenviadors, zones directa i inversa, secundària i comprovacions des d'un client. | 💻 Pràctica |
 
 ---
 
@@ -123,9 +124,10 @@ Segueix aquesta ruta:
 
 1. Estudi teòric: **[RA02/01_Serveis_De_Noms.md](RA02/01_Serveis_De_Noms.md)**
 2. Referència de comandes: **[RA02/02_Comandes_DNS.md](RA02/02_Comandes_DNS.md)**
-3. Pràctica de consultoria: **[RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md](RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md)**
-4. Pràctica de servidor BIND9: **[RA02/Practiques_i_Examen/03_DNS_Bind_Linux.md](RA02/Practiques_i_Examen/03_DNS_Bind_Linux.md)**
-5. Control de DNS: **[RA02/Practiques_i_Examen/02_Control_01_DNS_Solucionari.md](RA02/Practiques_i_Examen/02_Control_01_DNS_Solucionari.md)**
+3. Pràctica de consultoria: **[RA02/Practiques_i_Examen/02_Practica_Diagnosi_DNS_Unsolved.md](RA02/Practiques_i_Examen/02_Practica_Diagnosi_DNS_Unsolved.md)**
+   - Resolució a Zorin: **[RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Solved.md](RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Solved.md)**
+4. Pràctica de servidor BIND9: **[RA02/Practiques_i_Examen/04_DNS_Bind_Linux.md](RA02/Practiques_i_Examen/04_DNS_Bind_Linux.md)**
+5. Control de DNS: **[RA02/Practiques_i_Examen/03_Control_01_DNS_Solucionari.md](RA02/Practiques_i_Examen/03_Control_01_DNS_Solucionari.md)**
 
 ---
 
@@ -182,9 +184,10 @@ RA02/Imatges/
 ├── 01_Serveis_De_Noms/                     → 01_Serveis_De_Noms.md
 ├── 02_Comandes_DNS/                        → 02_Comandes_DNS.md
 └── Practiques_i_Examen/
-    ├── 01_Practica_Diagnosi_DNS_Unsolved/  → 01_Practica_Diagnosi_DNS_Unsolved.md
-    ├── 02_Control_01_DNS_Solucionari/      → 02_Control_01_DNS_Solucionari.md
-    └── 03_DNS_Bind_Linux/                  → 03_DNS_Bind_Linux.md
+    ├── 01_Practica_Diagnosi_DNS_Solved/    → 01_Practica_Diagnosi_DNS_Solved.md
+    ├── 02_Practica_Diagnosi_DNS_Unsolved/  → 02_Practica_Diagnosi_DNS_Unsolved.md
+    ├── 03_Control_01_DNS_Solucionari/      → 03_Control_01_DNS_Solucionari.md
+    └── 04_DNS_Bind_Linux/                  → 04_DNS_Bind_Linux.md
 ```
 
 **Convenció:** cada carpeta d'imatges es diu exactament com el document Markdown que les utilitza, sense l'extensió `.md`. Els noms de fitxer fan servir minúscules, guions i cap espai ni caràcter especial (per exemple, `installacio` en lloc d'`instal·lació`), perquè els enllaços funcionin igual a Windows, Linux i GitHub. La portada de cada document comença per `00-`.

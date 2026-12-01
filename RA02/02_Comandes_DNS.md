@@ -4,7 +4,7 @@
 ---
 
 
-**Navegació:** [← Serveis de noms](./01_Serveis_De_Noms.md) · [↑ Índex](../README.md#ra02-dns) · [Projecte de consultoria DNS →](./Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md)
+**Navegació:** [← Serveis de noms](./01_Serveis_De_Noms.md) · [↑ Índex](../README.md#ra02-dns) · [Projecte de consultoria DNS →](./Practiques_i_Examen/01_Practica_Diagnosi_DNS_Solved.md)
 # Comandes bàsiques de diagnosi DNS
 
 > **MP 0227 · Serveis de xarxa · 2n SMX · RA2**
@@ -13,7 +13,7 @@ Guia d'estudi i consulta de les comandes essencials per diagnosticar la resoluci
 
 Ara que coneixem la teoria del DNS i els servidors autoritatius, és moment de practicar les comandes que utilitzen els professionals per validar la configuració, auditar zones i solucionar problemes de resolució. Aquestes eines permeten consultar registres, navegar per la jerarquia i comprovar els temps de resposta.
 
-L'activitat que cal executar i documentar és el [projecte de consultoria DNS](./Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md). Els valors de demostració d'aquesta guia no substitueixen els de l'activitat.
+L'activitat que cal executar i documentar és el [projecte de consultoria DNS](./Practiques_i_Examen/02_Practica_Diagnosi_DNS_Unsolved.md). Els valors de demostració d'aquesta guia no substitueixen els de l'activitat.
 
 <a id="xuleta-rapida"></a>
 
@@ -675,7 +675,7 @@ Respon les preguntes següents sense consultar la guia. Comprova les teves respo
 
 ---
 
-> **Nota:** Aquesta guia acompanya els conceptes teòrics de [Serveis de noms: introducció al DNS](./01_Serveis_De_Noms.md) i prepara per al [projecte de consultoria DNS](./Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md).
+> **Nota:** Aquesta guia acompanya els conceptes teòrics de [Serveis de noms: introducció al DNS](./01_Serveis_De_Noms.md) i prepara per al [projecte de consultoria DNS](./Practiques_i_Examen/02_Practica_Diagnosi_DNS_Unsolved.md).
 
 
 
@@ -683,7 +683,7 @@ Respon les preguntes següents sense consultar la guia. Comprova les teves respo
 
 ---
 
-**Navegació:** [← Serveis de noms](./01_Serveis_De_Noms.md) · [↑ Índex](../README.md#ra02-dns) · [Projecte de consultoria DNS →](./Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved.md)
+**Navegació:** [← Serveis de noms](./01_Serveis_De_Noms.md) · [↑ Índex](../README.md#ra02-dns) · [Projecte de consultoria DNS →](./Practiques_i_Examen/01_Practica_Diagnosi_DNS_Solved.md)
 
 ---
 

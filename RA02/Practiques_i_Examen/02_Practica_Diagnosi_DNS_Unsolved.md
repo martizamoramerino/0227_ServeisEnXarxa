@@ -1,9 +1,9 @@
-![Portada: projecte de consultoria DNS](../Imatges/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved/00-portada-laboratori-dns.png)
+![Portada: projecte de consultoria DNS](../Imatges/Practiques_i_Examen/02_Practica_Diagnosi_DNS_Unsolved/00-portada-laboratori-dns.png)
 
 ---
 
 
-**Navegació:** [← Comandes DNS](../02_Comandes_DNS.md) · [↑ Índex](../../README.md#ra02-practiques) · [Control DNS →](./02_Control_01_DNS_Solucionari.md)
+**Navegació:** [← Consultoria DNS resolta](./01_Practica_Diagnosi_DNS_Solved.md) · [↑ Índex](../../README.md#ra02-practiques) · [Control DNS →](./03_Control_01_DNS_Solucionari.md)
 # Projecte de consultoria DNS — *TechCloud Solutions*
 
 ## 1. Context professional (estudi de cas)
@@ -151,7 +151,7 @@ L'avaluació d'aquesta activitat de consultoria es realitzarà sobre un total de
 
 ---
 
-**Navegació:** [← Comandes DNS](../02_Comandes_DNS.md) · [↑ Índex](../../README.md#ra02-practiques) · [Control DNS →](./02_Control_01_DNS_Solucionari.md)
+**Navegació:** [← Consultoria DNS resolta](./01_Practica_Diagnosi_DNS_Solved.md) · [↑ Índex](../../README.md#ra02-practiques) · [Control DNS →](./03_Control_01_DNS_Solucionari.md)
 
 ---
 

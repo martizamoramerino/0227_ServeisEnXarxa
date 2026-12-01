@@ -1,10 +1,10 @@
 <!-- IMATGE 00 — PROMPT: Crea una portada horitzontal original per al solucionari del control de DNS de 2n SMX. Inclou el títol «10 · Solucionari del control de DNS» i el subtítol «MP 0227 · Serveis de xarxa · RA2». Mostra una composició didàctica amb un ordinador, una consulta DNS representada com a flux entre client, resolutor i servidor, i petits símbols de registres A, MX i SOA. Utilitza una paleta blau fosc i cian coherent amb les portades del repositori, tipografia gran i llegible i disseny net. Textos en català, sense inventar resultats de consultes ni imitar captures reals. Desa-la com a source/10_SolucionariExamen_DNS/00-portada-solucionari-dns.png. -->
-![Portada: solucionari del control de DNS](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/00-portada-solucionari-dns.png)
+![Portada: solucionari del control de DNS](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/00-portada-solucionari-dns.png)
 
 ---
 
 
-**Navegació:** [← Diagnosi DNS](./01_Practica_Diagnosi_DNS_Unsolved.md) · [↑ Índex](../../README.md#ra02-practiques)
+**Navegació:** [← Diagnosi DNS](./02_Practica_Diagnosi_DNS_Unsolved.md) · [↑ Índex](../../README.md#ra02-practiques) · [Servidor BIND9 →](./04_DNS_Bind_Linux.md)
 # RA02 · Solucionari del control de DNS
 
 > **MP 0227 · Serveis de xarxa · 2n SMX · RA2**
@@ -365,7 +365,7 @@ resolvectl dns
 
 **Interpretació:** el camp `SERVER` mostra el **resolutor local** del sistema (`127.0.0.53`), no un servidor autoritatiu de `gencat.cat`. Aquest resolutor reenvia la consulta als DNS configurats a la interfície NAT. Els flags `rd ra`, sense `aa`, ho confirmen: la resposta és **recursiva i no autoritativa**.
 
-![Consulta A de gencat.cat i DNS configurats al client](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/14-a1-dig-gencat-resolvectl.png)
+![Consulta A de gencat.cat i DNS configurats al client](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/14-a1-dig-gencat-resolvectl.png)
 
 #### A.2. Identificació de servidors: `escolapia.cat` (0,50 punts)
 
@@ -388,7 +388,7 @@ escolapia.cat.    900    IN    NS    dns2.nominalia.com.
 
 **Servidors de noms identificats:** `dns1.nominalia.com.` i `dns2.nominalia.com.`. Són els servidors publicats com a **autoritatius de la zona** `escolapia.cat`. La consulta l'ha resolta igualment el resolutor local (`127.0.0.53`).
 
-![Consulta NS d'escolapia.cat](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/15-a2-dig-escolapia-ns.png)
+![Consulta NS d'escolapia.cat](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/15-a2-dig-escolapia-ns.png)
 
 #### A.3. Interpretació de la resposta: flag `aa` (1,00 punt)
 
@@ -411,7 +411,7 @@ escolapia.cat.  900  IN  SOA  dns1.nominalia.com. root.dns1.nominalia.com. 17939
 ;; SERVER: 81.88.61.3#53(dns1.nominalia.com) (UDP)
 ```
 
-![Consulta SOA directa al servidor autoritatiu amb flag aa](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/16-a3-soa-autoritatiu-aa.png)
+![Consulta SOA directa al servidor autoritatiu amb flag aa](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/16-a3-soa-autoritatiu-aa.png)
 
 **Consulta de contrast a un resolutor públic:**
 
@@ -424,7 +424,7 @@ dig @8.8.8.8 escolapia.cat SOA
 ;; SERVER: 8.8.8.8#53(8.8.8.8) (UDP)
 ```
 
-![Consulta SOA d'escolapia.cat al resolutor públic 8.8.8.8](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/17-a3-soa-resolutor-public.png)
+![Consulta SOA d'escolapia.cat al resolutor públic 8.8.8.8](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/17-a3-soa-resolutor-public.png)
 
 **Comparació de les dues respostes:**
 
@@ -458,7 +458,7 @@ Executeu les consultes necessàries per obtenir el registre `SOA` del domini `up
 dig upc.edu SOA
 ```
 
-![Consulta SOA de upc.edu](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/18-b1-soa-upc.png)
+![Consulta SOA de upc.edu](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/18-b1-soa-upc.png)
 
 ```bash
 dig -x 8.8.8.8
@@ -467,7 +467,7 @@ host 8.8.8.8
 
 L'opció `-x` construeix automàticament el nom `8.8.8.8.in-addr.arpa.` i demana el registre `PTR`. `host` és una alternativa més breu.
 
-![Resolució inversa PTR de 8.8.8.8 amb dig -x i host](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/19-b1-ptr-dig-host-8-8-8-8.png)
+![Resolució inversa PTR de 8.8.8.8 amb dig -x i host](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/19-b1-ptr-dig-host-8-8-8-8.png)
 
 #### B.2. Interpretació dels resultats (0,75 punts)
 
@@ -580,7 +580,7 @@ Expliqueu breument quina diferència hi ha entre els registres MX i AAAA i què 
 
 **Captura única de tot el procés (C.1 + C.2):**
 
-![Sessió interactiva de nslookup: MX de google.com, canvi a 1.1.1.1 i AAAA de wikipedia.org](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/20-c-nslookup-interactiu-mx-aaaa.png)
+![Sessió interactiva de nslookup: MX de google.com, canvi a 1.1.1.1 i AAAA de wikipedia.org](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/20-c-nslookup-interactiu-mx-aaaa.png)
 
 ### Bloc D. Resolució local amb mDNS (1 punt)
 
@@ -633,11 +633,11 @@ systemctl is-active avahi-daemon
 
 **Interpretació:** la **resolució mDNS ha funcionat**: `ping` mostra la IP de destinació a la primera línia i `getent hosts` retorna el mateix resultat sense enviar cap paquet ICMP. La pèrdua del 100 % **no és un error de DNS**: el tallafoc de Windows, per defecte, **no respon als ICMP Echo Request**. Resoldre un nom i rebre resposta al `ping` són dues comprovacions diferents.
 
-![hostname, ip -br addr, ping .local, getent hosts i estat d'avahi-daemon a Zorin](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/21-d-mdns-zorin-amfitrio.png)
+![hostname, ip -br addr, ping .local, getent hosts i estat d'avahi-daemon a Zorin](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/21-d-mdns-zorin-amfitrio.png)
 
 **En sentit contrari (Windows → Zorin):** la captura de l'execució anterior mostra `ping user1-VirtualBox.local` des de PowerShell. El nom es resol a `fe80::55e6:a5b3:6071:e7ca%9`, que coincideix amb l'adreça d'enllaç local d'`enp0s8` observada ara amb `ip -br addr`, i rep 4 respostes. En aquest sentit el `ping` funciona perquè Zorin no bloqueja ICMP.
 
-![Resolució i ping correctes del nom user1-VirtualBox.local des de Windows](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/13-d-mdns-local-correcte.png)
+![Resolució i ping correctes del nom user1-VirtualBox.local des de Windows](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/13-d-mdns-local-correcte.png)
 
 #### D.3. Interpretació i diagnosi (0,40 punts)
 
@@ -753,9 +753,9 @@ La resposta de `gencat.cat` **pot variar**. També pot aparèixer `127.0.0.53` c
 
 **Evidència de les captures:** `dig` i `nslookup` retornen `83.247.151.41` en aquesta prova. La consulta de `dig` indica `127.0.0.53#53` com a servidor consultat; aquests valors són els observats a la captura, no valors permanents.
 
-![Consulta A de gencat.cat amb dig](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/01-a-dig-gencat.png)
+![Consulta A de gencat.cat amb dig](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/01-a-dig-gencat.png)
 
-![Consulta A de gencat.cat amb nslookup](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/02-a-nslookup-gencat.png)
+![Consulta A de gencat.cat amb nslookup](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/02-a-nslookup-gencat.png)
 
 ##### A.2. Identificació de servidors: `escolapia.cat`
 
@@ -779,9 +779,9 @@ A la secció de resposta cal identificar els registres `NS` disponibles. Aquests
 
 En les captures d'aquesta prova apareixen `dns1.nominalia.com.` i `dns2.nominalia.com.`.
 
-![Consulta NS d'escolapia.cat amb dig](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/03-a-dig-escolapia-ns.png)
+![Consulta NS d'escolapia.cat amb dig](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/03-a-dig-escolapia-ns.png)
 
-![Consulta NS d'escolapia.cat amb nslookup](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/04-a-nslookup-escolapia-ns.png)
+![Consulta NS d'escolapia.cat amb nslookup](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/04-a-nslookup-escolapia-ns.png)
 
 ##### A.3. Autoritat de la resposta i flag `aa`
 
@@ -813,7 +813,7 @@ La captura de la consulta ordinària (`dig escolapia.cat SOA`) mostra una respos
 
 Si un servidor identificat com a NS no és accessible des de la xarxa de l'alumne, cal documentar l'error i contrastar-ne l'accessibilitat; no s'ha d'inventar una resposta amb `aa`.
 
-![Resposta SOA d'escolapia.cat obtinguda del resolutor local](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/05-a-soa-resolutor-local.png)
+![Resposta SOA d'escolapia.cat obtinguda del resolutor local](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/05-a-soa-resolutor-local.png)
 
 > **Nota sobre les captures de diagnosi:** dues proves inicials no són consultes vàlides al servidor indicat: en una s'ha omès `@` davant de `8.8.8.8` i en una altra s'ha escrit el nom de l'equip com a primer argument. Per això, no s'utilitzen com a evidència d'una resposta autoritativa. La sintaxi correcta és `dig @8.8.8.8 escolapia.cat SOA` o `dig @dns1.nominalia.com escolapia.cat SOA`.
 
@@ -843,11 +843,11 @@ Una alternativa vàlida per a la consulta inversa és:
 host 8.8.8.8
 ```
 
-![Consulta SOA de upc.edu](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/06-b-soa-upc.png)
+![Consulta SOA de upc.edu](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/06-b-soa-upc.png)
 
-![Consulta PTR de 8.8.8.8 amb dig](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/07-b-ptr-dig-8-8-8-8.png)
+![Consulta PTR de 8.8.8.8 amb dig](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/07-b-ptr-dig-8-8-8-8.png)
 
-![Consulta PTR de 8.8.8.8 amb host](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/08-b-ptr-host-8-8-8-8.png)
+![Consulta PTR de 8.8.8.8 amb host](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/08-b-ptr-host-8-8-8-8.png)
 
 ##### B.2. Interpretació del SOA i del PTR
 
@@ -915,7 +915,7 @@ Un registre MX assenyala un **nom de servidor de correu** (no directament una IP
 
 En aquesta captura, `google.com` retorna `smtp.google.com.` amb preferència `10`.
 
-![Consulta interactiva dels registres MX de google.com](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/09-c-nslookup-mx-google.png)
+![Consulta interactiva dels registres MX de google.com](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/09-c-nslookup-mx-google.png)
 
 ##### C.2. Canvi de servidor i consulta AAAA de `wikipedia.org`
 
@@ -936,7 +936,7 @@ S'ha de buscar una resposta de tipus **AAAA**, amb una **adreça IPv6**. La IP p
 
 En la captura, la consulta retorna `2a02:ec80:600:ed1a::1` després de canviar el servidor a `1.1.1.1`.
 
-![Consultes interactives MX i AAAA amb nslookup](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/10-c-nslookup-mx-aaaa.png)
+![Consultes interactives MX i AAAA amb nslookup](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/10-c-nslookup-mx-aaaa.png)
 
 ##### C.3. Diferència entre MX i AAAA i evidències
 
@@ -982,7 +982,7 @@ hostnamectl
 
 La captura del client Zorin mostra `user1-VirtualBox` com a resultat de `hostname`.
 
-![Hostname del client Zorin](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/11-d-hostname-zorin.png)
+![Hostname del client Zorin](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/11-d-hostname-zorin.png)
 
 ##### D.2. Prova de resolució `.local`
 
@@ -1004,9 +1004,9 @@ Si el nom es resol, a la sortida del `ping` habitualment es pot veure l'**adreç
 
 En una prova posterior, `user1-VirtualBox.local` es resol a una adreça IPv6 d'enllaç local i rep respostes. Una comprovació prèvia des de Windows no va resoldre el nom; això documenta una fallada inicial, no una prova que mDNS no funcioni. A més, `-c` és una opció de `ping` de Linux, no de Windows.
 
-![Comprovació de connectivitat entre equips per adreça IP](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/12-d-connectivitat-ip.png)
+![Comprovació de connectivitat entre equips per adreça IP](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/12-d-connectivitat-ip.png)
 
-![Resolució i ping correctes del nom user1-VirtualBox.local](../Imatges/Practiques_i_Examen/02_Control_01_DNS_Solucionari/13-d-mdns-local-correcte.png)
+![Resolució i ping correctes del nom user1-VirtualBox.local](../Imatges/Practiques_i_Examen/03_Control_01_DNS_Solucionari/13-d-mdns-local-correcte.png)
 
 ##### D.3. Funcionament de mDNS i diferència amb `hosts`
 
@@ -1053,7 +1053,7 @@ Aquesta línia no crea cap registre en un servidor DNS ni fa que altres ordinado
 
 ---
 
-**Navegació:** [← Diagnosi DNS](./01_Practica_Diagnosi_DNS_Unsolved.md) · [↑ Índex](../../README.md#ra02-practiques)
+**Navegació:** [← Diagnosi DNS](./02_Practica_Diagnosi_DNS_Unsolved.md) · [↑ Índex](../../README.md#ra02-practiques) · [Servidor BIND9 →](./04_DNS_Bind_Linux.md)
 
 ---
 

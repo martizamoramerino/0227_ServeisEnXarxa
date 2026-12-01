@@ -1,9 +1,9 @@
-<!-- IMATGE 00 — PROMPT: Crea una portada horitzontal original per a una pràctica de 2n SMX sobre el desplegament d'un servidor DNS amb BIND9 a Ubuntu Server. Inclou el títol «AA3 · Servidor Linux DNS BIND» i el subtítol «MP 0227 · Serveis de xarxa · RA2». Representa un servidor, un client i fluxos de consultes entre zones directa, inversa i secundària. Utilitza una paleta blau fosc i cian coherent amb les altres portades del repositori. No incloguis adreces IP, sortides de terminal ni configuracions concretes. Desa-la com a ../Imatges/Practiques_i_Examen/03_DNS_Bind_Linux/00-portada-dns-bind.png. -->
-![Portada: activitat de servidor Linux DNS BIND](../Imatges/Practiques_i_Examen/03_DNS_Bind_Linux/00-portada-dns-bind.png)
+<!-- IMATGE 00 — PROMPT: Crea una portada horitzontal original per a una pràctica de 2n SMX sobre el desplegament d'un servidor DNS amb BIND9 a Ubuntu Server. Inclou el títol «AA3 · Servidor Linux DNS BIND» i el subtítol «MP 0227 · Serveis de xarxa · RA2». Representa un servidor, un client i fluxos de consultes entre zones directa, inversa i secundària. Utilitza una paleta blau fosc i cian coherent amb les altres portades del repositori. No incloguis adreces IP, sortides de terminal ni configuracions concretes. Desa-la com a ../Imatges/Practiques_i_Examen/04_DNS_Bind_Linux/00-portada-dns-bind.png. -->
+![Portada: activitat de servidor Linux DNS BIND](../Imatges/Practiques_i_Examen/04_DNS_Bind_Linux/00-portada-dns-bind.png)
 
 ---
 
-**Navegació:** [← Control DNS](./02_Control_01_DNS_Solucionari.md) · [↑ Índex](../../README.md#ra02-practiques)
+**Navegació:** [← Control DNS](./03_Control_01_DNS_Solucionari.md) · [↑ Índex](../../README.md#ra02-practiques)
 # AA3 · Desplegament d'un servidor Linux DNS amb BIND9
 
 > **MP 0227 · Serveis de xarxa · 2n SMX · RA2**
@@ -691,6 +691,6 @@ Les diapositives 4–5 i 28–33 contenen valors d'adreçament que no coincideix
 
 ---
 
-**Navegació:** [← Control DNS](./02_Control_01_DNS_Solucionari.md) · [↑ Índex](../../README.md#ra02-practiques)
+**Navegació:** [← Control DNS](./03_Control_01_DNS_Solucionari.md) · [↑ Índex](../../README.md#ra02-practiques)
 
 ---
