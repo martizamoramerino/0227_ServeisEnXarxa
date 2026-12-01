@@ -1,4 +1,4 @@
-![Portada: projecte de consultoria DNS](../Imatges/Practiques_i_Examen/01_Practica_Diagnosi_DNS/00-portada-laboratori-dns.png)
+![Portada: projecte de consultoria DNS](../Imatges/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Unsolved/00-portada-laboratori-dns.png)
 
 ---
 

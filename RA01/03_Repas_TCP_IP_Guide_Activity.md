@@ -1,4 +1,4 @@
-![Portada](./Imatges/03_Repas_TCP_IP/00-repas-xarxes-tcp-ip-portada.png)
+![Portada](./Imatges/03_Repas_TCP_IP_Guide_Activity/00-repas-xarxes-tcp-ip-portada.png)
 
 ---
 
@@ -80,7 +80,7 @@ Un protocol és un conjunt de regles que permeten comunicar-se als equips. **TCP
 | Accés a la xarxa | Ethernet, Wi-Fi | Com es transmet dins de l'enllaç local? |
 
 <!-- IMATGE 01 — PROMPT: Crea una infografia vectorial original, clara i llegible, sobre les quatre capes de la pila TCP/IP. Mostra un missatge que baixa per les capes de l'emissor i puja per les del receptor; etiqueta HTTP/DNS, TCP/UDP i ports, IP, Ethernet/Wi-Fi i MAC. No afegeixis protocols sense explicar-los ni imitis una captura real. Fitxer suggerit: imatges/pila-tcp-ip.png -->
-![Pila TCP/IP](./Imatges/03_Repas_TCP_IP/01-pila-tcp-ip.png)
+![Pila TCP/IP](./Imatges/03_Repas_TCP_IP_Guide_Activity/01-pila-tcp-ip.png)
 
 #### Identificadors que no s'han de confondre
 
@@ -149,7 +149,7 @@ La màscara marca amb bits **1** la part de xarxa i amb bits **0** la part dispo
 Per exemple, `255.255.255.192` té **26 bits a 1**: els primers 24 corresponen als tres primers octets i l'últim octet, `192`, és `11000000` en binari. Per això s'escriu `/26`.
 
 <!-- IMATGE 02 — PROMPT: Crea un esquema horitzontal dels 32 bits d'una IPv4 i d'una màscara /26; ressalta en colors diferents els 26 bits de xarxa i els 6 bits restants. Usa 192.168.22.15/26 i escriu 192 = 11000000. Mantén les xifres alineades i llegibles, amb estil vectorial didàctic. Fitxer suggerit: imatges/mascara-26-bits.png -->
-![Màscara de 26 bits](./Imatges/03_Repas_TCP_IP/02-mascara-26-bits.png)
+![Màscara de 26 bits](./Imatges/03_Repas_TCP_IP_Guide_Activity/02-mascara-26-bits.png)
 
 #### De decimal a binari sense saltar passos
 
@@ -174,7 +174,7 @@ AND:          1 0 0 1 0 0 0 0  = 144
 La xarxa és `192.168.223.144`. Per trobar el broadcast, es conserven els quatre bits de xarxa i es posen a `1` els quatre bits d'equip: `10011111`, que val `159`.
 
 <!-- IMATGE 03A — PROMPT: Genera una graella didàctica de 8 columnes amb els pesos 128–1 i tres files: IP 153 (10011001), màscara 240 (11110000) i resultat AND 144 (10010000). Diferencia amb dos colors els bits de xarxa i els bits d'equip, i afegeix el broadcast 159 (10011111). Revisa que totes les xifres binàries siguin exactes i llegibles. Fitxer suggerit: source/01_Repas_TCP_IP/03a-and-binari-28.png -->
-![AND Binari i Broadcast amb /28](./Imatges/03_Repas_TCP_IP/03a-and-binari-28.png)
+![AND Binari i Broadcast amb /28](./Imatges/03_Repas_TCP_IP_Guide_Activity/03a-and-binari-28.png)
 
 #### Com es calcula l'adreça de xarxa?
 
@@ -205,7 +205,7 @@ Quan el valor de la màscara canvia en un octet, calcula **`256 - valor de la m�
 **Exemple 3: `8.45.127.12/20`.** En el tercer octet, `256 - 240 = 16` i `127` cau al bloc `112–127`. La xarxa és `8.45.112.0` i el broadcast `8.45.127.255`. Observa que un bloc pot abraçar diversos valors del tercer octet.
 
 <!-- IMATGE 03 — PROMPT: Dibuixa una recta numèrica didàctica de blocs /22 en el tercer octet. Mostra els intervals 92–95, 96–99 i 100–103; destaca la IP 10.254.96.104 i els extrems 10.254.96.0 i 10.254.99.255. Mantén els valors exactes i diferencia visualment el bloc que conté la IP. Fitxer suggerit: imatges/blocs-subxarxes-22.png -->
-![Bloc SubXarxa /22](./Imatges/03_Repas_TCP_IP/03-blocs-subxarxes-22.png)
+![Bloc SubXarxa /22](./Imatges/03_Repas_TCP_IP_Guide_Activity/03-blocs-subxarxes-22.png)
 
 #### Procediment que pots repetir sempre
 
@@ -234,7 +234,7 @@ Si es divideix `192.168.10.0/24` en quatre subxarxes iguals, calen 2 bits per id
 | `192.168.10.192/26` | `.193–.254` | `.255` |
 
 <!-- IMATGE 03B — PROMPT: Crea una barra de 192.168.10.0/24 dividida en quatre blocs /26 iguals. Marca xarxa, interval assignable i broadcast de cada bloc, i mostra que 4 × 64 = 256 adreces. Fes servir un codi de colors consistent i etiqueta els valors amb precisió. Fitxer suggerit: source/01_Repas_TCP_IP/03b-divisio-24-en-26.png -->
-![Dividir una xarxa /24 en quatre xarxes /26](./Imatges/03_Repas_TCP_IP/03b-divisio-24-en-26.png)
+![Dividir una xarxa /24 en quatre xarxes /26](./Imatges/03_Repas_TCP_IP_Guide_Activity/03b-divisio-24-en-26.png)
 
 ### 4. Configuració d'un equip: IP, màscara, gateway i DNS
 
@@ -250,7 +250,7 @@ Per comunicar-se, un equip acostuma a necessitar:
 - **Servidor DNS:** tradueix noms com `www.upc.edu` a adreces IP. **No és necessàriament la porta d'enllaç**.
 
 <!-- IMATGE 04 — PROMPT: Genera una pantalla esquemàtica, no una captura real, de configuració d'un PC amb 192.168.10.20/24, gateway 192.168.10.1 i DNS 1.1.1.1. Indica que el DNS és només un exemple i que gateway i PC comparteixen la xarxa 192.168.10.0/24. Estil net i llegible, sense logotips de programari. Fitxer suggerit: imatges/configuracio-ip.png -->
-![Configuració IP](./Imatges/03_Repas_TCP_IP/04-configuracio-ip.png)
+![Configuració IP](./Imatges/03_Repas_TCP_IP_Guide_Activity/04-configuracio-ip.png)
 
 **Diagnosi d'una configuració:**
 
@@ -309,7 +309,7 @@ Quan diverses rutes coincideixen amb la IP de destinació, s'escull la **coincid
 **Exemple:** `10.10.20.9` és dins de `10.10.20.0/27`, que cobreix del `.0` al `.31`: el router l'envia a `10.1.2.2`. `10.10.20.36` cau fora d'aquest bloc i, si no hi ha cap altra coincidència, segueix la ruta per defecte.
 
 <!-- IMATGE 05 — PROMPT: Crea un diagrama de dues xarxes locals, un router i una petita taula de rutes. Mostra en colors diferents un paquet que segueix la ruta /27 i un altre que segueix la ruta /0. Fes evident el següent salt sense afegir adreces que no s'especifiquen. Fitxer suggerit: imatges/rutes-i-seguent-salt.png -->
-![Rutes i següent salt](./Imatges/03_Repas_TCP_IP/05-rutes-i-seguent-salt.png)
+![Rutes i següent salt](./Imatges/03_Repas_TCP_IP_Guide_Activity/05-rutes-i-seguent-salt.png)
 
 ### 6. TCP, UDP i ports
 
@@ -367,7 +367,7 @@ Quan molts equips comparteixen **una IP pública**, el router també diferencia 
 El router registra aquestes associacions mentre són actives. En el trànsit de tornada, les consulta per lliurar cada resposta al dispositiu corresponent. La **traducció de destinació** (*DNAT*) es pot fer servir, per exemple, per redirigir cap a un servidor intern les peticions que arriben a un port publicat.
 
 <!-- IMATGE 06 — PROMPT: Crea un diagrama original de NAT/PAT amb dos clients privats, un router amb una IP pública i un servidor remot. Afegeix una petita taula amb les parelles IP:port abans i després de PAT i dibuixa el recorregut de la resposta. No imitis cap figura existent; mantén les adreces d'exemple diferenciades i llegibles. Fitxer suggerit: imatges/nat-pat.png -->
-![NAT i PAT](./Imatges/03_Repas_TCP_IP/06-nat-pat.png)
+![NAT i PAT](./Imatges/03_Repas_TCP_IP_Guide_Activity/06-nat-pat.png)
 
 Amb **CG-NAT**, també el proveïdor d'Internet fa una traducció i diversos clients poden compartir adreces públiques. Això pot dificultar que una petició iniciada des d'Internet arribi directament a un servidor de casa, encara que es configurin ports al router domèstic. Per investigar-ho, compara l'adreça **WAN del teu router** amb l'adreça pública observada a Internet i consulta el proveïdor; un `tracert` pot aportar pistes, però **per si sol no demostra** que hi hagi CG-NAT.
 
@@ -455,7 +455,7 @@ Utilitza la taula de l'apartat 5. Per a cada destinació, indica **quina ruta co
 Completa les IP i màscares de tots els ordinadors, de la impressora i de les interfícies dels routers en **l'esquema original de l'activitat**. Representa la xarxa a Packet Tracer i comprova la comunicació amb **RIPv2** entre routers.
 
 <!-- IMATGE 07 — NECESSÀRIA PER A L'ACTIVITAT 6 — PROMPT: Crea una topologia de xarxa original, sense copiar ni calcar cap figura d'un PDF o d'una altra font. Ha de contenir PC0–PC12, Printer0, Router2 i Router0, els enllaços, les tres xarxes RED 1/2/3 i espais amb etiquetes grogues d'adreces parcials. Organitza els dispositius de manera clara i deixa les adreces parcials sense completar perquè l'alumne resolgui l'activitat. Fitxer suggerit: imatges/activitat-6-topologia.png -->
-![Topologia de xarxes](./Imatges/03_Repas_TCP_IP/07-topologia.png)
+![Topologia de xarxes](./Imatges/03_Repas_TCP_IP_Guide_Activity/07-topologia.png)
 
 **Dades visibles a l'esquema, per poder preparar la pràctica:**
 
@@ -572,7 +572,7 @@ No hi ha una captura de sortida única correcta: depèn del sistema, les aplicac
 La figura dona **parts** de les IP. La solució següent completa tots els camps de manera coherent amb aquestes pistes; qualsevol assignació alternativa només seria vàlida si respectés tots els valors que ja apareixen a l'esquema, les màscares i l'absència de duplicats.
 
 <!-- CAPTURA DE SOLUCIÓ — ACTIVITAT 6: topologia final de Packet Tracer amb totes les IP completades. Ha de permetre comparar-la amb l'enunciat, però no substitueix la taula d'adreçament ni les proves `show ip route` i `ping`. -->
-![Esquema de la solució](./Imatges/03_Repas_TCP_IP/08-activitat-packet-tracer.png)
+![Esquema de la solució](./Imatges/03_Repas_TCP_IP_Guide_Activity/08-activitat-packet-tracer.png)
 
 | Xarxa | Dispositiu o interfície | IP/prefix | Porta d'enllaç de l'equip |
 |---|---|---|---|

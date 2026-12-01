@@ -187,7 +187,11 @@ sudo apt update
 sudo apt install wireshark
 ```
 
-Si pregunta si els usuaris no administradors poden capturar paquets, selecciona **Sí** a la VM de pràctiques. Per recuperar l'assistent:
+Si pregunta si els usuaris no administradors poden capturar paquets, selecciona **Sí** a la VM de pràctiques.
+
+![Assistent de configuració de wireshark-common a Zorin amb l'opció Sí seleccionada per permetre capturar als usuaris no administradors](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/02a-wireshark-permisos-captura.png)
+
+Per recuperar l'assistent:
 
 ```bash
 sudo dpkg-reconfigure wireshark-common
@@ -218,6 +222,12 @@ Apaga les VM abans de canviar adaptadors:
 Si Zorin només tenia un adaptador NAT, pots canviar **aquell adaptador** a xarxa interna `SMX-LAB` en lloc d'afegir-ne un altre. La numeració del client no és un requisit: importen la xarxa i la MAC correctes.
 
 Conservem la interfície interna de la base quan existeix, però retirem el NAT del client durant la prova perquè no amagui els resultats amb una segona ruta, un altre DNS o un altre DHCP.
+
+![Sortida de id -nG a Zorin amb el grup wireshark entre els grups de l'usuari](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/02b-wireshark-grup-usuari.png)
+
+![Wireshark obert sense sudo amb la llista d'interfícies de captura, inclosa enp0s3](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/02-wireshark-interficies.png)
+
+Les dues imatges anteriors són de la VM d'exemple, abans de retirar-ne el NAT. Mostren el resultat esperat: grup `wireshark` actiu i interfícies visibles sense `sudo`.
 
 > **[CAPTURA 02 — Wireshark preparat]** Mostra Wireshark obert amb l'usuari ordinari i la llista d'interfícies de captura disponible. Ha de permetre identificar la interfície interna de Zorin; no cal que hi hagi trànsit DHCP abans d'iniciar la prova.
 
@@ -467,7 +477,14 @@ nmcli device status
 nmcli connection show
 ```
 
+![Exemple a Zorin amb ip -br link, ip -4 -br addr, nmcli device status i nmcli connection show: interfície enp0s3, MAC 08:00:27:1d:ef:ca i perfil Conexión cableada 1](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/06a-client-interficie-nmcli.png)
+
+A l'exemple, la VM encara és en NAT (`10.0.2.15`): l'objectiu d'aquesta comprovació és relacionar la interfície, la MAC i el perfil, no obtenir la IP de Kea.
+
 3. Obre **Configuració > Xarxa** i identifica la connexió interna per la MAC.
+
+![Pestanya Identitat del perfil de xarxa de Zorin amb la MAC 08:00:27:1D:EF:CA associada a enp0s3](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/06b-client-perfil-mac.png)
+
 4. Desactiva temporalment aquesta connexió.
 5. A IPv4 selecciona **Automàtic (DHCP)**.
 6. Retira l'adreça manual `192.168.50.20`, si encara hi és, i qualsevol gateway o DNS manual.
@@ -573,9 +590,29 @@ Criteris per classificar:
 - `0.0.0.0` com a **origen** no converteix per si mateix el missatge en broadcast: classifiquem per la destinació.
 - Offer i ACK poden ser broadcast o unicast segons l'intercanvi. Escriu el que mostra **la teva captura**.
 
+#### Exemple de lectura en una prova de laboratori diferent
+
+Les captures següents són d'una prova amb Kea a `192.168.50.10` i un client amb MAC `08:00:27:1d:ef:ca`, la mateixa descrita a l'apartat [Errors freqüents](#errors-freqüents-durant-lactivitat). Serveixen per veure **on llegir** les adreces de cada capa; **no** són els valors del teu laboratori `192.168.X.0/24`. Els quatre paquets comparteixen el Transaction ID `0xcf628345`.
+
+![Paquet DHCP Discover: Ethernet cap a ff:ff:ff:ff:ff:ff i IPv4 de 0.0.0.0 cap a 255.255.255.255, ports UDP 68 a 67](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/09a-paquet-discover.png)
+
+![Paquet DHCP Offer: de 192.168.50.10 cap a 192.168.50.100 i de la MAC del servidor cap a la MAC del client](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/09b-paquet-offer.png)
+
+![Paquet DHCP Request: Ethernet broadcast i IPv4 de 0.0.0.0 cap a 255.255.255.255](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/09c-paquet-request.png)
+
+![Paquet DHCP ACK: de 192.168.50.10 cap a 192.168.50.100 amb adreces MAC individuals](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/09d-paquet-ack.png)
+
+Fixa't que, en aquesta prova, Discover i Request són broadcast a les dues capes, mentre que Offer i ACK van dirigits a la IP i a la MAC del client. En la teva captura pot ser diferent: classifica sempre a partir de les adreces de destinació que observis.
+
 #### 9.4 Si no apareix DORA complet
 
 Una reconnexió amb una concessió recordada pot començar amb Request, i una renovació pot mostrar només Request/ACK. És un intercanvi DHCP vàlid i no indica per si sol cap error; simplement no és una captura inicial DORA completa. Conserva i interpreta el que has capturat, sense presentar una renovació com si fos DORA.
+
+![Renovació a la mateixa prova: DHCP Request del client 192.168.50.100 dirigit en unicast al servidor 192.168.50.10](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/09e-renovacio-request-unicast.png)
+
+![Renovació: DHCP ACK unicast del servidor 192.168.50.10 al client 192.168.50.100](../Imatges/Practiques_i_Examen/02_DHCP_Kea_Activitat/09f-renovacio-ack-unicast.png)
+
+En aquesta renovació (Transaction ID `0x8fadc118`), el client ja té adreça i parla directament amb el servidor: Request i ACK són unicast a les dues capes.
 
 1. Comprova que la captura ha començat abans d'activar la connexió correcta.
 2. Comprova que no has capturat el NAT.

@@ -3,7 +3,7 @@
 
 ---
 
-**Navegació:** [← Control DNS](./02_Control_01_DNS_Solucionari.md) · [↑ Índex](../../README.md#ra02-practiques) · [Tasca 09 →](./04_Tasca09_DNS_Bind_Digicore.md)
+**Navegació:** [← Control DNS](./02_Control_01_DNS_Solucionari.md) · [↑ Índex](../../README.md#ra02-practiques)
 # AA3 · Desplegament d'un servidor Linux DNS amb BIND9
 
 > **MP 0227 · Serveis de xarxa · 2n SMX · RA2**
@@ -691,6 +691,6 @@ Les diapositives 4–5 i 28–33 contenen valors d'adreçament que no coincideix
 
 ---
 
-**Navegació:** [← Control DNS](./02_Control_01_DNS_Solucionari.md) · [↑ Índex](../../README.md#ra02-practiques) · [Tasca 09 →](./04_Tasca09_DNS_Bind_Digicore.md)
+**Navegació:** [← Control DNS](./02_Control_01_DNS_Solucionari.md) · [↑ Índex](../../README.md#ra02-practiques)
 
 ---

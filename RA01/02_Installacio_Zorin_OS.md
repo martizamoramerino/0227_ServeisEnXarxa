@@ -198,7 +198,7 @@ Crea una màquina independent i revisa els recursos, el disc, la ISO i la xarxa 
 > [!NOTE]
 > Segons la versió de VirtualBox, l'assistent pot mostrar les opcions en un altre ordre. No memoritzis els clics: identifica el nom, el tipus de sistema, la ISO i els recursos que estàs assignant.
 
-<!-- CAPTURA 03: resum de creació de la VM amb nom, tipus i ISO. Fitxer suggerit: imatges/03-creacio-vm-zorin.png -->
+![Assistent de VirtualBox: VM ZorinClient_BASE amb la ISO de Zorin OS 18.1 Core, tipus Linux i versió Ubuntu (64-bit)](./Imatges/02_Installacio_Zorin_OS/03-creacio-vm-zorin.png)
 
 ### 4. Assignar recursos
 
@@ -257,7 +257,9 @@ Amb la VM apagada, entra a **Configuració** i revisa:
 
 **Pregunta de control:** si Zorin rep una IP mentre està en NAT, ja hem demostrat que el nostre Kea funciona? No. En aquesta fase respon la infraestructura virtual de VirtualBox.
 
-<!-- CAPTURA 04: emmagatzematge amb ISO i disc virtual, i xarxa NAT. Fitxer suggerit: imatges/04-iso-disc-nat.png -->
+![Resum de ZorinClient_BASE a VirtualBox: 4096 MB de RAM, 2 processadors, ISO al controlador IDE, disc VDI al SATA i adaptador 1 en NAT](./Imatges/02_Installacio_Zorin_OS/04-iso-disc-nat.png)
+
+A l'exemple, el disc VDI es va crear amb 25 GB i la memòria de vídeo amb 16 MB. Per a una VM nova, aplica els valors recomanats en aquesta guia (30 GB i 128 MB).
 
 ---
 
@@ -287,7 +289,7 @@ Si la finestra no mostra els botons inferiors:
 
 **Diferència important:** provar Zorin executa un entorn temporal des de la ISO. Instal·lar-lo copia el sistema al disc virtual perquè els canvis es conservin.
 
-<!-- CAPTURA 05: menú Try or Install Zorin OS o primera pantalla de l'instal·lador. Fitxer suggerit: imatges/05-inici-installador.png -->
+![Primera pantalla de l'instal·lador amb l'idioma Español seleccionat i les opcions Probar Zorin OS i Instalar Zorin OS](./Imatges/02_Installacio_Zorin_OS/05-inici-installador.png)
 
 ### 7. Instal·lar Zorin OS
 
@@ -303,11 +305,15 @@ Els textos exactes poden variar lleugerament segons la versió. Llegeix cada pan
 2. Selecciona la distribució del teclat corresponent.
 3. Utilitza el camp de prova per comprovar caràcters com `ç`, accents, `/`, `-` i `:`.
 
+![Pantalla Disposició del teclat amb la distribució Spanish seleccionada](./Imatges/02_Installacio_Zorin_OS/06a-idioma-teclat.png)
+
 #### 7.2 Connexió i actualitzacions
 
 1. Confirma que la VM té connexió mitjançant NAT.
 2. Si l'instal·lador ofereix descarregar actualitzacions durant la instal·lació, pots activar-ho.
 3. Evita afegir programari o controladors que no siguin necessaris per a aquesta VM de laboratori.
+
+![Pantalla Actualitzacions i altre programari de l'instal·lador de Zorin OS](./Imatges/02_Installacio_Zorin_OS/06b-actualitzacions.png)
 
 #### 7.3 Tipus d'instal·lació
 
@@ -323,9 +329,17 @@ No necessitem:
 - modificar el disc d'Ubuntu Server;
 - compartir el mateix disc virtual entre les dues VM.
 
+![Tipus d'instal·lació: opció Esborrar el disc i instal·lar Zorin OS en una VM sense cap sistema operatiu](./Imatges/02_Installacio_Zorin_OS/06c-tipus-installacio.png)
+
+Abans de continuar, l'instal·lador resumeix els canvis que farà al disc. Comprova que el dispositiu és el disc virtual de la VM (`sda`):
+
+![Confirmació dels canvis al disc: particions ESP i ext4 al disc virtual SCSI3 (sda)](./Imatges/02_Installacio_Zorin_OS/06d-confirmar-particions.png)
+
 #### 7.4 Zona horària
 
 Selecciona **Madrid** o la zona indicada pel docent. Una hora incorrecta pot dificultar la lectura de registres i la comparació d'esdeveniments entre client i servidor.
+
+![Selecció de la zona horària Madrid al mapa de l'instal·lador](./Imatges/02_Installacio_Zorin_OS/06e-zona-horaria.png)
 
 #### 7.5 Usuari i nom de l'equip
 
@@ -348,6 +362,10 @@ Recomanacions per al nom de l'equip:
 > [!CAUTION]
 > No incloguis contrasenyes a les captures, al Markdown ni al nom dels fitxers.
 
+![Pantalla Qui sou? amb usuari user1, nom d'equip user1-VirtualBox i contrasenya ocultada](./Imatges/02_Installacio_Zorin_OS/06f-usuari-equip.png)
+
+La captura correspon a la VM d'exemple del docent (`user1`, `user1-VirtualBox`). A la teva VM, segueix el criteri de noms de la taula anterior.
+
 #### 7.6 Finalitzar
 
 1. Confirma les decisions de l'instal·lador.
@@ -355,7 +373,9 @@ Recomanacions per al nom de l'equip:
 3. No tanquis VirtualBox ni apaguis l'ordinador durant el procés.
 4. Quan aparegui el missatge final, selecciona **Reinicia ara**.
 
-<!-- CAPTURA 06: resum o procés d'instal·lació sense contrasenyes visibles. Fitxer suggerit: imatges/06-installacio-zorin.png -->
+![Procés d'instal·lació de Zorin OS 18 amb la barra de progrés](./Imatges/02_Installacio_Zorin_OS/06-installacio-zorin.png)
+
+![Missatge Instal·lació finalitzada amb el botó Reiniciar ara](./Imatges/02_Installacio_Zorin_OS/06g-installacio-finalitzada.png)
 
 ### 8. Reiniciar i retirar la ISO
 
@@ -375,12 +395,14 @@ Durant el reinici, l'instal·lador pot demanar que retiris el mitjà d'instal·l
 3. Comprova que Zorin arrenca des del disc dur virtual.
 4. Inicia sessió amb l'usuari creat.
 
+![Missatge Please remove the installation medium, then press ENTER durant el reinici](./Imatges/02_Installacio_Zorin_OS/07a-retirar-iso.png)
+
 #### Com saber des d'on ha arrencat?
 
 - Si apareix el teu usuari i es conserven els canvis, probablement has iniciat el sistema instal·lat.
 - Si torna a aparèixer **Try or Install**, has arrencat de nou des de la ISO.
 
-<!-- CAPTURA 07: escriptori de Zorin després d'arrencar des del disc instal·lat. Fitxer suggerit: imatges/07-primer-inici.png -->
+![Primer inici de Zorin OS 18.1 des del disc instal·lat amb la finestra de benvinguda](./Imatges/02_Installacio_Zorin_OS/07-primer-inici.png)
 
 ---
 
@@ -421,7 +443,9 @@ Comprova també:
 - que el ratolí entra i surt de la VM;
 - que el sistema detecta la connexió de xarxa.
 
-<!-- CAPTURA 08: terminal amb hostnamectl, os-release i data. Fitxer suggerit: imatges/08-comprovacions-sistema.png -->
+![Sortida de hostnamectl: nom user1-VirtualBox, Zorin OS 18.1, arquitectura x86-64 i virtualització Oracle](./Imatges/02_Installacio_Zorin_OS/08a-hostnamectl.png)
+
+![Sortides de cat /etc/os-release, whoami i date a Zorin OS 18.1](./Imatges/02_Installacio_Zorin_OS/08b-os-release-usuari-data.png)
 
 ### 10. Actualitzar el sistema
 
@@ -468,7 +492,9 @@ Relaciona el símptoma amb una hipòtesi:
 | Hi ha ruta però no es resolen noms | Problema de DNS |
 | Un repositori concret falla | Incidència del repositori o configuració d'APT |
 
-<!-- CAPTURA 09: final d'apt update/upgrade sense errors. Fitxer suggerit: imatges/09-actualitzacio.png -->
+![sudo apt update amb els repositoris de Ubuntu noble i Zorin OS llegits correctament](./Imatges/02_Installacio_Zorin_OS/09a-apt-update.png)
+
+![Final de sudo apt upgrade sense errors](./Imatges/02_Installacio_Zorin_OS/09-actualitzacio.png)
 
 ### 11. Identificar la xarxa del client
 
@@ -486,6 +512,10 @@ resolvectl status
 nmcli device status
 nmcli connection show
 ```
+
+![Sortides de ip -br link, ip -4 -br addr, ip route i resolvectl status a la interfície enp0s3 en NAT](./Imatges/02_Installacio_Zorin_OS/10c-zorin-xarxa-ip-resolvectl.png)
+
+![Sortides de nmcli device status i nmcli connection show amb el perfil Conexión cableada 1](./Imatges/02_Installacio_Zorin_OS/10d-zorin-xarxa-nmcli.png)
 
 Completa la taula amb dades reals:
 

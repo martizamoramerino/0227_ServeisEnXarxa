@@ -300,7 +300,7 @@ Selecciona la instal·lació normal:
 Ubuntu Server
 ```
 
-![Modalitat d'instal·lació: Ubuntu Server normal](./Imatges/01_Ubuntu_Server/08-server-modalitat-instal·lacio.png)
+![Modalitat d'instal·lació: Ubuntu Server normal](./Imatges/01_Ubuntu_Server/08-server-modalitat-installacio.png)
 <!-- Captura pròpia de la pràctica (VirtualBox/Ubuntu Server): Modalitat d'instal·lació: Ubuntu Server normal -->
 
 No seleccionis `Ubuntu Server (minimized)` per a aquesta màquina base. Una instal·lació reduïda és vàlida, però pot no incloure eines que utilitzarem per aprendre i diagnosticar.
@@ -324,7 +324,7 @@ Com que VirtualBox està configurat en NAT, el seu servei DHCP proporcionarà au
 
 No la copiïs ni la configuris manualment. És només un exemple habitual del NAT de VirtualBox.
 
-![Configuració de xarxa durant la instal·lació amb DHCP](./Imatges/01_Ubuntu_Server/09-server-xarxa-instal·lacio-dhcp.png)
+![Configuració de xarxa durant la instal·lació amb DHCP](./Imatges/01_Ubuntu_Server/09-server-xarxa-installacio-dhcp.png)
 <!-- Captura pròpia de la pràctica (VirtualBox/Ubuntu Server): Configuració de xarxa durant la instal·lació amb DHCP -->
 
 Abans de continuar, comprova que:
@@ -424,7 +424,7 @@ Marca:
 Install OpenSSH server
 ```
 
-![Pantalla SSH configuration amb Instalar servidor OpenSSH marcat](./Imatges/01_Ubuntu_Server/16-server-instal·lar-openssh.png)
+![Pantalla SSH configuration amb Instalar servidor OpenSSH marcat](./Imatges/01_Ubuntu_Server/16-server-installar-openssh.png)
 <!-- Captura pròpia de la pràctica (VirtualBox/Ubuntu Server): Pantalla SSH configuration amb Instalar servidor OpenSSH marcat -->
 
 No importis claus de GitHub o Launchpad en aquesta primera preparació, tret que vulguis treballar explícitament amb autenticació per claus.

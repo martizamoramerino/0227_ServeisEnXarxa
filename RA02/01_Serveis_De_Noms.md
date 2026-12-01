@@ -1,4 +1,4 @@
-![Portada: resolucio DNS i jerarquia de servidors](./Imatges/01_ServeisDeNoms/00-portada-dns.png)
+![Portada: resolucio DNS i jerarquia de servidors](./Imatges/01_Serveis_De_Noms/00-portada-dns.png)
 
 ---
 
@@ -66,7 +66,7 @@ En acabar hauràs de poder:
 
 ### Convencions de la guia
 
-- Els comentaris HTML `IMATGE ... — PROMPT` descriuen els esquemes que cal preparar. Es veuen al codi Markdown i queden ocults en la vista de lectura. **Encara no són imatges generades.** Quan existeixi cada fitxer, es podrà inserir amb una ruta relativa dins de `./Imatges/01_ServeisDeNoms/`.
+- Els comentaris HTML `IMATGE ... — PROMPT` descriuen els esquemes que cal preparar. Es veuen al codi Markdown i queden ocults en la vista de lectura. **Encara no són imatges generades.** Quan existeixi cada fitxer, es podrà inserir amb una ruta relativa dins de `./Imatges/01_Serveis_De_Noms/`.
 - Els esquemes han de ser originals. Les captures de terminals, configuracions o aplicacions han de ser evidències reals; no s'han de fabricar amb un generador d'imatges.
 - Els dominis `centre.test` i els seus subdominis són exemples d'un laboratori privat. **No es resolen a Internet per defecte.** `example.com` i `example.org` s'utilitzen com a dominis d'exemple; les seves respostes públiques s'han d'observar, no memoritzar.
 - Les IP `192.168.50.x` són propostes de laboratori; `192.0.2.x`, `198.51.100.x` i `2001:db8::/32` s'utilitzen en exemples documentals. No impliquen que aquests serveis ja estiguin configurats a les VM.
@@ -106,7 +106,7 @@ En una URL com `https://www.example.com/apunts`, el nom que es resol és `www.ex
 
 > **Pregunta de control:** si resols correctament un nom, ja has demostrat que el servidor web funciona? Quina comprovació et falta?
 
-![Relacio entre DHCP, DNS i acces a un servei web](./Imatges/01_ServeisDeNoms/01-dns-dhcp-i-servei-web.png)
+![Relacio entre DHCP, DNS i acces a un servei web](./Imatges/01_Serveis_De_Noms/01-dns-dhcp-i-servei-web.png)
 
 <a id="s02"></a>
 
@@ -149,7 +149,7 @@ Els punts separen **etiquetes**. Per entendre la jerarquia, llegim de dreta a es
 
 `www` no és obligatori i no forma part de tots els dominis. Tampoc podem deduir la IP d'un equip pel significat del seu nom.
 
-![Arbre jerarquic DNS i estructura de FQDN](./Imatges/01_ServeisDeNoms/02-arbre-dns-fqdn.png)
+![Arbre jerarquic DNS i estructura de FQDN](./Imatges/01_Serveis_De_Noms/02-arbre-dns-fqdn.png)
 
 <a id="s04"></a>
 
@@ -223,7 +223,7 @@ Si la informació ja és a la memòria cau i continua vigent, no cal repetir tot
 
 <a id="s07"></a>
 
-![DNS Hierarchy](./Imatges/01_ServeisDeNoms/03-DNSHierarchy.png)
+![DNS Hierarchy](./Imatges/01_Serveis_De_Noms/03-jerarquia-dns.png)
 
 ### 7. Consulta recursiva
 
@@ -354,7 +354,7 @@ Si `resolvectl` no existeix o el servei no s'utilitza, consulta les dades de Net
 
 **Procediment:** identifica interfície → llegeix DNS → comprova rutes i accessibilitat → consulta un nom → interpreta la resposta. Un `ping` que no respon no prova, tot sol, que el servei DNS sigui inaccessible.
 
-<!-- CAPTURA RECOMANADA — CLIENT DNS: prepara una captura real de Windows amb ipconfig /all o de Zorin amb nmcli device show i, si està disponible, resolvectl status. Ressalta la interfície activa i els DNS efectius; diferencia el stub local d'un DNS de xarxa. Acompanya-la d'una consulta i de la interpretació del resultat. No generis una terminal fictícia. Fitxer suggerit: ./Imatges/01_ServeisDeNoms/c01-client-dns.png. -->
+<!-- CAPTURA RECOMANADA — CLIENT DNS: prepara una captura real de Windows amb ipconfig /all o de Zorin amb nmcli device show i, si està disponible, resolvectl status. Ressalta la interfície activa i els DNS efectius; diferencia el stub local d'un DNS de xarxa. Acompanya-la d'una consulta i de la interpretació del resultat. No generis una terminal fictícia. Fitxer suggerit: ./Imatges/01_Serveis_De_Noms/c01-client-dns.png. -->
 
 <a id="s12"></a>
 
@@ -480,7 +480,7 @@ El DNS original sense extensions limitava els missatges UDP a **512 bytes**. Amb
 
 **Aplicació pràctica:** permetre només UDP 53 pot fer que algunes consultes funcionin i d'altres fallin. Cal interpretar la prova i els registres abans de donar el servei per comprovat.
 
-![DNS sobre UDP i TCP al port 53](./Imatges/01_ServeisDeNoms/07-dns-udp-tcp-53.png)
+![DNS sobre UDP i TCP al port 53](./Imatges/01_Serveis_De_Noms/07-dns-udp-tcp-53.png)
 
 <a id="s17"></a>
 
@@ -521,7 +521,7 @@ El servidor comprova si disposa de la resposta dins de les seves dades autoritat
 
 **Exemple de diagnosi:** si el DNS és autoritatiu de `centre.test` i contesta que `web.centre.test` no existeix, reenviar aquell mateix nom a un DNS públic no és la solució. Cal comprovar el nom i les dades de la zona interna.
 
-![Decisions d'un servidor DNS segons la consulta](./Imatges/01_ServeisDeNoms/08-decisions-servidor-dns.png)
+![Decisions d'un servidor DNS segons la consulta](./Imatges/01_Serveis_De_Noms/08-decisions-servidor-dns.png)
 
 <a id="s19"></a>
 
@@ -572,7 +572,7 @@ Un CNAME apunta a **un nom**, no directament a una IP ni a una URL. Un MX també
 
 La taula mostra relacions simplificades. El fitxer de zona complet també inclou classe, TTL o directives, que podrem observar en un exemple.
 
-<!-- IMATGE 10 — ESSENCIAL — PROMPT: Crea un mapa de registres amb tres relacions principals sobre el laboratori centre.test: «www.centre.test → CNAME → web.centre.test → A → 192.168.50.20»; «web.centre.test → AAAA → 2001:db8::20»; «centre.test → MX 10 → mail.centre.test → A → 192.168.50.30». En una banda separada, mostra «NS: servidors autoritatius», «SOA: paràmetres de zona» i «SRV: servei, prioritat, pes, port i destí». No assignis una IP directament al camp de destinació d'un CNAME o MX. Escriu correctament AAAA i SRV. Textos en català. Fitxer suggerit: ./Imatges/01_ServeisDeNoms/10-relacions-registres-dns.png. -->
+<!-- IMATGE 10 — ESSENCIAL — PROMPT: Crea un mapa de registres amb tres relacions principals sobre el laboratori centre.test: «www.centre.test → CNAME → web.centre.test → A → 192.168.50.20»; «web.centre.test → AAAA → 2001:db8::20»; «centre.test → MX 10 → mail.centre.test → A → 192.168.50.30». En una banda separada, mostra «NS: servidors autoritatius», «SOA: paràmetres de zona» i «SRV: servei, prioritat, pes, port i destí». No assignis una IP directament al camp de destinació d'un CNAME o MX. Escriu correctament AAAA i SRV. Textos en català. Fitxer suggerit: ./Imatges/01_Serveis_De_Noms/10-relacions-registres-dns.png. -->
 
 <a id="s21"></a>
 
@@ -749,7 +749,7 @@ Si volem accedir des d'Internet a un servei de la nostra xarxa, el nom ha de res
 
 El terme DDNS també es fa servir per a les actualitzacions dinàmiques de zones dins d'una organització, per exemple coordinades amb DHCP. Aquí ens centrem en el nom que ha de seguir els canvis de la IP pública.
 
-![Actualitzacio DNS dinamica despres d'un canvi d'adreca IP](./Imatges/01_ServeisDeNoms/14-ddns-canvi-ip.png)
+![Actualitzacio DNS dinamica despres d'un canvi d'adreca IP](./Imatges/01_Serveis_De_Noms/14-ddns-canvi-ip.png)
 
 <a id="s27"></a>
 
@@ -836,7 +836,7 @@ La víctima **no ha de ser necessàriament un servidor DNS**. El DNS es pot esta
 
 Això explica per què és perillós oferir recursió indiscriminada a qualsevol origen i per què són importants els controls de trànsit i les mesures que impedeixen falsificar adreces d'origen. Aquí treballem la comprensió del mecanisme i la seva prevenció.
 
-![Atac d'amplificacio DNS i resposta reflectida](./Imatges/01_ServeisDeNoms/17-reflexio-amplificacio-dns.png)
+![Atac d'amplificacio DNS i resposta reflectida](./Imatges/01_Serveis_De_Noms/17-reflexio-amplificacio-dns.png)
 
 <a id="s32"></a>
 
@@ -899,7 +899,7 @@ En ampliacions trobaràs registres com **DNSKEY**, **DS** i **RRSIG**. Ara inter
 
 **Pregunta de control:** una consulta podria viatjar sense xifrar i, tot i així, rebre dades validades amb DNSSEC? Justifica la resposta abans de continuar.
 
-![Validacio de signatures DNSSEC](./Imatges/01_ServeisDeNoms/18-dnssec-signatures.png)
+![Validacio de signatures DNSSEC](./Imatges/01_Serveis_De_Noms/18-dnssec-signatures.png)
 
 ---
 
@@ -939,7 +939,7 @@ Escriure la IP d'un DNS a la configuració IPv4 ordinària **no activa automàti
 
 **Referència:** [Google Public DNS: configuració, inclòs Android](https://developers.google.com/speed/public-dns/docs/using).
 
-<!-- CAPTURA RECOMANADA — DoT: incorpora una captura pròpia i actual del menú DNS privat d'un dispositiu de proves. Mostra el camp de nom del proveïdor i explica què representa. Evita dades personals, noms de Wi-Fi i informació de comptes. La captura il·lustra la configuració; cal una comprovació adequada del transport per demostrar que s'ha utilitzat. No generis una interfície falsa amb IA. Fitxer suggerit: ./Imatges/01_ServeisDeNoms/c02-dot-client.png. -->
+<!-- CAPTURA RECOMANADA — DoT: incorpora una captura pròpia i actual del menú DNS privat d'un dispositiu de proves. Mostra el camp de nom del proveïdor i explica què representa. Evita dades personals, noms de Wi-Fi i informació de comptes. La captura il·lustra la configuració; cal una comprovació adequada del transport per demostrar que s'ha utilitzat. No generis una interfície falsa amb IA. Fitxer suggerit: ./Imatges/01_Serveis_De_Noms/c02-dot-client.png. -->
 
 <a id="s37"></a>
 
@@ -983,7 +983,7 @@ L'ús de DoH pot millorar la privacitat del transport, però no garanteix ser se
 
 QUIC pot aportar avantatges en determinades condicions, però **no hi ha una garantia universal que DoQ sigui més ràpid que DoH**. En aquesta lliçó cal retenir la relació entre mecanisme, transport i protecció.
 
-![Comparacio de DNSSEC, DoT, DoH i DoQ](./Imatges/01_ServeisDeNoms/19-dnssec-dot-doh-doq.png)
+![Comparacio de DNSSEC, DoT, DoH i DoQ](./Imatges/01_Serveis_De_Noms/19-dnssec-dot-doh-doq.png)
 
 ---
 
@@ -1054,7 +1054,7 @@ El funcionament requereix suport i configuració adequats als equips, com els se
 
 > **Pregunta de control:** podries veure una impressora per `impressora.local` mentre falla la resolució d'un domini d'Internet? Explica quines peces són diferents.
 
-![Resolucio mDNS en una xarxa local](./Imatges/01_ServeisDeNoms/20-mdns-xarxa-local.png)
+![Resolucio mDNS en una xarxa local](./Imatges/01_Serveis_De_Noms/20-mdns-xarxa-local.png)
 
 ---
 

@@ -1,4 +1,4 @@
-![Solucionari Examen](../Imatges/Practiques_i_Examen/06_Control_DHCP_Recuperacio/00-portada-solucionari-dhcp.png)
+![Solucionari Examen](../Imatges/Practiques_i_Examen/06_Control_DHCP_Recuperacio_Solucionari/00-portada-solucionari-dhcp.png)
 
 ---
 
