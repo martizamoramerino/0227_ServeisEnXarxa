@@ -76,13 +76,122 @@ Els valors mínims de Zorin OS Core i la configuració de laboratori es detallen
 Pots utilitzar l'OVA preparada a la [guia base d'Ubuntu Server](../../RA01/01_Ubuntu_Server.md). Importa-la o clona-la com a VM de treball; conserva la base original apagada, assigna una MAC nova i personalitza el hostname i les adreces IP abans de connectar-la a la xarxa.
 
 > [!IMPORTANT]
-> La topologia habitual de l'OVA del repositori és **NAT + Xarxa interna `SMX-LAB`**, amb una IP base `192.168.50.10`. La presentació AA3, en canvi, demana mode **pont** i utilitza `192.168.C.0/24`, on `C` és el tercer octet assignat. Confirma amb el docent quina topologia s'aplicarà. Aquesta guia manté, als exemples següents, les dades de xarxa del PDF; si es fa servir l'OVA, adapta els seus adaptadors i Netplan de manera coherent. No barregis les dues subxarxes ni mantinguis una IP duplicada.
+> La topologia d'aquesta pràctica és **mode Pont** per a les dues VM: Ubuntu Server i client Zorin. Les dues màquines s'han de connectar directament al servidor de l'escola. Els tercets correctes són:
+> - **2n A:** `C = 2` → `192.168.2.0/24`
+> - **2n B:** `C = 4` → `192.168.4.0/24`
+>
+> Confirma amb el docent el tercet correcte de la teva classe abans de configurar.
+
+### Configuració de xarxa de les màquines virtuals
+
+#### Adaptadors a VirtualBox (Punt 0)
+
+Segons el PDF AA3, les dues màquines s'han de connectar en **mode Pont** a l'adaptador de xarxa de l'ordinador amfitrió (servidor de l'escola).
+
+**Configuració per a cada VM:**
+
+| Màquina | Adaptador | Mode | Paràmetre | Classe | Tercet C |
+|---|---|---|---|---|---|
+| **Ubuntu Server** | 1 | **Pont** | Adaptador físic amfitrió | 2n A | C = 2 |
+| **Ubuntu Server** | 1 | **Pont** | Adaptador físic amfitrió | 2n B | C = 4 |
+| **Client Linux (Zorin)** | 1 | **Pont** | Adaptador físic amfitrió | 2n A | C = 2 |
+| **Client Linux (Zorin)** | 1 | **Pont** | Adaptador físic amfitrió | 2n B | C = 4 |
+
+**Passos per configurar cada adaptador:**
+1. Clica **Configuració** de la VM → **Xarxa**
+2. Pestanya **Adaptador 1**
+3. Marca **Activar adaptador de xarxa**
+4. **Connectat a:** selecciona **Adaptador pont**
+5. **Nom:** selecciona l'adaptador físic de l'amfitrió (normalment `Ethernet` o el nom del vostre adaptador)
+6. Clica **Acceptar**
+
+#### Netplan a Ubuntu Server
+
+Localitza el fitxer de configuració de Netplan:
+
+```bash
+ls -l /etc/netplan
+sudo nano /etc/netplan/00-installer-config.yaml
+```
+
+Configura la interfície en mode Pont amb IP estàtica segons la teva classe:
+
+**2n A (C=2):**
+```yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses:
+        - 192.168.2.X/24
+      routes:
+        - to: 0.0.0.0/0
+          via: 192.168.2.1
+      nameservers:
+        addresses: [8.8.8.8, 8.8.4.4]
+```
+
+**2n B (C=4):**
+```yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses:
+        - 192.168.4.X/24
+      routes:
+        - to: 0.0.0.0/0
+          via: 192.168.4.1
+      nameservers:
+        addresses: [8.8.8.8, 8.8.4.4]
+```
+
+> Substitueix `X` pel darrer octet de la IP assignada al servidor (p. ex., si és `192.168.2.10`, només escriu `10`).
+
+Aplica els canvis:
+
+```bash
+sudo netplan generate
+sudo netplan try
+```
+
+Comprova la configuració:
+
+```bash
+ip -4 -br addr
+ping -c 1 8.8.8.8
+```
+
+#### Configuració del client
+
+**Client Linux (Zorin OS):** utilitza `nmtui` per configurar la connexió en mode Pont amb IP estàtica.
+
+```bash
+nmtui
+```
+
+Configura:
+- **IPv4:** Mode Manual
+- **Adreça:** `192.168.C.Y/24` (on `C=2` per 2n A, `C=4` per 2n B, i `Y` és el darrer octet assignat)
+- **Gateway:** `192.168.C.1`
+- **DNS:** `8.8.8.8, 8.8.4.4`
+
+**Client Windows 11:** accedeix a **Configuración > Red e Internet > Ethernet** i configura:
+- **IPv4:** Mode Manual
+- **Adreça IP:** `192.168.C.Y` (mateixa subxarxa que el servidor)
+- **Màscara de subxarxa:** `255.255.255.0`
+- **Gateway predeterminat:** `192.168.C.1`
+- **DNS preferit:** `8.8.8.8`
 
 ### Entorn i requisits previs
 
 - VirtualBox instal·lat a l'ordinador amfitrió.
-- Una VM Ubuntu Server i una VM client Linux o Windows.
-- El servidor i el client connectats a la mateixa xarxa de laboratori; si es treballa en mode pont, selecciona el mateix adaptador físic.
+- Una VM Ubuntu Server i una VM client Linux o Windows, amb els adaptadors configurats tal com s'ha descrit anteriorment.
+- El servidor i el client connectats a la mateixa xarxa de laboratori (`SMX-LAB` o mode pont); utilitza els mateixos paràmetres d'adaptador i compatibles adreces IP.
 - Accés a Internet des del servidor per provar el reenviament absolut.
 - Adreçament, gateway i IP del company que farà de servidor secundari, segons les dades del docent.
 - Coneixements bàsics de zones i registres DNS. Pots repassar la [guia de serveis de noms](../01_Serveis_De_Noms.md) i la [referència de comandes DNS](../02_Comandes_DNS.md).
@@ -101,7 +210,7 @@ Els marcadors en majúscules dels exemples són instruccions de substitució, **
 |---|---|---|
 | `XX` | Identificador del domini que t'ha assignat el docent, habitualment un número o codi de grup. No pressuposis que coincideix amb `C`. | Si t'assignen `17`, `serveisXX.test` es converteix en `serveis17.test` i `nsl.serveisXX.test` en `nsl.serveis17.test`. |
 | `nsl` | Nom curt del servidor DNS. És una etiqueta fixa dels exemples, no un marcador. | `nsl.serveis17.test` vol dir l'equip `nsl` dins la zona `serveis17.test`. |
-| `C` | Tercer octet de la xarxa del laboratori `192.168.C.0/24`. | Segons el PDF, és `2` per a 2n A i `4` per a 2n B; comprova la discrepància indicada més avall. |
+| `C` | Tercer octet de la xarxa del laboratori `192.168.C.0/24`. | 2 per a 2n A, 4 per a 2n B. |
 | `X` | Darrer octet de la IP assignada al servidor. | A `192.168.C.X`, substitueix `X` pel darrer nombre de la IP del servidor. Al camp del registre `PTR`, escriu només aquest nombre, sense punts. |
 | `Y` | Darrer octet de la IP assignada al client. | A `192.168.C.Y`, substitueix `Y` pel darrer nombre de la IP del client. Al camp del registre `PTR`, escriu només aquest nombre, sense punts. |
 | `gw` / `client` | Noms curts dels registres del gateway i del client a la zona directa. | Es mantenen com a etiquetes dels exemples, tret que el docent n'assigni unes altres. |
@@ -113,42 +222,22 @@ Els marcadors en majúscules dels exemples són instruccions de substitució, **
 
 En resum: `serveisXX.test` és el **nom de zona** personalitzat; `C`, `X` i `Y` són parts numèriques de les **adreces IP**. La zona `.test` és d'ús de laboratori i no és un domini públic que s'hagi de poder resoldre a Internet.
 
-> **Exemple inventat, només per entendre la substitució:** si t'assignen `XX=17`, `C=2`, un servidor acabat en `X=10` i un client acabat en `Y=20`, escriuries `serveis17.test`, `192.168.2.0/24`, `192.168.2.10` i `192.168.2.20`. No copiïs aquests valors: utilitza els que t'hagin assignat.
-
-| Element | Valor de referència |
-|---|---|
-| Domini de la zona pròpia | `serveisXX.test` |
-| FQDN del servidor DNS | `nsl.serveisXX.test` |
-| Xarxa del laboratori | `192.168.C.0/24` |
-| IP del servidor | `192.168.C.X` |
-| Gateway | `192.168.C.254` |
-| IP del client | `192.168.C.Y` |
-| Reenviador per a consultes externes | `8.8.8.8` |
-| Domini de la zona secundària | `waytoit.test` |
-| Domini del reenviador condicional | `escolapia.cat` |
-| Servidor del reenviador condicional | `81.88.57.102` |
-
-> [!IMPORTANT]
-> Hi ha valors contradictoris entre algunes diapositives: la configuració del client esmenta `C=3` per a 2n A, mentre que la configuració del servidor i l'enunciat de la pràctica indiquen `C=2`. Aquesta guia manté la mateixa subxarxa al servidor i al client (`C=2` per a 2n A, `C=4` per a 2n B). Confirma amb el docent qualsevol canvi abans de configurar les màquines.
-
-La presentació també mostra més d'una IP possible per al servidor secundari i presenta `34.245.135.186` com a exemple de servidor mestre de `waytoit.test`. No assumeixis que aquests valors són els del teu grup: utilitza la IP del servidor mestre i la IP del company autoritzades pel docent.
+> **Exemple inventat, només per entendre la substitució:** si és 2n A amb servidor acabat en `X=10` i client acabat en `Y=20`, escriuries `192.168.2.10/24`, `192.168.2.20/24` i les zones `serveisXX.test`. No copiïs aquests valors: utilitza els que t'hagin assignat.
 
 <a id="conceptes"></a>
 
 ### Conceptes de treball
 
-BIND9 pot respondre com a servidor **autoritatiu** de les zones que allotja i com a **resolutor recursiu** per als clients de confiança. Quan una consulta no pertany a una zona local, el servidor pot enviar-la a un **reenviador**.
+Els conceptes principals que configuràs en aquesta pràctica es descriuen al PDF AA3. Com a referència ràpida:
 
-| Element | Funció en aquesta pràctica |
-|---|---|
-| Zona directa | Relaciona noms com `nsl.serveisXX.test` amb adreces IPv4 mitjançant registres `A`. |
-| Zona inversa | Permet consultar el nom associat a una IPv4 mitjançant registres `PTR`. |
-| Zona primària | Conté la còpia editable de les dades de la zona. |
-| Zona secundària | Manté una còpia de només lectura, obtinguda del servidor primari mitjançant una transferència de zona. |
-| Reenviador absolut | Envia les consultes externes al DNS configurat com a reenviador. |
-| Reenviador condicional | Envia només les consultes d'un domini determinat a un altre servidor DNS. |
+- **Zona directa:** mapa de noms a adreces IP (registres `A`)
+- **Zona inversa:** mapa de adreces IP a noms (registres `PTR`)
+- **Zona primària:** còpia editable de les dades
+- **Zona secundària:** còpia de només lectura descarregada del primari
+- **Reenviador absolut:** reenv servei externs a un DNS específic
+- **Reenviador condicional:** reenv dominis específics a un DNS diferent
 
-En BIND, `named.conf.options` conté opcions generals, `named.conf.local` declara les zones locals i els fitxers de zona contenen els registres. El fitxer principal `named.conf` inclou aquests fitxers de configuració.
+La configuració es fa a `named.conf.options` (opcions), `named.conf.local` (declaració de zones) i fitxers individuals de zona.
 
 ---
 
