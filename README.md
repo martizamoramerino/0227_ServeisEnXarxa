@@ -8,6 +8,15 @@ Al llarg del mòdul configurarem i administrarem serveis de xarxa en entorns Lin
 
 ---
 
+## 🎨 Novetats i millores recents
+
+**Desembre 2026:**
+- ✨ **Imatges de portada uniformitzades** — Totes les 17 portades tienen dimensions estàndard de **1672×941 píxels** per a coherència visual
+- 🔍 **Revisió d'integritat de materials** — Verificades totes les referencias d'imatges en el README
+- 📋 **Metadades actualitzades** — Versió 2.2 amb millores d'estructura i consistència
+
+---
+
 ## 👥 Docents participants
 
 | Rol | Nom | GitHub |
@@ -197,10 +206,22 @@ Pots:
 
 ## 👨‍🏫 Informació docent
 
-**Versió:** 2.1 — Reorganització per RA amb navegació bidireccional i imatges per MD
-**Última actualització:** Novembre 2026
+**Versió:** 2.2 — Imatges de portada uniformitzades (1672×941 px) i revisió de coherència
+**Última actualització:** Desembre 2026
 **Modalitat:** Presencial amb pràctiques al laboratori
 **Requisits:** VirtualBox, Ubuntu Server 24.04 LTS, Zorin OS, Wireshark
+
+### Verificació d'integritat de materials
+
+- ✅ **17 imatges de portada** — totes amb dimensions uniformes de **1672×941 píxels**
+  - 1 portada general (mòdul)
+  - 5 portades de lliçons principals RA01
+  - 6 portades de pràctiques RA01
+  - 2 portades de lliçons principals RA02
+  - 3 portades de pràctiques RA02
+
+- ✅ **Totes les references d'imatges en el README** — validadas i existents
+- ✅ **Estructura de carpetes** — cohrent i ben organitzada per MD
 
 ---
 
