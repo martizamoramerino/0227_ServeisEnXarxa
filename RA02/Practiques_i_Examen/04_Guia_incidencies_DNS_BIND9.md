@@ -44,6 +44,7 @@ Quan una consulta falla, anota en quina màquina l’has feta, a quina IP l’ha
 | `file not found` en carregar les zones | §6 · Rutes dels fitxers |
 | Vols utilitzar la carpeta `/etc/bind/zones/` del guió | §7 · Organització opcional |
 | `waytoit.test` retorna `SERVFAIL` o el company no respon | §8 · Primari, secundari i transferència |
+| `rndc refresh` indica `no matching zone` | §8.1 · Zona absent de la configuració activa |
 
 ## 1. Ubuntu respon localment, però no pot arribar al reenviador
 
@@ -275,10 +276,34 @@ Per tancar la incidència, comprova **resposta autoritativa del secundari i coin
 
 ---
 
-## Com documentar la teva incidència
+### 8.1 `rndc refresh` no troba la zona
+
+En un altre equip, en executar `sudo rndc refresh waytoit.test`, es va obtenir:
+
+```text
+rndc: 'refresh' failed: not found
+no matching zone 'waytoit.test' in any view
 ```
 
-Per tancar la incidència, comprova **resposta autoritativa del secundari i coincidència del serial amb el primari**. Per al punt 4.2, repeteix el raonament amb la zona pròpia i els rols intercanviats. **A les sessions documentades, la transferència va quedar pendent de verificació.**
+El missatge indica que l'instància de BIND consultada per `rndc` no troba aquesta zona a la configuració activa. **No demostra, per si sol, que la transferència hagi fallat** ni identifica quina n'és la causa. La zona pot no estar declarada, tenir un altre nom o estar en un fitxer que no s'ha inclòs o que encara no s'ha carregat.
+
+**Diagnosi a l'Ubuntu on s'ha executat l'ordre:**
+
+1. Revisa `/etc/bind/named.conf.local` i la cadena d'inclusions descrita al §5. Busca la declaració exacta de `waytoit.test` i comprova que no estigui duplicada. Si el servidor utilitza vistes, revisa també a quina vista pertany la zona.
+2. Comprova el rol de la zona. A l'apartat 4.1 de la pràctica, l'Ubuntu de l'alumne ha de ser **secundari** de `waytoit.test`, no primari. Si falta la declaració, afegeix-la segons el guió de la pràctica, amb la IP real del primari indicada pel docent i el fitxer de còpia a `/var/cache/bind/`.
+3. Valida la configuració en disc i, si no hi ha errors, recarrega-la:
+
+```bash
+sudo named-checkconf -z && sudo rndc reload
+```
+
+La validació comprova la configuració en disc i les zones primàries; no garanteix que una secundària s'hagi transferit. Si falla, corregeix l'error que mostra abans de recarregar. Consulta `sudo journalctl -u named -b -n 50 --no-pager` si la recàrrega informa d'un problema.
+
+4. Quan la declaració secundària ja estigui carregada, torna a executar `sudo rndc refresh waytoit.test` i segueix les comprovacions del §8: registre del servei, SOA autoritatiu i comparació dels serials amb el primari. La transferència també depèn de la connectivitat i de l'autorització al primari.
+
+**No confonguis les ordres:** `rndc refresh` demana al secundari que comprovi si hi ha una versió més recent. Per aplicar canvis a una zona **primària**, incrementa el serial, valida el fitxer i utilitza `rndc reload` (o `rndc reload NOM_DE_LA_ZONA` si la declaració ja està carregada). No canviïs una zona secundària a primària només per evitar l'error.
+
+---
 
 ## Com documentar la teva incidència
 
