@@ -76,7 +76,7 @@ Els valors mínims de Zorin OS Core i la configuració de laboratori es detallen
 Pots utilitzar l'OVA preparada a la [guia base d'Ubuntu Server](../../RA01/01_Ubuntu_Server.md). Importa-la o clona-la com a VM de treball; conserva la base original apagada, assigna una MAC nova i personalitza el hostname i les adreces IP abans de connectar-la a la xarxa.
 
 > [!IMPORTANT]
-> La topologia d'aquesta pràctica és **mode Pont** per a les dues VM: Ubuntu Server i client Zorin. Les dues màquines s'han de connectar directament al servidor de l'escola. Els tercets correctes són:
+> La topologia d'aquesta pràctica és **mode Pont** per a les dues VM: Ubuntu Server i client Zorin. Connecta-les al mateix segment del laboratori mitjançant l'adaptador físic actiu de l'amfitrió. Els tercers octets són:
 > - **2n A:** `C = 2` → `192.168.2.0/24`
 > - **2n B:** `C = 4` → `192.168.4.0/24`
 >
@@ -86,7 +86,7 @@ Pots utilitzar l'OVA preparada a la [guia base d'Ubuntu Server](../../RA01/01_Ub
 
 #### Adaptadors a VirtualBox (Punt 0)
 
-Segons el PDF AA3, les dues màquines s'han de connectar en **mode Pont** a l'adaptador de xarxa de l'ordinador amfitrió (servidor de l'escola).
+Segons les diapositives d' AA3, les dues màquines s'han de connectar en **mode Pont** a l'adaptador de xarxa actiu de l'ordinador físic amfitrió. Aquest adaptador les connecta al segment del laboratori; l'amfitrió no és necessàriament el servidor DNS ni la passarel·la.
 
 **Configuració per a cada VM:**
 
@@ -107,16 +107,20 @@ Segons el PDF AA3, les dues màquines s'han de connectar en **mode Pont** a l'ad
 
 #### Netplan a Ubuntu Server
 
-Localitza el fitxer de configuració de Netplan:
+Identifica la interfície real i localitza el fitxer de configuració de Netplan:
 
 ```bash
+ip -br link
 ls -l /etc/netplan
-sudo nano /etc/netplan/00-installer-config.yaml
+sudo netplan get
 ```
 
-Configura la interfície en mode Pont amb IP estàtica segons la teva classe:
+Edita el fitxer YAML existent amb `sudo nano /etc/netplan/NOM_REAL_DEL_FITXER.yaml`, substituint el nom pel que hagis trobat. No afegeixis una segona configuració contradictòria per a la mateixa interfície. El mode Pont es tria a VirtualBox; a Netplan es configura la interfície que Ubuntu veu dins de la VM.
 
-**2n A (C=2):**
+Els exemples següents recuperen la configuració inicial per a cada classe. `enp0s3` és un exemple: substitueix-lo si la interfície real té un altre nom. Substitueix `X` per l'últim octet assignat al servidor i `G` per l'últim octet de la passarel·la del laboratori confirmada pel docent. Conserva el renderer i la resta de configuració necessària del teu equip.
+
+**2n A (C = 2):**
+
 ```yaml
 network:
   version: 2
@@ -128,12 +132,13 @@ network:
         - 192.168.2.X/24
       routes:
         - to: 0.0.0.0/0
-          via: 192.168.2.1
+          via: 192.168.2.G
       nameservers:
         addresses: [8.8.8.8, 8.8.4.4]
 ```
 
-**2n B (C=4):**
+**2n B (C = 4):**
+
 ```yaml
 network:
   version: 2
@@ -145,30 +150,31 @@ network:
         - 192.168.4.X/24
       routes:
         - to: 0.0.0.0/0
-          via: 192.168.4.1
+          via: 192.168.4.G
       nameservers:
         addresses: [8.8.8.8, 8.8.4.4]
 ```
 
-> Substitueix `X` pel darrer octet de la IP assignada al servidor (p. ex., si és `192.168.2.10`, només escriu `10`).
-
-Aplica els canvis:
+La passarel·la real pot acabar en `.1`, `.254` o un altre valor; no copiïs cap exemple sense confirmar-la. Valida i prova el fitxer:
 
 ```bash
 sudo netplan generate
 sudo netplan try
 ```
 
-Comprova la configuració:
+Confirma el canvi si és correcte i comprova l'adreça i la ruta:
 
 ```bash
-ip -4 -br addr
-ping -c 1 8.8.8.8
+ip -br -4 addr
+ip -4 route
+ip -4 route get 8.8.8.8
 ```
+
+El [punt 1.2](#ip-estatica) detalla les comprovacions i el canvi posterior de DNS. Es tracta de la **mateixa configuració**, no d'un segon fitxer: quan BIND funcioni, només hauràs de canviar el DNS del servidor.
 
 #### Configuració del client
 
-**Client Linux (Zorin OS):** utilitza `nmtui` per configurar la connexió en mode Pont amb IP estàtica.
+**Client Linux (Zorin OS):** primer identifica `Y` al Windows físic tal com s'explica a la [llegenda](#marcadors). A Zorin, utilitza `nmtui` per editar el perfil de la interfície connectada en pont:
 
 ```bash
 nmtui
@@ -176,22 +182,24 @@ nmtui
 
 Configura:
 - **IPv4:** Mode Manual
-- **Adreça:** `192.168.C.Y/24` (on `C=2` per 2n A, `C=4` per 2n B, i `Y` és el darrer octet assignat)
-- **Gateway:** `192.168.C.1`
-- **DNS:** `8.8.8.8, 8.8.4.4`
+- **Adreça:** `192.168.C.Y/24`, construïda amb l'últim octet IPv4 de l'adaptador actiu del Windows físic.
+- **Gateway:** la passarel·la real del segment `192.168.C.0/24`, confirmada pel docent.
+- **DNS:** inicialment pots utilitzar `8.8.8.8` per a la preparació. Quan BIND funcioni, substitueix-lo per `192.168.C.X`, la IP d'Ubuntu. No mantinguis un DNS públic com a alternativa per a les proves de la zona pròpia.
+
+Desa i reactiva el perfil. Per comprovar-ne el nom i els valors aplicats, consulta `nmcli device status` i `nmcli -f IP4.ADDRESS,IP4.GATEWAY,IP4.DNS device show INTERFICIE_REAL`, substituint el marcador per la interfície de Zorin. El nom del perfil pot ser, per exemple, `Wired connection 1`; no pressuposis que coincideix amb el de la interfície.
 
 **Client Windows 11:** accedeix a **Configuración > Red e Internet > Ethernet** i configura:
 - **IPv4:** Mode Manual
 - **Adreça IP:** `192.168.C.Y` (mateixa subxarxa que el servidor)
 - **Màscara de subxarxa:** `255.255.255.0`
-- **Gateway predeterminat:** `192.168.C.1`
-- **DNS preferit:** `8.8.8.8`
+- **Gateway predeterminat:** la passarel·la real del segment confirmada pel docent (`192.168.C.1`).
+- **DNS preferit:** inicialment `8.8.8.8`; quan BIND funcioni, `192.168.C.X`.
 
 ### Entorn i requisits previs
 
 - VirtualBox instal·lat a l'ordinador amfitrió.
 - Una VM Ubuntu Server i una VM client Linux o Windows, amb els adaptadors configurats tal com s'ha descrit anteriorment.
-- El servidor i el client connectats a la mateixa xarxa de laboratori (`SMX-LAB` o mode pont); utilitza els mateixos paràmetres d'adaptador i compatibles adreces IP.
+- El servidor i el client connectats en mode pont al mateix segment de laboratori, amb adreces IP compatibles i diferents.
 - Accés a Internet des del servidor per provar el reenviament absolut.
 - Adreçament, gateway i IP del company que farà de servidor secundari, segons les dades del docent.
 - Coneixements bàsics de zones i registres DNS. Pots repassar la [guia de serveis de noms](../01_Serveis_De_Noms.md) i la [referència de comandes DNS](../02_Comandes_DNS.md).
@@ -212,15 +220,20 @@ Els marcadors en majúscules dels exemples són instruccions de substitució, **
 | `nsl` | Nom curt del servidor DNS. És una etiqueta fixa dels exemples, no un marcador. | `nsl.serveis17.test` vol dir l'equip `nsl` dins la zona `serveis17.test`. |
 | `C` | Tercer octet de la xarxa del laboratori `192.168.C.0/24`. | 2 per a 2n A, 4 per a 2n B. |
 | `X` | Darrer octet de la IP assignada al servidor. | A `192.168.C.X`, substitueix `X` pel darrer nombre de la IP del servidor. Al camp del registre `PTR`, escriu només aquest nombre, sense punts. |
-| `Y` | Darrer octet de la IP assignada al client. | A `192.168.C.Y`, substitueix `Y` pel darrer nombre de la IP del client. Al camp del registre `PTR`, escriu només aquest nombre, sense punts. |
+| `Y` | Darrer octet de la IPv4 de l'adaptador actiu del **Windows físic que allotja les VM**. Es reutilitza per construir la IP del client Zorin. | A `192.168.C.Y`, substitueix `Y` pel nombre obtingut al Windows. Al registre `PTR`, escriu només aquest nombre, sense punts. |
+| `G` | Darrer octet de la passarel·la real de la xarxa `192.168.C.0/24`. | Confirma-la amb el docent; utilitza `192.168.C.G` a la ruta i al registre `A` de `gw`, i `G` al seu `PTR`. |
 | `gw` / `client` | Noms curts dels registres del gateway i del client a la zona directa. | Es mantenen com a etiquetes dels exemples, tret que el docent n'assigni unes altres. |
 | `server` | Àlies (`CNAME`) del servidor; apunta a `nsl.serveisXX.test`. | Es manté com a nom alternatiu del servidor a la zona directa. |
-| `INTERFICIE_REAL` | Nom de la interfície de xarxa que existeix a la VM Ubuntu. | Consulta-la amb `ip -br link`; escriu el nom que hi apareix, no el marcador. |
+| `INTERFICIE_REAL` | Nom de la interfície de xarxa de la VM on executes l'ordre o edites la configuració. | Consulta-la amb `ip -br link` a Ubuntu o Zorin segons el cas; escriu el nom que hi apareix, no el marcador. |
 | `IP_SECUNDARI_AUTORITZAT` | IP del servidor secundari del company que podrà transferir-se la teva zona. | Substitueix el marcador per la IP completa assignada pel docent. |
 | `IP_DEL_SERVIDOR_PRIMARI` | IP del servidor mestre de `waytoit.test` que el docent t'indica. | Escriu la IP real del primari, no la IP del teu servidor tret que el docent ho indiqui. |
 | `IP_SECUNDARI` | IP del DNS secundari al qual envies la consulta de comprovació. | Utilitza la IP completa del secundari autoritzat per a la transferència. |
 
-En resum: `serveisXX.test` és el **nom de zona** personalitzat; `C`, `X` i `Y` són parts numèriques de les **adreces IP**. La zona `.test` és d'ús de laboratori i no és un domini públic que s'hagi de poder resoldre a Internet.
+**Com obtenir `Y`:** al Windows físic des d'on arrenques VirtualBox, executa `ipconfig` i identifica l'adaptador actiu connectat a la xarxa de l'aula; no triïs un adaptador virtual de VirtualBox per error. Agafa només l'últim número de la seva «Adreça IPv4». Per exemple, si és `172.0.2.216`, `Y = 216` i el Zorin de 2n A utilitza `192.168.2.216/24`. **No copiïs la IPv4 completa del Windows:** les dues adreces de l'exemple són de xarxes diferents.
+
+Si canvies d'ordinador físic, torna a obtenir `Y` i actualitza la IP de Zorin i els registres `A` i `PTR` del client. Abans d'activar-la, comprova amb el docent que no coincideixi amb `X`, `G` ni amb cap altra adreça del segment. Si NetworkManager indica un conflicte, no triïs un valor arbitrari: consulta el [cas 2 de la guia d'incidències](./04_Guia_incidencies_DNS_BIND9.md#2-zorin-rebutja-la-ip-manual).
+
+En resum: `serveisXX.test` és el **nom de zona** personalitzat; `C`, `X`, `Y` i `G` són parts numèriques de les **adreces IP**. La zona `.test` és d'ús de laboratori i no és un domini públic que s'hagi de poder resoldre a Internet.
 
 > **Exemple inventat, només per entendre la substitució:** si és 2n A amb servidor acabat en `X=10` i client acabat en `Y=20`, escriuries `192.168.2.10/24`, `192.168.2.20/24` i les zones `serveisXX.test`. No copiïs aquests valors: utilitza els que t'hagin assignat.
 
@@ -271,9 +284,11 @@ ip route
 
 `hostname -f` ha de mostrar el nom complet. Identifica el nom real de la interfície de xarxa (`enp0s3`, `ens33` o un altre); no donis per fet que es diu `eth0`.
 
+<a id="ip-estatica"></a>
+
 ### 1.2 Configurar una IP estàtica
 
-Edita el fitxer Netplan existent dins de `/etc/netplan/`. Conserva'n la resta de la configuració. Substitueix `INTERFICIE_REAL` pel nom trobat amb `ip -br link`, `C` pel tercer octet assignat i `X` pel darrer octet de la IP del servidor:
+Els exemples per a cada classe es troben al punt 0. Aquesta és la mateixa configuració inicial, abans de tenir BIND operatiu, expressada amb marcadors generals. Edita el fitxer Netplan existent dins de `/etc/netplan/` i conserva'n la resta de la configuració necessària. Substitueix `INTERFICIE_REAL` pel nom trobat amb `ip -br link`, `C` pel tercer octet assignat, `X` pel darrer octet del servidor i `G` pel darrer octet de la passarel·la confirmada:
 
 ```yaml
 network:
@@ -285,13 +300,24 @@ network:
         - 192.168.C.X/24
       routes:
         - to: default
-          via: 192.168.C.254
+          via: 192.168.C.G
       nameservers:
         addresses:
           - 8.8.8.8
+          - 8.8.4.4
 ```
 
-Abans d'instal·lar i provar BIND, el servidor pot utilitzar el DNS extern indicat. Quan BIND funcioni, canvia el DNS del servidor perquè apunti a la seva pròpia IP (`192.168.C.X`).
+No escriguis els marcadors literalment: una interfície anomenada `INTERFICIE_REAL` al YAML no configura la targeta real. La passarel·la ha de ser la del segment del laboratori; els exemples `.1` i `.254` apareixen en materials diferents i cap no s'ha de donar per correcte sense confirmar-lo. No dedueixis la passarel·la `192.168.C.G` de la passarel·la del Windows si aquest és en una altra xarxa.
+
+Abans d'instal·lar i provar BIND, el servidor pot utilitzar els DNS externs indicats als exemples del punt 0. **Quan BIND ja funcioni i hagi superat la prova del bloc 2**, edita el mateix YAML i substitueix la llista de `nameservers` per `192.168.C.X`; conserva la IP estàtica i la ruta:
+
+```yaml
+      nameservers:
+        addresses:
+          - 192.168.C.X
+```
+
+Aquest canvi és manual i afecta el resolutor d'Ubuntu; configurar Zorin no modifica Netplan. El reenviador `8.8.8.8` de BIND es manté a `named.conf.options` i és independent del DNS configurat a Netplan. Per evitar una dependència circular, no posis el mateix BIND com a reenviador de si mateix.
 
 Valida i aplica la configuració:
 
@@ -300,7 +326,16 @@ sudo netplan generate
 sudo netplan try
 ```
 
-Si les proves de xarxa són correctes, confirma el canvi i comprova l'adreça, la ruta i la resolució de noms abans de continuar.
+Confirma `netplan try` si la configuració és correcta. Fes aquestes comprovacions tant després de la configuració inicial com després del canvi posterior de DNS:
+
+```bash
+ip -br -4 addr
+ip -4 route
+ip -4 route get 8.8.8.8
+resolvectl status
+```
+
+Verifica que la interfície té `192.168.C.X/24`, que la ruta de sortida utilitza la passarel·la real i que el DNS actiu és el corresponent a la fase. Una ruta existent no garanteix que el reenviador respongui: comprova també `dig @8.8.8.8 google.com A` quan les eines DNS estiguin instal·lades. Després de configurar el DNS propi, comprova el resolutor del servidor amb `resolvectl query google.com`. Si no hi ha IPv4 o ruta, revisa la interfície i el YAML abans de diagnosticar BIND.
 
 ---
 
@@ -324,7 +359,7 @@ Els fitxers principals que utilitzaràs són:
 | `/etc/bind/named.conf` | Configuració principal i inclusió dels altres fitxers. |
 | `/etc/bind/named.conf.options` | Opcions generals, ACL, recursió i reenviadors. |
 | `/etc/bind/named.conf.local` | Declaracions de les zones del laboratori. |
-| `/etc/bind/zones/` | Fitxers de les zones primària directa i inversa. |
+| `/etc/bind/zones/` | Ubicació proposada per als fitxers de les zones primària directa i inversa; també poden ser a `/etc/bind/`. |
 
 ### 2.2 Limitar les consultes i establir el reenviador absolut
 
@@ -365,6 +400,8 @@ dig @127.0.0.1 google.com A
 
 La resposta ha de tenir `status: NOERROR` i una adreça a la secció `ANSWER`. Si no és així, no continuïs amb les zones fins a resoldre la configuració o la connectivitat.
 
+Un cop funcioni, torna al [punt 1.2](#ip-estatica) per canviar i comprovar el DNS de Netplan. Aquesta modificació no canvia els reenviadors de BIND.
+
 > **[CAPTURA 1 — Identitat, xarxa i reenviament absolut]** Inclou `hostname -f`, les interfícies i la ruta del servidor, i la consulta `dig @127.0.0.1 google.com A`. Ha de quedar clar que la consulta s'ha fet al BIND local i que ha retornat una resposta vàlida; no presentis sortides d'exemple com si fossin de la teva màquina.
 
 ---
@@ -401,6 +438,26 @@ zone "C.168.192.in-addr.arpa" {
 
 `primary` és el terme actual de BIND per al servidor que manté la zona editable; en configuracions antigues també es pot trobar `master`. La zona inversa d'una xarxa `192.168.C.0/24` es forma invertint els tres primers octets: `C.168.192.in-addr.arpa`.
 
+Escriu les declaracions directament a `named.conf.local`, com en aquest guió. Si utilitzes un fitxer separat, inclou-lo des de `named.conf.local` amb `include "/etc/bind/NOM_REAL_DEL_FITXER";`, fora dels blocs de zona, i no declaris la mateixa zona dues vegades. Cada ruta `file` ha de coincidir exactament amb el fitxer que crearàs; crear una carpeta no hi mou automàticament els fitxers.
+
+#### Alternativa: fitxers directament a `/etc/bind/`
+
+Si BIND no troba o no pot llegir els fitxers a `/etc/bind/zones/`, comprova primer la ruta real, els permisos i el missatge del servei. Per exemple, `file not found` pot indicar que els fitxers són a `/etc/bind/` i no a `/etc/bind/zones/`. En aquest cas, pots conservar o crear **els fitxers primaris directament a `/etc/bind/`**.
+
+Substitueix les directrius `file` dels dos blocs anteriors per aquestes, mantenint la resta de cada declaració:
+
+```conf
+// Dins del bloc de la zona directa
+file "/etc/bind/db.serveisXX.test";
+
+// Dins del bloc de la zona inversa
+file "/etc/bind/db.192.168.C";
+```
+
+Substitueix `XX` i `C` també en els noms dels fitxers. Si ja els tens a `/etc/bind/`, no cal moure'ls. Si els tens en una altra ubicació, comprova'n el contingut i la destinació abans de copiar-los; no sobreescriguis fitxers existents sense revisar-los. En els punts següents, crea o edita els fitxers a la ubicació que hagis triat i adapta les rutes de les ordres `named-checkzone` a aquesta mateixa ubicació. La còpia de la zona **secundària** continua a `/var/cache/bind/`, com s'indica al bloc 4.
+
+Canviar de directori no resol necessàriament un problema de permisos: comprova que BIND pugui llegir els fitxers i consulta `sudo journalctl -u bind9 -n 50 --no-pager` si continua fallant. El [cas documentat a classe](./04_Guia_incidencies_DNS_BIND9.md#6-les-rutes-apunten-a-zones-però-la-carpeta-està-buida) mostra aquesta alternativa.
+
 ### 3.2 Crear el fitxer de zona directa
 
 Pots partir de `/etc/bind/db.local`, però elimina o adapta els registres de loopback que no corresponguin al teu domini. El fitxer ha de contenir:
@@ -410,7 +467,7 @@ Pots partir de `/etc/bind/db.local`, però elimina o adapta els registres de loo
 - Registres `A` per al servidor (`nsl`), el gateway (`gw`) i el client.
 - Un àlies `server` que apunti al nom canònic del servidor.
 
-Estructura de referència. Substitueix `XX` pel codi de la zona, `C` pel tercer octet, `X` per l'últim octet del servidor i `Y` per l'últim octet del client:
+Desa l'estructura següent a `/etc/bind/zones/db.serveisXX.test` o, si has triat l'alternativa, a `/etc/bind/db.serveisXX.test`. Substitueix també `XX` al nom del fitxer. Substitueix `XX` pel codi de la zona, `C` pel tercer octet, `X` per l'últim octet del servidor, `Y` pel del client i `G` pel de la passarel·la confirmada:
 
 ```dns
 $TTL 604800
@@ -423,7 +480,7 @@ $TTL 604800
 
 @       IN  NS      nsl.serveisXX.test.
 nsl     IN  A       192.168.C.X
-gw      IN  A       192.168.C.254
+gw      IN  A       192.168.C.G
 client  IN  A       192.168.C.Y
 server  IN  CNAME   nsl.serveisXX.test.
 ```
@@ -445,20 +502,21 @@ $TTL 604800
 
 @       IN  NS      nsl.serveisXX.test.
 X       IN  PTR     nsl.serveisXX.test.
-254     IN  PTR     gw.serveisXX.test.
+G       IN  PTR     gw.serveisXX.test.
 Y       IN  PTR     client.serveisXX.test.
 ```
 
-En aquest fitxer, `X` i `Y` són només els últims octets de les adreces del servidor i del client (no escriguis la IP completa al camp `PTR`). `C` continua sent el tercer octet de la xarxa. Desa el fitxer com `/etc/bind/zones/db.192.168.C` i incrementa el número de sèrie del `SOA` cada vegada que canviïs les dades de la zona.
+En aquest fitxer, `X`, `Y` i `G` són només els últims octets de les adreces del servidor, del client i de la passarel·la (no escriguis la IP completa al camp `PTR`). `C` continua sent el tercer octet de la xarxa. Desa el fitxer com `/etc/bind/zones/db.192.168.C` o, si has triat l'alternativa, com `/etc/bind/db.192.168.C`. Substitueix `C` al nom i incrementa el número de sèrie del `SOA` cada vegada que canviïs les dades de la zona.
 
 ### 3.4 Validar i provar les zones
 
-Abans de reiniciar BIND, substitueix `XX` i `C` pels valors assignats i valida la configuració general i cadascun dels fitxers:
+Abans de reiniciar BIND, substitueix `XX` i `C` pels valors assignats i valida la configuració general i cadascun dels fitxers. Aquestes ordres utilitzen `/etc/bind/zones/`; si has triat l'alternativa, elimina `zones/` de les dues rutes:
 
 ```bash
 sudo named-checkconf
 sudo named-checkzone serveisXX.test /etc/bind/zones/db.serveisXX.test
 sudo named-checkzone C.168.192.in-addr.arpa /etc/bind/zones/db.192.168.C
+sudo named-checkconf -z
 ```
 
 Si les comprovacions no mostren errors, reinicia el servei i consulta el DNS local:
@@ -469,10 +527,13 @@ sudo systemctl status bind9
 dig @192.168.C.X nsl.serveisXX.test A
 dig @192.168.C.X server.serveisXX.test A
 dig @192.168.C.X gw.serveisXX.test A
+dig @192.168.C.X client.serveisXX.test A
 dig @192.168.C.X -x 192.168.C.X
+dig @192.168.C.X -x 192.168.C.Y
+dig @192.168.C.X serveisXX.test SOA +norecurse
 ```
 
-Comprova que els noms resolen a les adreces assignades i que la consulta inversa retorna el FQDN esperat. Una resposta `NXDOMAIN` és diferent d'un error de servei: indica que el nom consultat no existeix a la zona que ha respost.
+Comprova que els noms resolen a les adreces assignades, que la consulta inversa retorna el FQDN esperat i que el SOA de la zona pròpia apareix a `ANSWER SECTION` amb la marca `aa`. `named-checkzone` valida el fitxer indicat, però no demostra que BIND tingui declarada i carregada la zona. `named-checkconf -z` comprova la configuració en disc i carrega les zones primàries per validar-les; després cal aplicar la configuració i consultar el servei actiu. Si falta la zona, revisa les inclusions i les rutes. Una resposta `NXDOMAIN` no demostra per si sola que la zona pròpia s'hagi carregat.
 
 > **[CAPTURA 2 — Zones directa i inversa]** Mostra els registres dels dos fitxers de zona i les sortides de `named-checkconf` i `named-checkzone` per a cada zona. Afegeix consultes `dig` de la zona directa (inclòs l'àlies) i una consulta inversa; han de correspondre a les IP i als noms assignats al teu laboratori.
 
@@ -503,28 +564,43 @@ zone "waytoit.test" {
 
 En versions o exemples antics de BIND es pot trobar `slave` en lloc de `secondary`, i `masters` en lloc de `primaries`. Fes servir una sola sintaxi coherent amb la versió instal·lada. El servidor primari de `waytoit.test` ha de permetre la transferència cap a la IP del teu secundari.
 
-Demana a BIND que actualitzi la còpia i comprova que la zona respon:
+Valida i carrega la nova declaració abans de demanar-ne l'actualització:
+
+```bash
+sudo named-checkconf -z && sudo rndc reload
+```
+
+Si la validació o la recàrrega fallen, corregeix l'error abans de continuar. Substitueix el marcador per la IP real del primari i comprova'n el SOA:
+
+```bash
+ip -4 route get IP_DEL_SERVIDOR_PRIMARI
+dig @IP_DEL_SERVIDOR_PRIMARI waytoit.test SOA +norecurse
+dig @IP_DEL_SERVIDOR_PRIMARI waytoit.test SOA +norecurse +tcp
+```
+
+Quan el primari respongui, demana al secundari que comprovi si hi ha actualitzacions:
 
 ```bash
 sudo rndc refresh waytoit.test
 sudo journalctl -u bind9 -n 50 --no-pager
-dig @127.0.0.1 waytoit.test SOA
+dig @127.0.0.1 waytoit.test SOA +norecurse
 ```
 
-La còpia secundària es desa a `/var/cache/bind`. Si no apareix o no respon, comprova la IP del primari, la connectivitat i els permisos de transferència al servidor primari. `rndc refresh` demana una comprovació d'actualització; no és el mateix que editar el fitxer d'una zona primària.
+La còpia secundària es desa a `/var/cache/bind` i no s'edita manualment. Compara els serials dels SOA del primari i del secundari i comprova que aquest últim respon amb `aa`. Si `rndc refresh` diu `no matching zone`, revisa el nom, la declaració, les inclusions i la configuració carregada abans de diagnosticar la transferència. Si no es descarrega o no respon, comprova la IP del primari, la connectivitat i l'autorització `allow-transfer` al primari; les transferències necessiten DNS per TCP/53. Una resposta SOA per TCP comprova la comunicació, però no demostra que la transferència estigui autoritzada. Un `connection refused` o un `timed out` tampoc no identifiquen, per si sols, un problema d'autorització. `rndc refresh` demana una comprovació d'actualització; no és el mateix que editar el fitxer d'una zona primària.
 
 ### 4.2 Autoritzar el secundari perquè copiï la teva zona
 
-A les declaracions de les teves zones primàries, limita `allow-transfer` a la IP del servidor secundari del company. `notify yes;` informa els secundaris quan hi ha canvis. No utilitzis `allow-transfer { any; };`.
+A les declaracions de les teves zones primàries, limita `allow-transfer` a la IP del servidor secundari del company. `notify yes;` activa les notificacions als secundaris identificats per BIND, però `allow-transfer` per si sol no afegeix el company a la llista de destinataris de notificacions. El secundari també pot comprovar actualitzacions amb `rndc refresh` o segons el temporitzador SOA. No utilitzis `allow-transfer { any; };`.
 
 Després de validar i reiniciar el servei, demana al company que configuri la seva zona secundària i comprova la transferència des dels dos extrems. Substitueix `IP_SECUNDARI` per l'adreça real del servidor secundari, no pel text del marcador:
 
 ```bash
-dig @IP_SECUNDARI serveisXX.test SOA
-dig @IP_SECUNDARI serveisXX.test NS
+dig @192.168.C.X serveisXX.test SOA +norecurse
+dig @IP_SECUNDARI serveisXX.test SOA +norecurse
+dig @IP_SECUNDARI serveisXX.test NS +norecurse
 ```
 
-La resposta del secundari ha de contenir les dades de la zona i un número de sèrie coherent amb el primari. Si edites la zona, incrementa el serial i torna a validar-la abans de recarregar BIND.
+La resposta del secundari ha de ser autoritativa (`aa`) i tenir el mateix serial que el primari. Si edites la zona, incrementa el serial i torna a validar-la abans de recarregar BIND; després comprova que el secundari s'ha actualitzat.
 
 > **[CAPTURA 3 — Zona secundària i transferència]** Documenta les dues parts: `waytoit.test` descarregada al teu servidor secundari i la teva zona pròpia consultable des del secundari del company. Identifica quin equip fa de primari i quin de secundari en cada cas, i mostra les consultes i els serials que permeten comprovar les dades transferides.
 
@@ -570,7 +646,7 @@ La resposta dependrà de la connectivitat i de les dades vigents del domini. Reg
 
 ## Bloc 6. Configurar i provar el client
 
-Configura el client amb l'adreça IP que t'hagin assignat: a `192.168.C.Y`, `C` és el tercer octet de la subxarxa i `Y` l'últim octet del client. Configura la màscara `/24`, el gateway `192.168.C.254` i el DNS `192.168.C.X` (la IP del servidor, amb el seu `X` assignat). El client i el servidor han d'estar al mateix segment de xarxa.
+Configura el client amb `192.168.C.Y/24`, amb la `Y` obtinguda del Windows físic segons la [llegenda](#marcadors), la passarel·la confirmada `192.168.C.G` i el DNS `192.168.C.X` (la IP d'Ubuntu). El client i el servidor han d'estar al mateix segment de xarxa. Si el perfil encara té DNS públics, substitueix-los pel servidor del laboratori i reactiva'l.
 
 En les consultes següents, substitueix `XX` pel mateix identificador de domini indicat a la llegenda, i `C.X` per la IP real del servidor DNS.
 
@@ -592,9 +668,10 @@ dig @192.168.C.X nsl.serveisXX.test A
 dig @192.168.C.X -x 192.168.C.X
 dig @192.168.C.X google.com A
 dig @192.168.C.X escolapia.cat NS
+dig nsl.serveisXX.test A
 ```
 
-Si fas servir Windows, pots comprovar el servidor configurat amb `ipconfig /all` i consultar noms amb `nslookup`. No confonguis un error de `ping` amb un error DNS: ICMP pot estar filtrat encara que la resolució del nom funcioni.
+Les consultes amb `@` trien el servidor només per a aquella ordre; l'última, sense `@`, comprova també el resolutor habitual del client. Confirma la configuració efectiva amb `resolvectl status` i, si cal, amb `nmcli device status` i `nmcli -f IP4.ADDRESS,IP4.DNS device show INTERFICIE_REAL`. Si fas servir Windows, pots comprovar el servidor configurat amb `ipconfig /all` i consultar noms amb `nslookup`. No confonguis un error de `ping` amb un error DNS: ICMP pot estar filtrat encara que la resolució del nom funcioni.
 
 > **[CAPTURA 4 — Client i proves de resolució]** Mostra que el client utilitza la IP del servidor DNS del laboratori i les consultes a un nom propi, la IP del servidor amb `-x`, `google.com` i `escolapia.cat`. Deixa visibles el servidor consultat i els resultats; si fas servir Windows, pots aportar la sortida equivalent de `nslookup`.
 
@@ -604,18 +681,23 @@ Si fas servir Windows, pots comprovar el servidor configurat amb `ipconfig /all`
 
 ## Bloc 7. Validació i diagnosi d'errors
 
+Consulta la [guia d'incidències DNS i BIND9](./04_Guia_incidencies_DNS_BIND9.md) per als casos observats a classe, les proves realitzades i els resultats que encara van quedar pendents.
+
 | Símptoma | Què cal revisar |
 |---|---|
-| `SERVFAIL` en una consulta externa | Connectivitat del servidor, IP del reenviador, `forward only;` i registres del servei. |
-| `NXDOMAIN` per a un nom propi | Nom consultat, fitxer de zona, declaració de la zona i registre corresponent. |
+| `SERVFAIL` en una consulta externa | IPv4 i ruta del servidor, consulta directa al reenviador, `forward only;` i registres del servei. |
+| Zorin no pot reservar la IP | Registre de NetworkManager, `Y` obtinguda del Windows físic i possibles adreces duplicades. |
+| `NXDOMAIN` o `ANSWER: 0` per a la zona pròpia | Nom consultat, SOA i marca `aa`, inclusions, declaració, ruta del fitxer i registre corresponent. |
+| `file not found` en validar les zones | Que les rutes `file` coincideixin amb els fitxers reals i que BIND els pugui llegir. |
 | `REFUSED` | ACL, `allow-query`, `allow-recursion` i que el client consulti el servidor correcte. |
 | No hi ha resposta de la zona inversa | Declaració `in-addr.arpa`, octets invertits i registre `PTR` amb el darrer octet correcte. |
 | Error a `named-checkzone` | Nom de zona, punt final dels FQDN, parèntesis del `SOA` i serial. |
-| La zona secundària no es descarrega | IP i disponibilitat del primari, autorització `allow-transfer`, port DNS i registres de BIND als dos servidors. |
+| La zona secundària no es descarrega | IP i disponibilitat del primari, autorització `allow-transfer`, port TCP/53 i registres de BIND als dos servidors. |
+| `rndc refresh` retorna `no matching zone` | Nom, declaració secundària, inclusions i configuració carregada; després comprova la transferència. |
 | El secundari conserva dades antigues | Serial no incrementat al primari o actualització encara pendent. |
 | El client no resol noms propis | DNS del client, connectivitat amb el servidor i ACL que permet les consultes des de la xarxa local. |
 
-Per revisar l'estat i els registres del servei:
+Per revisar l'estat i els registres del servei, adapta les rutes dels fitxers de zona a la ubicació triada (`/etc/bind/zones/` o `/etc/bind/`):
 
 ```bash
 sudo named-checkconf
