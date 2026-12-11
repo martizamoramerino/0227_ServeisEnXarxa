@@ -82,6 +82,10 @@ Resolució de noms i gestió de zones DNS.
 |---------|-------|-----------|-------|
 | <img src="RA02/Imatges/01_Serveis_De_Noms/00-portada-dns.png" width="280" alt="Portada"/> | **[01 · Serveis de noms: introducció al DNS](RA02/01_Serveis_De_Noms.md)** | Guia de DNS des de l'espai de noms i les consultes fins a la configuració del client, les zones i els registres. | 90 min |
 | <img src="RA02/Imatges/02_Comandes_DNS/00-comandes-dns-portada.png" width="280" alt="Portada"/> | **[02 · Comandes bàsiques de diagnosi DNS](RA02/02_Comandes_DNS.md)** | Guia d'estudi de `dig`, `nslookup` i `host`, amb exemples i diagnosi. | 45 min |
+| — | **[03 · Guia de repàs de DNS](RA02/03_Guia_de_Repas_DNS.md)** | Síntesi de les guies 01 i 02: conceptes, `dig`, `nslookup`, mDNS i autoavaluació per preparar el control de DNS. | Repàs |
+| — | **[04 · Guia de repàs de BIND9](RA02/04_Guia_de_Repas_Bind9.md)** | Conceptes i comandes de BIND9, validació, diagnosi i planificació del temps per preparar un examen pràctic. | Repàs |
+
+Les dues guies de repàs separen els continguts per etapa: la **03** cobreix teoria i diagnosi DNS fins al control; la **04** sintetitza el desplegament i la comprovació pràctica de BIND9.
 
 ### Pràctiques i exàmens
 
@@ -124,10 +128,12 @@ Segueix aquesta ruta:
 
 1. Estudi teòric: **[RA02/01_Serveis_De_Noms.md](RA02/01_Serveis_De_Noms.md)**
 2. Referència de comandes: **[RA02/02_Comandes_DNS.md](RA02/02_Comandes_DNS.md)**
-3. Pràctica de consultoria: **[RA02/Practiques_i_Examen/02_Practica_Diagnosi_DNS_Unsolved.md](RA02/Practiques_i_Examen/02_Practica_Diagnosi_DNS_Unsolved.md)**
+3. Repàs abans del control: **[RA02/03_Guia_de_Repas_DNS.md](RA02/03_Guia_de_Repas_DNS.md)**
+4. Pràctica de consultoria: **[RA02/Practiques_i_Examen/02_Practica_Diagnosi_DNS_Unsolved.md](RA02/Practiques_i_Examen/02_Practica_Diagnosi_DNS_Unsolved.md)**
    - Resolució a Zorin: **[RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Solved.md](RA02/Practiques_i_Examen/01_Practica_Diagnosi_DNS_Solved.md)**
-4. Pràctica de servidor BIND9: **[RA02/Practiques_i_Examen/04_DNS_Bind_Linux.md](RA02/Practiques_i_Examen/04_DNS_Bind_Linux.md)**
 5. Control de DNS: **[RA02/Practiques_i_Examen/03_Control_01_DNS_Solucionari.md](RA02/Practiques_i_Examen/03_Control_01_DNS_Solucionari.md)**
+6. Pràctica de servidor BIND9: **[RA02/Practiques_i_Examen/04_DNS_Bind_Linux.md](RA02/Practiques_i_Examen/04_DNS_Bind_Linux.md)**
+7. Repàs per a l'examen pràctic: **[RA02/04_Guia_de_Repas_Bind9.md](RA02/04_Guia_de_Repas_Bind9.md)**
 
 ---
 
